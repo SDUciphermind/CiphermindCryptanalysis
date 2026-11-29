@@ -1,0 +1,142 @@
+{
+  "schema": "ascon-hash256-sfs-collisions-v1",
+  "model": "One common chosen chaining state per pair, immediately before first message absorption",
+  "state_words": "x0,x1,x2,x3,x4; 64-bit hexadecimal integers",
+  "message_and_digest_encoding": "hexadecimal byte strings in transmission order; message blocks loaded little-endian",
+  "padding": "append 0x01 then zero bytes to a multiple of 8 bytes",
+  "pairs": [
+    {
+      "id": "P1",
+      "rounds": 5,
+      "rc_mode": "first",
+      "iv_words": [
+        "0000000000000000",
+        "81d23ee8968f4aee",
+        "2d9e336d052e611f",
+        "6d07e86bf102b2e1",
+        "98c610155b4778dd"
+      ],
+      "message": "4a83f4443c74e5100000000000000000",
+      "message_prime": "4a83f4443c74e590fd890f211a8e6a2d",
+      "digest": "06e4aa6d281593869c534ffc905247b7f92491690e4696f81a38eb31dde22f86",
+      "platform": "CPU (96 threads)",
+      "capture_seconds": 206.6,
+      "characteristic": "A",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P2",
+      "rounds": 5,
+      "rc_mode": "first",
+      "iv_words": [
+        "0000000000000000",
+        "a21aa1d0ff5243e3",
+        "d166f86336b303d1",
+        "1af6c60b988aa9e5",
+        "dd8aed7b117eb0b9"
+      ],
+      "message": "881fb988802caa0e0000000000000000",
+      "message_prime": "881fb988802caa8efd890f211a8e6a2d",
+      "digest": "8c08b4373d4bb25d36df604bf399104a65b61d983ff3672d9cfaa2c1f1765d11",
+      "platform": "RTX PRO 6000 (one GPU)",
+      "capture_seconds": 1.2,
+      "characteristic": "A",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P3",
+      "rounds": 5,
+      "rc_mode": "first",
+      "iv_words": [
+        "0000000000000000",
+        "65739f91a8046a8d",
+        "9ed2fd0064b09cca",
+        "428f842b4b71bbed",
+        "e690aac7f509f917"
+      ],
+      "message": "bb5b04ead5b2d9d80000000000000000",
+      "message_prime": "3b5b04ead5b2d9d8814d453e7282f8d1",
+      "digest": "68f28ce29bbaf8d1686d97c2e2ebe38a8f7d0f38d10268dc15660ced4548af05",
+      "platform": "RTX PRO 6000 (one GPU)",
+      "capture_seconds": 91.5,
+      "characteristic": "B",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P4",
+      "rounds": 5,
+      "rc_mode": "nist_last",
+      "iv_words": [
+        "0000000000000000",
+        "828e68c1204c00ea",
+        "618931dae01b8bea",
+        "37e9621ff6b94605",
+        "833e81d20844edd7"
+      ],
+      "message": "ee65d825253107370000000000000000",
+      "message_prime": "ee65d825253107b7fd890f211a8e6a2d",
+      "digest": "d0e0e848ba0f2269f6c718f15220dd65e5256ddf2733d7f6b39d12cd1dfac1f7",
+      "platform": "RTX PRO 6000 (one GPU)",
+      "capture_seconds": 14.6,
+      "characteristic": "A",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P5",
+      "rounds": 5,
+      "rc_mode": "nist_last",
+      "iv_words": [
+        "0000000000000000",
+        "1d43916a5339b8a3",
+        "9e30d33bc83d9aea",
+        "8ad9521aaf61c3a5",
+        "d9acef221e19b945"
+      ],
+      "message": "9bdb306c1646f2500000000000000000",
+      "message_prime": "1bdb306c1646f250814d453e7282f8d1",
+      "digest": "957ea96053b7984934fc30ac9ba2450c54e62c58a11df4ae2748be68456fae17",
+      "platform": "RTX PRO 6000 (one GPU)",
+      "capture_seconds": 33.2,
+      "characteristic": "B",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P6",
+      "rounds": 5,
+      "rc_mode": "first",
+      "iv_words": [
+        "0000000000000000",
+        "d343ac19a0b72513",
+        "e8c14abdd2d85f2d",
+        "20de0e75664116d2",
+        "caa9f7ddcdb5d02b"
+      ],
+      "message": "082e46346737c99cefcdab8967452301",
+      "message_prime": "082e46346737c91c1244a4a87dcb492c",
+      "digest": "9c3d08b6dff52b5935eb3c54447d9912456f16a7033db5185764f088fb74cb95",
+      "platform": "AMD EPYC 9684X (112 threads)",
+      "capture_seconds": 27.82,
+      "characteristic": "A",
+      "characteristic_weight": 308
+    },
+    {
+      "id": "P7",
+      "rounds": 5,
+      "rc_mode": "first",
+      "iv_words": [
+        "0000000000000000",
+        "e322379f26d7e401",
+        "a17a9cd2687f2507",
+        "b3c4b2b225424df3",
+        "fbc19b46f13d7967"
+      ],
+      "message": "e5d1a6189fbba5a2efcdab8967452301",
+      "message_prime": "e5d1a6189fbba5e2b95a3e96ee5d381f",
+      "digest": "fb0d8dd9a234f4ed721ee10fa93cd161ac97fca34798426657227d797160c9ba",
+      "platform": "Intel Xeon Platinum 8558P (96 threads)",
+      "capture_seconds": 108.96,
+      "characteristic": "C",
+      "characteristic_weight": 307
+    }
+  ]
+}

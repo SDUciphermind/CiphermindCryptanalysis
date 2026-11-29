@@ -1,0 +1,52 @@
+{
+  "rounds": 6,
+  "rcs": [
+    "0x96",
+    "0x87",
+    "0x78",
+    "0x69",
+    "0x5a",
+    "0x4b"
+  ],
+  "IV": [
+    "c85c13aba5b293bf",
+    "ff0d76fbb65e79cd",
+    "27c74eadfe7d5438",
+    "92f0e4b00d4debd5",
+    "d1929d456ad5cb1e"
+  ],
+  "M1_hex": "00000000000000000000000000000000",
+  "M2_hex": "08000000000000000180408800208c10",
+  "dM0": "0000000000000008",
+  "dM1": "108c200088408001",
+  "S1": [
+    "c85c13aba5b293bf",
+    "ff0d76fbb65e79cd",
+    "27c74eadfe7d5438",
+    "92f0e4b00d4debd5",
+    "d1929d456ad5cb1e"
+  ],
+  "S2": [
+    "c85c13aba5b293b7",
+    "ff0d76fbb65e79cd",
+    "27c74eadfe7d5438",
+    "92f0e4b00d4debd5",
+    "d1929d456ad5cb1e"
+  ],
+  "H1": [
+    "648e1b09872efc04",
+    "9c890fa7697ec8aa",
+    "4a3d13449ee253d7",
+    "b8a0549953714599",
+    "f8c857815e40ed87"
+  ],
+  "H2": [
+    "74023b090f6e7c05",
+    "9c890fa7697ec8aa",
+    "4a3d13449ee253d7",
+    "b8a0549953714599",
+    "f8c857815e40ed87"
+  ],
+  "digest_p6_squeeze_nist_le": "9f4eae6fee3b8ce3898849408178ddb3815a0e9f9ae1d9b67b37585ae21a0101",
+  "digest_p12_squeeze_nist_le": "9f4eae6fee3b8ce302f6574786c8aca7d6ecb430c96f40e9af127fae2a67b4ee"
+}

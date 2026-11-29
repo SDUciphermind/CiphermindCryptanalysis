@@ -1,0 +1,89 @@
+% Simplified second-absorption attack schematic for 4-round SHA3-384.
+% Bands regroup difference support; exact bit locations are shown in Figure 2.
+% Connector derivations and run measurements are in the companion tables.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{conn}{RGB}{148,201,115}
+\definecolor{diff}{RGB}{226,228,133}
+\definecolor{fixed}{RGB}{219,222,222}
+\begin{document}
+\begin{tikzpicture}[
+ font=\small,
+ frame/.style={draw=black,line width=.65pt},
+ band/.style={draw=black,line width=.65pt},
+ arr/.style={-{Latex[length=1.8mm,width=1.3mm]},line width=.65pt},
+ measure/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.5pt},
+ guide/.style={densely dashed,black!55,line width=.45pt},
+ state/.style={font=\large,inner sep=2pt},
+ txt/.style={align=center,inner sep=2pt}
+]
+% Connector and common suffix.
+\path[band,fill=conn]
+ (.28,4.10)--(1.45,4.10)--(3.45,3.35)--(3.45,.75)
+ --(1.45,0)--(.28,0)--cycle;
+\path[band,fill=diff]
+ (3.45,3.35)--(4.65,2.15)--(7.10,2.15)
+ --(7.10,1.93)--(4.65,1.93)--(3.45,.75)--cycle;
+% Two distinct continuations.
+\path[band,fill=diff]
+ (7.10,2.15)--(8.0,2.78)--(11.70,2.78)
+ --(11.70,2.56)--(8.0,2.56)--(7.10,1.93)--cycle;
+\path[band,fill=diff]
+ (7.10,2.15)--(8.0,1.30)--(11.70,1.30)
+ --(11.70,1.08)--(8.0,1.08)--(7.10,1.93)--cycle;
+
+% State boundaries and input/output partitions.
+\path[frame,fill=conn!55] (0,1.968) rectangle (.28,4.10);
+\path[frame,fill=fixed] (0,0) rectangle (.28,1.968);
+\draw[frame] (0,0) rectangle (13.15,4.10);
+\draw[frame] (3.25,0)--(3.25,4.10);
+\draw[frame] (3.45,0)--(3.45,4.10);
+\draw[guide] (7.10,0)--(7.10,4.10);
+\path[frame,fill=diff!65] (12.88,0) rectangle (13.15,3.116);
+\path[frame,fill=white] (12.88,3.116) rectangle (13.15,4.10);
+\node at (13.015,3.61) {$0$};
+
+\node[state,anchor=south] at (.14,4.13) {$\Delta\alpha_0$};
+\node[state,anchor=south] at (3.35,4.13) {$\Delta\alpha_1$};
+\node[state,anchor=south] at (7.10,4.13) {$\Delta\beta_2$};
+\node[state,anchor=south] at (13.015,4.13) {$\Delta\alpha_4$};
+\node[state] at (9.45,3.25) {$\Delta\beta_3^{A}$};
+\node[state] at (9.45,.62) {$\Delta\beta_3^{B}$};
+\draw[frame] (9.45,2.48)--(9.45,2.86);
+\draw[frame] (9.45,1.00)--(9.45,1.38);
+
+% Reading direction and state dimensions.
+\draw[arr] (.55,4.72) .. controls (1.15,5.32) and (2.30,5.32)
+ .. (2.94,4.72) node[pos=.5,above=1pt,txt] {Connector};
+\draw[arr] (3.85,4.72) .. controls (6.00,5.38) and (10.10,5.38)
+ .. (12.60,4.72) node[pos=.5,above=1pt,txt] {Two-path differential};
+\draw[measure] (-.35,1.968)--(-.35,4.10)
+ node[midway,left=3pt,txt] {$r_{\mathrm{rate}}$\\$=832$};
+\draw[measure] (-.35,0)--(-.35,1.968)
+ node[midway,left=3pt,txt] {$c=768$};
+\draw[measure] (13.50,3.116)--(13.50,4.10)
+ node[midway,right=3pt,txt] {$d=384$};
+
+% Key DDT-model probabilities; branch probabilities start at Delta beta_2.
+\node[txt] at (5.75,2.72) {$p_1=2^{-24}$};
+\node[txt] at (9.45,2.13) {$p_A=2^{-16}$};
+\node[txt] at (9.45,1.73) {$p_B=2^{-16}$};
+\draw[arr] (11.70,2.67)--(12.77,2.67);
+\draw[arr] (11.70,1.19)--(12.77,1.19);
+\node[txt] at (11.28,3.68) {$\Delta H=0^{384}$};
+
+% Round spans and aggregate probability.
+\foreach \x in {0,3.45,13.15}
+ \draw[guide] (\x,0)--(\x,-.85);
+\draw[measure] (0,-.23)--(3.45,-.23);
+\draw[measure] (3.45,-.23)--(13.15,-.23);
+\node[anchor=north,txt] at (1.725,-.37)
+ {1-round connector\\[-1pt]\footnotesize round 0};
+\node[anchor=north,txt] at (8.30,-.37)
+ {3-round differential\\[-1pt]\footnotesize rounds 1--3};
+\node[txt] at (8.30,-1.20)
+ {$p_{\mathrm{suffix}}=p_1(p_A+p_B)=2^{-39}$};
+\end{tikzpicture}
+\end{document}

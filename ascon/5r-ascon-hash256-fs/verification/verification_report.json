@@ -1,0 +1,16 @@
+{
+  "verified_fs_pairs": 37,
+  "by_trail": {
+    "fs-baseline": 2,
+    "fs-b3pa": 5,
+    "fs-w297": 10,
+    "fs-w299": 20
+  },
+  "displayed_pair": "fs-w299-01",
+  "displayed_digest": "0a213e8eff55850923cb681b269ae4c4e54cc3e560aaa2940fb24a3ee53f517f",
+  "full_trails_checked": 37,
+  "negative_controls_passed": [
+    "message bit flip",
+    "round constant change"
+  ]
+}

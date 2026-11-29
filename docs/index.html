@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CipherMind — AI-Assisted Cryptanalysis of Hash Functions. Practical collisions on 4-round SHA3-384 and 5-round Ascon-Hash256 with reports, technical routes and standalone verifiers.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#060b18">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CipherMind · AI-Assisted Cryptanalysis of Hash Functions">
+  <meta property="og:description" content="Practical collisions on 4-round SHA3-384 and 5-round Ascon-Hash256, with full reports, technical routes and standalone Python verifiers.">
+  <title>CipherMind · AI-Assisted Cryptanalysis of Hash Functions</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=29">
+  <script src="results-data.js?v=29" defer></script>
+  <script src="i18n.js?v=29" defer></script>
+  <script src="site.js?v=29" defer></script>
+  <script src="app.js?v=29" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#main">
+        <span id="brand-mark" class="brand-mark" aria-hidden="true">CM</span>
+        <span id="brand-title" class="brand-title">CipherMind</span>
+      </a>
+
+      <nav id="topnav" class="topnav" aria-label="Primary navigation">
+        <a href="#results" data-i18n="navResults">Results</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a id="nav-repo-link" class="btn btn-ghost-dark btn-sm btn-github" href="https://github.com/SDUciphermind/CiphermindCryptanalysis" data-repo-link="repo" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="btn-label" data-i18n="repoBtn">GitHub Repo</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="index.html" data-lang-switch="en" lang="en" aria-current="true">EN</a>
+          <a href="index.html?lang=zh" data-lang-switch="zh" lang="zh-Hans">中文</a>
+        </div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="topnav" data-i18n="menuLabel" data-i18n-attr="aria-label" aria-label="Open menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <svg class="hero-grid-art" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <pattern id="cm-state" width="26" height="26" patternUnits="userSpaceOnUse">
+              <rect x="3" y="3" width="20" height="20" rx="4" fill="#94a3b8" fill-opacity=".06"/>
+            </pattern>
+          </defs>
+          <rect width="1440" height="600" fill="url(#cm-state)"/>
+          <g><rect x="523" y="3" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.21"/><rect x="549" y="3" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.25"/><rect x="1095" y="3" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.15"/><rect x="1173" y="3" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.27"/><rect x="389" y="25" width="28" height="28" rx="7" fill="#818cf8" fill-opacity=".12"/><rect x="393" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.85"/><rect x="419" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.75"/><rect x="471" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.55"/><rect x="523" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.35"/><rect x="575" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.15"/><rect x="1121" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.25"/><rect x="1173" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.45"/><rect x="1199" y="29" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.55"/><rect x="445" y="55" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.65"/><rect x="497" y="55" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.45"/><rect x="1091" y="51" width="28" height="28" rx="7" fill="#22d3ee" fill-opacity=".12"/><rect x="1095" y="55" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.85"/><rect x="1147" y="55" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.35"/><rect x="1225" y="55" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.65"/><rect x="1433" y="55" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="1121" y="81" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.68"/><rect x="1147" y="81" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.5"/><rect x="1173" y="81" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.33"/><rect x="1199" y="81" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.15"/><rect x="1251" y="81" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.75"/><rect x="1407" y="81" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.33"/><rect x="1147" y="107" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.3"/><rect x="1273" y="103" width="28" height="28" rx="7" fill="#818cf8" fill-opacity=".12"/><rect x="1277" y="107" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.85"/><rect x="1355" y="107" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.4"/><rect x="1381" y="107" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.5"/><rect x="1355" y="133" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.68"/><rect x="341" y="159" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.71"/><rect x="363" y="155" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="367" y="159" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="1325" y="155" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="1329" y="159" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="315" y="185" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.57"/><rect x="237" y="211" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="263" y="211" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.29"/><rect x="289" y="211" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.43"/><rect x="159" y="237" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.55"/><rect x="185" y="237" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.45"/><rect x="211" y="237" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.35"/><rect x="77" y="259" width="28" height="28" rx="7" fill="#22d3ee" fill-opacity=".12"/><rect x="81" y="263" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.85"/><rect x="107" y="263" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.75"/><rect x="133" y="263" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.65"/><rect x="237" y="263" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.25"/><rect x="263" y="263" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.15"/><rect x="1173" y="289" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.62"/><rect x="1303" y="289" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.14"/><rect x="1329" y="289" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.15"/><rect x="1091" y="311" width="28" height="28" rx="7" fill="#818cf8" fill-opacity=".12"/><rect x="1095" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.85"/><rect x="1121" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.46"/><rect x="1147" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.69"/><rect x="1199" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.54"/><rect x="1225" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.46"/><rect x="1277" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.31"/><rect x="1303" y="315" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.23"/><rect x="1121" y="341" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.77"/><rect x="1143" y="337" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="1147" y="341" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="1225" y="341" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.5"/><rect x="1251" y="341" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.38"/><rect x="1069" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="1121" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.62"/><rect x="1173" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="1199" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.33"/><rect x="1251" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.68"/><rect x="1273" y="363" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="1277" y="367" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="81" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.57"/><rect x="107" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.71"/><rect x="129" y="389" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="133" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="155" y="389" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="159" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="1095" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.38"/><rect x="1199" y="393" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.2"/><rect x="55" y="419" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.43"/><rect x="133" y="419" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.62"/><rect x="3" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="29" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.29"/><rect x="81" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="107" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.38"/><rect x="133" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.37"/><rect x="315" y="445" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.15"/><rect x="341" y="445" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.27"/><rect x="367" y="445" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.38"/><rect x="1251" y="445" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.59"/><rect x="29" y="471" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.27"/><rect x="55" y="471" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.38"/><rect x="341" y="471" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.17"/><rect x="393" y="471" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.5"/><rect x="419" y="471" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.62"/><rect x="1225" y="471" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.68"/><rect x="1277" y="471" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.5"/><rect x="3" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="81" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.5"/><rect x="233" y="493" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="237" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="367" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.25"/><rect x="393" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.35"/><rect x="445" y="497" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.73"/><rect x="467" y="493" width="28" height="28" rx="7" fill="#22d3ee" fill-opacity=".12"/><rect x="471" y="497" width="20" height="20" rx="4" fill="#22d3ee" fill-opacity="0.85"/><rect x="757" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="1169" y="493" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="1173" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="1199" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.76"/><rect x="1225" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.4"/><rect x="1303" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.41"/><rect x="1329" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.33"/><rect x="1355" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.24"/><rect x="1381" y="497" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="107" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.62"/><rect x="133" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.73"/><rect x="155" y="519" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="159" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="263" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.75"/><rect x="289" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.65"/><rect x="341" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="419" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.45"/><rect x="445" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.55"/><rect x="471" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.65"/><rect x="497" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.75"/><rect x="705" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.43"/><rect x="731" y="523" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.29"/><rect x="1013" y="519" width="28" height="28" rx="7" fill="#818cf8" fill-opacity=".12"/><rect x="1017" y="523" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.85"/><rect x="315" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.55"/><rect x="393" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.25"/><rect x="419" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.27"/><rect x="519" y="545" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="523" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="653" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.42"/><rect x="679" y="549" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.57"/><rect x="1043" y="549" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.76"/><rect x="1069" y="549" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.4"/><rect x="1147" y="549" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.25"/><rect x="341" y="575" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.45"/><rect x="367" y="575" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.35"/><rect x="419" y="575" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.15"/><rect x="623" y="571" width="28" height="28" rx="7" fill="#38bdf8" fill-opacity=".12"/><rect x="627" y="575" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.85"/><rect x="653" y="575" width="20" height="20" rx="4" fill="#38bdf8" fill-opacity="0.71"/><rect x="1069" y="575" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.68"/><rect x="1095" y="575" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.59"/><rect x="1121" y="575" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.5"/><rect x="1147" y="575" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.41"/><rect x="1225" y="575" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.15"/><rect x="1173" y="601" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.33"/><rect x="1199" y="601" width="20" height="20" rx="4" fill="#818cf8" fill-opacity="0.24"/></g>
+        </svg>
+      </div>
+
+      <!-- Affiliation logo (white vector, transparent background), top-right of the hero -->
+      <div class="container hero-affil">
+        <img class="affil-logo" src="sdu-cst-logo.svg" width="380" height="63" alt="Shandong University · School of Cyber Science and Technology" data-i18n="affiliationAlt" data-i18n-attr="alt">
+      </div>
+
+      <div class="container hero-copy">
+        <h1 id="site-title">CipherMind</h1>
+        <p id="hero-subtitle" class="hero-subtitle">AI-Assisted Cryptanalysis of Hash Functions</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#results">
+            <span data-i18n="browseResults">Browse Results</span>
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+          <a id="hero-repo-link" class="btn btn-ghost-dark btn-lg" href="https://github.com/SDUciphermind/CiphermindCryptanalysis" data-repo-link="repo" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="repoBtn">GitHub Repo</span>
+          </a>
+          <a id="hero-verify-link" class="btn btn-ghost-dark btn-lg" href="https://github.com/SDUciphermind/CiphermindCryptanalysis#verify-the-results" data-repo-link="verify" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg>
+            <span data-i18n="verifyResultsBtn">Verify Results</span>
+          </a>
+          <a id="hero-paper-link" class="btn btn-ghost-dark btn-lg" href="#" target="_blank" rel="noopener noreferrer" data-i18n="readPaperBtn" hidden>Read Paper</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results: compact table against the previous best; each row opens its report.html page -->
+    <section class="section results-band" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="results-title" data-i18n="resultsTitle">Results</h2>
+        </div>
+
+        <div class="toolbar">
+          <div id="filter-group" class="filter-group" role="group" aria-label="Filter by algorithm"></div>
+        </div>
+
+        <div class="workbench">
+          <div class="list-panel">
+            <div class="overview-wrap">
+              <table class="overview-table" aria-labelledby="results-title">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="colTarget">Target</th>
+                    <th scope="col" data-i18n="colTime">Time complexity</th>
+                    <th scope="col" data-i18n="colSota">Previous best (SOTA)</th>
+                    <th scope="col" data-i18n="colGain">Improvement</th>
+                  </tr>
+                </thead>
+                <tbody id="result-list"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a class="brand" href="#main">
+          <span id="footer-mark" class="brand-mark" aria-hidden="true">CM</span>
+          <span id="footer-brand" class="footer-brand">CipherMind</span>
+        </a>
+        <p class="footer-note" data-i18n="footerNote">AI-Assisted Cryptanalysis of Hash Functions.</p>
+      </div>
+      <nav class="footer-links" data-i18n="footerNavLabel" data-i18n-attr="aria-label" aria-label="Footer navigation">
+        <a href="#results" data-i18n="navResults">Results</a>
+        <a href="https://github.com/SDUciphermind/CiphermindCryptanalysis" data-repo-link="repo" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">Repository</a>
+        <a href="https://github.com/SDUciphermind/CiphermindCryptanalysis#verify-the-results" data-repo-link="verify" target="_blank" rel="noopener noreferrer" data-i18n="footerVerify">Verify Results</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footerLicense">Released under the MIT License.</span>
+      <span>© 2026 CipherMind</span>
+    </div>
+  </footer>
+
+  <a id="to-top" class="to-top" href="#main" data-i18n="backToTop" data-i18n-attr="aria-label" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 16V4m-5 5 5-5 5 5"/></svg>
+  </a>
+</body>
+</html>

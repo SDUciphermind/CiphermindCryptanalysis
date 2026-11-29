@@ -1,0 +1,493 @@
+/**
+ * ============================================================================
+ * CipherMind — Single Data Interface (唯一数据配置文件)
+ * ============================================================================
+ *
+ * Supports lightweight math superscript notation `^{...}` rendered cleanly as <sup>.
+ * Every relative path in `materials`, `reportPath`, `routePath`, `verifyPath`, and `dir`
+ * is automatically resolved to a GitHub URL and checked by `verify_all.py`.
+ *
+ * Optional per-result display fields:
+ *   overview     one row of the results table: name, our time complexity, previous best (SOTA) with citation, improvement
+ *   shortTitle   compact label used in the report breadcrumb
+ *
+ * Kept as data, not displayed at present (the full comparison lives in each report page):
+ *   summary      two-sentence brief
+ *   comparisons  [{ caption, columns, rows }] comparison with prior work; rows with ours: true mark our results
+ *   keyFigures   headline numbers
+ *   improvements [{ metric, before, after, ... }] log2 before/after exponents
+ *   figure       technical-route image inside docs/reports/<id>/ (copied by sync_reports.py)
+ *
+ * report.html renders `reportPath` from docs/reports/<id>/content.js. After editing a report
+ * or its figures, run `python3 -B docs/sync_reports.py`; verify_all.py checks the copies.
+ */
+
+window.YISHAN_CONFIG = {
+  repoOwner: "SDUciphermind",
+  repoName: "CiphermindCryptanalysis",
+  repoUrl: "https://github.com/SDUciphermind/CiphermindCryptanalysis",
+  branch: "main",
+  verifyAnchor: "#verify-the-results",
+  paperUrl: "",
+
+  lab: {
+    en: "CipherMind",
+    zh: "CipherMind",
+  },
+
+  projectName: {
+    en: "CipherMind",
+    zh: "CipherMind",
+  },
+
+  brandMark: {
+    en: "CM",
+    zh: "CM",
+  },
+
+  subtitle: {
+    en: "AI-Assisted Cryptanalysis of Hash Functions",
+    zh: "面向哈希函数的 AI 辅助密码分析",
+  },
+
+  globalVerifyCommand: [
+    "git clone https://github.com/SDUciphermind/CiphermindCryptanalysis.git &&",
+    "cd CiphermindCryptanalysis &&",
+    "python3 -B verify_all.py",
+  ].join("\n"),
+};
+
+/**
+ * Target Hash Algorithms (SHA-3 and ASCON only).
+ */
+window.YISHAN_ALGORITHMS = [
+  {
+    id: "sha3",
+    name: "SHA-3",
+    shortName: "SHA-3",
+    tone: "indigo",
+    dir: "sha3",
+    verifyPath: "sha3/verify_results.py",
+    variants: "SHA3-384",
+    description: {
+      en: "Practical reduced-round collision cryptanalysis on SHA3-384 in the classical fixed-IV model.",
+      zh: "面向降轮 SHA3-384 在经典固定 IV 模型下的实际碰撞密码分析。",
+    },
+  },
+  {
+    id: "ascon",
+    name: "ASCON",
+    shortName: "ASCON",
+    tone: "teal",
+    dir: "ascon",
+    verifyPath: "ascon/verify_results.py",
+    variants: "Ascon-Hash256",
+    description: {
+      en: "First practical 5-round semi-free-start (SFS) and free-start (FS) collisions for Ascon-Hash256.",
+      zh: "面向 5 轮 Ascon-Hash256 的首次实际半自由起始（SFS）与自由起始（FS）碰撞分析。",
+    },
+  },
+];
+
+/**
+ * Papers cited on the home page. Any [KEY] or [KEY1, KEY2] in displayed text links to `url`
+ * (same references as the reports' References sections).
+ */
+window.YISHAN_REFERENCES = {
+  HBDM22: {
+    url: "https://doi.org/10.46586/tosc.v2022.i3.239-270",
+    title: "Huang et al. Finding Collisions against 4-Round SHA-3-384 in Practical Time. IACR ToSC 2022(3); FSE 2023",
+  },
+  CHCW26: {
+    url: "https://doi.org/10.1007/978-3-032-22931-1_11",
+    title: "Cui et al. Improved Collision Attacks on 4-Round SHA3-384. CT-RSAC 2026",
+  },
+  LLLQS25: {
+    url: "https://doi.org/10.46586/tosc.v2025.i3.577-632",
+    title: "Liu et al. SAT-Based Space Partitioning and Applications to Ascon-Hash256 Cryptanalysis. IACR ToSC 2025(3); FSE 2026",
+  },
+  FLYS25: {
+    url: "https://doi.org/10.1186/s42400-024-00340-7",
+    title: "Fu et al. Preimage and collision attacks on reduced Ascon using algebraic strategies. Cybersecurity 8, 2025",
+  },
+  DEMS19: {
+    url: "https://eprint.iacr.org/2024/908",
+    title: "Dobraunig et al. Preliminary Analysis of Ascon-Xof and Ascon-Hash. Technical report, 2019",
+  },
+};
+
+/**
+ * Three practical cryptanalysis results.
+ * - `overview.sota` is the previous best result in the same setting; omit `gain` when there is nothing to compare.
+ */
+window.YISHAN_RESULTS = [
+  {
+    id: "ascon-hash256-6r-sfs",
+    algorithm: "ascon",
+    primitive: "Ascon-Hash256",
+    witnessCount: 6,
+
+    title: {
+      en: "First Practical 6-Round Semi-Free-Start Collisions for Ascon-Hash256",
+      zh: "6 轮 Ascon-Hash256 首次实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "Ascon-Hash256 · 6 rounds · 2×64-bit blocks · 256-bit digest",
+      zh: "Ascon-Hash256 · 6 轮 · 两块 64 比特消息 · 完整 256 比特摘要",
+    },
+    model: {
+      en: "Semi-Free-Start (SFS) Collision",
+      zh: "半自由起始（SFS）碰撞",
+    },
+    shortTitle: {
+      en: "6-round Ascon-Hash256 · semi-free-start collision",
+      zh: "6 轮 Ascon-Hash256 · 半自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical 6-round Ascon-Hash256 SFS collision", zh: "首次 6 轮 Ascon-Hash256 实际半自由起始碰撞" },
+      time: "≈ 2^{43.15}",
+      sota: { value: { en: "up to 4 rounds", zh: "最多 4 轮" }, cite: "LLLQS25" },
+      gain: { en: "+2 rounds", zh: "+2 轮" },
+    },
+    summary: {
+      en: "First practical semi-free-start (SFS) collisions for 6-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] by 2 rounds, with 6 collision witnesses (5 for the NIST Ascon-p[6] constants and 1 for the first 6 constants of Ascon-p[12]) that merge the full 320-bit state. A bitmask-tree solver reduces the yield-normalized online work from ≈ 2^{45.30} to ≈ 2^{43.15} p[6]-equivalents, and a separate run captured 3 new collisions in 480.49 s on 2 GPUs (mean 2^{43.96} p[6]-equivalents per collision).",
+      zh: "首次给出 6 轮 Ascon-Hash256 的实际半自由起始（SFS）碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际 SFS 碰撞推进 2 轮；6 组碰撞见证（5 组使用 NIST Ascon-p[6] 常数，1 组使用 Ascon-p[12] 前 6 轮常数）均实现 320 比特内部状态完全合并。位掩码树求解器将按产出归一化的在线工作量由约 2^{45.30} 降至约 2^{43.15}（以 p[6] 计算等价为单位），另一次运行在 2 块 GPU 上 480.49 s 内捕获 3 组新碰撞（平均每组 2^{43.96} 次 p[6] 计算等价）。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Practical semi-free-start collisions on Ascon-Hash256", zh: "Ascon-Hash256 实际半自由起始碰撞对比" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds", zh: "轮数", align: "right" },
+          { en: "Online cost / trail metric", zh: "在线代价 / 差分路径指标" },
+          { en: "Complete collisions", zh: "完整碰撞" },
+        ],
+        rows: [
+          { cells: [{ en: "Dobraunig et al. [DEMS19], technical report 2019 · legacy Ascon-Hash", zh: "Dobraunig 等 [DEMS19]，2019 年技术报告 · 旧版 Ascon-Hash" }, "4", { en: "Practical; trail weight 295", zh: "实际可行；路径重量 295" }, { en: "1 pair", zh: "1 对" }] },
+          { cells: [{ en: "Liu et al. [LLLQS25], FSE 2026", zh: "Liu 等 [LLLQS25]，FSE 2026" }, "3", { en: "Practical; trail weight 216", zh: "实际可行；路径重量 216" }, { en: "1 pair", zh: "1 对" }] },
+          { cells: [{ en: "Liu et al. [LLLQS25], FSE 2026", zh: "Liu 等 [LLLQS25]，FSE 2026" }, "4", { en: "Practical; trail weight 250", zh: "实际可行；路径重量 250" }, { en: "1 pair", zh: "1 对" }] },
+          { ours: true, cells: [{ en: "Ours · baseline v4.1", zh: "我们 · 基线 v4.1" }, "6", { en: "≈ 2^{45.30} p[6]-equivalents (yield-normalized)", zh: "约 2^{45.30} 次 p[6] 计算等价（按产出归一化）" }, { en: "NIST 1, NIST 2, Prefix 1", zh: "NIST 1、NIST 2、Prefix 1" }] },
+          { ours: true, cells: [{ en: "Ours · bitmask tree v6.5", zh: "我们 · 位掩码树 v6.5" }, "6", { en: "≈ 2^{43.15} p[6]-equivalents (yield-normalized)", zh: "约 2^{43.15} 次 p[6] 计算等价（按产出归一化）" }, { en: "3 new NIST witnesses in 480.49 s (mean 2^{43.96})", zh: "480.49 s 得到 3 组新的 NIST 见证（平均 2^{43.96}）" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Online cost (p[6]-equivalents, yield-normalized benchmark)", zh: "在线代价（p[6] 计算等价，按产出归一化的基准）" },
+        before: 45.30,
+        after: 43.15,
+        beforeLabel: { en: "Baseline v4.1", zh: "基线 v4.1" },
+        afterLabel: { en: "Ours (bitmask tree v6.5)", zh: "我们（位掩码树 v6.5）" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "≈ 2^{43.15}", note: { en: "p[6]-equivalents, yield-normalized; baseline v4.1 ≈ 2^{45.30}, 2.15 bits lower", zh: "p[6] 计算等价，按产出归一化；基线 v4.1 约 2^{45.30}，降低 2.15 比特" } },
+      { label: { en: "Collision witnesses", zh: "碰撞见证" }, value: { en: "6 witnesses", zh: "6 组" }, note: { en: "5 NIST p[6] + 1 prefix-6; 8 message representations", zh: "5 组 NIST p[6] + 1 组前缀 6 轮常数；共 8 种消息形式" } },
+      { label: { en: "Runtime, 3 new collisions", zh: "3 组新碰撞耗时" }, value: "480.49 s", note: { en: "RTX 5080 + L20; mean 2^{43.96} p[6]-equivalents per collision", zh: "RTX 5080 + L20；平均每组 2^{43.96} 次 p[6] 计算等价" } },
+      { label: { en: "Preprocessing", zh: "预处理" }, value: { en: "< 10 min", zh: "< 10 分钟" }, note: { en: "multicore CPU", zh: "多核 CPU" } },
+    ],
+
+    reportPath: "ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md",
+    routePath: "ascon/6r-ascon-hash256-sfs/figures/technical_route.png",
+    verifyPath: "ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
+    figure: {
+      src: "reports/ascon-hash256-6r-sfs/figures/technical_route.png",
+      width: 1139,
+      height: 417,
+      alt: {
+        en: "Middle-out construction: a 2-round differential prefix (R0–R1, p_{0,1} ≈ 2^-18), a 3-round affine connector (R2–R4, p_4 ≈ 2^-11) and a 1-round tail (R5, p_5 ≈ 2^-8) leave a rate-only difference that the next message block cancels, merging the full 320-bit state.",
+        zh: "由中间向两端的构造：2 轮差分前缀（R0–R1，p_{0,1} ≈ 2^-18）、3 轮仿射连接器（R2–R4，p_4 ≈ 2^-11）与 1 轮差分尾部（R5，p_5 ≈ 2^-8）只留下速率部分差分，由下一消息块抵消，实现 320 比特内部状态完全合并。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/6r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/6r-ascon-hash256-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/6r-ascon-hash256-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/6r-ascon-hash256-sfs/verification", isDir: true },
+    ],
+  },
+  {
+    id: "sha3-384-4r",
+    algorithm: "sha3",
+    primitive: "SHA3-384",
+    witnessCount: 1,
+
+    title: {
+      en: "First Practical Collisions on 4-Round SHA3-384",
+      zh: "4 轮 SHA3-384 首次实际碰撞",
+    },
+    parameters: {
+      en: "SHA3-384 · 4 rounds · 2 padded blocks · 384-bit digest",
+      zh: "SHA3-384 · 4 轮 · 两块填充消息 · 完整 384 比特摘要",
+    },
+    model: {
+      en: "Classical Fixed-IV Collision",
+      zh: "经典固定 IV 碰撞",
+    },
+    shortTitle: {
+      en: "4-round SHA3-384 · fixed-IV collision",
+      zh: "4 轮 SHA3-384 · 固定 IV 碰撞",
+    },
+    overview: {
+      name: { en: "First practical 4-round SHA3-384 collision", zh: "首次 4 轮 SHA3-384 实际碰撞" },
+      time: "≈ 2^{39.9}",
+      sota: { value: "2^{56.11}", cite: "CHCW26" },
+      gain: { en: "16.2 bits lower", zh: "降低 16.2 比特" },
+    },
+    summary: {
+      en: "First practical full 384-bit collisions on 4-round SHA3-384 under the standard fixed IV, domain separation and padding. Jointly selecting the differential trail and the connector, and retaining two disjoint 2-round continuations, reduces the time complexity to ≈ 2^{39.9} 4-round permutation calls, versus 2^{56.11} for the previous best attack [CHCW26].",
+      zh: "首次在标准固定 IV、域分离与填充规则下给出 4 轮 SHA3-384 的完整 384 比特实际碰撞。通过联合选取差分路径与连接器，并保留两条互不相交的 2 轮后续差分，时间复杂度降至约 2^{39.9}（以 4 轮置换计算为单位），而此前最优攻击 [CHCW26] 为 2^{56.11}。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Comparison with previous collision attacks (time in 4-round permutation calls)", zh: "与已有碰撞攻击的对比（时间复杂度以 4 轮置换计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Time complexity", zh: "时间复杂度", align: "right" },
+          { en: "Memory (prefixes)", zh: "存储复杂度（前缀数）", align: "right" },
+          { en: "Full collision pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { cells: [{ en: "Huang et al. [HBDM22], FSE 2023 · 1660-bit messages", zh: "Huang 等 [HBDM22]，FSE 2023 · 1660 比特消息" }, "2^{59.64}", "2^{45.92}", { en: "None reported", zh: "未给出" }] },
+          { cells: [{ en: "Cui et al. [CHCW26], CT-RSAC 2026 · 1660-bit messages", zh: "Cui 等 [CHCW26]，CT-RSAC 2026 · 1660 比特消息" }, "2^{56.11}", "2^{45.92}", { en: "None reported", zh: "未给出" }] },
+          { ours: true, cells: [{ en: "Ours · 1660-bit messages", zh: "我们 · 1660 比特消息" }, "≈ 2^{39.9}", "2^{28}", { en: "1 pair in 13.50 s", zh: "13.50 s 得到 1 对" }] },
+          { ours: true, cells: [{ en: "Ours · 207-byte messages", zh: "我们 · 207 字节消息" }, "≈ 2^{40.4}", "2^{30}", { en: "4 pairs in 20.29 s", zh: "20.29 s 得到 4 对" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Time complexity (4-round permutation calls)", zh: "时间复杂度（4 轮置换计算）" },
+        before: 56.11,
+        after: 39.9,
+        beforeLabel: { en: "Previous best [CHCW26]", zh: "此前最优攻击 [CHCW26]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+      {
+        metric: { en: "Memory complexity (stored prefixes, 1660-bit messages)", zh: "存储复杂度（前缀数，1660 比特消息）" },
+        before: 45.92,
+        after: 28,
+        beforeLabel: { en: "Previous attacks", zh: "已有攻击" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "≈ 2^{39.9}", note: { en: "previous best 2^{56.11} [CHCW26], 16.2 bits lower", zh: "此前最优 2^{56.11} [CHCW26]，降低 16.2 比特" } },
+      { label: { en: "Runtime, one 1660-bit pair", zh: "1 对 1660 比特碰撞耗时" }, value: "13.50 s", note: { en: "1× RTX PRO 6000 GPU", zh: "单卡 RTX PRO 6000" } },
+      { label: { en: "207-byte messages", zh: "207 字节消息" }, value: { en: "4 pairs", zh: "4 对" }, note: { en: "found in a single 20.29 s run", zh: "单次运行 20.29 s 内得到" } },
+      { label: { en: "Memory complexity", zh: "存储复杂度" }, value: "2^{28}", note: { en: "previous best 2^{45.92} [HBDM22, CHCW26], 17.9 bits lower", zh: "此前最优 2^{45.92} [HBDM22, CHCW26]，降低 17.9 比特" } },
+    ],
+
+    reportPath: "sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md",
+    routePath: "sha3/sha3-384-4r/figures/technical_route.png",
+    verifyPath: "sha3/sha3-384-4r/verification/verify_collisions.py",
+    verifyCommand: "python3 -B sha3/sha3-384-4r/verification/verify_collisions.py",
+    figure: {
+      src: "reports/sha3-384-4r/figures/technical_route.png",
+      width: 1210,
+      height: 546,
+      alt: {
+        en: "Technical route: a 1-round connector (round 0) followed by a 3-round two-path differential (rounds 1–3), with p_suffix = 2^-39 and a zero 384-bit digest difference.",
+        zh: "技术路线：1 轮连接器（第 0 轮）后接 3 轮双分支差分路径（第 1–3 轮），后缀差分概率 2^-39，384 比特摘要差分为零。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/sha3-384-4r/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/sha3-384-4r/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-384-4r/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "sha3/sha3-384-4r/verification", isDir: true },
+    ],
+  },
+  {
+    id: "ascon-hash256-5r-sfs",
+    algorithm: "ascon",
+    primitive: "Ascon-Hash256",
+    witnessCount: 7,
+
+    title: {
+      en: "First Practical 5-Round Semi-Free-Start Collisions for Ascon-Hash256",
+      zh: "5 轮 Ascon-Hash256 首次实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "Ascon-Hash256 · 5 rounds · 2×64-bit blocks · 256-bit digest",
+      zh: "Ascon-Hash256 · 5 轮 · 两块 64 比特消息 · 完整 256 比特摘要",
+    },
+    model: {
+      en: "Semi-Free-Start (SFS) Collision",
+      zh: "半自由起始（SFS）碰撞",
+    },
+    shortTitle: {
+      en: "5-round Ascon-Hash256 · semi-free-start collision",
+      zh: "5 轮 Ascon-Hash256 · 半自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical 5-round Ascon-Hash256 SFS collision", zh: "首次 5 轮 Ascon-Hash256 实际半自由起始碰撞" },
+      time: "≈ 2^{37.25}",
+      sota: { value: { en: "up to 4 rounds", zh: "最多 4 轮" }, cite: "LLLQS25" },
+      gain: { en: "+1 round", zh: "+1 轮" },
+    },
+    summary: {
+      en: "First practical semi-free-start (SFS) collisions for 5-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] to 5 rounds. Three new differential characteristics A, B and C yield seven complete collision pairs with a time complexity of ≈ 2^{37.25} 5-round permutation calls. Static guess-and-determine on Liu et al.'s weight-310 characteristic drops from 2^{85} to 2^{69}.",
+      zh: "首次给出 5 轮 Ascon-Hash256 的实际半自由起始（SFS）碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际 SFS 碰撞推进到 5 轮。三条新差分特征 A、B、C 共给出 7 组完整碰撞对，时间复杂度约为 2^{37.25}（以 5 轮置换计算为单位）。在 Liu 等人重量为 310 的差分特征上，静态猜测-确定的复杂度由 2^{85} 降至 2^{69}。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Practical semi-free-start collisions on Ascon-Hash256", zh: "Ascon-Hash256 实际半自由起始碰撞对比" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds", zh: "轮数", align: "right" },
+          { en: "Complete collision pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { cells: [{ en: "Liu et al. [LLLQS25], FSE 2026", zh: "Liu 等 [LLLQS25]，FSE 2026" }, "3", { en: "1 pair, weight-216 characteristic", zh: "1 对（差分特征重量 216）" }] },
+          { cells: [{ en: "Liu et al. [LLLQS25], FSE 2026", zh: "Liu 等 [LLLQS25]，FSE 2026" }, "4", { en: "1 pair, weight-250 characteristic", zh: "1 对（差分特征重量 250）" }] },
+          { ours: true, cells: [{ en: "Ours · characteristics A/B/C", zh: "我们 · 差分特征 A/B/C" }, "5", { en: "7 pairs", zh: "7 对" }] },
+        ],
+      },
+      {
+        caption: { en: "Static guess-and-determine on the prior weight-310 characteristic", zh: "原重量 310 差分特征上的静态猜测-确定" },
+        columns: [
+          { en: "Solver", zh: "求解器" },
+          { en: "Remaining conditions", zh: "剩余条件数", align: "right" },
+          { en: "Time complexity (candidate checks)", zh: "时间复杂度（候选解检验次数）", align: "right" },
+        ],
+        rows: [
+          { cells: [{ en: "Reconstructed baseline", zh: "复现的基线求解器" }, "85", "2^{85}"] },
+          { ours: true, cells: [{ en: "Our improved solver", zh: "我们的改进求解器" }, "69", "2^{69}"] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Static guess-and-determine, weight-310 characteristic [LLLQS25]", zh: "静态猜测-确定（重量 310 差分特征 [LLLQS25]）" },
+        before: 85,
+        after: 69,
+        beforeLabel: { en: "Reconstructed baseline", zh: "复现基线" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "≈ 2^{37.25}" },
+      { label: { en: "Complete collision pairs", zh: "完整碰撞对" }, value: { en: "7 pairs", zh: "7 对" }, note: { en: "differential characteristics A, B, C", zh: "差分特征 A、B、C" } },
+      { label: { en: "Runtime, first-5 constants", zh: "耗时（前 5 轮常数）" }, value: "1.2 s", note: { en: "1× RTX PRO 6000 GPU", zh: "单卡 RTX PRO 6000" } },
+      { label: { en: "Runtime, NIST last-5 constants", zh: "耗时（NIST 后 5 轮常数）" }, value: "14.6 s", note: { en: "1× RTX PRO 6000 GPU", zh: "单卡 RTX PRO 6000" } },
+    ],
+
+    reportPath: "ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md",
+    routePath: "ascon/5r-ascon-hash256-sfs/figures/technical_route.png",
+    verifyPath: "ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py",
+    verifyCommand: [
+      "python3 -B ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py \\",
+      "  --markdown ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md \\",
+      "  --negative-controls",
+    ].join("\n"),
+    figure: {
+      src: "reports/ascon-hash256-5r-sfs/figures/technical_route.png",
+      width: 996,
+      height: 504,
+      alt: {
+        en: "Technical route for characteristic A: a 2-round differential prefix (R0–R1, q_DDT = 2^-18) and a 3-round algebraic connector (R2–R4), merging the full 320-bit state.",
+        zh: "差分特征 A 的技术路线：2 轮差分前缀（R0–R1，q_DDT = 2^-18）后接 3 轮代数连接器（R2–R4），实现 320 比特内部状态的完全合并。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/5r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-sfs/verification", isDir: true },
+    ],
+  },
+  {
+    id: "ascon-hash256-5r-fs",
+    algorithm: "ascon",
+    primitive: "Ascon-Hash256",
+    witnessCount: 37,
+
+    title: {
+      en: "First Practical 5-Round Free-Start Collisions for Ascon-Hash256",
+      zh: "5 轮 Ascon-Hash256 首次实际自由起始碰撞",
+    },
+    parameters: {
+      en: "Ascon-Hash256 · 5 rounds · NIST last-5 constants · 256-bit digest",
+      zh: "Ascon-Hash256 · 5 轮 · NIST 后 5 轮常数 · 完整 256 比特摘要",
+    },
+    model: {
+      en: "Free-Start (FS) Collision",
+      zh: "自由起始（FS）碰撞",
+    },
+    shortTitle: {
+      en: "5-round Ascon-Hash256 · free-start collision",
+      zh: "5 轮 Ascon-Hash256 · 自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical 5-round Ascon-Hash256 FS collision", zh: "首次 5 轮 Ascon-Hash256 实际自由起始碰撞" },
+      time: "2^{22}",
+      sota: { value: "2^{41}", cite: "FLYS25" },
+      gain: { en: "19 bits lower", zh: "降低 19 比特" },
+    },
+    summary: {
+      en: "First practical free-start (FS) collisions for 5-round Ascon-Hash256 with a prescribed input difference and full 256-bit digests. Backward partial-word partition absorption (B3PA) and the W299 differential characteristic reduce the time complexity of Fu et al.'s attack [FLYS25] from 2^{41} to 2^{22}; the implementation finds 20 complete collision pairs in 0.181 s.",
+      zh: "首次给出指定输入差分、完整 256 比特摘要下 5 轮 Ascon-Hash256 的实际自由起始（FS）碰撞。借助反向部分字划分吸收（B3PA）与 W299 差分特征，Fu 等 [FLYS25] 攻击的时间复杂度由 2^{41} 降至 2^{22}；实现在 0.181 秒内得到 20 组完整碰撞对。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Comparison with the previous best 5-round free-start attack", zh: "与此前最优 5 轮自由起始碰撞攻击的对比" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Absorbed round-3 conditions", zh: "吸收的第 3 轮条件", align: "right" },
+          { en: "Time complexity", zh: "时间复杂度", align: "right" },
+          { en: "Complete collision pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { cells: [{ en: "Previous best: Fu et al. [FLYS25]", zh: "此前最优：Fu 等 [FLYS25]" }, { en: "0 bits", zh: "0 比特" }, "2^{41}", { en: "None given", zh: "未给出" }] },
+          { ours: true, cells: [{ en: "Step 1: original trail + B3PA", zh: "第 1 步：原差分路径 + B3PA" }, { en: "11 bits", zh: "11 比特" }, "2^{30}", { en: "5 pairs in 1.520 s", zh: "1.520 s 得到 5 对" }] },
+          { ours: true, cells: [{ en: "Step 2: W299 + B3PA", zh: "第 2 步：W299 差分特征 + B3PA" }, { en: "19 bits", zh: "19 比特" }, "2^{22}", { en: "20 pairs in 0.181 s", zh: "0.181 s 得到 20 对" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Time complexity", zh: "时间复杂度" },
+        before: 41,
+        after: 22,
+        beforeLabel: { en: "Fu et al. [FLYS25]", zh: "Fu 等 [FLYS25]" },
+        afterLabel: { en: "Ours (W299)", zh: "我们（W299）" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{22}", note: { en: "previous best 2^{41} [FLYS25], 19 bits lower", zh: "此前最优 2^{41} [FLYS25]，降低 19 比特" } },
+      { label: { en: "Time complexity incl. elimination overhead", zh: "时间复杂度（计入消元开销）" }, value: "≈ 2^{23.67}" },
+      { label: { en: "Runtime, 20 complete pairs", zh: "20 组完整碰撞耗时" }, value: "0.181 s", note: { en: "W299 implementation", zh: "W299 实现" } },
+      { label: { en: "Distinct collision pairs", zh: "不同碰撞对" }, value: { en: "37 pairs", zh: "37 对" }, note: { en: "over four configurations", zh: "四组配置累计" } },
+    ],
+
+    reportPath: "ascon/5r-ascon-hash256-fs/abstract_5r_ascon_hash256_fs_practical_collision.md",
+    routePath: "ascon/5r-ascon-hash256-fs/figures/technical_route.png",
+    verifyPath: "ascon/5r-ascon-hash256-fs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B ascon/5r-ascon-hash256-fs/verification/verify_collisions.py",
+    figure: {
+      src: "reports/ascon-hash256-5r-fs/figures/technical_route.png",
+      width: 963,
+      height: 391,
+      alt: {
+        en: "W299 construction: a 2-round prefix (R1–R2), round 3 with absorbed (B3PA) and residual conditions, and a probability-1 connector (R4–R5) that merges the state.",
+        zh: "W299 构造：2 轮差分前缀（R1–R2）；第 3 轮条件部分由 B3PA 吸收、其余为剩余条件；再由概率为 1 的连接器（R4–R5）完成内部状态合并。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/5r-ascon-hash256-fs/abstract_5r_ascon_hash256_fs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/5r-ascon-hash256-fs/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-fs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-fs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-fs/verification", isDir: true },
+    ],
+  },
+];

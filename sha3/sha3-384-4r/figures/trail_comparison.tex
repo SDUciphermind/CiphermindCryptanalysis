@@ -1,0 +1,89 @@
+% Active-bit comparison for 4-round SHA3-384 differential suffixes.
+% State conventions: i=x+5y, z=0 is the least significant bit.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,
+ decorations.pathreplacing,shapes.geometric,matrix}
+\definecolor{newbit}{RGB}{63,116,43}
+\definecolor{branchbit}{RGB}{143,132,20}
+% #1 node prefix, #2/#3 position, #4 color, #5 exact z/i coordinates, #6 lane ticks.
+\newcommand{\bitstate}[6]{%
+ \begin{scope}[shift={(#2,#3)}]
+  \fill[white] (0,0) rectangle (3.328,-2.1);
+  \foreach \i in {0,...,25}
+   \draw[black!17,line width=.13pt] (0,-.084*\i)--(3.328,-.084*\i);
+  \foreach \z in {0,8,...,64}
+   \draw[black!18,line width=.15pt] (.052*\z,0)--(.052*\z,-2.1);
+  \foreach \i in {0,5,...,25}
+   \draw[black!50,line width=.35pt] (0,-.084*\i)--(3.328,-.084*\i);
+  \foreach \z/\i in {#5}
+   \path[fill=#4,draw=#4,line width=.15pt]
+    (.052*\z,-.084*\i) rectangle ++(.052,-.084);
+  \draw[black!70,line width=.45pt] (0,0) rectangle (3.328,-2.1);
+  \foreach \i in {#6}
+   \node[font=\scriptsize,anchor=east,inner sep=1pt]
+    at (-.04,-.084*\i-.042) {\i};
+  \foreach \z in {0,16,32,48,63}
+   \node[font=\scriptsize,anchor=south,inner sep=1pt]
+    at (.052*\z+.026,.02) {\z};
+  \coordinate (#1w) at (-.06,-1.05);
+  \coordinate (#1e) at (3.388,-1.05);
+ \end{scope}
+}
+\begin{document}
+\begin{tikzpicture}[
+ font=\small,
+ arr/.style={-{Latex[length=1.6mm,width=1.2mm]},line width=.6pt},
+ cost/.style={font=\footnotesize,align=center,inner sep=2pt},
+ lbl/.style={font=\small,align=center,inner sep=2pt}
+]
+\node[font=\small\bfseries,anchor=west] at (0,1.22)
+ {(a) HBDM22: published characteristic, DDT-model weight 42};
+\bitstate{o1}{0.000}{0.000}{black!70}{15/5,24/5,4/6,15/6,4/7,4/8,15/8,24/9,24/10,52/10,24/11,52/12,24/13,52/14,15/15,52/15,15/16,52/17,15/19,52/19,4/22,4/23}{0,5,10,15,20,24}
+\node[lbl] at (1.664,0.570) {$\Delta\beta_1$};
+\node[font=\footnotesize] at (1.664,-2.350) {$\mathrm{wt}=22$};
+\bitstate{o2}{4.700}{0.000}{black!70}{63/1,31/7,0/8,0/13,0/16,0/19,63/21,31/22}{0,24}
+\node[lbl] at (6.364,0.570) {$\Delta\beta_2$};
+\node[font=\footnotesize] at (6.364,-2.350) {$\mathrm{wt}=8$};
+\bitstate{o3}{9.400}{0.000}{black!70}{45/8,28/9,0/10,37/11,25/12,10/17,55/21,1/24}{0,24}
+\node[lbl] at (11.064,0.570) {$\Delta\beta_3$};
+\node[font=\footnotesize] at (11.064,-2.350) {$\mathrm{wt}=8$};
+
+\node[lbl] (oldout) at (14.40,-1.05) {$\Delta H$\\$=0^{384}$};
+\draw[arr] (o1e)--node[cost,above] {$w_1=26$} (o2w);
+\draw[arr] (o2e)--node[cost,above] {$w_2=15$} (o3w);
+\draw[arr] (o3e)--node[cost,above] {$w_{3,\mathrm{dig}}$\\$=1$} (oldout.west);
+\draw[black!35,dashed] (-.38,-2.91)--(15.05,-2.91);
+\node[font=\small\bfseries,anchor=west] at (0,-3.39)
+ {(b) This work: two continuations, DDT-model aggregate weight 39};
+\bitstate{n1}{0.000}{-6.050}{newbit}{4/0,4/1,4/2,4/4,55/5,63/5,21/6,55/6,55/10,63/10,55/11,63/12,55/14,63/14,21/16,21/17,21/19,4/20,4/22,4/23}{0,5,10,15,20,24}
+\node[lbl] at (1.664,-5.480) {$\Delta\beta_1$};
+\node[font=\footnotesize] at (1.664,-8.400) {$\mathrm{wt}=20$};
+\bitstate{n2}{4.700}{-6.050}{newbit}{1/1,35/1,2/7,2/8,1/9,35/16,1/17,2/20}{0,24}
+\node[lbl] at (6.364,-5.480) {$\Delta\beta_2$};
+\node[font=\footnotesize] at (6.364,-8.400) {$\mathrm{wt}=8$};
+\bitstate{na}{9.400}{-4.300}{branchbit}{21/6,16/8,46/8,2/10,36/10,7/11,43/13,20/14,28/15,62/15,38/16,16/18,58/19,57/21}{0,24}
+\node[lbl] at (11.064,-3.730) {Path A: $\Delta\beta_3^{A}$};
+\node[font=\footnotesize] at (11.064,-6.650) {$\mathrm{wt}=14$};
+\bitstate{nb}{9.400}{-7.800}{branchbit}{21/6,16/8,46/8,2/10,36/10,7/11,20/14,28/15,38/16,16/18,58/19,57/21}{0,24}
+\node[lbl] at (11.064,-7.230) {Path B: $\Delta\beta_3^{B}$};
+\node[font=\footnotesize] at (11.064,-10.150) {$\mathrm{wt}=12$};
+
+\node[lbl] (newout) at (14.40,-7.10) {$\Delta H$\\$=0^{384}$};
+\draw[arr] (n1e)--node[cost,above] {$w_1=\mathbf{24}$} (n2w);
+\draw[arr] (n2e)--node[cost,above,sloped] {$w_2=15$} (naw);
+\draw[arr] (n2e)--node[cost,below,sloped] {$w_2=15$} (nbw);
+\draw[arr] (nae)--node[cost,above,sloped] {$w_{3,\mathrm{dig}}=1$} (newout.north west);
+\draw[arr] (nbe)--node[cost,below,sloped] {$w_{3,\mathrm{dig}}=1$} (newout.south west);
+\node[align=center,font=\small] at (3.9,-9.18)
+ {Connector target $\Delta\alpha_1$: 251 active positions\\[5pt]
+  First-transition weight: $26\longrightarrow24$};
+\node[align=center,font=\small] at (7.3,-10.72)
+ {$2^{-(24+15+1)}+2^{-(24+15+1)}=\mathbf{2^{-39}}$};
+\node[align=center,font=\footnotesize] at (7.3,-11.30)
+ {Each cell is one active bit. Rows: lane $i=x+5y$;\quad columns: bit $z$.\\[2pt]
+  Between grids: $\chi_i$ then $\lambda$;\quad final arrows: digest projection after $\chi_3$.};
+\end{tikzpicture}
+\end{document}

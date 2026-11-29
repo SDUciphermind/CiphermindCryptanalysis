@@ -1,0 +1,80 @@
+% Adapted from the cryptanalysis-results attack-geometry template.
+% State supports are schematic; exact differences are supplied in the trail table.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,decorations.pathreplacing,shapes.geometric,matrix}
+\definecolor{conn}{RGB}{157,202,132}
+\definecolor{diff}{RGB}{239,233,155}
+\begin{document}
+\begin{tikzpicture}[
+ font=\small,
+ frame/.style={draw=black,line width=.65pt},
+ band/.style={draw=black,line width=.65pt},
+ arr/.style={-{Latex[length=1.8mm,width=1.3mm]},line width=.65pt},
+ measure/.style={{Latex[length=1.5mm,width=1mm]}-{Latex[length=1.5mm,width=1mm]},line width=.5pt},
+ guide/.style={densely dashed,black!45,line width=.4pt},
+ txt/.style={align=center,inner sep=2pt}
+]
+% Differential prefix and middle affine connector.
+\path[band,fill=diff] (.22,4)--(1.10,4)--(3.30,3.45)
+ --(3.30,.55)--(1.10,3.20)--(.22,3.20)--cycle;
+\path[band,fill=conn] (3.30,3.45)--(5.50,3.45)--(8.50,3.20)
+ --(8.50,1.60)--(5.50,.55)--(3.30,.55)--cycle;
+% The last round moves the difference from capacity lanes to the rate lane.
+\path[band,fill=diff] (8.50,3.20)--(10.15,4)--(11.48,4)
+ --(11.48,3.20)--(10.15,3.20)--(8.50,1.60)--cycle;
+\draw[frame] (0,0) rectangle (11.70,4);
+\draw[frame] (3.30,0)--(3.30,4);
+\draw[frame] (8.50,0)--(8.50,4);
+% Input and output rate/capacity slices.
+\path[frame,fill=diff] (0,3.20) rectangle (.22,4);
+\path[frame,fill=white] (0,0) rectangle (.22,3.20);
+\path[frame,fill=diff] (11.48,3.20) rectangle (11.70,4);
+\path[frame,fill=white] (11.48,0) rectangle (11.70,3.20);
+\node[txt] at (.11,1.60) {$0$};
+\node[txt] at (11.59,1.60) {$0$};
+\node[txt,anchor=south] at (.11,4.12) {$\Delta X_0$};
+\node[txt,anchor=south] at (3.30,4.12) {$\Delta X_2$};
+\node[txt,anchor=south] at (8.50,4.12) {$\Delta X_5$};
+\node[txt,anchor=south] at (11.59,4.12) {$\Delta X_6$};
+\node[txt] at (1.70,3.61) {$\delta_0$};
+\node[txt] at (10.60,3.61) {$\delta_1$};
+\node[txt] at (6.00,2.36) {Affine connector};
+\node[txt] at (6.00,1.74) {$p_4\approx2^{-11}$};
+\node[txt] at (1.68,1.10) {$p_{0,1}\approx2^{-18}$};
+\node[txt] at (10.00,1.10) {$p_5\approx2^{-8}$};
+% Middle-out construction direction.
+\draw[arr] (3.05,4.72) .. controls (2.45,5.26) and (1.12,5.26) .. (.55,4.72);
+\draw[arr] (8.75,4.72) .. controls (9.36,5.26) and (10.65,5.26) .. (11.26,4.72);
+\node[txt,anchor=south] at (5.90,4.70) {Middle-out construction};
+\draw[measure] (-.48,3.20)--(-.48,4) node[midway,left=5pt,txt] {Rate\\64 bits};
+\draw[measure] (-.48,0)--(-.48,3.20) node[midway,left=5pt,txt] {Capacity\\256 bits};
+% The second absorption cancels the remaining rate difference.
+\node[draw,circle,inner sep=0pt,minimum size=5.5mm,line width=.65pt] (xor) at (12.65,3.60) {$+$};
+\draw[arr] (11.70,3.60)--(xor.west);
+\draw[arr] (xor.east)--(13.65,3.60);
+\draw[arr] (11.70,1.60)--(13.65,1.60);
+\draw[arr] (12.65,4.90)--(xor.north);
+\node[txt,anchor=south] at (12.65,4.95) {$\Delta m_1=\delta_1$};
+\path[frame,fill=white] (13.65,0) rectangle (13.92,4);
+\draw[frame] (13.65,3.20)--(13.92,3.20);
+\node[txt] at (13.785,3.60) {$0$};
+\node[txt] at (13.785,1.60) {$0$};
+\node[txt,anchor=north] at (13.785,-.10) {$0^{320}$};
+\draw[arr] (13.92,2)--(15.65,2);
+\node[txt,anchor=south] at (14.78,2.18) {Common\\continuation};
+\node[txt,anchor=west] at (15.73,2) {$\Delta H=0^{256}$};
+% Round spans, with the representative residual success model.
+\foreach \x in {0,3.30,8.50,11.70}
+ \draw[guide] (\x,0)--(\x,-.78);
+\draw[measure] (0,-.27)--(3.30,-.27);
+\draw[measure] (3.30,-.27)--(8.50,-.27);
+\draw[measure] (8.50,-.27)--(11.70,-.27);
+\node[txt,anchor=north] at (1.65,-.40) {$R_0,R_1$: 2 rounds};
+\node[txt,anchor=north] at (5.90,-.40) {$R_2,R_3,R_4$: 3 rounds};
+\node[txt,anchor=north] at (10.10,-.40) {$R_5$: 1 round};
+\node[txt] at (5.90,-1.18) {$q\approx p_{0,1}\,p_4\,p_5=2^{-37}$};
+\end{tikzpicture}
+\end{document}

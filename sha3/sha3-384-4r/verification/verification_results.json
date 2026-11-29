@@ -1,0 +1,44 @@
+{
+  "model": {
+    "state_bits": 1600,
+    "rate_bits": 832,
+    "capacity_bits": 768,
+    "digest_bits": 384,
+    "rounds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "round_constants_hex": [
+      "0000000000000001",
+      "0000000000008082",
+      "800000000000808a",
+      "8000000080008000"
+    ],
+    "iv_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "lane_order": "x+5*y",
+    "lane_byte_order": "little",
+    "message_bit_order": "LSB-first within each byte",
+    "domain_bits": "01",
+    "padding": "pad10*1"
+  },
+  "hashlib_reference_tests": 12,
+  "bit_padding_checks": true,
+  "inputs_sha256": {
+    "collisions.json": "0833344ee028d06fdb4b67ce8c725fcc26fd02f837149dc2775fc08188c8f781",
+    "abstract_4r_sha3_384_practical_collision.md": "72087fb847db1d9fb946a169d154780ddbd51bc6bb01f7d0e3a36736d8029018",
+    "verify_collisions.py": "2fa01698192458060689268b5c048155ed03ee22a05ca41f0dbea12d67de05d4"
+  },
+  "collisions": [
+    {
+      "id": "pad8_hit0",
+      "bit_length": 1656,
+      "padded_blocks": 2,
+      "distinct_messages": true,
+      "digest_hex": "61ad86215e7e6f5f96b9ac75ca4ec2d0602592cacd0c8323e7b50229c5a3c65a538317c528fa1f0ee47fdf5baa76a1e9",
+      "digest_difference_bits": 0,
+      "markdown_matches": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Full report of a CipherMind practical collision result.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#060b18">
+  <title>Report · CipherMind</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=29">
+  <script src="results-data.js?v=29" defer></script>
+  <script src="i18n.js?v=29" defer></script>
+  <script src="site.js?v=29" defer></script>
+  <script src="markdown.js?v=29" defer></script>
+  <script src="report.js?v=29" defer></script>
+</head>
+<body class="page-report">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" data-home-link="">
+        <span id="brand-mark" class="brand-mark" aria-hidden="true">CM</span>
+        <span id="brand-title" class="brand-title">CipherMind</span>
+      </a>
+
+      <nav id="topnav" class="topnav" aria-label="Primary navigation">
+        <a href="index.html#results" data-home-link="#results" data-i18n="navResults">Results</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn btn-ghost-dark btn-sm btn-github" href="https://github.com/SDUciphermind/CiphermindCryptanalysis" data-repo-link="repo" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="btn-label" data-i18n="repoBtn">GitHub Repo</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <a href="report.html" data-lang-switch="en" lang="en" aria-current="true">EN</a>
+          <a href="report.html?lang=zh" data-lang-switch="zh" lang="zh-Hans">中文</a>
+        </div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="topnav" data-i18n="menuLabel" data-i18n-attr="aria-label" aria-label="Open menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="doc-hero" aria-labelledby="doc-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-home-link="" data-brand-name>CipherMind</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#results" data-home-link="#results" data-i18n="crumbResults">Results</a>
+          <span aria-hidden="true">/</span>
+          <span id="crumb-current" aria-current="page"></span>
+        </nav>
+        <div id="doc-badges" class="doc-badges"></div>
+        <h1 id="doc-title"></h1>
+        <p id="doc-meta" class="doc-meta"></p>
+        <div class="doc-actions">
+          <a id="doc-github" class="btn btn-primary" href="https://github.com/SDUciphermind/CiphermindCryptanalysis" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span data-i18n="viewOnGithub">View source on GitHub</span>
+          </a>
+          <a class="btn btn-ghost-dark" href="index.html#results" data-home-link="#results">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 10H4m5 5-5-5 5-5"/></svg>
+            <span data-i18n="backToResults">Back to results</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container doc-layout">
+      <div class="doc-main">
+        <article id="doc-body" class="markdown-body" aria-busy="true">
+          <p class="doc-message" data-i18n="reportLoading">Loading the report…</p>
+        </article>
+      </div>
+      <aside class="doc-side">
+        <nav id="doc-toc-wrap" class="doc-card doc-toc" aria-labelledby="toc-title">
+          <h2 id="toc-title" data-i18n="tocTitle">On this page</h2>
+          <ol id="doc-toc"></ol>
+        </nav>
+        <nav class="doc-card doc-others" aria-labelledby="others-title">
+          <h2 id="others-title" data-i18n="otherReports">Other results</h2>
+          <ul id="doc-others"></ul>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a class="brand" href="index.html" data-home-link="">
+          <span id="footer-mark" class="brand-mark" aria-hidden="true">CM</span>
+          <span id="footer-brand" class="footer-brand">CipherMind</span>
+        </a>
+        <p class="footer-note" data-i18n="footerNote">AI-Assisted Cryptanalysis of Hash Functions.</p>
+      </div>
+      <nav class="footer-links" data-i18n="footerNavLabel" data-i18n-attr="aria-label" aria-label="Footer navigation">
+        <a href="index.html#results" data-home-link="#results" data-i18n="navResults">Results</a>
+        <a href="https://github.com/SDUciphermind/CiphermindCryptanalysis" data-repo-link="repo" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">Repository</a>
+        <a href="https://github.com/SDUciphermind/CiphermindCryptanalysis#verify-the-results" data-repo-link="verify" target="_blank" rel="noopener noreferrer" data-i18n="footerVerify">Verify Results</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footerLicense">Released under the MIT License.</span>
+      <span>© 2026 CipherMind</span>
+    </div>
+  </footer>
+
+  <a id="to-top" class="to-top" href="#main" data-i18n="backToTop" data-i18n-attr="aria-label" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M10 16V4m-5 5 5-5 5 5"/></svg>
+  </a>
+
+  <dialog id="figure-dialog" class="figure-dialog" aria-labelledby="figure-dialog-title">
+    <div class="figure-dialog-head">
+      <h2 id="figure-dialog-title" class="figure-dialog-title"></h2>
+      <button id="figure-dialog-close" type="button" class="dialog-close" data-i18n="closeBtn" data-i18n-attr="aria-label" aria-label="Close">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <div class="figure-dialog-body">
+      <img id="figure-dialog-img" src="data:," alt="">
+    </div>
+  </dialog>
+</body>
+</html>
