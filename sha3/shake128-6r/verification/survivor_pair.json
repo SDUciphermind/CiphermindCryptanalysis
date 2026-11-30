@@ -1,0 +1,22 @@
+{
+  "source_bundle": "../../data/bundles/s1d_w1_295_nested_v5_sub80_explicit4_bundle.json",
+  "source_receipt": "../../data/receipts/xeon8558p_native_v5_df6.json",
+  "sample_index": 0,
+  "connector": 0,
+  "target": "6-round SHAKE128, full 256-bit digest, single-block 1338-bit messages",
+  "rounds": 6,
+  "digest_bits": 256,
+  "bit_len": 1338,
+  "message_m_hex": "a3df89abbffd123c63a9952817e1f9f442aee4ed362111b306e513ddbb8c1762376e1d2cd307d4ccab289188055ee0560450da0a4d52d3490e8c9c8fa9011f69f9426a77b4900f966f72428d56053c47de713e13167e2e3879b7ccb41bbbf6802548d9c32d0e565ec51710f549026fbb14eca9060fc1113c7be3cb1b3ab8ed7f6fb9a7c15f222aa7d8917e9e4cd72437a4e84e42227e14358bfdadf31f2b55352eff0ac575784403",
+  "message_m2_hex": "e681303f5bc7ac1ea1d381014768550e53bb9fe32c489272e6067f9db28e05a08cf9887f9306dec27178486a7c8ada2606a2f5042951e7fa3dcc274d90ba8d6d21885d32b452119ff6371ed84c8a9ec8dc659d87f5bed66b1bf9c5b213a050d2406e7993456240d355dca5966d85edbbed6ff857cdd375925aa74b599ec4165d0d7b80d13b292e27da872f90acff2e36650a76352360863192f9bf46d27f563e7aa32a479804dc00",
+  "alpha0_lanes": [
+    "22be3ae494b95e45", "faac895029147ac2", "c183691a0e7b1511", "c2120209406ce3e0", "0e0a0140539597bb",
+    "703ad479e2d950da", "b33403640e2ff202", "0492bb39c2bb4033", "091ec2004537cad8", "8fa28f1a555c4599",
+    "53f8c0e394a31402", "52a61b0806094e62", "8d166c6850a02665", "0082872463b5cb90", "ae6412c2515183f9",
+    "22fb7ca442804421", "80040b641027c262", "010a28e00e511602", "04921e017738e2c1", "0b0354cdb5120419",
+    "03987ced82205c54", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000"
+  ],
+  "digest1_hex": "e32cf926a4b37e4b7238bd4610a62ce66176ebf758b8e0933747872c7a8e578e",
+  "digest2_hex": "d078a5fa1f2329d72eae63647c21378aca0292545e2264502a89449d0d77ceea",
+  "note": "This is an oracle-verified early-abort survivor, not a full 256-bit collision: the messages satisfy the connector and 14 early-abort conditions but the two digests differ."
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Technical route for the 6-round SHAKE128 collision attack</title>
+  <desc id="desc">A green two-round connector feeds a yellow three-round colliding tail; the digest projection at the output is zero.</desc>
+  <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
+  <defs>
+    <style>
+      .frame { fill: none; stroke: #111111; stroke-width: 1.2; }
+      .guide { fill: none; stroke: #777777; stroke-width: 0.9; stroke-dasharray: 4 4; }
+      .arr { fill: none; stroke: #111111; stroke-width: 1.1; }
+      .measure { fill: none; stroke: #111111; stroke-width: 0.9; }
+      .txt { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; fill: #111111; }
+      .small { font-family: Georgia, 'Times New Roman', serif; font-size: 13px; fill: #111111; }
+      .math { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-style: italic; fill: #111111; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/>
+    </marker>
+    <marker id="dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- state partitions: rate over capacity -->
+  <rect x="60" y="55" width="780" height="170" class="frame"/>
+  <path d="M 60 142 L 840 142" class="guide"/>
+  <text x="67" y="71" class="small">rate: 1344 bits</text>
+  <text x="67" y="216" class="small">capacity: 256 bits, zero</text>
+
+  <!-- connector region -->
+  <path d="M 60 55 L 180 55 L 330 100 L 330 142 L 180 225 L 60 225 Z" fill="#94c973" stroke="#111111" stroke-width="1.2"/>
+  <text x="115" y="125" class="txt">2-round connector</text>
+  <text x="95" y="153" class="small">4 explicit connectors</text>
+
+  <!-- common differential tail -->
+  <path d="M 330 100 L 430 96 L 730 78 L 830 78 L 830 112 L 430 134 L 330 142 Z" fill="#e2e485" stroke="#111111" stroke-width="1.2"/>
+  <text x="470" y="112" class="txt">3-round colliding tail</text>
+
+  <!-- boundary sections -->
+  <path d="M 330 55 L 330 225" class="frame"/>
+  <path d="M 840 55 L 840 225" class="frame"/>
+  <path d="M 810 55 L 810 142" class="frame"/>
+  <rect x="810" y="55" width="30" height="87" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+  <text x="825" y="103" class="math" text-anchor="middle">0</text>
+
+  <!-- labels -->
+  <text x="60" y="45" class="txt" text-anchor="middle">ΔM</text>
+  <text x="330" y="45" class="txt" text-anchor="middle">ΔS_I</text>
+  <text x="825" y="45" class="txt" text-anchor="middle">ΔS_O</text>
+  <text x="825" y="163" class="small" text-anchor="middle">d = 256</text>
+
+  <!-- probabilities attached to the correct segments -->
+  <text x="386" y="86" class="math">p₃ = 2⁻³⁸</text>
+  <text x="640" y="68" class="math">p₄₅₆ = 2⁻⁵¹</text>
+
+  <!-- reading direction -->
+  <path d="M 70 28 C 130 12 240 12 310 28" class="arr" marker-end="url(#arrow)"/>
+  <text x="190" y="14" class="small" text-anchor="middle">construct</text>
+  <path d="M 350 28 C 520 8 700 8 820 28" class="arr" marker-end="url(#arrow)"/>
+  <text x="585" y="14" class="small" text-anchor="middle">propagate</text>
+
+  <!-- round spans -->
+  <path d="M 60 252 L 60 238 M 330 252 L 330 238 M 840 252 L 840 238" class="guide"/>
+  <path d="M 60 248 L 330 248" class="measure" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <path d="M 330 248 L 840 248" class="measure" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <text x="195" y="268" class="small" text-anchor="middle">rounds 1-2</text>
+  <text x="585" y="268" class="small" text-anchor="middle">rounds 3-6</text>
+  <text x="450" y="308" class="small" text-anchor="middle">Green: 2-round connector; yellow: differential band (3-round colliding tail in rounds 4-6); white: zero digest projection.</text>
+</svg>
