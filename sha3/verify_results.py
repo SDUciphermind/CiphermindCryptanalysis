@@ -27,6 +27,11 @@ CASES = [
             ["verification/verify_survivor_pair.py", "--selftest"],
         ],
     ),
+    (
+        "6-round SHA3-224 single-block collision attack: representative witness (sha3-224-6r)",
+        "sha3-224-6r",
+        [["verify/verify_witness.py"]],
+    ),
 ]
 
 

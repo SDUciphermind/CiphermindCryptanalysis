@@ -1,0 +1,87 @@
+% Standalone editable TikZ source for Figure 2:
+% (a) Zero-Keccak v6.0 6-bit pure-B1 split + 8-eq degree-2 Bouillaguet FES connector;
+% (b) Asymmetric 3.5-lane (4b + 3b) free-lane x=4 cross-bucket digest collision geometry.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{conn}{RGB}{148,201,115}
+\definecolor{connlight}{RGB}{214,236,199}
+\definecolor{diff}{RGB}{226,228,133}
+\definecolor{match}{RGB}{187,217,242}
+\definecolor{freebox}{RGB}{235,238,240}
+\definecolor{squeezed}{RGB}{252,226,187}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black,line width=0.65pt,rounded corners=2pt,align=center,inner sep=4pt},
+  cell/.style={draw=black,line width=0.6pt,minimum width=0.62cm,minimum height=0.52cm,inner sep=0pt,font=\scriptsize},
+  arr/.style={-{Latex[length=1.9mm,width=1.3mm]},line width=0.65pt},
+  guide/.style={densely dashed,black!55,line width=0.45pt}
+]
+
+% ============================================================================
+% Panel (a): v6.0 Algebraic Connector Pipeline (Rounds 0--2)
+% ============================================================================
+\node[anchor=west,font=\normalsize\bfseries] at (0.0,4.85)
+  {(a) Zero-Keccak All-19-$R_2$ Symbolic Connector (\texttt{v6.0})};
+
+\node[box,fill=connlight,minimum width=2.65cm,minimum height=1.55cm] (p1) at (1.45,3.55)
+  {$\ker(E_0)\subset\mathbb{F}_2^{568}$\\{\scriptsize $\dim = 299$, $s=148$}\\{\scriptsize $q_{R_1}=0,\; q_{A_1}=13$}};
+
+\node[box,fill=conn!65,minimum width=2.85cm,minimum height=1.55cm] (p2) at (4.85,3.55)
+  {$P_{0,\perp}$-Null Anchor\\{\scriptsize $101/107$ outer ker, $d_0=17$}\\{\scriptsize $w=5$ Schur $\to D=18$}};
+
+\node[box,fill=conn,minimum width=3.05cm,minimum height=1.55cm] (p3) at (8.45,3.55)
+  {$f_6=0$ + $6$-Bit Pure-$B_1$\\{\scriptsize \texttt{B1\_W}=0 split ($D_{\mathrm{fib}}=11$)}\\{8 $R_2$ eqs $\to \deg \le 2$}};
+
+\node[box,fill=match,minimum width=3.15cm,minimum height=1.55cm] (p4) at (12.25,3.55)
+  {64-Way Gray-Code FES\\{\scriptsize 8-eq FES + 4b G-LUT (10 eqs)}\\{\scriptsize $\Delta_{32}(A_3)=\alpha_3$ ($2^{-19}$)}};
+
+\draw[arr] (p1) -- (p2);
+\draw[arr] (p2) -- (p3);
+\draw[arr] (p3) -- (p4);
+
+\node[font=\scriptsize,align=center] at (6.90,2.42)
+  {Disjoint pool: $2^{102.61} \gg 2^{86.73}$ required ($0/256$ overlaps);\quad Cost per $\alpha_3$-hit: $163.31$ (Model A) / $915.35$ (1-Core CPU Model B) 6r-evals};
+
+\draw[guide] (0.0,2.05) -- (13.9,2.05);
+
+% ============================================================================
+% Panel (b): Asymmetric 3.5-Lane (4b + 3b) Cross-Bucket Digest Geometry (R_5)
+% ============================================================================
+\node[anchor=west,font=\normalsize\bfseries] at (0.0,1.65)
+  {(b) Asymmetric $3.5$-Lane ($d=224$) Cross-Bucket Collision Geometry in Plane $y=0$};
+
+% Slice z in [0,31]: 4 squeezed lanes x=0..3, 1 free lane x=4
+\node[font=\footnotesize\bfseries] at (2.25,1.12) {Slice $z \in [0,31]$ (\texttt{mask = 0x0F}, $4\text{b}$)};
+\foreach \x/\lbl in {0/0,1/1,2/2,3/3} {
+  \node[cell,fill=squeezed] at (0.75 + \x*0.66, 0.55) {$x{=}\lbl$};
+}
+\node[cell,fill=freebox] at (0.75 + 4*0.66, 0.55) {$x{=}4$};
+\node[font=\scriptsize] at (1.74,-0.02) {$\underbrace{\hspace{2.55cm}}_{\text{in 224-bit digest}}$};
+\node[font=\scriptsize] at (3.42,-0.02) {free};
+
+% Slice z+32 in [32,63]: 3 squeezed lanes x=0..2, 2 free lanes x=3,4
+\node[font=\footnotesize\bfseries] at (6.45,1.12) {Slice $z{+}32 \in [32,63]$ (\texttt{mask = 0x07}, $3\text{b}$)};
+\foreach \x/\lbl in {0/0,1/1,2/2} {
+  \node[cell,fill=squeezed] at (4.95 + \x*0.66, 0.55) {$x{=}\lbl$};
+}
+\foreach \x/\lbl in {3/3,4/4} {
+  \node[cell,fill=freebox] at (4.95 + \x*0.66, 0.55) {$x{=}\lbl$};
+}
+\node[font=\scriptsize] at (5.61,-0.02) {$\underbrace{\hspace{1.90cm}}_{\text{in 224-bit digest}}$};
+\node[font=\scriptsize] at (7.26,-0.02) {free};
+
+% Cross-bucket collision box on the right
+\node[box,fill=diff!75,minimum width=4.95cm,minimum height=1.38cm] (cb) at (11.35,0.48)
+  {Distinct buckets $\Delta_1 \ne \Delta_2 \in \mathcal{B}_5|_{y=0}$\\
+   {\scriptsize $\Delta_1 \oplus \Delta_2 = u \ne 0$ (e.g.\ $u_z=\texttt{0x10}$ on free $x{=}4$)}\\[-1pt]
+   {\scriptsize $\chi_5 \implies Y_1 = Y_2 \in \mathbb{F}_2^{224}$ ($\Gamma_{\mathrm{cross}}=1.9282\times,\; -0.4736\text{b}$)}};
+
+\draw[arr] (8.05,0.55) -- (cb.west);
+
+\end{tikzpicture}
+\end{document}

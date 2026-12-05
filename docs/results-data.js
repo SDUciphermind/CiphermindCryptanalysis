@@ -58,7 +58,7 @@ window.YISHAN_CONFIG = {
 };
 
 /**
- * Target Hash Algorithms (SHA-3 and ASCON only).
+ * Target Hash Algorithms (SHA-3, ASCON and RIPEMD).
  */
 window.YISHAN_ALGORITHMS = [
   {
@@ -68,10 +68,10 @@ window.YISHAN_ALGORITHMS = [
     tone: "indigo",
     dir: "sha3",
     verifyPath: "sha3/verify_results.py",
-    variants: "SHA3-384, SHAKE128",
+    variants: "SHA3-224, SHA3-384, SHAKE128",
     description: {
-      en: "Reduced-round collision cryptanalysis on SHA3-384 and SHAKE128 in the classical fixed-IV model.",
-      zh: "面向降轮 SHA3-384 与 SHAKE128 在经典固定 IV 模型下的碰撞密码分析。",
+      en: "Reduced-round collision cryptanalysis on SHA3-224, SHA3-384 and SHAKE128 in the classical fixed-IV model.",
+      zh: "面向降轮 SHA3-224、SHA3-384 与 SHAKE128 在经典固定 IV 模型下的碰撞密码分析。",
     },
   },
   {
@@ -85,6 +85,17 @@ window.YISHAN_ALGORITHMS = [
     description: {
       en: "First practical 5-round semi-free-start (SFS) and free-start (FS) collisions for Ascon-Hash256.",
       zh: "面向 5 轮 Ascon-Hash256 的首次实际半自由起始（SFS）与自由起始（FS）碰撞分析。",
+    },
+  },
+  {
+    id: "ripemd",
+    name: "RIPEMD",
+    shortName: "RIPEMD",
+    tone: "blue",
+    variants: "RIPEMD-128",
+    description: {
+      en: "First practical semi-free-start collision on the full-round RIPEMD-128 compression function.",
+      zh: "面向全轮 RIPEMD-128 压缩函数的首个实际半自由起始碰撞。",
     },
   },
 ];
@@ -121,6 +132,14 @@ window.YISHAN_REFERENCES = {
   DEMS19: {
     url: "https://eprint.iacr.org/2024/908",
     title: "Dobraunig et al. Preliminary Analysis of Ascon-Xof and Ascon-Hash. Technical report, 2019",
+  },
+  ZHL24: {
+    url: "https://eprint.iacr.org/2024/1136",
+    title: "Zhang, Hou and Liu. Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3. CRYPTO 2024",
+  },
+  LP13: {
+    url: "https://doi.org/10.1007/978-3-642-38348-9_14",
+    title: "Landelle and Peyrin. Cryptanalysis of Full RIPEMD-128. EUROCRYPT 2013",
   },
 };
 
@@ -309,6 +328,104 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "sha3/shake128-6r/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/shake128-6r/tables", isDir: true },
       { label: { en: "Verification", zh: "早停幸存对与验证" }, path: "sha3/shake128-6r/verification", isDir: true },
+    ],
+  },
+  {
+    id: "sha3-224-6r",
+    algorithm: "sha3",
+    primitive: "SHA3-224",
+    witnessCount: 0,
+    theoretical: true,
+
+    title: {
+      en: "Classical Single-Block Collision Attacks on 6-Round SHA3-224",
+      zh: "6 轮 SHA3-224 经典单块碰撞攻击",
+    },
+    parameters: {
+      en: "SHA3-224 · 6 rounds · one 143-byte block · 224-bit digest",
+      zh: "SHA3-224 · 6 轮 · 单块 143 字节消息 · 完整 224 比特摘要",
+    },
+    model: {
+      en: "Classical Collision",
+      zh: "经典碰撞",
+    },
+    shortTitle: {
+      en: "6-round SHA3-224 · single-block collision attack",
+      zh: "6 轮 SHA3-224 · 单块碰撞攻击",
+    },
+    overview: {
+      name: { en: "6-round SHA3-224 single-block collision attack", zh: "6 轮 SHA3-224 单块碰撞攻击" },
+      time: "2^{86.23}",
+      sota: { value: { en: "2^{96.81} (unpublished benchmark)", zh: "2^{96.81}（未公开基准）" } },
+      gain: { en: "10.58 bits lower", zh: "降低 10.58 比特" },
+    },
+    summary: {
+      en: "Within the internal-differential framework of [ZHL24], classical single-block full 224-bit collision attacks on 6-round SHA3-224 lower the expected nominal cost from 2^{96.81} to 2^{86.23} 6-round evaluations at 39.35% success. Including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, both below 2^{96.81}.",
+      zh: "在 [ZHL24] 的内部差分框架下，针对 6 轮 SHA3-224 的经典单块完整 224 比特碰撞攻击，在 39.35% 成功率下把期望名义代价由 2^{96.81} 降至 2^{86.23} 次 6 轮计算。计入全部连接器步骤后，总工作量在 [GLST22] 的比特运算模型下为 2^{94.09}，在单个 CPU 核上为 2^{96.57}，均低于 2^{96.81}。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Classical single-block full-collision attacks on 6-round SHA3-224 (total work in 6-round evaluations)", zh: "6 轮 SHA3-224 经典单块完整碰撞攻击对比（总工作量以 6 轮计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Success", zh: "成功率", align: "right" },
+          { en: "Total work", zh: "总工作量", align: "right" },
+          { en: "Table storage (entries)", zh: "表存储（条目数）", align: "right" },
+        ],
+        rows: [
+          { cells: [{ en: "Generic birthday bound", zh: "通用生日界" }, "39.35% / 63.21%", "2^{112.00} / 2^{112.50}", "2^{112.00} / 2^{112.50}"] },
+          { cells: [{ en: "Prior Period-32 baseline", zh: "此前 Period-32 基线" }, "63.21%", "2^{107.36}", "2^{83.20}"] },
+          { cells: [{ en: "Unpublished single-block benchmark", zh: "未公开单块基准" }, "39.35% / 63.21%", "2^{96.81} / 2^{97.31}", "2^{85.81} / 2^{86.31}"] },
+          { ours: true, cells: [{ en: "Ours · [ZHL24]-exact, cross-bucket", zh: "我们 · [ZHL24] 精确公式，跨桶匹配" }, "39.35%", "2^{86.23}", "2^{82.23}"] },
+          { ours: true, cells: [{ en: "Ours · strict zero early abort (Model C)", zh: "我们 · 严格无早停（Model C）" }, "63.21%", "2^{86.73}", "2^{82.73}"] },
+          { ours: true, cells: [{ en: "Ours · all steps, bit-operation Model A [GLST22]", zh: "我们 · 计入全部步骤，比特运算 Model A [GLST22]" }, "63.21%", "2^{94.09}", "2^{82.73}"] },
+          { ours: true, cells: [{ en: "Ours · all steps, one CPU core (Model B)", zh: "我们 · 计入全部步骤，单 CPU 核（Model B）" }, "63.21%", "2^{96.57}", "2^{82.73}"] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Expected nominal cost (6-round evaluations, 39.35% success)", zh: "期望名义代价（6 轮计算，39.35% 成功率）" },
+        before: 96.81,
+        after: 86.23,
+        beforeLabel: { en: "Unpublished benchmark", zh: "未公开基准" },
+        afterLabel: { en: "Ours ([ZHL24]-exact)", zh: "我们（[ZHL24] 精确公式）" },
+      },
+      {
+        metric: { en: "Flat-table storage (entries, 63.21% success)", zh: "表存储（条目数，63.21% 成功率）" },
+        before: 86.31,
+        after: 82.73,
+        beforeLabel: { en: "Unpublished benchmark", zh: "未公开基准" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{86.23}", note: { en: "39.35% success; benchmark 2^{96.81}, 10.58 bits lower", zh: "39.35% 成功率；基准 2^{96.81}，降低 10.58 比特" } },
+      { label: { en: "All steps included", zh: "计入全部步骤" }, value: "2^{94.09}", note: { en: "bit-operation Model A [GLST22]; 2^{96.57} on one CPU core", zh: "比特运算 Model A [GLST22]；单 CPU 核为 2^{96.57}" } },
+      { label: { en: "Table storage", zh: "表存储" }, value: "2^{82.73}", note: { en: "48-byte entries (2^{88.31} bytes), 63.21% success", zh: "48 字节条目（2^{88.31} 字节），63.21% 成功率" } },
+      { label: { en: "Witness data", zh: "见证数据" }, value: { en: "49,617 messages", zh: "49,617 条消息" }, note: { en: "verified 143-byte round-3 messages, not full collisions", zh: "经验证的第 3 轮 143 字节消息，并非完整碰撞" } },
+    ],
+
+    reportPath: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md",
+    routePath: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
+    verifyPath: "sha3/sha3-224-6r/verify/verify_all.py",
+    verifyCommand: "python3 -B sha3/sha3-224-6r/verify/verify_all.py",
+    figure: {
+      src: "reports/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png",
+      width: 2250,
+      height: 1000,
+      alt: {
+        en: "Attack overview: a 3-round symbolic connector (R0–R2) absorbs all 19 round-2 conditions, the round-3 transition (p_3 = 2^-4) and round-4 expansion reach a 24-dimensional bucket space, and a round-5 flat-table cross-bucket match yields a zero 224-bit digest difference.",
+        zh: "攻击概览：3 轮符号连接器（R0–R2）吸收全部 19 个第 2 轮条件，第 3 轮转移（p_3 = 2^-4）与第 4 轮扩展进入 24 维桶空间，第 5 轮通过平表跨桶匹配使 224 比特摘要差分为零。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/sha3-224-6r/abstract_sha3_224_6r_full_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/sha3-224-6r/figures/fig1_sha3_224_6r_attack_overview.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/sha3-224-6r/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-224-6r/tables", isDir: true },
+      { label: { en: "Verification", zh: "见证与验证" }, path: "sha3/sha3-224-6r/verify", isDir: true },
     ],
   },
   {
@@ -584,6 +701,100 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-fs/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-fs/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-fs/verification", isDir: true },
+    ],
+  },
+  {
+    id: "ripemd128-64s-sfs",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-128",
+    witnessCount: 2,
+
+    title: {
+      en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
+      zh: "全轮 RIPEMD-128 首个实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "RIPEMD-128 · full round · one 512-bit block · 128-bit output",
+      zh: "RIPEMD-128 · 全轮 · 单块 512 比特消息 · 完整 128 比特输出",
+    },
+    model: {
+      en: "Semi-Free-Start (SFS) Collision",
+      zh: "半自由起始（SFS）碰撞",
+    },
+    shortTitle: {
+      en: "Full-round RIPEMD-128 · semi-free-start collision",
+      zh: "全轮 RIPEMD-128 · 半自由起始碰撞",
+    },
+    overview: {
+      name: { en: "First practical full-round RIPEMD-128 SFS collision", zh: "首次全轮 RIPEMD-128 实际半自由起始碰撞" },
+      time: "2^{49.54}",
+      sota: { value: "2^{61.88}", cite: "LP13" },
+      gain: { en: "12.34 bits lower", zh: "降低 12.34 比特" },
+    },
+    summary: {
+      en: "First practical semi-free-start (SFS) collision on the full-round RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
+      zh: "首次给出全轮 RIPEMD-128 压缩函数的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+    },
+    comparisons: [
+      {
+        caption: { en: "Collision attacks on the RIPEMD-128 compression function (total work in compression equivalents)", zh: "RIPEMD-128 压缩函数碰撞攻击对比（总工作量以压缩函数计算为单位）" },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Steps", zh: "步数", align: "right" },
+          { en: "Total work", zh: "总工作量", align: "right" },
+          { en: "Practical result", zh: "实际结果" },
+        ],
+        rows: [
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "60", "2^{57.88}", { en: "Theoretical", zh: "理论" }] },
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "64", "2^{61.88}", { en: "Theoretical", zh: "理论" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "60", "2^{45.33}", { en: "1 pair in 43.3 min", zh: "43.3 分钟得到 1 对" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "64", "2^{49.54}", { en: "1 pair in 2.68 h", zh: "2.68 小时得到 1 对" }] },
+        ],
+      },
+    ],
+    improvements: [
+      {
+        metric: { en: "Time complexity, 64 steps (compression equivalents)", zh: "时间复杂度，64 步（压缩函数计算）" },
+        before: 61.88,
+        after: 49.54,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+      {
+        metric: { en: "Time complexity, 60 steps (compression equivalents)", zh: "时间复杂度，60 步（压缩函数计算）" },
+        before: 57.88,
+        after: 45.33,
+        beforeLabel: { en: "Previous best [LP13]", zh: "此前最优 [LP13]" },
+        afterLabel: { en: "Ours", zh: "我们" },
+      },
+    ],
+    keyFigures: [
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{49.54}", note: { en: "previous best 2^{61.88} [LP13], 12.34 bits lower", zh: "此前最优 2^{61.88} [LP13]，降低 12.34 比特" } },
+      { label: { en: "Runtime, 64-step pair", zh: "64 步碰撞对耗时" }, value: "2.68 h", note: { en: "8-node CPU cluster, 438 threads", zh: "8 节点 CPU 集群，438 线程" } },
+      { label: { en: "60-step pair", zh: "60 步碰撞对" }, value: "43.3 min", note: { en: "2^{45.33}; previous best 2^{57.88} [LP13]", zh: "2^{45.33}；此前最优 2^{57.88} [LP13]" } },
+      { label: { en: "Memory", zh: "存储" }, value: "O(1)", note: { en: "256 KiB shared table, 17.8 KiB per thread", zh: "256 KiB 共享查找表，每线程 17.8 KiB" } },
+    ],
+
+    reportPath: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    routePath: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+    verifyPath: "ripemd/ripemd128-64s-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B ripemd/ripemd128-64s-sfs/verification/verify_collisions.py --markdown ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    figure: {
+      src: "reports/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+      width: 2080,
+      height: 864,
+      alt: {
+        en: "Dual-branch geometry of the semi-free-start collision attack on 64-step RIPEMD-128: a probability-1 backward merge from O(1) starting states, M_1-aligned middle-round constraints, filtered forward tails, and Round-4 differences cancelling in the feed-forward.",
+        zh: "64 步 RIPEMD-128 半自由起始碰撞攻击的双分支结构：从 O(1) 起始状态出发的概率 1 后向合并、按 M_1 对齐的中间轮约束、经过筛选的前向差分尾部，以及在前馈中相互抵消的第 4 轮差分。",
+      },
+    },
+
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "ripemd/ripemd128-64s-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ripemd/ripemd128-64s-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ripemd/ripemd128-64s-sfs/verification", isDir: true },
     ],
   },
 ];

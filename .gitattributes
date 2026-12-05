@@ -1,0 +1,2 @@
+# Keep released result packages byte-identical to their SHA256SUMS (no line-ending conversion).
+sha3/sha3-224-6r/** -text

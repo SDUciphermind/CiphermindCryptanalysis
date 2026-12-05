@@ -2,7 +2,7 @@
 """
 Unified verification entrypoint for CiphermindCryptanalysis.
 
-Runs all archived SHA-3 and ASCON collision verifiers and checks local repository
+Runs all archived SHA-3, ASCON and RIPEMD collision verifiers and checks local repository
 paths referenced in docs/results-data.js.
 Python 3.8+, standard library only.
 """
@@ -54,6 +54,7 @@ def main() -> int:
     checks = [
         run_step("SHA-3 collision verifier", [sys.executable, "-B", "sha3/verify_results.py"]),
         run_step("ASCON collision verifiers", [sys.executable, "-B", "ascon/verify_results.py"]),
+        run_step("RIPEMD collision verifier", [sys.executable, "-B", "ripemd/verify_results.py"]),
         check_website_paths(),
     ]
 

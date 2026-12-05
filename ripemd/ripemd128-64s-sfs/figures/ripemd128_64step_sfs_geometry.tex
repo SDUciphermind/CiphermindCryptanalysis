@@ -1,0 +1,126 @@
+% Dual-branch attack geometry for the first practical full 64-step (and 60-step)
+% semi-free-start (SFS) collision attack on RIPEMD-128.
+% Indexing follows Lu et al. (ToSC 2025): steps 0..63 on Left (X) and Right (Y).
+% Compile in a temporary directory with pdflatex; rasterize via pdftoppm -png -r 300.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{conn}{RGB}{148,201,115}   % Controlled middle-start & O(1) backward merge
+\definecolor{diff}{RGB}{226,228,133}   % Probabilistic differential constraints & tails
+\definecolor{fixed}{RGB}{226,229,232}  % Fixed starting-point state & silent zones
+\definecolor{alignc}{RGB}{214,114,41}  % M1-alignment coupling accent
+
+\begin{document}
+\begin{tikzpicture}[
+  x=0.22cm, y=0.95cm,
+  font=\small,
+  frame/.style={draw=black,line width=.65pt},
+  band/.style={draw=black,line width=.55pt},
+  arr/.style={-{Latex[length=1.7mm,width=1.2mm]},line width=.65pt},
+  biarr/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.55pt},
+  guide/.style={densely dashed,black!50,line width=.45pt},
+  rguide/.style={dotted,black!35,line width=.45pt},
+  txt/.style={align=center,inner sep=1.5pt},
+  lbl/.style={font=\footnotesize,align=center,inner sep=1.5pt}
+]
+
+\def\yLb{2.60} \def\yLt{4.10} \def\yLm{3.35}
+\def\yRb{0.40} \def\yRt{1.90} \def\yRm{1.15}
+
+\foreach \rx in {16,32,48}{
+  \draw[rguide] (\rx,-0.15) -- (\rx,4.55);
+}
+\node[lbl,black!65] at (8,4.42) {Round 0 (0--15)};
+\node[lbl,black!65] at (24,4.42) {Round 1 (16--31)};
+\node[lbl,black!65] at (40,4.42) {Round 2 (32--47)};
+\node[lbl,black!65] at (54,4.42) {Round 3 (48--63)};
+
+\path[frame,fill=conn!60] (-1.9,\yRb) rectangle (0,\yLt);
+\node[txt,rotate=90] at (-0.95,2.25) {Common $CV$ ($128\text{ b}$)};
+
+\path[frame,fill=white] (64,\yRb) rectangle (66.3,\yLt);
+\node[txt,rotate=90] at (65.15,2.25) {$\mathrm{FF}:\;\Delta H = 0^{128}$};
+
+% LEFT BRANCH (X_0 .. X_63)
+\path[frame,fill=white] (0,\yLb) rectangle (64,\yLt);
+\path[band,fill=conn] (0,\yLb) rectangle (15,\yLt);
+\node[txt] at (7.5,\yLm) {$M_1$-free merge $L_{0..14}$\\[-2pt]{\scriptsize DP solvability filter}\\[-2pt]{\scriptsize $X_0$ \& $M_9$ pre-filter}};
+
+\path[band,fill=fixed] (15,\yLb) rectangle (20,\yLt);
+\node[lbl] at (17.5,\yLm) {Start\\$s_L{=}15$};
+
+\path[band,fill=diff] (20,\yLb) rectangle (25,\yLt);
+\node[lbl] at (22.5,\yLm) {Mid\\$L_{20..25}$};
+
+\path[band,fill=diff]
+  (25,\yLt) -- (35,\yLm+0.08) -- (35,\yLm-0.08) -- (25,\yLb) -- cycle;
+\node[lbl] at (28.5,\yLm) {$L_{25..35}$};
+\node[font=\scriptsize,align=center,inner sep=1pt] at (34.8,\yLt-0.28) {$2^{-13.14}\text{--}2^{-13.25}$};
+
+\node[lbl,black!65] at (48.0,\yLm) {$\Delta X = 0$ (silent)};
+
+\path[band,fill=diff]
+  (60,\yLm+0.12) -- (64,\yLt-0.18) -- (64,\yLb+0.18) -- (60,\yLm-0.12) -- cycle;
+\node[font=\scriptsize,align=center,inner sep=1pt] at (62.3,\yLm) {$L_{60}$\\$+2^7$};
+
+\node[txt,anchor=east] at (-2.3,\yLm) {\textbf{Left}\\($X$)};
+
+% RIGHT BRANCH (Y_0 .. Y_63)
+\path[frame,fill=white] (0,\yRb) rectangle (64,\yRt);
+\path[band,fill=conn] (0,\yRb) rectangle (6,\yRt);
+\node[font=\scriptsize,align=center,inner sep=1pt] at (3.0,\yRm) {Merge\\$R_{0..5}$\\[-1pt]{\tiny $m_{14}{\in}\{1,2\}$}};
+
+\path[band,fill=fixed] (6,\yRb) rectangle (13,\yRt);
+\node[lbl] at (9.5,\yRm) {Start\\$s_R{=}6$};
+
+\path[band,fill=diff] (13,\yRb) rectangle (20,\yRt);
+\node[lbl] at (16.5,\yRm) {Mid\\$R_{13..20}$};
+
+\path[band,fill=diff]
+  (20,\yRt) -- (38,\yRm+0.08) -- (38,\yRm-0.08) -- (20,\yRb) -- cycle;
+\node[lbl] at (26.5,\yRm) {$R_{20..38}$};
+\node[font=\scriptsize,align=center,inner sep=1pt] at (36.8,\yRt-0.28) {$2^{-15.17}\text{--}2^{-15.33}$};
+
+\node[lbl,black!65] at (50.5,\yRm) {$\Delta Y = 0$ (silent)};
+
+\path[band,fill=diff] (62.8,\yRb+0.18) rectangle (64,\yRt-0.18);
+\node[font=\scriptsize,align=center,fill=white,inner sep=0.8pt] at (61.5,\yRm) {$R_{63}$\\$-2^7$};
+
+\node[txt,anchor=east] at (-2.3,\yRm) {\textbf{Right}\\($Y$)};
+
+% M1-ALIGNMENT COUPLING & DIRECTION ARROWS
+\draw[biarr,alignc,line width=.8pt] (20.8,\yLb) -- (19.0,\yRt);
+\node[lbl,anchor=west,text=alignc!90!black] at (21.2,2.25)
+  {$M_1$-aligned constraints ($81{,}920$ valid $M_1$): $p_{\mathrm{mid}} = 2^{-15.68}$};
+
+\draw[arr] (14.4,4.82) .. controls (10.5,5.22) and (4.5,5.22) .. (0.6,4.82)
+  node[midway,above=1pt,lbl] {Backward merge (prob.\ $1$, $O(1)$ starting points)};
+
+\draw[arr] (20.6,4.82) .. controls (31.0,5.22) and (48.0,5.22) .. (58.8,4.82)
+  node[midway,above=1pt,lbl] {Forward differential constraints \& filtered tails};
+
+\draw[guide,line width=.7pt,black!80] (60,-0.55) -- (60,\yLt);
+\node[lbl,fill=white,inner sep=1pt] at (59.8,2.25)
+  {\textbf{60-step}\\[-1pt]practical\\[-1pt]($43.3$ min)};
+
+\node[lbl] at (62.4,4.90) {R4+FF\\$2^{-4.00}$};
+\draw[arr] (62.4,4.52) -- (62.4,4.15);
+
+\foreach \gx in {0,15,25,38,60,64}{
+  \draw[guide] (\gx,\yRb) -- (\gx,-0.55);
+}
+\draw[biarr] (0,-0.45) -- (15,-0.45) node[midway,below=1pt,lbl] {$0\text{--}14$};
+\draw[biarr] (15,-0.45) -- (38,-0.45) node[midway,below=1pt,lbl] {Middle \& tails ($15\text{--}38$)};
+\draw[biarr] (38,-0.45) -- (60,-0.45) node[midway,below=1pt,lbl] {Silent ($39\text{--}59$)};
+\draw[biarr] (60,-0.45) -- (64,-0.45) node[midway,below=1pt,lbl] {$60\text{--}63$};
+
+\node[lbl,anchor=north] at (32,-1.05)
+  {$\Delta M_{14}{=}2^{31}$: \quad
+   60-step SFS $2^{45.33}$ comp.\ eq.\ ($1$ pair in $43.3$ min)
+   \quad $\big|$ \quad
+   \textbf{Full 64-step SFS $2^{49.54}$ comp.\ eq.\ ($1$ pair in $2.68$ h)}};
+
+\end{tikzpicture}
+\end{document}

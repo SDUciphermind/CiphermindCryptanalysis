@@ -1,0 +1,36 @@
+{
+  "algorithm": "RIPEMD-128",
+  "standard": "ISO/IEC 10118-3 / Dobbertin-Bosselaers-Preneel (FSE 1996)",
+  "model": "Semi-Free-Start (SFS) single-block compression collision with common 128-bit CV and full 128-bit modular feed-forward",
+  "word_format": "32-bit unsigned hex words (little-endian byte convention)",
+  "pairs": [
+    {
+      "id": "ripemd128_64step_sfs_pair1",
+      "representative": true,
+      "steps": 64,
+      "preset": "H13 + H5 (H13_64S_WALL_HS48_5B4_SP285)",
+      "sp_delta": "9bf9d56c",
+      "cv": "c5b7dfb6 a5170825 910dd236 8e9c7878",
+      "m1": "7882a67b e718d870 1547d40a 59d0a228 1c727034 287a156f f14c1070 3ac3328f 1f5ccc01 053cc262 df73de9b a2b44e5c 7140c502 b9581bbe e280174a 2d9c826c",
+      "m2": "7882a67b e718d870 1547d40a 59d0a228 1c727034 287a156f f14c1070 3ac3328f 1f5ccc01 053cc262 df73de9b a2b44e5c 7140c502 b9581bbe 6280174a 2d9c826c",
+      "digest_words": "607d0bb7 a35291cf 76b021bd 40955e05",
+      "digest_le_hex": "b70b7d60cf9152a3bd21b076055e9540",
+      "runtime_seconds": 9645.14,
+      "hardware": "180-thread AMD EPYC 9684X (part of 8-node 438-thread cluster)"
+    },
+    {
+      "id": "ripemd128_60step_sfs_stage_gate",
+      "representative": false,
+      "steps": 60,
+      "preset": "H13 + H3 (H13_60S_FAST_HS48_5B3_SP26)",
+      "sp_delta": "000c9f9e",
+      "cv": "953a4206 be408631 52c3460a 296dc9a4",
+      "m1": "6667a473 0516d8a0 40599088 59d0a228 1c727034 7d36b2db f14c1070 9ed5fcc1 1f5ccc01 19410258 df73de9b a2b44e5c 7140c502 b9581bbe aeb1951a 2d9c826c",
+      "m2": "6667a473 0516d8a0 40599088 59d0a228 1c727034 7d36b2db f14c1070 9ed5fcc1 1f5ccc01 19410258 df73de9b a2b44e5c 7140c502 b9581bbe 2eb1951a 2d9c826c",
+      "digest_words": "26b1db37 9565d8f0 eeb87db4 d654dda0",
+      "digest_le_hex": "37dbb126f0d86595b47db8eea0dd54d6",
+      "runtime_seconds": 2597.26,
+      "hardware": "58-thread Dual AMD EPYC 7302 (part of 7-node 258-thread cluster)"
+    }
+  ]
+}
