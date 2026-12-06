@@ -194,6 +194,12 @@
           return { html: "}", type: "close" };
         case "\\":
           return { html: "<br>", type: "space" };
+        case "%":
+        case "$":
+        case "&":
+        case "#":
+        case "_":
+          return { html: escapeHtml(name), type: "ord" };
         case "begin":
         case "end":
           readRawArg();

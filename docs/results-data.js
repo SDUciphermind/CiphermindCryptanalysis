@@ -137,6 +137,10 @@ window.YISHAN_REFERENCES = {
     url: "https://eprint.iacr.org/2024/1136",
     title: "Zhang, Hou and Liu. Probabilistic Linearization: Internal Differential Collisions in up to 6 Rounds of SHA-3. CRYPTO 2024",
   },
+  "GLL+20": {
+    url: "https://doi.org/10.1007/s00145-019-09313-3",
+    title: "Guo et al. Practical Collision Attacks against Round-Reduced SHA-3. Journal of Cryptology 33(1), 2020",
+  },
   LP13: {
     url: "https://doi.org/10.1007/978-3-642-38348-9_14",
     title: "Landelle and Peyrin. Cryptanalysis of Full RIPEMD-128. EUROCRYPT 2013",
@@ -338,8 +342,8 @@ window.YISHAN_RESULTS = [
     theoretical: true,
 
     title: {
-      en: "Classical Single-Block Collision Attacks on 6-Round SHA3-224",
-      zh: "6 轮 SHA3-224 经典单块碰撞攻击",
+      en: "6-Round SHA3-224 Theoretical Collision Attack",
+      zh: "6 轮 SHA3-224 理论碰撞攻击",
     },
     parameters: {
       en: "SHA3-224 · 6 rounds · one 143-byte block · 224-bit digest",
@@ -350,18 +354,18 @@ window.YISHAN_RESULTS = [
       zh: "经典碰撞",
     },
     shortTitle: {
-      en: "6-round SHA3-224 · single-block collision attack",
-      zh: "6 轮 SHA3-224 · 单块碰撞攻击",
+      en: "6-round SHA3-224 · theoretical collision attack",
+      zh: "6 轮 SHA3-224 · 理论碰撞攻击",
     },
     overview: {
-      name: { en: "6-round SHA3-224 single-block collision attack", zh: "6 轮 SHA3-224 单块碰撞攻击" },
+      name: { en: "6-round SHA3-224 theoretical collision attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
       time: "2^{86.23}",
-      sota: { value: { en: "2^{96.81} (unpublished benchmark)", zh: "2^{96.81}（未公开基准）" } },
-      gain: { en: "10.58 bits lower", zh: "降低 10.58 比特" },
+      sota: { value: { en: "5 rounds, practical", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
+      gain: { en: "+1 round", zh: "+1 轮" },
     },
     summary: {
-      en: "Within the internal-differential framework of [ZHL24], classical single-block full 224-bit collision attacks on 6-round SHA3-224 lower the expected nominal cost from 2^{96.81} to 2^{86.23} 6-round evaluations at 39.35% success. Including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, both below 2^{96.81}.",
-      zh: "在 [ZHL24] 的内部差分框架下，针对 6 轮 SHA3-224 的经典单块完整 224 比特碰撞攻击，在 39.35% 成功率下把期望名义代价由 2^{96.81} 降至 2^{86.23} 次 6 轮计算。计入全部连接器步骤后，总工作量在 [GLST22] 的比特运算模型下为 2^{94.09}，在单个 CPU 核上为 2^{96.57}，均低于 2^{96.81}。",
+      en: "First classical full 224-bit collision attack on 6-round SHA3-224. Previous classical full collisions reached 5 rounds (practical [GLL+20]), and for 6 rounds only a 4-bit near-collision (2^{90.02} [TSGWGX26]) and quantum attacks [GLST22] were known. Within the internal-differential framework of [ZHL24], the expected nominal cost is 2^{86.23} 6-round evaluations at 39.35% success; including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, all below the generic birthday bound 2^{112}.",
+      zh: "首次给出 6 轮 SHA3-224 的经典完整 224 比特碰撞攻击。此前经典完整碰撞只到 5 轮（实际碰撞 [GLL+20]），6 轮只有 4 比特近碰撞（2^{90.02} [TSGWGX26]）和量子攻击 [GLST22]。在 [ZHL24] 的内部差分框架下，39.35% 成功率时期望名义代价为 2^{86.23} 次 6 轮计算；计入全部连接器步骤后，总工作量在 [GLST22] 的比特运算模型下为 2^{94.09}，单个 CPU 核上为 2^{96.57}，均低于通用生日界 2^{112}。",
     },
     comparisons: [
       {
@@ -374,8 +378,6 @@ window.YISHAN_RESULTS = [
         ],
         rows: [
           { cells: [{ en: "Generic birthday bound", zh: "通用生日界" }, "39.35% / 63.21%", "2^{112.00} / 2^{112.50}", "2^{112.00} / 2^{112.50}"] },
-          { cells: [{ en: "Prior Period-32 baseline", zh: "此前 Period-32 基线" }, "63.21%", "2^{107.36}", "2^{83.20}"] },
-          { cells: [{ en: "Unpublished single-block benchmark", zh: "未公开单块基准" }, "39.35% / 63.21%", "2^{96.81} / 2^{97.31}", "2^{85.81} / 2^{86.31}"] },
           { ours: true, cells: [{ en: "Ours · [ZHL24]-exact, cross-bucket", zh: "我们 · [ZHL24] 精确公式，跨桶匹配" }, "39.35%", "2^{86.23}", "2^{82.23}"] },
           { ours: true, cells: [{ en: "Ours · strict zero early abort (Model C)", zh: "我们 · 严格无早停（Model C）" }, "63.21%", "2^{86.73}", "2^{82.73}"] },
           { ours: true, cells: [{ en: "Ours · all steps, bit-operation Model A [GLST22]", zh: "我们 · 计入全部步骤，比特运算 Model A [GLST22]" }, "63.21%", "2^{94.09}", "2^{82.73}"] },
@@ -386,21 +388,14 @@ window.YISHAN_RESULTS = [
     improvements: [
       {
         metric: { en: "Expected nominal cost (6-round evaluations, 39.35% success)", zh: "期望名义代价（6 轮计算，39.35% 成功率）" },
-        before: 96.81,
+        before: 112.0,
         after: 86.23,
-        beforeLabel: { en: "Unpublished benchmark", zh: "未公开基准" },
+        beforeLabel: { en: "Generic birthday bound", zh: "通用生日界" },
         afterLabel: { en: "Ours ([ZHL24]-exact)", zh: "我们（[ZHL24] 精确公式）" },
-      },
-      {
-        metric: { en: "Flat-table storage (entries, 63.21% success)", zh: "表存储（条目数，63.21% 成功率）" },
-        before: 86.31,
-        after: 82.73,
-        beforeLabel: { en: "Unpublished benchmark", zh: "未公开基准" },
-        afterLabel: { en: "Ours", zh: "我们" },
       },
     ],
     keyFigures: [
-      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{86.23}", note: { en: "39.35% success; benchmark 2^{96.81}, 10.58 bits lower", zh: "39.35% 成功率；基准 2^{96.81}，降低 10.58 比特" } },
+      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{86.23}", note: { en: "39.35% success; generic birthday bound 2^{112}", zh: "39.35% 成功率；通用生日界 2^{112}" } },
       { label: { en: "All steps included", zh: "计入全部步骤" }, value: "2^{94.09}", note: { en: "bit-operation Model A [GLST22]; 2^{96.57} on one CPU core", zh: "比特运算 Model A [GLST22]；单 CPU 核为 2^{96.57}" } },
       { label: { en: "Table storage", zh: "表存储" }, value: "2^{82.73}", note: { en: "48-byte entries (2^{88.31} bytes), 63.21% success", zh: "48 字节条目（2^{88.31} 字节），63.21% 成功率" } },
       { label: { en: "Witness data", zh: "见证数据" }, value: { en: "49,617 messages", zh: "49,617 条消息" }, note: { en: "verified 143-byte round-3 messages, not full collisions", zh: "经验证的第 3 轮 143 字节消息，并非完整碰撞" } },
