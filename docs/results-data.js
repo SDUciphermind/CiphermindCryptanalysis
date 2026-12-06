@@ -361,7 +361,7 @@ window.YISHAN_RESULTS = [
       name: { en: "6-round SHA3-224 theoretical collision attack", zh: "6 轮 SHA3-224 理论碰撞攻击" },
       time: "2^{86.23}",
       sota: { value: { en: "5 rounds, practical", zh: "5 轮实际碰撞" }, cite: "GLL+20" },
-      gain: { en: "+1 round", zh: "+1 轮" },
+      gain: { en: "First 6-round classical collision attack", zh: "首个 6 轮经典碰撞攻击" },
     },
     summary: {
       en: "First classical full 224-bit collision attack on 6-round SHA3-224. Previous classical full collisions reached 5 rounds (practical [GLL+20]), and for 6 rounds only a 4-bit near-collision (2^{90.02} [TSGWGX26]) and quantum attacks [GLST22] were known. Within the internal-differential framework of [ZHL24], the expected nominal cost is 2^{86.23} 6-round evaluations at 39.35% success; including every connector step, the total work is 2^{94.09} in the bit-operation model of [GLST22] and 2^{96.57} on one CPU core, all below the generic birthday bound 2^{112}.",
