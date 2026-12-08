@@ -1,5 +1,5 @@
 /**
- * CipherMind — shared site chrome for index.html and report.html.
+ * CipherMind Lab — shared site chrome for index.html and report.html.
  * Applies static i18n, localises the brand, wires the mobile menu, scroll progress,
  * back-to-top and in-page scrollspy, provides the image viewer, and exposes small helpers.
  */
@@ -32,6 +32,17 @@
   const references = window.YISHAN_REFERENCES || {};
   const CITE_RE = /\[([A-Z][A-Za-z0-9+]*(?:,\s*[A-Z][A-Za-z0-9+]*)*)\]/g;
 
+  function citationLink(key) {
+    const reference = references[key];
+    if (!reference?.url) return null;
+    const link = el("a", "cite-link", key);
+    link.href = reference.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (reference.title) link.title = reference.title;
+    return link;
+  }
+
   /** Append plain text; known citation keys such as [CHCW26] become links to the paper. */
   function appendWithCitations(node, str) {
     let last = 0;
@@ -45,12 +56,7 @@
       cite.append("[");
       keys.forEach((k, i) => {
         if (i) cite.append(", ");
-        const a = el("a", "cite-link", k);
-        a.href = references[k].url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        if (references[k].title) a.title = references[k].title;
-        cite.append(a);
+        cite.append(citationLink(k));
       });
       cite.append("]");
       node.append(cite);
@@ -151,12 +157,7 @@
 
   // ---------- 1. Brand & static i18n ----------
   const brandName = pick(cfg.projectName);
-  const brandMark = pick(cfg.brandMark);
 
-  for (const id of ["brand-mark", "footer-mark"]) {
-    const node = document.getElementById(id);
-    if (node) node.textContent = brandMark;
-  }
   for (const id of ["brand-title", "footer-brand"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = brandName;
@@ -316,6 +317,7 @@
     reduceMotion,
     el,
     githubPathUrl,
+    citationLink,
     setFormattedText,
     plainText,
     svgFromMarkup,

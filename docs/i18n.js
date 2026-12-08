@@ -1,6 +1,6 @@
 /**
  * Bilingual EN / ZH UI dictionary and URL ?lang=zh controller.
- * Site brand in both languages: CipherMind.
+ * Site brand in both languages: CipherMind Lab.
  */
 (function () {
   const params = new URLSearchParams(window.location.search);
@@ -9,7 +9,7 @@
 
   const MESSAGES = {
     en: {
-      pageTitle: "CipherMind · AI-Assisted Cryptanalysis of Hash Functions",
+      pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "Skip to main content",
       navResults: "Results",
       repoBtn: "GitHub Repo",
@@ -21,10 +21,14 @@
       affiliationAlt: "Shandong University · School of Cyber Science and Technology",
 
       resultsTitle: "Results",
+      fullRoundCollisions: "Full-Round Collisions",
+      reducedPracticalCollisions: "Round-Reduced Practical Collision",
+      theoreticalCollisions: "Theoretical Collision Attacks",
+      filterByAlgorithm: "Filter by algorithm",
       filterAll: "All",
       colTarget: "Target",
-      colTime: "Time complexity",
       colSota: "Previous best (SOTA)",
+      roundCount: (n) => n === 1 ? "1 round" : `${n} rounds`,
       colGain: "Improvement",
       openReportHint: "Open the full report",
 
@@ -34,7 +38,7 @@
       copyBtn: "Copy",
       copiedBtn: "Copied",
 
-      reportPageTitle: (title) => `${title} · CipherMind`,
+      reportPageTitle: (title) => `${title} · CipherMind Lab`,
       crumbResults: "Results",
       viewOnGithub: "View source on GitHub",
       backToResults: "Back to results",
@@ -44,14 +48,14 @@
       reportNotFound: "This report does not exist.",
       reportLoadError: "The report content could not be loaded.",
 
-      footerNote: "AI-Assisted Cryptanalysis of Hash Functions.",
+      footerNote: "AI for Crypto",
       footerRepo: "Repository",
       footerVerify: "Verify Results",
       footerLicense: "Released under the MIT License.",
       footerNavLabel: "Footer navigation",
     },
     zh: {
-      pageTitle: "CipherMind · 面向哈希函数的 AI 辅助密码分析",
+      pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "跳到正文",
       navResults: "分析结果",
       repoBtn: "GitHub 仓库",
@@ -63,10 +67,14 @@
       affiliationAlt: "山东大学 网络空间安全学院",
 
       resultsTitle: "结果",
+      fullRoundCollisions: "全轮碰撞",
+      reducedPracticalCollisions: "缩减轮实际碰撞",
+      theoreticalCollisions: "理论碰撞攻击",
+      filterByAlgorithm: "按算法筛选",
       filterAll: "全部",
       colTarget: "目标",
-      colTime: "时间复杂度",
       colSota: "此前最优（SOTA）",
+      roundCount: (n) => `${n} 轮`,
       colGain: "改进内容",
       openReportHint: "打开完整报告",
 
@@ -76,7 +84,7 @@
       copyBtn: "复制",
       copiedBtn: "已复制",
 
-      reportPageTitle: (title) => `${title} · CipherMind`,
+      reportPageTitle: (title) => `${title} · CipherMind Lab`,
       crumbResults: "分析结果",
       viewOnGithub: "在 GitHub 查看原文",
       backToResults: "返回结果列表",
@@ -86,7 +94,7 @@
       reportNotFound: "未找到该报告。",
       reportLoadError: "报告内容加载失败。",
 
-      footerNote: "面向哈希函数的 AI 辅助密码分析。",
+      footerNote: "AI for Crypto",
       footerRepo: "代码仓库",
       footerVerify: "验证说明",
       footerLicense: "以 MIT 许可证开源。",

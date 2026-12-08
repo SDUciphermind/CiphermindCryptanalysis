@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CipherMind — project site (index.html + report.html)
-   CipherMind · state-array hero · calm ice-slate workbench · GitHub-style report pages.
+   CipherMind Lab — project site (index.html + report.html)
+   CipherMind Lab · state-array hero · calm ice-slate workbench · GitHub-style report pages.
    No external fonts, libraries or trackers; works offline and on GitHub Pages.
    ========================================================================== */
 
@@ -235,16 +235,11 @@ sub {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   flex: none;
   width: 2rem;
   height: 2rem;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 55%, #06b6d4 120%);
-  color: #ffffff;
-  font: 700 0.82rem/1 var(--mono);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 6px 16px -6px rgba(59, 130, 246, 0.7);
+  object-fit: contain;
 }
 .brand-title {
   font-size: 1.05rem;
@@ -444,7 +439,7 @@ sub {
     radial-gradient(46rem 30rem at -6% 108%, rgba(79, 70, 229, 0.22), transparent 62%),
     radial-gradient(40rem 26rem at 106% 100%, rgba(14, 165, 233, 0.12), transparent 62%),
     linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
-  padding-block: clamp(5rem, 10vw, 8rem);
+  padding-block: clamp(4.75rem, 9.25vw, 7.5rem);
 }
 
 /* State-array backdrop with differential trails (generated SVG in index.html) */
@@ -483,7 +478,7 @@ sub {
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 8.5vw, 5.75rem);
+  font-size: clamp(2.65rem, 8vw, 5.4rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -510,7 +505,7 @@ sub {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.8rem;
-  margin-top: 2.4rem;
+  margin-top: 2.25rem;
 }
 
 @keyframes rise {
@@ -566,6 +561,7 @@ sub {
 
 /* CJK: no negative tracking, gentler letter-spacing */
 :lang(zh-Hans) .section-header h2,
+:lang(zh-Hans) .result-group h3,
 :lang(zh-Hans) .ov-link,
 :lang(zh-Hans) .doc-hero h1 {
   letter-spacing: 0;
@@ -677,11 +673,19 @@ sub {
   background: var(--tone);
 }
 
-/* Results table on top, result details below */
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+.result-group {
+  min-width: 0;
+}
+.result-group h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .list-panel {
@@ -690,15 +694,12 @@ sub {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  overflow: hidden;
+  overflow: auto;
 }
 
-/* One row per result: our time complexity against the previous best */
-.overview-wrap {
-  overflow-x: auto;
-}
 .overview-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 1rem;
 }
@@ -720,7 +721,10 @@ sub {
   white-space: nowrap;
 }
 .overview-table thead th:first-child {
-  width: 48%;
+  width: 46%;
+}
+.overview-table thead th:nth-child(2) {
+  width: 30%;
 }
 .overview-table tbody tr:last-child > * {
   border-bottom: 0;
@@ -758,17 +762,21 @@ sub {
   background: var(--tone, var(--accent));
 }
 .ov-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
   color: var(--ink);
   font-size: 1.06rem;
   line-height: 1.45;
   letter-spacing: -0.01em;
+  text-wrap: pretty;
 }
 .ov-link svg {
-  display: inline-block;
+  flex: none;
   width: 1rem;
   height: 1rem;
-  margin-left: 0.35rem;
-  vertical-align: -0.14em;
+  margin-top: 0.2em;
   transition: transform 0.2s var(--ease);
 }
 .ov-link:hover {
@@ -779,23 +787,16 @@ sub {
   transform: translateX(3px);
 }
 /* All table text is black; colour only marks the algorithm family (dot) and the selected row */
-.ov-time strong {
-  font-size: 1.22rem;
-  font-weight: 800;
-  color: var(--ink);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
 .ov-sota {
   color: var(--ink);
 }
 .ov-sota-value {
   font-weight: 650;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.ov-cite {
-  white-space: nowrap;
+.ov-sota a {
+  text-decoration: underline dotted var(--border-strong);
+  text-underline-offset: 0.2em;
 }
 
 /* Citations such as [CHCW26] are blue and link to the paper */
@@ -814,7 +815,6 @@ sub {
 .ov-gain-value {
   color: var(--ink);
   font-weight: 700;
-  white-space: nowrap;
 }
 
 .figure-zoom {
@@ -1489,13 +1489,16 @@ sub {
   .overview-table td {
     padding: 0.85rem 0.8rem;
   }
-  /* Headers may wrap between words only ("此前最优" / "（SOTA）"), never inside one */
+  /* Keep short column labels together at tablet widths. */
   .overview-table thead th {
     white-space: normal;
     word-break: keep-all;
   }
   .overview-table thead th:first-child {
-    width: auto;
+    width: 42%;
+  }
+  .overview-table thead th:nth-child(2) {
+    width: 31%;
   }
   .overview-table th:first-child {
     padding-left: 1rem;
@@ -1544,7 +1547,7 @@ sub {
   }
   .overview-table tr {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem 0.75rem;
     padding: 1rem 1rem 1.05rem;
     border-bottom: 1px solid var(--border);
@@ -1570,9 +1573,6 @@ sub {
     font-weight: 700;
     line-height: 1.3;
     color: var(--ink);
-  }
-  .ov-time strong {
-    font-size: 1.1rem;
   }
 }
 

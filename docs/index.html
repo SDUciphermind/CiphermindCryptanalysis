@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CipherMind — AI-Assisted Cryptanalysis of Hash Functions. Practical collisions on 4-round SHA3-384 and 5-round Ascon-Hash256 with reports, technical routes and standalone verifiers.">
+  <meta name="description" content="CipherMind Lab — AI for Crypto. Full-round RIPEMD-128 collisions, reduced-round practical collisions on SHA-3 and Ascon, and theoretical collisions on SHA-3 and AES-128-MMO.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#060b18">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CipherMind · AI-Assisted Cryptanalysis of Hash Functions">
-  <meta property="og:description" content="Practical collisions on 4-round SHA3-384 and 5-round Ascon-Hash256, with full reports, technical routes and standalone Python verifiers.">
-  <title>CipherMind · AI-Assisted Cryptanalysis of Hash Functions</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=31">
-  <script src="results-data.js?v=32" defer></script>
-  <script src="i18n.js?v=31" defer></script>
-  <script src="site.js?v=31" defer></script>
-  <script src="app.js?v=31" defer></script>
+  <meta property="og:title" content="CipherMind Lab · AI for Crypto">
+  <meta property="og:description" content="Full-round RIPEMD-128 collisions, reduced-round practical collisions on SHA-3 and Ascon, and theoretical collisions on SHA-3 and AES-128-MMO.">
+  <title>CipherMind Lab · AI for Crypto</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=38">
+  <script src="results-data.js?v=44" defer></script>
+  <script src="i18n.js?v=38" defer></script>
+  <script src="site.js?v=34" defer></script>
+  <script src="app.js?v=37" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -23,8 +23,8 @@
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#main">
-        <span id="brand-mark" class="brand-mark" aria-hidden="true">CM</span>
-        <span id="brand-title" class="brand-title">CipherMind</span>
+        <img id="brand-mark" class="brand-mark" src="ciphermind-mark-on-dark.png" alt="" width="32" height="32">
+        <span id="brand-title" class="brand-title">CipherMind Lab</span>
       </a>
 
       <nav id="topnav" class="topnav" aria-label="Primary navigation">
@@ -69,8 +69,8 @@
       </div>
 
       <div class="container hero-copy">
-        <h1 id="site-title">CipherMind</h1>
-        <p id="hero-subtitle" class="hero-subtitle">AI-Assisted Cryptanalysis of Hash Functions</p>
+        <h1 id="site-title">CipherMind Lab</h1>
+        <p id="hero-subtitle" class="hero-subtitle">AI for Crypto</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="#results">
             <span data-i18n="browseResults">Browse Results</span>
@@ -89,7 +89,6 @@
       </div>
     </section>
 
-    <!-- Results: compact table against the previous best; each row opens its report.html page -->
     <section class="section results-band" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-header">
@@ -97,25 +96,19 @@
         </div>
 
         <div class="toolbar">
-          <div id="filter-group" class="filter-group" role="group" aria-label="Filter by algorithm"></div>
+          <div id="filter-group" class="filter-group" role="group" aria-label="Filter by algorithm" data-i18n="filterByAlgorithm" data-i18n-attr="aria-label"></div>
         </div>
 
-        <div class="workbench">
-          <div class="list-panel">
-            <div class="overview-wrap">
-              <table class="overview-table" aria-labelledby="results-title">
-                <thead>
-                  <tr>
-                    <th scope="col" data-i18n="colTarget">Target</th>
-                    <th scope="col" data-i18n="colTime">Time complexity</th>
-                    <th scope="col" data-i18n="colSota">Previous best (SOTA)</th>
-                    <th scope="col" data-i18n="colGain">Improvement</th>
-                  </tr>
-                </thead>
-                <tbody id="result-list"></tbody>
-              </table>
-            </div>
-          </div>
+        <div class="workbench" id="result-list">
+          <section class="result-group" data-result-group="full" aria-labelledby="full-round-title">
+            <h3 id="full-round-title" data-i18n="fullRoundCollisions">Full-Round Collisions</h3>
+          </section>
+          <section class="result-group" data-result-group="practical" aria-labelledby="practical-title">
+            <h3 id="practical-title" data-i18n="reducedPracticalCollisions">Round-Reduced Practical Collision</h3>
+          </section>
+          <section class="result-group" data-result-group="theoretical" aria-labelledby="theoretical-title">
+            <h3 id="theoretical-title" data-i18n="theoreticalCollisions">Theoretical Collision Attacks</h3>
+          </section>
         </div>
       </div>
     </section>
@@ -125,10 +118,10 @@
     <div class="container footer-inner">
       <div class="footer-brand-block">
         <a class="brand" href="#main">
-          <span id="footer-mark" class="brand-mark" aria-hidden="true">CM</span>
-          <span id="footer-brand" class="footer-brand">CipherMind</span>
+          <img id="footer-mark" class="brand-mark" src="ciphermind-mark-on-dark.png" alt="" width="32" height="32">
+          <span id="footer-brand" class="footer-brand">CipherMind Lab</span>
         </a>
-        <p class="footer-note" data-i18n="footerNote">AI-Assisted Cryptanalysis of Hash Functions.</p>
+        <p class="footer-note" data-i18n="footerNote">AI for Crypto</p>
       </div>
       <nav class="footer-links" data-i18n="footerNavLabel" data-i18n-attr="aria-label" aria-label="Footer navigation">
         <a href="#results" data-i18n="navResults">Results</a>
@@ -138,7 +131,7 @@
     </div>
     <div class="container footer-bottom">
       <span data-i18n="footerLicense">Released under the MIT License.</span>
-      <span>© 2026 CipherMind</span>
+      <span>© 2026 CipherMind Lab</span>
     </div>
   </footer>
 

@@ -1,5 +1,5 @@
 /**
- * CipherMind — small Markdown + TeX renderer for report.html.
+ * CipherMind Lab — small Markdown + TeX renderer for report.html.
  *
  * Covers the GitHub-flavoured subset used by the result reports: ATX headings, paragraphs,
  * emphasis, inline code, fenced code, GFM tables, lists, block quotes, rules, links, images,

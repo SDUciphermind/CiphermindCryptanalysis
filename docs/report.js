@@ -1,14 +1,12 @@
 /**
- * CipherMind — report.html: renders a result's abstract_*.md (synced into
- * docs/reports/<id>/content.js) with GitHub-style typography, a table of contents,
- * and a link to the original file on GitHub.
+ * Renders the bundled Markdown report and links to the matching repository source when available.
  */
 (function () {
   "use strict";
 
   const S = window.YISHAN_SITE;
   const MD = window.YISHAN_MD;
-  const { cfg, t, pick, el, githubPathUrl, svgFromMarkup, ICONS } = S;
+  const { t, pick, el, githubPathUrl, svgFromMarkup, ICONS } = S;
   const results = window.YISHAN_RESULTS || [];
   const algorithms = window.YISHAN_ALGORITHMS || [];
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
@@ -55,10 +53,11 @@
   );
   document.getElementById("doc-meta").textContent = pick(item.parameters);
   const ghLink = document.getElementById("doc-github");
-  ghLink.href = githubPathUrl(item.reportPath, false);
+  if (item.reportPath) ghLink.href = githubPathUrl(item.reportPath, false);
+  else ghLink.hidden = true;
 
   // ---------- Link and image resolution (relative to the report's folder in the repo) ----------
-  const baseDir = item.reportPath.split("/").slice(0, -1);
+  const baseDir = (item.reportPath || "").split("/").slice(0, -1);
 
   function resolvePath(rel) {
     const parts = baseDir.slice();
@@ -73,6 +72,7 @@
   function resolveLink(href) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return { href, external: /^https?:/i.test(href) };
     if (href.startsWith("#")) return { href };
+    if (!item.reportPath) return { href: resolveImage(href) };
     const [pathPart, hash] = href.split("#");
     const full = resolvePath(pathPart);
     const other = results.find((r) => r.reportPath === full);
@@ -89,7 +89,7 @@
   // ---------- Render ----------
   function render(doc) {
     const reserved = Array.from(document.querySelectorAll("[id]"), (n) => n.id);
-    const out = MD.render(doc.markdown, { skipTitle: true, resolveLink, resolveImage, reservedIds: reserved });
+    const out = MD.render(pick(doc.markdown), { skipTitle: true, resolveLink, resolveImage, reservedIds: reserved });
     body.innerHTML = out.html; // renderer escapes everything except its own markup
     body.setAttribute("aria-busy", "false");
 
@@ -158,7 +158,7 @@
     return;
   }
   const script = document.createElement("script");
-  script.src = `reports/${encodeURIComponent(item.id)}/content.js`;
+  script.src = `reports/${encodeURIComponent(item.id)}/content.js${new URL(document.currentScript.src).search}`;
   script.onload = () => {
     const doc = window.YISHAN_REPORT_CONTENT && window.YISHAN_REPORT_CONTENT[item.id];
     if (doc) render(doc);

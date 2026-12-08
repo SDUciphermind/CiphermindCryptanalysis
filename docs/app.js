@@ -1,5 +1,5 @@
 /**
- * CipherMind — home page: the results table, each result against the previous best.
+ * CipherMind Lab — home page: the results table, each result against the previous best.
  * Every row opens that result's report page. Shared chrome lives in site.js.
  */
 (function () {
@@ -8,7 +8,7 @@
   const S = window.YISHAN_SITE;
   const { cfg, t, pick, el, setFormattedText, svgFromMarkup, ICONS } = S;
   const algorithms = window.YISHAN_ALGORITHMS || [];
-  const results = window.YISHAN_RESULTS || [];
+  const results = (window.YISHAN_RESULTS || []).filter((item) => item.overview?.listed !== false);
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
 
   // ---------- 1. Hero ----------
@@ -26,7 +26,6 @@
   // ---------- 2. Algorithm filter ----------
   let activeAlgorithm = "all";
   const filterGroupEl = document.getElementById("filter-group");
-  const listEl = document.getElementById("result-list");
 
   function countByAlg(algId) {
     return algId === "all" ? results.length : results.filter((r) => r.algorithm === algId).length;
@@ -59,7 +58,28 @@
     );
   }
 
-  // ---------- 3. Results table: one row per result, against the previous best ----------
+  // ---------- 3. Results grouped by collision type ----------
+  const groups = Array.from(document.querySelectorAll("[data-result-group]"), (section) => {
+    const table = el("table", "overview-table");
+    table.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
+    const header = table.createTHead().insertRow();
+    for (const key of ["colTarget", "colSota", "colGain"]) {
+      const cell = el("th", null, t(key));
+      cell.scope = "col";
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    const panel = el("div", "list-panel");
+    panel.append(table);
+    section.append(panel);
+    return { section, body };
+  });
+
+  function resultGroup(item) {
+    if (item.theoretical) return "theoretical";
+    return item.fullRound ? "full" : "practical";
+  }
+
   function dataCell(cls, labelKey) {
     const td = el("td", cls);
     td.dataset.label = t(labelKey); // column label for the stacked phone layout
@@ -82,21 +102,25 @@
     nameWrap.append(el("span", "ov-dot"), link);
     name.append(nameWrap);
 
-    const time = dataCell("ov-time", "colTime");
-    time.append(setFormattedText(el("strong"), pick(ov.time) || "—"));
-
     const sota = dataCell("ov-sota", "colSota");
     if (ov.sota) {
-      sota.append(setFormattedText(el("span", "ov-sota-value"), pick(ov.sota.value)));
-      if (ov.sota.cite) sota.append(" ", setFormattedText(el("span", "ov-cite"), `[${ov.sota.cite}]`));
+      const baseline = pick(ov.sota.value) || (ov.sota.rounds != null ? t("roundCount", ov.sota.rounds) : "—");
+      const value = setFormattedText(el("span", "ov-sota-value"), baseline);
+      const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
+      // Link the baseline text to its source without nesting any inline citation links.
+      const primary = value.querySelector("a") ? null : sources.shift();
+      if (primary) primary.replaceChildren(value);
+      sota.append(primary || value);
+      for (const source of sources) sota.append(" ", source);
     } else {
       sota.append("—");
     }
 
     const gain = dataCell("ov-gain", "colGain");
+    if (ov.gainNote) gain.title = pick(ov.gainNote);
     gain.append(pick(ov.gain) ? el("span", "ov-gain-value", pick(ov.gain)) : "—");
 
-    tr.append(name, time, sota, gain);
+    tr.append(name, sota, gain);
     // A click anywhere on the row opens the report (citation links keep their own target;
     // selecting text does not navigate).
     tr.addEventListener("click", (e) => {
@@ -108,11 +132,15 @@
 
   function renderList() {
     const filtered = results.filter((item) => activeAlgorithm === "all" || item.algorithm === activeAlgorithm);
-    listEl.replaceChildren(...filtered.map(resultRow));
+    for (const { section, body } of groups) {
+      const items = filtered.filter((item) => resultGroup(item) === section.dataset.resultGroup);
+      section.hidden = items.length === 0;
+      body.replaceChildren(...items.map(resultRow));
+    }
   }
 
   buildFilterPills();
   renderList();
 
-  S.setupReveal([".section-header", ".toolbar", ".list-panel"]);
+  S.setupReveal([".section-header", ".toolbar", ".result-group"]);
 })();
