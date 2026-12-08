@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-本仓库汇集 RIPEMD-128、SHA-3、Ascon-Hash256 与 AES-128-MMO 的碰撞研究结果。下表链接到每项结果的报告和此前最优工作的论文。
+本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3 与 Ascon-Hash256 的碰撞研究结果。下表链接到每项结果的报告和此前最优工作的论文。
 
 [目标算法与结果](#目标算法与结果) · [网站源码](docs/) · [仓库结构](#仓库结构) · [验证结果](#验证结果)
 
@@ -16,12 +16,13 @@
 
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
-| [全 64 轮 RIPEMD-128 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-sfs&lang=zh) | [54 轮实际碰撞](https://doi.org/10.46586/tosc.v2025.i2.16-33) | 增加 10 轮 |
+| [全 64 步 RIPEMD-128 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-sfs&lang=zh) | [54 步实际碰撞](https://doi.org/10.46586/tosc.v2025.i2.16-33) | 增加 10 步 |
 
 ### 缩减轮实际碰撞
 
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
+| [首次 56 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-56s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 14 步 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
 | [首次 5 轮 Ascon-Hash256 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs&lang=zh) | [4 轮实际自由起始碰撞](https://doi.org/10.1186/s42400-024-00340-7) | 增加 1 轮 |
@@ -30,12 +31,9 @@
 
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
-| [8 轮 AES-128-MMO 理论半自由起始碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=aes128-mmo-8r-sfs&lang=zh) | [8 轮理论复杂度 2<sup>72</sup>](https://eprint.iacr.org/2022/731) | 降低 10.01 比特 |
 | [6 轮 SHAKE128 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=shake128-6r&lang=zh) | [6 轮理论复杂度 2<sup>121</sup>](https://eprint.iacr.org/2026/2107) | 降低 41.3 比特 |
 | [6 轮 SHA3-224 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-224-6r&lang=zh) | [5 轮实际碰撞](https://doi.org/10.1007/s00145-019-09313-3) | 增加 1 轮（理论） |
 | [6 轮 SHA3-256 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-256-6r&lang=zh) | [5 轮实际碰撞](https://doi.org/10.1007/s00145-019-09313-3) | 增加 1 轮（理论） |
-
-AES-128-MMO 的 10.01 比特改进按此前工作的一次起点计算折合一次压缩函数调用估算。
 
 ---
 
@@ -85,7 +83,7 @@ CiphermindCryptanalysis/
 ├── ripemd/                                       # RIPEMD 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
-│   └── ripemd128-64s-sfs/                        # 全轮 RIPEMD-128 首个实际半自由起始碰撞资料包
+│   └── ripemd128-64s-sfs/                        # RIPEMD-128 完整 64 步的首个实际半自由起始碰撞资料包
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
 │       ├── figures/                              # ripemd128_64step_sfs_geometry.{png,pdf,tex}
 │       ├── tables/                               # 结果对比与复杂度分解表
@@ -112,7 +110,7 @@ python3 -B sha3/verify_results.py
 # ASCON（6 轮 Ascon-Hash256 SFS；5 轮 SFS 与 FS）
 python3 -B ascon/verify_results.py
 
-# RIPEMD（全轮 RIPEMD-128 SFS；60 步碰撞对）
+# RIPEMD（64 步 RIPEMD-128 SFS；60 步碰撞对）
 python3 -B ripemd/verify_results.py
 ```
 

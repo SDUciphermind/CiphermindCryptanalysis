@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-This repository collects collision results for RIPEMD-128, SHA-3, Ascon-Hash256 and AES-128-MMO. Each row links to the result report and the paper establishing its previous best.
+This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3 and Ascon-Hash256. Each row links to the result report and the paper establishing its previous best.
 
 [Target Algorithms & Results](#target-algorithms--results) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
 
@@ -16,12 +16,13 @@ This repository collects collision results for RIPEMD-128, SHA-3, Ascon-Hash256 
 
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
-| [Practical SFS collision on full 64-round RIPEMD-128](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-sfs) | [54 rounds, practical collision](https://doi.org/10.46586/tosc.v2025.i2.16-33) | +10 rounds |
+| [Practical SFS collision on all 64 steps of RIPEMD-128](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-sfs) | [54 steps, practical collision](https://doi.org/10.46586/tosc.v2025.i2.16-33) | +10 steps |
 
 ### Round-Reduced Practical Collision
 
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
+| [First practical 56-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-56s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +14 steps |
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical 6-round Ascon-Hash256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs) | [4 rounds, practical semi-free-start collision](https://doi.org/10.46586/tosc.v2025.i3.577-632) | +2 rounds |
 | [First practical 5-round Ascon-Hash256 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs) | [4 rounds, practical free-start collision](https://doi.org/10.1186/s42400-024-00340-7) | +1 round |
@@ -30,12 +31,9 @@ This repository collects collision results for RIPEMD-128, SHA-3, Ascon-Hash256 
 
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
-| [8-round AES-128-MMO theoretical semi-free-start collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=aes128-mmo-8r-sfs) | [8 rounds, theoretical complexity 2<sup>72</sup>](https://eprint.iacr.org/2022/731) | 10.01 bits lower |
 | [6-round SHAKE128 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=shake128-6r) | [6 rounds, theoretical complexity 2<sup>121</sup>](https://eprint.iacr.org/2026/2107) | 41.3 bits lower |
 | [6-round SHA3-224 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-224-6r) | [5 rounds, practical collision](https://doi.org/10.1007/s00145-019-09313-3) | +1 round (theoretical) |
 | [6-round SHA3-256 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-256-6r) | [5 rounds, practical collision](https://doi.org/10.1007/s00145-019-09313-3) | +1 round (theoretical) |
-
-The 10.01-bit reduction for AES-128-MMO treats one starting-point computation in the earlier work as one compression call.
 
 ---
 
@@ -85,7 +83,7 @@ CiphermindCryptanalysis/
 ├── ripemd/                                       # RIPEMD practical cryptanalysis results & verifier
 │   ├── README.md
 │   ├── verify_results.py
-│   └── ripemd128-64s-sfs/                        # First practical SFS collision on full-round RIPEMD-128
+│   └── ripemd128-64s-sfs/                        # First practical SFS collision on all 64 steps of RIPEMD-128
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
 │       ├── figures/                              # ripemd128_64step_sfs_geometry.{png,pdf,tex}
 │       ├── tables/                               # Comparison & complexity breakdown
@@ -112,7 +110,7 @@ python3 -B sha3/verify_results.py
 # ASCON (6-round Ascon-Hash256 SFS; 5-round SFS & FS)
 python3 -B ascon/verify_results.py
 
-# RIPEMD (full-round RIPEMD-128 SFS; 60-step pair)
+# RIPEMD (64-step RIPEMD-128 SFS; 60-step pair)
 python3 -B ripemd/verify_results.py
 ```
 

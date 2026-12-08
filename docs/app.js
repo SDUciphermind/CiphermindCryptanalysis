@@ -104,7 +104,9 @@
 
     const sota = dataCell("ov-sota", "colSota");
     if (ov.sota) {
-      const baseline = pick(ov.sota.value) || (ov.sota.rounds != null ? t("roundCount", ov.sota.rounds) : "—");
+      const count = ov.sota.steps ?? ov.sota.rounds;
+      const unit = ov.sota.steps != null ? "stepCount" : "roundCount";
+      const baseline = pick(ov.sota.value) || (count != null ? t(unit, count) : "—");
       const value = setFormattedText(el("span", "ov-sota-value"), baseline);
       const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
       // Link the baseline text to its source without nesting any inline citation links.
@@ -117,7 +119,6 @@
     }
 
     const gain = dataCell("ov-gain", "colGain");
-    if (ov.gainNote) gain.title = pick(ov.gainNote);
     gain.append(pick(ov.gain) ? el("span", "ov-gain-value", pick(ov.gain)) : "—");
 
     tr.append(name, sota, gain);
@@ -134,6 +135,11 @@
     const filtered = results.filter((item) => activeAlgorithm === "all" || item.algorithm === activeAlgorithm);
     for (const { section, body } of groups) {
       const items = filtered.filter((item) => resultGroup(item) === section.dataset.resultGroup);
+      const firstIndex = items.findIndex((item) => item.id === section.dataset.firstResult);
+      if (firstIndex > 0) {
+        const [firstItem] = items.splice(firstIndex, 1);
+        items.unshift(firstItem);
+      }
       section.hidden = items.length === 0;
       body.replaceChildren(...items.map(resultRow));
     }

@@ -88,21 +88,10 @@ window.YISHAN_ALGORITHMS = [
     name: "RIPEMD",
     shortName: "RIPEMD",
     tone: "blue",
-    variants: "RIPEMD-128",
+    variants: "RIPEMD-128, RIPEMD-160",
     description: {
-      en: "First practical semi-free-start collision on full-round RIPEMD-128.",
-      zh: "全轮 RIPEMD-128 的首个实际半自由起始碰撞。",
-    },
-  },
-  {
-    id: "aes",
-    name: "AES-MMO",
-    shortName: "AES-MMO",
-    tone: "teal",
-    variants: "AES-128-MMO",
-    description: {
-      en: "Reduced-round semi-free-start collisions for the AES-128-MMO compression function.",
-      zh: "AES-128-MMO 压缩函数的缩减轮半自由起始碰撞。",
+      en: "Practical semi-free-start collision on all 64 steps of RIPEMD-128 and practical free-start collision on the first 56 steps of RIPEMD-160.",
+      zh: "RIPEMD-128 完整 64 步实际半自由起始碰撞，以及 RIPEMD-160 前 56 步实际自由起始碰撞。",
     },
   },
 ];
@@ -112,10 +101,6 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
-  DGLP22: {
-    url: "https://eprint.iacr.org/2022/731",
-    title: "Dong, Guo, Li and Pham. Triangulating Rebound Attack on AES-like Hashing. IACR ePrint 2022/731",
-  },
   DDS13: {
     url: "https://doi.org/10.1007/978-3-662-43933-3_12",
     title: "Dinur, Dunkelman and Shamir. Collision Attacks on Up to 5 Rounds of SHA-3 Using Generalized Internal Differentials. FSE 2013",
@@ -164,12 +149,16 @@ window.YISHAN_REFERENCES = {
     url: "https://doi.org/10.46586/tosc.v2025.i2.16-33",
     title: "Lu et al. Collision Attacks on Reduced RIPEMD-128. IACR ToSC 2025(2), Table 13",
   },
+  "ZLW+25": {
+    url: "https://eprint.iacr.org/2025/1531",
+    title: "Zhang et al. Improved Semi-Free-Start Collision Attacks on RIPEMD-160. ASIACRYPT 2025",
+  },
 };
 
 /**
  * Theoretical results have their own section on the home page. Practical results appear
  * in the full-round section when fullRound is true and in the reduced-round section otherwise.
- * overview.sota.value is the visible label for the cited baseline. Rounds alone are the fallback.
+ * overview.sota.value is the visible label for the cited baseline. The step or round count is the fallback.
  */
 window.YISHAN_RESULTS = [
   {
@@ -265,33 +254,6 @@ window.YISHAN_RESULTS = [
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-384-4r/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "sha3/sha3-384-4r/verification", isDir: true },
     ],
-  },
-  {
-    id: "aes128-mmo-8r-sfs",
-    algorithm: "aes",
-    primitive: "AES-128-MMO",
-    witnessCount: 0,
-    theoretical: true,
-    title: {
-      en: "8-Round AES-128-MMO Theoretical Semi-Free-Start Collision Attack",
-      zh: "8 轮 AES-128-MMO 理论半自由起始碰撞攻击",
-    },
-    shortTitle: { en: "8-round AES-128-MMO", zh: "8 轮 AES-128-MMO" },
-    parameters: {
-      en: "AES-128-MMO · 8 rounds · one 128-bit message block · 128-bit output",
-      zh: "AES-128-MMO · 8 轮 · 单块 128 比特消息 · 128 比特输出",
-    },
-    model: { en: "Semi-free-start collision", zh: "半自由起始碰撞" },
-    overview: {
-      name: { en: "8-round AES-128-MMO theoretical semi-free-start collision attack", zh: "8 轮 AES-128-MMO 理论半自由起始碰撞攻击" },
-      time: "2^{61.99}",
-      sota: { rounds: 8, value: { en: "8 rounds, theoretical complexity 2^{72}", zh: "8 轮理论复杂度 2^{72}" }, cite: "DGLP22" },
-      gain: { en: "10.01 bits lower", zh: "降低 10.01 比特" },
-      gainNote: {
-        en: "Assumes one starting-point computation in Dong et al. costs one compression call.",
-        zh: "按 Dong 等人的一次起点计算折合一次压缩函数调用估算。",
-      },
-    },
   },
   {
     id: "shake128-6r",
@@ -698,6 +660,28 @@ window.YISHAN_RESULTS = [
     ],
   },
   {
+    id: "ripemd160-56s-fs",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-160",
+    witnessCount: 1,
+    title: {
+      en: "First Practical Free-Start Collision on 56-Step RIPEMD-160",
+      zh: "56 步 RIPEMD-160 首次实际自由起始碰撞",
+    },
+    shortTitle: { en: "56-step RIPEMD-160 · free-start collision", zh: "56 步 RIPEMD-160 · 自由起始碰撞" },
+    parameters: {
+      en: "RIPEMD-160 · first 56 of 80 steps · one 512-bit block · 160-bit output",
+      zh: "RIPEMD-160 · 全部 80 步中的前 56 步 · 单块 512 比特消息 · 160 比特输出",
+    },
+    model: { en: "Free-Start (FS) Collision", zh: "自由起始（FS）碰撞" },
+    overview: {
+      name: { en: "First practical 56-step RIPEMD-160 FS collision", zh: "首次 56 步 RIPEMD-160 实际自由起始碰撞" },
+      time: "2^{37.62}",
+      sota: { steps: 42, value: { en: "42 steps, practical semi-free-start collision", zh: "42 步实际半自由起始碰撞" }, cite: "ZLW+25" },
+      gain: { en: "+14 steps", zh: "增加 14 步" },
+    },
+  },
+  {
     id: "ripemd128-64s-sfs",
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
@@ -705,30 +689,30 @@ window.YISHAN_RESULTS = [
     witnessCount: 2,
 
     title: {
-      en: "First Practical Semi-Free-Start Collision on Full-Round RIPEMD-128",
-      zh: "全轮 RIPEMD-128 首个实际半自由起始碰撞",
+      en: "First Practical Semi-Free-Start Collision on All 64 Steps of RIPEMD-128",
+      zh: "RIPEMD-128 完整 64 步的首个实际半自由起始碰撞",
     },
     parameters: {
-      en: "RIPEMD-128 · full round · one 512-bit block · 128-bit output",
-      zh: "RIPEMD-128 · 全轮 · 单块 512 比特消息 · 完整 128 比特输出",
+      en: "RIPEMD-128 · all 64 steps · one 512-bit block · 128-bit output",
+      zh: "RIPEMD-128 · 完整 64 步 · 单块 512 比特消息 · 完整 128 比特输出",
     },
     model: {
       en: "Semi-Free-Start (SFS) Collision",
       zh: "半自由起始（SFS）碰撞",
     },
     shortTitle: {
-      en: "Full-round RIPEMD-128 · semi-free-start collision",
-      zh: "全轮 RIPEMD-128 · 半自由起始碰撞",
+      en: "64-step RIPEMD-128 · semi-free-start collision",
+      zh: "64 步 RIPEMD-128 · 半自由起始碰撞",
     },
     overview: {
-      name: { en: "Practical SFS collision on full 64-round RIPEMD-128", zh: "全 64 轮 RIPEMD-128 实际半自由起始碰撞" },
+      name: { en: "Practical SFS collision on all 64 steps of RIPEMD-128", zh: "全 64 步 RIPEMD-128 实际半自由起始碰撞" },
       time: "2^{49.54}",
-      sota: { rounds: 54, value: { en: "54 rounds, practical collision", zh: "54 轮实际碰撞" }, cite: "LYLY25" },
-      gain: { en: "+10 rounds", zh: "增加 10 轮" },
+      sota: { steps: 54, value: { en: "54 steps, practical collision", zh: "54 步实际碰撞" }, cite: "LYLY25" },
+      gain: { en: "+10 steps", zh: "增加 10 步" },
     },
     summary: {
-      en: "First practical semi-free-start (SFS) collision on the full-round RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
-      zh: "首次给出全轮 RIPEMD-128 压缩函数的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+      en: "First practical semi-free-start (SFS) collision on all 64 steps of the RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
+      zh: "首次给出覆盖 RIPEMD-128 压缩函数全部 64 步的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
     },
     comparisons: [
       {

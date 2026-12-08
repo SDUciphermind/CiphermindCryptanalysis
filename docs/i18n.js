@@ -29,6 +29,7 @@
       colTarget: "Target",
       colSota: "Previous best (SOTA)",
       roundCount: (n) => n === 1 ? "1 round" : `${n} rounds`,
+      stepCount: (n) => n === 1 ? "1 step" : `${n} steps`,
       colGain: "Improvement",
       openReportHint: "Open the full report",
 
@@ -75,6 +76,7 @@
       colTarget: "目标",
       colSota: "此前最优（SOTA）",
       roundCount: (n) => `${n} 轮`,
+      stepCount: (n) => `${n} 步`,
       colGain: "改进内容",
       openReportHint: "打开完整报告",
 
