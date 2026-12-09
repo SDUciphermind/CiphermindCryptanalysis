@@ -7,7 +7,7 @@
   const S = window.YISHAN_SITE;
   const MD = window.YISHAN_MD;
   const { t, pick, el, githubPathUrl, svgFromMarkup, ICONS } = S;
-  const results = window.YISHAN_RESULTS || [];
+  const results = (window.YISHAN_RESULTS || []).filter((item) => !item.noReport);
   const algorithms = window.YISHAN_ALGORITHMS || [];
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
 

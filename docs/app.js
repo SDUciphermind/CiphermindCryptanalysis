@@ -1,6 +1,5 @@
 /**
- * CipherMind Lab — home page: the results table, each result against the previous best.
- * Every row opens that result's report page. Shared chrome lives in site.js.
+ * CipherMind Lab results. Hash rows open their reports and block cipher rows link to the paper.
  */
 (function () {
   "use strict";
@@ -8,7 +7,6 @@
   const S = window.YISHAN_SITE;
   const { cfg, t, pick, el, setFormattedText, svgFromMarkup, ICONS } = S;
   const algorithms = window.YISHAN_ALGORITHMS || [];
-  const results = (window.YISHAN_RESULTS || []).filter((item) => item.overview?.listed !== false);
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
 
   // ---------- 1. Hero ----------
@@ -23,12 +21,17 @@
     paperBtn.hidden = false;
   }
 
-  // ---------- 2. Algorithm filter ----------
+  const categoryOf = (item) => algMap.get(item.algorithm)?.category || "hash";
+  const listed = (window.YISHAN_RESULTS || []).filter((item) => item.overview?.listed !== false);
+  const hashResults = listed.filter((item) => categoryOf(item) === "hash");
+  const blockResults = listed.filter((item) => categoryOf(item) === "block");
+
+  // The algorithm filter belongs to the hash section only.
   let activeAlgorithm = "all";
   const filterGroupEl = document.getElementById("filter-group");
 
   function countByAlg(algId) {
-    return algId === "all" ? results.length : results.filter((r) => r.algorithm === algId).length;
+    return algId === "all" ? hashResults.length : hashResults.filter((r) => r.algorithm === algId).length;
   }
 
   function setAlgorithmFilter(algId) {
@@ -46,12 +49,12 @@
     );
     filterGroupEl.replaceChildren(
       ...defs.map((d) => {
-        const btn = el("button", "filter-btn");
+        const btn = el("button", "analysis-filter");
         btn.type = "button";
         btn.dataset.filterAlg = d.id;
         if (d.tone) btn.dataset.tone = d.tone;
         btn.setAttribute("aria-pressed", String(d.id === activeAlgorithm));
-        btn.append(el("span", null, d.label), el("span", "filter-count", String(countByAlg(d.id))));
+        btn.append(el("span", null, d.label), el("span", "analysis-count", String(countByAlg(d.id))));
         btn.addEventListener("click", () => setAlgorithmFilter(d.id));
         return btn;
       })
@@ -59,8 +62,8 @@
   }
 
   // ---------- 3. Results grouped by collision type ----------
-  const groups = Array.from(document.querySelectorAll("[data-result-group]"), (section) => {
-    const table = el("table", "overview-table");
+  function appendTable(section) {
+    const table = el("table", "analysis-table");
     table.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
     const header = table.createTHead().insertRow();
     for (const key of ["colTarget", "colSota", "colGain"]) {
@@ -69,11 +72,15 @@
       header.append(cell);
     }
     const body = table.createTBody();
-    const panel = el("div", "list-panel");
+    const panel = el("div", "analysis-panel");
     panel.append(table);
     section.append(panel);
-    return { section, body };
-  });
+    return body;
+  }
+
+  const groups = Array.from(document.querySelectorAll("#result-list [data-result-group]"), (section) => ({
+    section, body: appendTable(section),
+  }));
 
   function resultGroup(item) {
     if (item.theoretical) return "theoretical";
@@ -89,39 +96,52 @@
   function resultRow(item) {
     const alg = algMap.get(item.algorithm);
     const ov = item.overview || {};
-    const tr = el("tr", "ov-row");
+    const tr = el("tr", "analysis-row");
     tr.dataset.tone = alg ? alg.tone : "indigo";
 
-    const name = el("th", "ov-name");
+    const name = el("th", "analysis-name");
     name.scope = "row";
-    const link = el("a", "ov-link");
-    link.href = S.reportHref(item.id);
-    link.title = t("openReportHint");
-    link.append(el("span", null, pick(ov.name) || pick(item.title)), svgFromMarkup(ICONS.arrow));
-    const nameWrap = el("div", "ov-name-wrap");
-    nameWrap.append(el("span", "ov-dot"), link);
+    const href = item.noReport ? item.url : S.reportHref(item.id);
+    const link = el(href ? "a" : "span", "analysis-link");
+    link.append(el("span", null, pick(ov.name) || pick(item.title)));
+    if (href) {
+      link.href = href;
+      link.title = t(item.noReport ? "openPaperHint" : "openReportHint");
+      if (item.noReport) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      link.append(svgFromMarkup(ICONS.arrow));
+    }
+    const nameWrap = el("div", "analysis-name-wrap");
+    nameWrap.append(el("span", "analysis-dot"), link);
     name.append(nameWrap);
 
-    const sota = dataCell("ov-sota", "colSota");
+    const sota = dataCell("analysis-sota", "colSota");
     if (ov.sota) {
       const count = ov.sota.steps ?? ov.sota.rounds;
       const unit = ov.sota.steps != null ? "stepCount" : "roundCount";
       const baseline = pick(ov.sota.value) || (count != null ? t(unit, count) : "—");
-      const value = setFormattedText(el("span", "ov-sota-value"), baseline);
-      const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
-      // Link the baseline text to its source without nesting any inline citation links.
-      const primary = value.querySelector("a") ? null : sources.shift();
-      if (primary) primary.replaceChildren(value);
-      sota.append(primary || value);
-      for (const source of sources) sota.append(" ", source);
+      const value = setFormattedText(el("span", "analysis-sota-value"), baseline);
+      if (categoryOf(item) === "block") {
+        sota.append(value);
+        if (ov.sota.cite) sota.append(" ", setFormattedText(el("span"), "[" + ov.sota.cite + "]"));
+      } else {
+        const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
+        const primary = value.querySelector("a") ? null : sources.shift();
+        if (primary) primary.replaceChildren(value);
+        sota.append(primary || value);
+        for (const source of sources) sota.append(" ", source);
+      }
     } else {
       sota.append("—");
     }
 
-    const gain = dataCell("ov-gain", "colGain");
-    gain.append(pick(ov.gain) ? el("span", "ov-gain-value", pick(ov.gain)) : "—");
+    const gain = dataCell("analysis-gain", "colGain");
+    gain.append(pick(ov.gain) ? el("span", "analysis-gain-value", pick(ov.gain)) : "—");
 
     tr.append(name, sota, gain);
+    if (!href) return tr;
     // A click anywhere on the row opens the report (citation links keep their own target;
     // selecting text does not navigate).
     tr.addEventListener("click", (e) => {
@@ -132,7 +152,7 @@
   }
 
   function renderList() {
-    const filtered = results.filter((item) => activeAlgorithm === "all" || item.algorithm === activeAlgorithm);
+    const filtered = hashResults.filter((item) => activeAlgorithm === "all" || item.algorithm === activeAlgorithm);
     for (const { section, body } of groups) {
       const items = filtered.filter((item) => resultGroup(item) === section.dataset.resultGroup);
       const firstIndex = items.findIndex((item) => item.id === section.dataset.firstResult);
@@ -148,5 +168,14 @@
   buildFilterPills();
   renderList();
 
-  S.setupReveal([".section-header", ".toolbar", ".result-group"]);
+  const blockSection = document.querySelector('[data-result-group="block"]');
+  appendTable(blockSection).replaceChildren(...blockResults.map(resultRow));
+
+  S.setupReveal([".section-header", ".analysis-toolbar", ".analysis-group"]);
+
+  // Fragment navigation can run before the tables have their final height.
+  const anchor = document.getElementById(window.location.hash.slice(1));
+  if (anchor && document.getElementById("results").contains(anchor)) {
+    anchor.scrollIntoView({ behavior: "instant" });
+  }
 })();

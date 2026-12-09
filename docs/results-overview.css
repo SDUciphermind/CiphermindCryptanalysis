@@ -1,0 +1,320 @@
+/* AI for Crypto result categories and tables. */
+.analysis-overview {
+  --bg: #f4f7fb;
+  --surface: #fff;
+  --surface-subtle: #f8fafd;
+  --border: #e1e8f1;
+  --border-strong: #cbd5e3;
+  --ink: #0b1324;
+  --ink-secondary: #334155;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --th-bg: #e6edf7;
+  --th-bd: #c9d5e6;
+  --radius-lg: 16px;
+  --shadow-md: 0 22px 44px -22px rgba(15, 23, 42, 0.3), 0 3px 8px -3px rgba(15, 23, 42, 0.07);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -10px rgba(15, 23, 42, 0.14);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color: var(--ink);
+  font: 400 1rem/1.6 "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+.analysis-overview [data-tone="indigo"] { --tone: #4f46e5; --tone-bg: #eef2ff; }
+.analysis-overview [data-tone="teal"] { --tone: #0d9488; --tone-bg: #ecfbf8; }
+.analysis-overview [data-tone="blue"] { --tone: #2563eb; --tone-bg: #eff6ff; }
+
+.analysis-category {
+  --category-inset: clamp(0.75rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 1.25rem;
+  background: var(--bg);
+  box-shadow: var(--shadow-md);
+}
+.analysis-category + .analysis-category {
+  margin-block-start: clamp(2.25rem, 4vw, 3.5rem);
+}
+.analysis-category > .result-group-title {
+  margin: 0;
+  padding: clamp(0.85rem, 1.6vw, 1.2rem) var(--category-inset);
+  border-block-end: 1px solid var(--th-bd);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--th-bg);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.35;
+}
+.analysis-category > .analysis-overview {
+  padding: var(--category-inset);
+}
+
+.analysis-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.analysis-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.analysis-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.analysis-filter:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+.analysis-filter[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.analysis-filter[aria-pressed="true"][data-tone] {
+  color: var(--tone);
+}
+.analysis-count {
+  min-width: 1.4rem;
+  padding: 0.16rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  font: 600 0.76rem/1 var(--mono);
+  text-align: center;
+}
+.analysis-filter[aria-pressed="true"] .analysis-count {
+  background: var(--ink);
+  color: #ffffff;
+}
+.analysis-filter[aria-pressed="true"][data-tone] .analysis-count {
+  background: var(--tone);
+}
+
+.analysis-tables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+.analysis-group {
+  min-width: 0;
+}
+.analysis-group-title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.analysis-panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: auto;
+}
+
+.analysis-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.analysis-table th,
+.analysis-table td {
+  padding: 1rem 1.4rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+.analysis-table thead th {
+  padding-block: 0.85rem;
+  background: var(--th-bg);
+  border-bottom-color: var(--th-bd);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.analysis-table thead th:first-child {
+  width: 46%;
+}
+.analysis-table thead th:nth-child(2) {
+  width: 30%;
+}
+.analysis-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.analysis-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+/* The whole row opens the report; hovering it marks the name as the link */
+.analysis-row:hover {
+  background: var(--tone-bg, var(--surface-subtle));
+}
+.analysis-row:hover .analysis-link {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.analysis-row:hover .analysis-link svg {
+  transform: translateX(3px);
+}
+.analysis-name {
+  font-weight: 750;
+}
+/* Dot + name side by side, so a wrapped name stays indented past the dot */
+.analysis-name-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.analysis-dot {
+  flex: none;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-top: 0.48rem;
+  border-radius: 3px;
+  background: var(--tone, var(--accent));
+}
+.analysis-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 1.06rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.analysis-link svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2em;
+  transition: transform 0.2s var(--ease);
+}
+.analysis-link:hover {
+  color: var(--ink);
+  text-underline-offset: 0.22em;
+}
+.analysis-link:hover svg {
+  transform: translateX(3px);
+}
+/* All table text is black; colour only marks the algorithm family (dot) and the selected row */
+.analysis-sota {
+  color: var(--ink);
+}
+.analysis-sota-value {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.analysis-sota a {
+  text-decoration: underline dotted var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
+.analysis-gain-value {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The citation on a hash baseline inherits the same ink as its text. */
+.analysis-sota > .cite-link {
+  color: inherit;
+}
+.analysis-sota .cite {
+  color: var(--accent);
+}
+.analysis-group-title:lang(zh-Hans),
+.analysis-link:lang(zh-Hans) {
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .analysis-table th,
+  .analysis-table td {
+    padding: 0.85rem 0.8rem;
+  }
+  /* Keep short column labels together at tablet widths. */
+  .analysis-table thead th {
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .analysis-table thead th:first-child {
+    width: 42%;
+  }
+  .analysis-table thead th:nth-child(2) {
+    width: 31%;
+  }
+  .analysis-table th:first-child {
+    padding-left: 1rem;
+  }
+}
+
+/* Phones: each table row becomes a small card with labelled cells */
+@media (max-width: 520px) {
+  .analysis-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .analysis-table,
+  .analysis-table tbody {
+    display: block;
+  }
+  .analysis-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.75rem;
+    padding: 1rem 1rem 1.05rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .analysis-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .analysis-table th,
+  .analysis-table td,
+  .analysis-table th:first-child {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .analysis-name {
+    grid-column: 1 / -1;
+  }
+  .analysis-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+}

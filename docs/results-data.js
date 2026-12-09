@@ -54,7 +54,7 @@ window.YISHAN_CONFIG = {
 };
 
 /**
- * Algorithms included in the results filter.
+ * Algorithm families used in the research result tables.
  */
 window.YISHAN_ALGORITHMS = [
   {
@@ -94,6 +94,18 @@ window.YISHAN_ALGORITHMS = [
       zh: "RIPEMD-128 完整 64 步实际半自由起始碰撞，以及 RIPEMD-160 前 56 步实际自由起始碰撞。",
     },
   },
+  {
+    id: "present",
+    category: "block",
+    name: "PRESENT",
+    shortName: "PRESENT",
+    tone: "blue",
+    variants: "PRESENT-128, PRESENT-80",
+    description: {
+      en: "Multidimensional linear key recovery with spectral puncturing on full-round PRESENT.",
+      zh: "基于谱打孔的多维线性密钥恢复，面向全轮 PRESENT。",
+    },
+  },
 ];
 
 /**
@@ -101,6 +113,14 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
+  HWL26: {
+    url: "https://doi.org/10.46586/tosc.v2026.i1.318-344",
+    title: "Hou, Wang and Liu. Walsh Spectrum Puncturing Revisited. IACR ToSC 2026(1)",
+  },
+  WLW24: {
+    url: "https://doi.org/10.1109/TIT.2024.3474701",
+    title: "Wu, Li and Wang. Improved Linear Key Recovery Attacks on PRESENT. IEEE Transactions on Information Theory 70(12), 2024",
+  },
   DDS13: {
     url: "https://doi.org/10.1007/978-3-662-43933-3_12",
     title: "Dinur, Dunkelman and Shamir. Collision Attacks on Up to 5 Rounds of SHA-3 Using Generalized Internal Differentials. FSE 2013",
@@ -775,5 +795,33 @@ window.YISHAN_RESULTS = [
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ripemd/ripemd128-64s-sfs/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ripemd/ripemd128-64s-sfs/verification", isDir: true },
     ],
+  },
+  {
+    id: "present-128-31r",
+    algorithm: "present",
+    primitive: "PRESENT-128",
+    noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
+    title: { en: "Key Recovery on Full-Round PRESENT-128", zh: "全轮 PRESENT-128 密钥恢复" },
+    overview: {
+      name: { en: "Key recovery on full-round (31-round) PRESENT-128", zh: "全轮（31 轮）PRESENT-128 密钥恢复" },
+      time: "2^{126.93}",
+      sota: { value: { en: "30 rounds", zh: "30 轮" }, cite: "HWL26" },
+      gain: { en: "1 more round", zh: "增加 1 轮" },
+    },
+  },
+  {
+    id: "present-80-31r",
+    algorithm: "present",
+    primitive: "PRESENT-80",
+    noReport: true,
+    url: "https://eprint.iacr.org/2026/3128",
+    title: { en: "Key Recovery on Full-Round PRESENT-80", zh: "全轮 PRESENT-80 密钥恢复" },
+    overview: {
+      name: { en: "Key recovery on full-round (31-round) PRESENT-80", zh: "全轮（31 轮）PRESENT-80 密钥恢复" },
+      time: "2^{79.04}",
+      sota: { value: { en: "29 rounds", zh: "29 轮" }, cite: "WLW24" },
+      gain: { en: "2 more rounds", zh: "增加 2 轮" },
+    },
   },
 ];

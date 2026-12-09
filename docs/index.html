@@ -11,11 +11,12 @@
   <meta property="og:description" content="Practical collisions on 64-step RIPEMD-128, 56-step RIPEMD-160, reduced-round SHA-3 and Ascon, and theoretical collisions on SHA-3.">
   <title>CipherMind Lab · AI for Crypto</title>
   <link rel="icon" href="favicon.svg?v=70aac81f" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=38">
-  <script src="results-data.js?v=47" defer></script>
-  <script src="i18n.js?v=40" defer></script>
+  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="stylesheet" href="results-overview.css?v=2">
+  <script src="results-data.js?v=48" defer></script>
+  <script src="i18n.js?v=41" defer></script>
   <script src="site.js?v=34" defer></script>
-  <script src="app.js?v=40" defer></script>
+  <script src="app.js?v=41" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -95,23 +96,32 @@
         <div class="section-header">
           <h2 id="results-title" data-i18n="resultsTitle">Results</h2>
         </div>
-
-        <div class="toolbar">
-          <div id="filter-group" class="filter-group" role="group" aria-label="Filter by algorithm" data-i18n="filterByAlgorithm" data-i18n-attr="aria-label"></div>
-        </div>
-
-        <div class="workbench" id="result-list">
-          <section class="result-group" data-result-group="full" aria-labelledby="full-round-title">
-            <h3 id="full-round-title" data-i18n="fullRoundCollisions">Full-Round Collisions</h3>
-          </section>
-          <section class="result-group" data-result-group="practical" data-first-result="ripemd160-56s-fs" aria-labelledby="practical-title">
-            <h3 id="practical-title" data-i18n="reducedPracticalCollisions">Round-Reduced Practical Collision</h3>
-          </section>
-          <section class="result-group" data-result-group="theoretical" aria-labelledby="theoretical-title">
-            <h3 id="theoretical-title" data-i18n="theoreticalCollisions">Theoretical Collision Attacks</h3>
-          </section>
-        </div>
       </div>
+
+      <section class="container analysis-category" aria-labelledby="results-hash">
+        <h3 class="result-group-title" id="results-hash" data-i18n="hashSecurity">Hash Function Security Analysis</h3>
+        <div class="analysis-overview">
+          <div class="analysis-toolbar">
+            <div id="filter-group" class="analysis-filters" role="group" aria-label="Filter by algorithm" data-i18n="filterByAlgorithm" data-i18n-attr="aria-label"></div>
+          </div>
+          <div class="analysis-tables" id="result-list">
+            <section class="analysis-group" data-result-group="full" aria-labelledby="full-round-title">
+              <h4 class="analysis-group-title" id="full-round-title" data-i18n="fullRoundCollisions">Full-Round Collisions</h4>
+            </section>
+            <section class="analysis-group" data-result-group="practical" data-first-result="ripemd160-56s-fs" aria-labelledby="practical-title">
+              <h4 class="analysis-group-title" id="practical-title" data-i18n="reducedPracticalCollisions">Round-Reduced Practical Collision</h4>
+            </section>
+            <section class="analysis-group" data-result-group="theoretical" aria-labelledby="theoretical-title">
+              <h4 class="analysis-group-title" id="theoretical-title" data-i18n="theoreticalCollisions">Theoretical Collision Attacks</h4>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="container analysis-category" aria-labelledby="results-block">
+        <h3 class="result-group-title" id="results-block" data-i18n="blockSecurity">Block Cipher Security Analysis</h3>
+        <div class="analysis-overview" data-result-group="block" aria-labelledby="results-block"></div>
+      </section>
     </section>
   </main>
 
