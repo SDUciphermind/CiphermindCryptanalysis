@@ -1,0 +1,147 @@
+% Concise double-branch attack geometry schematic for the 58-step RIPEMD-160
+% practical free-start collision attack (from step 1, Delta m_13 = +2^16).
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+
+\definecolor{conn}{RGB}{148,201,115}      % Stage-1 controlled prefix
+\definecolor{conn2}{RGB}{192,226,165}     % Stage-2 message modification
+\definecolor{diff}{RGB}{228,228,136}      % Uncontrolled differential cluster
+\definecolor{fixed}{RGB}{222,225,228}     % Boundary / shared state
+\definecolor{inj}{RGB}{185,38,38}         % m[13] injection markers
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  frame/.style={draw=black,line width=.65pt},
+  band/.style={draw=black,line width=.60pt},
+  arr/.style={-{Latex[length=1.8mm,width=1.25mm]},line width=.65pt},
+  injarr/.style={-{Latex[length=1.6mm,width=1.15mm]},draw=inj,line width=.75pt},
+  measure/.style={{Latex[length=1.4mm,width=0.95mm]}-{Latex[length=1.4mm,width=0.95mm]},line width=.5pt},
+  guide/.style={densely dashed,black!45,line width=.45pt},
+  txt/.style={align=center,inner sep=1.5pt}
+]
+
+% ============================================================================
+% 1. LEFT BRANCH (L: steps 0 .. 57)
+% ============================================================================
+\path[band,fill=conn]  (0.35,2.95) rectangle (2.35,4.65);
+\path[band,fill=conn2] (2.35,2.95) -- (3.85,3.50) -- (3.85,4.10) -- (2.35,4.65) -- cycle;
+\path[band,fill=diff]  (3.85,3.50) -- (5.00,3.74) -- (5.00,3.86) -- (3.85,4.10) -- cycle;
+\draw[line width=.75pt,black!75] (5.00,3.80) -- (9.10,3.80);
+\path[band,fill=diff]  (9.10,3.74) -- (12.40,3.05) -- (12.40,4.55) -- (9.10,3.86) -- cycle;
+\draw[frame] (0.35,2.95) rectangle (12.40,4.65);
+\node[font=\bfseries\small,anchor=east] at (-0.12,3.80) {Left ($X_j$)};
+
+\node[txt,font=\footnotesize] at (1.35,3.80) {Stage 1\\[-1pt]$L[0..7]$};
+\node[txt,font=\scriptsize]   at (3.08,3.80) {Stage 2\\[-1pt]$L[8..14]$};
+\node[txt,font=\footnotesize] at (4.42,4.34) {$p_L$};
+\node[txt,font=\footnotesize,fill=white,inner sep=2pt] at (7.05,3.80)
+  {\textbf{25 zero-diff steps}\\[-1pt]$\Delta X_{14..43}=0$};
+\node[txt,font=\footnotesize] at (11.15,3.80) {Left tail\\[-1pt]$L[44..57]$};
+
+% ============================================================================
+% 2. RIGHT BRANCH (R: steps 0 .. 57)
+% ============================================================================
+\path[band,fill=conn]  (0.35,0.00) rectangle (3.00,1.70);
+\path[band,fill=conn2] (3.00,0.00) rectangle (3.32,1.70);
+\path[band,fill=diff]  (3.32,0.00) -- (6.05,0.79) -- (6.05,0.91) -- (3.32,1.70) -- cycle;
+\draw[line width=.75pt,black!75] (6.05,0.85) -- (9.85,0.85);
+\path[band,fill=diff]  (9.85,0.79) -- (12.40,0.14) -- (12.40,1.56) -- (9.85,0.91) -- cycle;
+\draw[frame] (0.35,0.00) rectangle (12.40,1.70);
+\node[font=\bfseries\small,anchor=east] at (-0.12,0.85) {Right ($Y_j$)};
+
+\node[txt,font=\footnotesize] at (1.68,0.85) {Stage 1\\[-1pt]$R[0..9]$};
+\node[txt,font=\footnotesize] at (4.55,0.85) {Fixed-$M$\\[-1pt]cluster $p_R$};
+\node[txt,font=\footnotesize,fill=white,inner sep=2pt] at (7.95,0.85)
+  {\textbf{25 zero-diff steps}\\[-1pt]$\Delta Y_{17..46}=0$};
+\node[txt,font=\footnotesize] at (11.40,0.85) {Right tail\\[-1pt]$R[47..57]$};
+
+% ============================================================================
+% 3. SHARED INPUT BOUNDARY (Delta CV) & STAGE-2 COUPLING (m15 / m12)
+% ============================================================================
+\path[frame,fill=fixed] (0.00,0.00) rectangle (0.35,1.70);
+\path[frame,fill=fixed] (0.00,2.95) rectangle (0.35,4.65);
+\draw[frame] (0.175,1.70) -- (0.175,2.95);
+\node[txt,font=\footnotesize,fill=white,inner sep=2pt] at (0.175,2.325) {$\Delta CV$};
+
+\draw[arr,thick,black!80] (3.16,1.70) .. controls (3.16,2.32) and (3.85,2.32) .. (3.85,2.95);
+\node[txt,font=\scriptsize,fill=white,inner sep=1.5pt] at (3.52,2.32) {$m_{15}$ outer / $m_{12}$ inner};
+
+\draw[guide] (5.00,2.95) -- (5.00,1.70);
+\draw[guide] (6.05,1.70) -- (6.05,2.95);
+\draw[guide] (9.10,2.95) -- (9.10,1.70);
+\draw[guide] (9.85,1.70) -- (9.85,2.95);
+
+\draw[decorate,decoration={brace,amplitude=3.5pt},black!70,line width=.55pt]
+  (6.05,2.14) -- (9.10,2.14)
+  node[midway,above=4pt,font=\scriptsize,black!80,fill=white,inner sep=1.5pt]
+  {Dual-branch silence ($j \in [22,43]$)};
+
+% ============================================================================
+% 4. SINGLE-WORD MESSAGE DIFFERENCE m[13] INJECTION MARKERS (58 steps)
+% ============================================================================
+\draw[injarr] (3.50,5.08) -- (3.50,4.65);
+\node[font=\scriptsize,text=inj,anchor=south] at (3.50,5.08) {$L_{13}$};
+
+\draw[injarr] (4.86,5.08) -- (4.86,4.65);
+\node[font=\scriptsize,text=inj,anchor=south] at (4.86,5.08) {$L_{18}$};
+
+\draw[injarr] (9.10,5.08) -- (9.10,4.65);
+\node[font=\scriptsize,text=inj,anchor=south] at (9.10,5.08) {$L_{44}$};
+
+\draw[injarr] (12.05,5.08) -- (12.05,4.65);
+\node[font=\scriptsize,text=inj,anchor=south] at (12.05,5.08) {$L_{56}$};
+
+\draw[injarr] (2.42,-0.43) -- (2.42,0.00);
+\node[font=\scriptsize,text=inj,anchor=north] at (2.42,-0.43) {$R_{8}$};
+
+\draw[injarr] (5.92,-0.43) -- (5.92,0.00);
+\node[font=\scriptsize,text=inj,anchor=north] at (5.92,-0.43) {$R_{21}$};
+
+\draw[injarr] (9.85,-0.43) -- (9.85,0.00);
+\node[font=\scriptsize,text=inj,anchor=north] at (9.85,-0.43) {$R_{47}$};
+
+% ============================================================================
+% 5. FEED-FORWARD CANCELLATION RAIL (Delta CV + Delta L + Delta R = 0)
+% ============================================================================
+\draw[arr,line width=.65pt,black!85]
+  (0.175,4.65) -- (0.175,5.76) -- (13.30,5.76) -- (13.30,2.67);
+\node[txt,font=\footnotesize,fill=white,inner sep=2.5pt] at (6.75,5.76)
+  {Feed-forward bypass: 4-pair twisted-FF convolution $\Delta CV = -\Delta_{\mathrm{FF}}(\text{tail}) \pmod{2^{32}}$};
+
+\node[draw=black,circle,inner sep=1.2pt,line width=.65pt,fill=white] (sum) at (13.30,2.325) {$+$};
+\draw[arr] (12.40,3.80) -- (12.80,3.80) -- (12.80,2.45) -- (sum.north west);
+\draw[arr] (12.40,0.85) -- (12.80,0.85) -- (12.80,2.20) -- (sum.south west);
+
+\path[frame,fill=white] (13.84,1.50) rectangle (14.24,3.15);
+\draw[arr] (sum.east) -- (13.84,2.325);
+\node[font=\small] at (14.04,2.325) {$0$};
+\node[txt,font=\footnotesize,anchor=south] at (14.04,3.19) {$\Delta H$};
+\node[txt,font=\scriptsize,anchor=north] at (14.04,1.44) {$160\text{-bit}$\\[-1pt]collision};
+
+% ============================================================================
+% 6. BOTTOM STEP-SPAN DIMENSION BAR & LEGEND
+% ============================================================================
+\foreach \x in {0.35,3.85,6.05,9.10,12.40}
+  \draw[guide] (\x,0.00) -- (\x,-1.20);
+
+\draw[measure] (0.35,-1.00) -- (3.85,-1.00)
+  node[midway,below=3pt,txt,font=\scriptsize] {Controlled prefix\\[-1pt]$\{m_8,m_{10},m_{12},m_{15}\}$};
+\draw[measure] (3.85,-1.00) -- (6.05,-1.00)
+  node[midway,below=3pt,txt,font=\scriptsize] {Cluster closure\\[-1pt]($p_{\mathrm{FULL}}=2^{-10.09}$)};
+\draw[measure] (6.05,-1.00) -- (9.10,-1.00)
+  node[midway,below=3pt,txt,font=\scriptsize] {Dual-silence\\[-1pt]middle};
+\draw[measure] (9.10,-1.00) -- (12.40,-1.00)
+  node[midway,below=3pt,txt,font=\scriptsize] {58-step FF tail\\[-1pt]($p_{\mathrm{tail}}=2^{-44.50}$)};
+
+\node[anchor=north west,font=\scriptsize] at (0.00,-1.78) {%
+  \tikz[baseline=-0.5ex]{\draw[frame,fill=conn] (0,0) rectangle (.28,.18);}~Stage 1 (12 fixed $m_i$)\quad
+  \tikz[baseline=-0.5ex]{\draw[frame,fill=conn2] (0,0) rectangle (.28,.18);}~Stage 2 (4 free $m_i$)\quad
+  \tikz[baseline=-0.5ex]{\draw[frame,fill=diff] (0,0) rectangle (.28,.18);}~Uncontrolled cluster\quad
+  \tikz[baseline=-0.5ex]{\draw[injarr] (0,.18)--(0,0);}~$\Delta m_{13}=+2^{16}$ injection%
+};
+
+\end{tikzpicture}
+\end{document}

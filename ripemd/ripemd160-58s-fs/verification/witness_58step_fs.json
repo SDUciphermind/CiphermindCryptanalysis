@@ -1,0 +1,91 @@
+{
+  "steps": 58,
+  "classification": "TRUE_FS_BOTH_DIFF",
+  "word_order": "h0 h1 h2 h3 h4 / m0..m15 (standard ISO/IEC 10118-3 uint32 words)",
+  "endianness": "Each word is an unsigned 32-bit integer in hex; little-endian byte serialization of H is provided in output_le_digest_hex",
+  "cv1": [
+    "198587ec",
+    "2b4100b3",
+    "0dd6301d",
+    "e3db930a",
+    "beff25dc"
+  ],
+  "M1": [
+    "5147e486",
+    "7b86e2e1",
+    "a6a9ba11",
+    "93e084c4",
+    "65c5bd78",
+    "d2207027",
+    "dac7688b",
+    "238d7a54",
+    "7e0f907b",
+    "03dd8afb",
+    "e9716333",
+    "9069831f",
+    "d380c88b",
+    "ed7efd2a",
+    "0c0562c1",
+    "93e0db79"
+  ],
+  "cv2": [
+    "198587a4",
+    "294100b1",
+    "0dd63019",
+    "e3db930a",
+    "beff25d8"
+  ],
+  "M2": [
+    "5147e486",
+    "7b86e2e1",
+    "a6a9ba11",
+    "93e084c4",
+    "65c5bd78",
+    "d2207027",
+    "dac7688b",
+    "238d7a54",
+    "7e0f907b",
+    "03dd8afb",
+    "e9716333",
+    "9069831f",
+    "d380c88b",
+    "ed7ffd2a",
+    "0c0562c1",
+    "93e0db79"
+  ],
+  "delta_cv_mod": [
+    "ffffffb8",
+    "fdfffffe",
+    "fffffffc",
+    "00000000",
+    "fffffffc"
+  ],
+  "delta_m_mod": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+  ],
+  "output_u32_hex": "10f7c603 87f27148 50b7ebe3 bb14cde1 7fbfe442",
+  "output_le_digest_hex": "03c6f7104871f287e3ebb750e1cd14bb42e4bf7f",
+  "hash": [
+    "0x10f7c603",
+    "0x87f27148",
+    "0x50b7ebe3",
+    "0xbb14cde1",
+    "0x7fbfe442"
+  ],
+  "notes": "58-step (72.50%) True Free-Start collision on standard RIPEMD-160 from step 1 via dM[13]=+2^16 + 4-pair twisted-FF convolution dCV (landed on R#0 convolution mode dR_end=[0,0,0,fff80000,0]). Triple-verified PASS by oracle_ripemd160_fs.py and blind_ripemd160_auditor.py."
+}

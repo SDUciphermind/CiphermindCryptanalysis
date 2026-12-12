@@ -22,7 +22,7 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3 and
 
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
-| [First practical 56-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-56s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +14 steps |
+| [First practical 58-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +16 steps |
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical 6-round Ascon-Hash256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs) | [4 rounds, practical semi-free-start collision](https://doi.org/10.46586/tosc.v2025.i3.577-632) | +2 rounds |
 | [First practical 5-round Ascon-Hash256 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs) | [4 rounds, practical free-start collision](https://doi.org/10.1186/s42400-024-00340-7) | +1 round |
@@ -83,6 +83,7 @@ CiphermindCryptanalysis/
 ├── ripemd/                                       # RIPEMD practical cryptanalysis results & verifier
 │   ├── README.md
 │   ├── verify_results.py
+│   ├── ripemd160-58s-fs/                         # Practical 58-step RIPEMD-160 free-start collision and verifier
 │   └── ripemd128-64s-sfs/                        # First practical SFS collision on all 64 steps of RIPEMD-128
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
 │       ├── figures/                              # ripemd128_64step_sfs_geometry.{png,pdf,tex}
@@ -94,6 +95,8 @@ CiphermindCryptanalysis/
 ---
 
 ## Verify the Results
+
+[Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 
 Run the unified verifier from the repository root with Python 3.8+ (standard library only):
 
@@ -110,7 +113,7 @@ python3 -B sha3/verify_results.py
 # ASCON (6-round Ascon-Hash256 SFS; 5-round SFS & FS)
 python3 -B ascon/verify_results.py
 
-# RIPEMD (64-step RIPEMD-128 SFS; 60-step pair)
+# RIPEMD (64- and 60-step RIPEMD-128 SFS pairs and a 58-step RIPEMD-160 FS pair)
 python3 -B ripemd/verify_results.py
 ```
 

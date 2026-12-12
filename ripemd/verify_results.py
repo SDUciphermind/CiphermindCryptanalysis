@@ -25,6 +25,11 @@ CASES = [
             ]
         ],
     ),
+    (
+        "58-step RIPEMD-160 practical free-start collision",
+        "ripemd160-58s-fs",
+        [["verification/verify_58step_collision.py"]],
+    ),
 ]
 
 

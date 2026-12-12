@@ -11,8 +11,14 @@
   const algorithms = window.YISHAN_ALGORITHMS || [];
   const algMap = new Map(algorithms.map((a) => [a.id, a]));
 
-  const id = new URLSearchParams(window.location.search).get("id");
-  const item = results.find((r) => r.id === id);
+  const url = new URL(window.location.href);
+  const id = url.searchParams.get("id");
+  const item = results.find((r) => r.id === id || r.previousId === id);
+  if (item && item.id !== id) {
+    url.searchParams.set("id", item.id);
+    window.location.replace(url.href);
+    return;
+  }
   const body = document.getElementById("doc-body");
 
   function showMessage(text) {
@@ -55,6 +61,12 @@
   const ghLink = document.getElementById("doc-github");
   if (item.reportPath) ghLink.href = githubPathUrl(item.reportPath, false);
   else ghLink.hidden = true;
+  if (item.downloadPath) {
+    const download = el("a", "btn btn-ghost-dark", t("downloadResultPackage"));
+    download.href = item.downloadPath;
+    download.download = "";
+    ghLink.after(download);
+  }
 
   // ---------- Link and image resolution (relative to the report's folder in the repo) ----------
   const baseDir = (item.reportPath || "").split("/").slice(0, -1);

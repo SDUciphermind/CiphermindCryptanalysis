@@ -22,7 +22,7 @@
 
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
-| [首次 56 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-56s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 14 步 |
+| [首次 58 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 16 步 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
 | [首次 5 轮 Ascon-Hash256 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs&lang=zh) | [4 轮实际自由起始碰撞](https://doi.org/10.1186/s42400-024-00340-7) | 增加 1 轮 |
@@ -83,6 +83,7 @@ CiphermindCryptanalysis/
 ├── ripemd/                                       # RIPEMD 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
+│   ├── ripemd160-58s-fs/                         # RIPEMD-160 前 58 步的实际自由起始碰撞与验证程序
 │   └── ripemd128-64s-sfs/                        # RIPEMD-128 完整 64 步的首个实际半自由起始碰撞资料包
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
 │       ├── figures/                              # ripemd128_64step_sfs_geometry.{png,pdf,tex}
@@ -94,6 +95,8 @@ CiphermindCryptanalysis/
 ---
 
 ## 验证结果
+
+[下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 
 在仓库根目录使用 Python 3.8+ 运行（仅依赖标准库）：
 
@@ -110,7 +113,7 @@ python3 -B sha3/verify_results.py
 # ASCON（6 轮 Ascon-Hash256 SFS；5 轮 SFS 与 FS）
 python3 -B ascon/verify_results.py
 
-# RIPEMD（64 步 RIPEMD-128 SFS；60 步碰撞对）
+# RIPEMD（RIPEMD-128 的 64 步和 60 步半自由起始碰撞，以及 RIPEMD-160 的 58 步自由起始碰撞）
 python3 -B ripemd/verify_results.py
 ```
 
