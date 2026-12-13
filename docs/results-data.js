@@ -95,6 +95,30 @@ window.YISHAN_ALGORITHMS = [
     },
   },
   {
+    id: "monolith",
+    category: "hash",
+    name: "Monolith-64",
+    shortName: "Monolith-64",
+    tone: "amber",
+    variants: "Monolith-64",
+    description: {
+      en: "Practical 3-round collisions on the Monolith-64 compression function and semi-free-start sponge.",
+      zh: "3 轮 Monolith-64 压缩函数实际碰撞与海绵模式实际半自由起始碰撞。",
+    },
+  },
+  {
+    id: "tip4",
+    category: "hash",
+    name: "Tip4",
+    shortName: "Tip4",
+    tone: "rose",
+    variants: "Tip4",
+    description: {
+      en: "Practical 3-round Tip4 collisions in both fixed- and variable-length modes.",
+      zh: "3 轮 Tip4 定长与变长模式实际碰撞。",
+    },
+  },
+  {
     id: "present",
     category: "block",
     name: "PRESENT",
@@ -168,6 +192,14 @@ window.YISHAN_REFERENCES = {
   LYLY25: {
     url: "https://doi.org/10.46586/tosc.v2025.i2.16-33",
     title: "Lu et al. Collision Attacks on Reduced RIPEMD-128. IACR ToSC 2025(2), Table 13",
+  },
+  "BJGP25": {
+    url: "https://doi.org/10.46586/tosc.v2025.i3.337-367",
+    title: "Bak et al. Attacking Split-and-Lookup-Based Primitives Using Probabilistic Polynomial System Solving: Applications to Round-Reduced Monolith and Full-Round Skyscraper. IACR ToSC 2025(3), §5.5.2",
+  },
+  "LKG+24": {
+    url: "https://doi.org/10.46586/tosc.v2024.i4.97-137",
+    title: "Liu et al. Opening the Blackbox: Collision Attacks on Round-Reduced Tip5, Tip4, Tip4' and Monolith. IACR ToSC 2024(4), §§5.3, 7.3",
   },
   "ZLW+25": {
     url: "https://eprint.iacr.org/2025/1531",
@@ -678,6 +710,73 @@ window.YISHAN_RESULTS = [
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-fs/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-fs/verification", isDir: true },
     ],
+  },
+  {
+    id: "monolith64-3r-comp",
+    algorithm: "monolith",
+    primitive: "Monolith-64",
+    witnessCount: 10,
+    title: {
+      en: "First Practical Collision on the 3-Round Monolith-64 Compression Function",
+      zh: "首次 3 轮 Monolith-64 压缩函数实际碰撞",
+    },
+    shortTitle: { en: "3-round Monolith-64 · compression", zh: "3 轮 Monolith-64 · 压缩函数" },
+    parameters: {
+      en: "Monolith-64 · 3 of 6 rounds · 2-to-1 compression · 256-bit output",
+      zh: "Monolith-64 · 3 轮（全轮 6 轮） · 二合一压缩函数 · 256 比特输出",
+    },
+    model: { en: "Compression function collision", zh: "压缩函数碰撞" },
+    overview: {
+      name: { en: "First practical 3-round Monolith-64 compression function collision", zh: "首次 3 轮 Monolith-64 压缩函数实际碰撞" },
+      sota: { rounds: 2, value: { en: "2 rounds, theoretical collision", zh: "2 轮理论碰撞" }, cite: "BJGP25" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
+    },
+    downloadPath: "reports/monolith64-3r-comp/monolith64-3r-comp.zip",
+  },
+  {
+    id: "tip4-3r-official-modes",
+    algorithm: "tip4",
+    primitive: "Tip4",
+    witnessCount: 2,
+    title: {
+      en: "First Practical Full Collisions on 3-Round Tip4 in Both Fixed- and Variable-Length Modes",
+      zh: "首次 3 轮 Tip4 定长与变长模式实际碰撞",
+    },
+    shortTitle: { en: "3-round Tip4 · both modes", zh: "3 轮 Tip4 · 定长与变长模式" },
+    parameters: {
+      en: "Tip4 · 3 of 5 rounds · fixed- and variable-length inputs · 256-bit digest",
+      zh: "Tip4 · 3 轮（全轮 5 轮） · 定长与变长输入 · 256 比特摘要",
+    },
+    model: { en: "Full 256-bit collisions", zh: "256 比特完整碰撞" },
+    overview: {
+      name: { en: "First practical 3-round Tip4 collisions in both fixed- and variable-length modes", zh: "首次 3 轮 Tip4 定长与变长模式实际碰撞" },
+      sota: { rounds: 3, value: { en: "3 rounds, practical fixed-length near-collision", zh: "3 轮定长模式实际近碰撞" }, cite: "LKG+24" },
+      gain: { en: "First full 3-round collision", zh: "首次3轮完整碰撞" },
+    },
+    downloadPath: "reports/tip4-3r-official-modes/tip4-3r-official-modes.zip",
+  },
+  {
+    id: "monolith64-3r-sponge-sfs",
+    algorithm: "monolith",
+    primitive: "Monolith-64",
+    witnessCount: 2,
+    title: {
+      en: "First Practical Semi-Free-Start Collision on the 3-Round Monolith-64 Sponge",
+      zh: "首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞",
+    },
+    shortTitle: { en: "3-round Monolith-64 · sponge SFS", zh: "3 轮 Monolith-64 · 海绵模式半自由起始碰撞" },
+    parameters: {
+      en: "Monolith-64 · 3 of 6 rounds · one block · 256-bit digest",
+      zh: "Monolith-64 · 3 轮（全轮 6 轮） · 单块消息 · 256 比特摘要",
+    },
+    model: { en: "Semi-free-start collision", zh: "半自由起始（SFS）碰撞" },
+    overview: {
+      listed: false,
+      name: { en: "First practical 3-round Monolith-64 sponge SFS collision", zh: "首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞" },
+      sota: { rounds: 3, value: { en: "3 rounds, theoretical cost 2^{116.7}", zh: "3 轮理论复杂度 2^{116.7}" }, cite: "LKG+24" },
+      gain: { en: "55.96-bit reduction", zh: "降低 55.96 比特" },
+    },
+    downloadPath: "reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip",
   },
   {
     id: "ripemd160-58s-fs",

@@ -1,0 +1,100 @@
+{
+  "description": "3-round Monolith-64 sponge (t = 12, r = 8, c = 4, u = 4, d = 4), one block, common semi-free-start IV* in the capacity: 2 full 256-bit collisions.",
+  "encoding": "Each Goldilocks field element (p = 2^64 - 2^32 + 1) is a 16-digit big-endian hexadecimal integer in [0, p-1]. Whitespace in the Markdown blocks only separates elements.",
+  "instances": [
+    {
+      "id": "SFS_NR_tosc2024_01",
+      "representative": true,
+      "mode": "sponge_sfs",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "iv": [
+        "236c5d4aa05cbfb5",
+        "c5e0075268305646",
+        "9ab5633b41472900",
+        "316b215203392557"
+      ],
+      "m1": [
+        "1bb975bd713ff567",
+        "e82892262710062c",
+        "0433abdc1d8ef51e",
+        "970dfbd56a3882ac",
+        "991950573954fb03",
+        "259e0ab993b4dabe",
+        "91237cf725fb3993",
+        "d5c3a21d2643e043"
+      ],
+      "m2": [
+        "91fdccdf246a0d3b",
+        "1213d52cf6b24786",
+        "b53f6e972fe378f5",
+        "cc0104461e758997",
+        "63c6cea01163692f",
+        "ee34d6b3d00e0a21",
+        "bcbed8be6e0ac9c2",
+        "2e9711801b80e55f"
+      ],
+      "digest": [
+        "1f1013ac33d86c23",
+        "cc28e5199c5cb45e",
+        "bbb6b08109a6e000",
+        "5dc7e510f8be55bb"
+      ],
+      "stage2": {
+        "wall_s": 7298,
+        "f4_s": 2857.4,
+        "block_wiedemann_s": 2673.6,
+        "peak_rss_gb": 36.6,
+        "d_I": 66816,
+        "D_sol": 12
+      }
+    },
+    {
+      "id": "SFS_N6_truncated_01",
+      "representative": false,
+      "mode": "sponge_sfs",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "iv": [
+        "c1dc1a6ffc56f7b1",
+        "4e09c03c64c8e4cf",
+        "e3427d2372fd2619",
+        "eb2696eb980e41be"
+      ],
+      "m1": [
+        "85297ecf15b374ed",
+        "6e83aa1d3676b5c8",
+        "8a0135b8ca77d55c",
+        "61bca2effee56b79",
+        "3726d1de567eefe5",
+        "c50736b2704068a7",
+        "5303464e864db895",
+        "8479893b2d8d3165"
+      ],
+      "m2": [
+        "ebf92813843c1884",
+        "c8265cc1e9369955",
+        "8328a22d5ffe6821",
+        "35919d6fa4428578",
+        "bcf57c15e2c66b0b",
+        "bf70f4a798d22af6",
+        "e22425e161e75cf2",
+        "1f0e0bacc0a48319"
+      ],
+      "digest": [
+        "c075af58bbb2dba7",
+        "be4d5b2895ddf460",
+        "09e381dff7c94581",
+        "5b6c1afeee5d336d"
+      ],
+      "stage2": {
+        "wall_s": 7310,
+        "f4_s": 2902.0,
+        "block_wiedemann_s": 2991.0,
+        "peak_rss_gb": 44.6,
+        "d_I": 66816,
+        "D_sol": 12
+      }
+    }
+  ]
+}

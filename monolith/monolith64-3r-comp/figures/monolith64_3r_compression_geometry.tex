@@ -1,0 +1,176 @@
+% Publication-grade attack-geometry schematic for the 3-round collision attack
+% on the official Monolith-64 2-to-1 feed-forward compression function (t=8, u=4).
+% Follows the concise geometric layout: state boundaries, Stage-1 lattice-pinned
+% active-Bar core, Stage-2 algebraic propagation, feed-forward cancellation, and
+% round spans. Derivations, timings, and experimental counts live in companion tables.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{conn}{RGB}{148,201,115}     % Stage-1 lattice-controlled region
+\definecolor{diff}{RGB}{226,228,133}     % Active algebraic differential band
+\definecolor{ffcol}{RGB}{176,204,232}    % Feed-forward left-half difference band
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  frame/.style={draw=black,line width=.65pt},
+  band/.style={draw=black,line width=.55pt},
+  arr/.style={-{Latex[length=1.8mm,width=1.25mm]},line width=.65pt},
+  ffarr/.style={-{Latex[length=1.9mm,width=1.3mm]},line width=.75pt,draw=black!85},
+  measure/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.5pt},
+  guide/.style={densely dashed,black!55,line width=.45pt},
+  state/.style={font=\normalsize,inner sep=2pt},
+  txt/.style={align=center,inner sep=2pt},
+  tiny/.style={font=\scriptsize,align=center,inner sep=1.5pt}
+]
+
+% Vertical coordinate geometry (height = 4.00 cm for t = 8 words, 0.50 cm/word):
+%   y in [2.00, 4.00] : lanes 0..3 (u = 4 Bars lanes; also left input L & digest H)
+%   y in [0.50, 2.00] : lanes 4..6 (3 non-Bars lanes; zeroed in R2 by 1-D MDS kernel)
+%   y in [0.00, 0.50] : lane 7     (1 non-Bars lane; nonzero kernel entry alpha_7)
+
+% ============================================================
+% 1. PROPAGATION BANDS (drawn behind state columns)
+% ============================================================
+
+% Initial Concrete M: full active input Delta x -> bottom 4 lanes of Delta X^(1)
+\path[band,fill=diff!85]
+  (0.32,4.00)--(0.92,4.00)--(1.55,2.00)--(1.55,0.00)--(0.32,0.00)--cycle;
+
+% Round 1 (0/4 active Bars -> Bricks on bottom 4 -> 1-D primitive MDS kernel):
+% Maps bottom 4 lanes to top 4 (15-bit tiny-integer diffs) + lane 7, zeroing lanes 4..6.
+\path[band,fill=diff]
+  (1.87,2.00)--(3.30,2.00)--(4.75,4.00)--(4.75,2.00)--(3.45,1.25)--(1.87,0.50)--cycle;
+\path[band,fill=diff]
+  (1.87,0.50)--(4.75,0.50)--(4.75,0.00)--(1.87,0.00)--cycle;
+
+% Round 2 (Stage 1): Green lattice-controlled core from Delta X^(2) top-4 + lane-7
+% through 4/4 active Bars + Bricks + Concrete M -> zeroing top 4 lanes of Delta X^(3).
+\path[band,fill=conn!90]
+  (5.07,4.00)--(7.00,4.00)--(8.35,2.00)--(8.35,0.50)--(6.70,1.50)--(5.07,2.00)--cycle;
+\path[band,fill=conn!60]
+  (5.07,0.50)--(6.70,0.50)--(8.35,0.50)--(8.35,0.00)--(5.07,0.00)--cycle;
+
+% Round 3 (0/4 active Bars -> Bricks on bottom 4 -> Concrete M):
+% Fixed bottom-4 diffs g_4..7 and decoupled variables u_4..7 diffuse to Delta S^(3).
+\path[band,fill=diff]
+  (8.67,2.00)--(10.15,2.00)--(11.75,4.00)--(11.75,0.00)--(8.67,0.00)--cycle;
+
+% Feed-forward region: top 4 lanes cancel with +Delta L to 0^4; bottom 4 discarded
+\path[band,fill=ffcol!45]
+  (12.07,4.00)--(13.15,4.00)--(13.15,2.00)--(12.07,2.00)--cycle;
+
+% Outer enclosing frame for the 3-round permutation (Delta x to Delta S^(3))
+\draw[frame] (0.00,0.00) rectangle (12.07,4.00);
+
+% ============================================================
+% 2. VERTICAL STATE COLUMNS (boundaries & lane partitions)
+% ============================================================
+
+% Delta x = (Delta L || Delta R)
+\path[frame,fill=ffcol!80] (0.00,2.00) rectangle (0.32,4.00);
+\path[frame,fill=diff!80]  (0.00,0.00) rectangle (0.32,2.00);
+
+% Delta X^(1): top 4 = 0^4 (inactive Bars), bottom 4 active
+\path[frame,fill=white]    (1.55,2.00) rectangle (1.87,4.00);
+\path[frame,fill=diff!85]  (1.55,0.00) rectangle (1.87,2.00);
+\node[tiny] at (1.71,3.00) {$0^4$};
+
+% Delta X^(2): top 4 = Stage-1 active Bars (15-bit diffs), lanes 4..6 = 0^3, lane 7 = alpha_7
+\path[frame,fill=conn]     (4.75,2.00) rectangle (5.07,4.00);
+\path[frame,fill=white]    (4.75,0.50) rectangle (5.07,2.00);
+\path[frame,fill=conn!70]  (4.75,0.00) rectangle (5.07,0.50);
+\node[tiny] at (4.91,1.25) {$0^3$};
+
+% Delta X^(3): top 4 = 0^4 (inactive Bars), bottom 4 = g_4..7
+\path[frame,fill=white]    (8.35,2.00) rectangle (8.67,4.00);
+\path[frame,fill=conn!80]  (8.35,0.00) rectangle (8.67,2.00);
+\node[tiny] at (8.51,3.00) {$0^4$};
+
+% Delta S^(3): top 4 = -Delta L (matched by FF), bottom 4 = free
+\path[frame,fill=ffcol!80] (11.75,2.00) rectangle (12.07,4.00);
+\path[frame,fill=diff!75]  (11.75,0.00) rectangle (12.07,2.00);
+
+% Output digest Delta H = 0^4
+\path[frame,fill=white]    (13.15,2.00) rectangle (13.47,4.00);
+\node[tiny] at (13.31,3.00) {$0^4$};
+
+% Horizontal dashed divider separating u=4 Bars lanes (0..3) and t-u=4 identity lanes (4..7)
+\draw[guide] (0.32,2.00)--(1.55,2.00);
+\draw[guide] (1.87,2.00)--(4.75,2.00);
+\draw[guide] (5.07,2.00)--(8.35,2.00);
+\draw[guide] (8.67,2.00)--(11.75,2.00);
+
+% ============================================================
+% 3. FEED-FORWARD ADDITION & TOP ROUTING RAIL
+% ============================================================
+\node[draw=black,circle,fill=white,inner sep=1.2pt,line width=.65pt,font=\small] (ffadd) at (12.61,3.00) {$+$};
+\draw[arr] (12.07,3.00)--(ffadd.west);
+\draw[arr] (ffadd.east)--(13.15,3.00);
+\draw[ffarr] (0.16,4.00) -- (0.16,5.88) -- (12.61,5.88) -- (ffadd.north);
+\node[txt,fill=white,inner sep=3pt] at (6.38,5.88)
+  {Feed-forward $+\Delta L$ \quad ($\Delta H = \operatorname{Trunc}_4(\Delta S^{(3)}) + \Delta L = 0^4$)};
+
+% ============================================================
+% 4. STATE LABELS & CONCISE STRUCTURAL ANNOTATIONS
+% ============================================================
+\node[state,anchor=south] at (0.58,4.06)  {$\Delta x$};
+\node[state,anchor=south] at (1.71,4.06)  {$\Delta X^{(1)}$};
+\node[state,anchor=south] at (4.91,4.06)  {$\Delta X^{(2)}$};
+\node[state,anchor=south] at (8.51,4.06)  {$\Delta X^{(3)}$};
+\node[state,anchor=south] at (11.88,4.06) {$\Delta S^{(3)}$};
+\node[state,anchor=south] at (13.31,4.06) {$\Delta H$};
+
+% Concise region labels (cleanly positioned with zero border crossings)
+\node[tiny] at (0.94,1.00)  {$M$};
+\node[tiny] at (2.82,3.02)  {1-D primitive\\MDS kernel};
+\node[tiny] at (3.72,0.88)  {Bars$^{-1}$\\(inverted)};
+\node[tiny] at (6.32,2.98)  {4/4 active Bars\\16-bit limb\\2-D Gauss};
+\node[tiny] at (6.55,0.88)  {$u_{4..6}$\\decoupled};
+\node[tiny] at (10.22,1.10) {Sparse quadratic\\system (Stage 2)};
+
+% ============================================================
+% 5. STAGE DIRECTION ARCS (clean spacing below FF rail)
+% ============================================================
+\draw[arr] (5.22,4.72) .. controls (6.10,5.15) and (7.30,5.15) .. (8.20,4.72)
+  node[pos=.5,above=1.5pt,tiny] {Stage 1 (exact, zero lin.)};
+\draw[arr] (4.58,4.72) .. controls (3.65,5.12) and (2.65,5.12) .. (1.92,4.72)
+  node[pos=.5,above=1.5pt,tiny] {Stage 2 (backward)};
+\draw[arr] (8.82,4.72) .. controls (9.75,5.12) and (10.75,5.12) .. (11.65,4.72)
+  node[pos=.5,above=1.5pt,tiny] {Stage 2 (forward)};
+
+% ============================================================
+% 6. LEFT / RIGHT DIMENSION BRACKETS
+% ============================================================
+\draw[measure] (-0.36,2.00)--(-0.36,4.00)
+  node[midway,left=3pt,txt] {$u=4$\\($\Delta L$, Bars)};
+\draw[measure] (-0.36,0.00)--(-0.36,2.00)
+  node[midway,left=3pt,txt] {$t-u=4$\\($\Delta R$)};
+\draw[measure] (13.80,2.00)--(13.80,4.00)
+  node[midway,right=3pt,txt] {$d=4$\\(256\,b)};
+
+% ============================================================
+% 7. BOTTOM ROUND SPANS (aligned symmetrically on state boundaries)
+% ============================================================
+\foreach \x in {0.00,1.71,4.91,8.51,11.91,13.47}
+  \draw[guide] (\x,0.00)--(\x,-0.78);
+
+\draw[measure] (0.00,-0.26)--(1.71,-0.26);
+\node[anchor=north,tiny] at (0.855,-0.35) {Init $M$};
+
+\draw[measure] (1.71,-0.26)--(4.91,-0.26);
+\node[anchor=north,txt] at (3.31,-0.35) {$R_1$ (0/4 Bars)};
+
+\draw[measure] (4.91,-0.26)--(8.51,-0.26);
+\node[anchor=north,txt] at (6.71,-0.35) {$R_2$ (Stage 1: 4/4 Bars)};
+
+\draw[measure] (8.51,-0.26)--(11.91,-0.26);
+\node[anchor=north,txt] at (10.21,-0.35) {$R_3$ (0/4 Bars)};
+
+\draw[measure] (11.91,-0.26)--(13.47,-0.26);
+\node[anchor=north,tiny] at (12.69,-0.35) {FF};
+
+\end{tikzpicture}
+\end{document}

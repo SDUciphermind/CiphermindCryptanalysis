@@ -2,7 +2,7 @@
 """
 Unified verification entrypoint for CiphermindCryptanalysis.
 
-Runs all archived SHA-3, ASCON and RIPEMD collision verifiers and checks local repository
+Runs the archived collision verifiers and checks local repository
 paths referenced in docs/results-data.js.
 Python 3.8+, standard library only.
 """
@@ -50,11 +50,26 @@ def check_website_paths() -> bool:
     return True
 
 
+def verify_package(directory: str) -> bool:
+    root = ROOT / directory
+    abstracts = list(root.glob("abstract_*.md"))
+    if len(abstracts) != 1:
+        print(f"    [FAIL] Expected one abstract in {directory}")
+        return False
+    return run_step(directory, [
+        sys.executable, "-B", str(root / "verification" / "verify_collisions.py"),
+        "--markdown", str(abstracts[0]),
+    ])
+
+
 def main() -> int:
     checks = [
         run_step("SHA-3 collision verifier", [sys.executable, "-B", "sha3/verify_results.py"]),
         run_step("ASCON collision verifiers", [sys.executable, "-B", "ascon/verify_results.py"]),
         run_step("RIPEMD collision verifier", [sys.executable, "-B", "ripemd/verify_results.py"]),
+        verify_package("monolith/monolith64-3r-comp"),
+        verify_package("monolith/monolith64-3r-sponge-sfs"),
+        verify_package("tip4/tip4-3r-official-modes"),
         check_website_paths(),
     ]
 

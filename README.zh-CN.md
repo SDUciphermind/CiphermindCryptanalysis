@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3 与 Ascon-Hash256 的碰撞研究结果。下表链接到每项结果的报告和此前最优工作的论文。
+本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3、Ascon-Hash256、Monolith-64 与 Tip4 的碰撞研究结果。下表链接到每项结果的报告和此前最优工作的论文。
 
 [目标算法与结果](#目标算法与结果) · [网站源码](docs/) · [仓库结构](#仓库结构) · [验证结果](#验证结果)
 
@@ -26,6 +26,8 @@
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
 | [首次 5 轮 Ascon-Hash256 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs&lang=zh) | [4 轮实际自由起始碰撞](https://doi.org/10.1186/s42400-024-00340-7) | 增加 1 轮 |
+| [首次 3 轮 Monolith-64 压缩函数实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp&lang=zh) | [2 轮理论碰撞](https://doi.org/10.46586/tosc.v2025.i3.337-367) | 增加 1 轮 |
+| [首次 3 轮 Tip4 定长与变长模式实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=tip4-3r-official-modes&lang=zh) | [3 轮定长模式实际近碰撞](https://doi.org/10.46586/tosc.v2024.i4.97-137) | 首次3轮完整碰撞 |
 
 ### 理论碰撞攻击
 
@@ -42,6 +44,11 @@
 ```text
 CiphermindCryptanalysis/
 ├── docs/                                         # 项目网站，reports/ 收录当前展示的报告
+├── monolith/                                     # Monolith-64 压缩函数与海绵模式
+│   ├── monolith64-3r-comp/
+│   └── monolith64-3r-sponge-sfs/
+├── tip4/                                         # Tip4 定长与变长模式
+│   └── tip4-3r-official-modes/
 ├── sha3/                                         # SHA-3 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
@@ -96,7 +103,10 @@ CiphermindCryptanalysis/
 
 ## 验证结果
 
-[下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [首次 3 轮 Monolith-64 压缩函数实际碰撞 (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
+- [首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞 (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
+- [首次 3 轮 Tip4 定长与变长模式实际碰撞 (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
 
 在仓库根目录使用 Python 3.8+ 运行（仅依赖标准库）：
 
@@ -115,6 +125,11 @@ python3 -B ascon/verify_results.py
 
 # RIPEMD（RIPEMD-128 的 64 步和 60 步半自由起始碰撞，以及 RIPEMD-160 的 58 步自由起始碰撞）
 python3 -B ripemd/verify_results.py
+
+# Monolith-64 & Tip4
+python3 -B monolith/monolith64-3r-comp/verification/verify_collisions.py --markdown monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md
+python3 -B monolith/monolith64-3r-sponge-sfs/verification/verify_collisions.py --markdown monolith/monolith64-3r-sponge-sfs/abstract_3r_monolith64_sponge_sfs_practical_collision.md
+python3 -B tip4/tip4-3r-official-modes/verification/verify_collisions.py --markdown tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md
 ```
 
 历史 SHA3-224 实验的完整 8 项检查（复杂度模型、连接器与查找表）还需要 `numpy`：

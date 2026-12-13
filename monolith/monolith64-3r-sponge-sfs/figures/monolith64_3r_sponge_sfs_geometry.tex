@@ -1,0 +1,128 @@
+% Attack geometry for the 3-round semi-free-start collision on the Monolith-64
+% sponge (t = 12, r = 8, c = 4, u = 4 Bars, d = 4).
+% Lane layout (0.40 cm per word): lanes 0..3 = Bars lanes and digest (y 3.20..4.80),
+% lanes 4..7 = rest of the rate (y 1.60..3.20), lanes 8..11 = capacity holding the
+% common IV* (y 0.00..1.60). Active lanes of the displayed pair:
+% Delta X^(1) = {4..11}, Delta X^(2) = {0..3, 11}, Delta X^(3) = {4..11}, Delta S^(3) = {4..11}.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{conn}{RGB}{148,201,115}
+\definecolor{diff}{RGB}{226,228,133}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  frame/.style={draw=black,line width=.65pt},
+  band/.style={draw=black,line width=.55pt},
+  arr/.style={-{Latex[length=1.8mm,width=1.25mm]},line width=.65pt},
+  measure/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.5pt},
+  guide/.style={densely dashed,black!55,line width=.45pt},
+  lane/.style={densely dotted,black!40,line width=.45pt},
+  state/.style={font=\normalsize,inner sep=2pt},
+  txt/.style={align=center,inner sep=2pt},
+  tiny/.style={font=\scriptsize,align=center,inner sep=1.5pt}
+]
+
+% ---------------- propagation bands ----------------
+% Initial Concrete layer M_12: rate difference -> lanes 4..11 (Bars lanes 0..3 inactive)
+\path[band,fill=diff!85]
+  (0.32,4.80)--(0.80,4.80)--(1.55,3.20)--(1.55,0.00)--(0.80,0.00)--(0.32,1.60)--cycle;
+
+% Round 1: 0/4 active Bars; the 1-D MDS kernel zeroes lanes 4..10 of Delta X^(2)
+\path[band,fill=diff]
+  (1.87,3.20)--(3.30,3.20)--(4.75,4.80)--(4.75,3.20)--(3.45,1.90)--(1.87,0.40)--cycle;
+\path[band,fill=diff]
+  (1.87,0.40)--(4.75,0.40)--(4.75,0.00)--(1.87,0.00)--cycle;
+
+% Round 2 (Stage 1): 4/4 active Bars chained exactly; Bars lanes of Delta X^(3) vanish
+\path[band,fill=conn!90]
+  (5.07,4.80)--(7.00,4.80)--(8.35,3.20)--(8.35,0.40)--(6.70,1.80)--(5.07,3.20)--cycle;
+\path[band,fill=conn!60]
+  (5.07,0.40)--(8.35,0.40)--(8.35,0.00)--(5.07,0.00)--cycle;
+
+% Round 3 (Stage 2): 0/4 active Bars; digest lanes 0..3 cancel
+\path[band,fill=diff]
+  (8.67,3.20)--(11.75,3.20)--(11.75,0.00)--(8.67,0.00)--cycle;
+
+\draw[frame] (0.00,0.00) rectangle (12.07,4.80);
+
+% ---------------- state columns ----------------
+% Delta S^(0) = (Delta M || 0^4): common IV* in the capacity
+\path[frame,fill=diff!80] (0.00,1.60) rectangle (0.32,4.80);
+\path[frame,fill=white]   (0.00,0.00) rectangle (0.32,1.60);
+\node[tiny] at (0.16,0.80) {$0^4$};
+
+% Delta X^(1): Bars lanes inactive
+\path[frame,fill=white]   (1.55,3.20) rectangle (1.87,4.80);
+\path[frame,fill=diff!85] (1.55,0.00) rectangle (1.87,3.20);
+\node[tiny] at (1.71,4.00) {$0^4$};
+
+% Delta X^(2): kernel image (Bars lanes and lane 11 active, lanes 4..10 zero)
+\path[frame,fill=conn]    (4.75,3.20) rectangle (5.07,4.80);
+\path[frame,fill=white]   (4.75,0.40) rectangle (5.07,3.20);
+\path[frame,fill=conn!70] (4.75,0.00) rectangle (5.07,0.40);
+\node[tiny] at (4.91,1.80) {$0^7$};
+
+% Delta X^(3): Bars lanes inactive in round 3
+\path[frame,fill=white]   (8.35,3.20) rectangle (8.67,4.80);
+\path[frame,fill=conn!80] (8.35,0.00) rectangle (8.67,3.20);
+\node[tiny] at (8.51,4.00) {$0^4$};
+
+% Delta S^(3): digest lanes 0..3 equal
+\path[frame,fill=white]   (11.75,3.20) rectangle (12.07,4.80);
+\path[frame,fill=diff!75] (11.75,0.00) rectangle (12.07,3.20);
+\node[tiny] at (11.91,4.00) {$0^4$};
+
+% lane partitions
+\draw[guide] (0.32,3.20)--(1.55,3.20);
+\draw[guide] (1.87,3.20)--(4.75,3.20);
+\draw[guide] (5.07,3.20)--(8.35,3.20);
+\draw[guide] (8.67,3.20)--(11.75,3.20);
+\draw[lane]  (0.32,1.60)--(11.75,1.60);
+
+% ---------------- labels ----------------
+\node[state,anchor=south] at (0.16,4.86)  {$\Delta S^{(0)}$};
+\node[state,anchor=south] at (1.71,4.86)  {$\Delta X^{(1)}$};
+\node[state,anchor=south] at (4.91,4.86)  {$\Delta X^{(2)}$};
+\node[state,anchor=south] at (8.51,4.86)  {$\Delta X^{(3)}$};
+\node[state,anchor=south] at (11.91,4.86) {$\Delta S^{(3)}$};
+
+\node[tiny] at (0.98,1.95) {$M_{12}$};
+\node[tiny] at (2.80,3.95) {1-D primitive\\MDS kernel};
+\node[tiny] at (6.35,4.05) {4/4 active Bars\\2-D Gauss lattice};
+\node[tiny] at (6.55,1.05) {$u_{4..10}$\\decoupled};
+\node[tiny] at (10.21,2.30) {Sparse system\\(Stage 2)};
+\node[tiny] at (10.21,4.00) {$\Delta H = 0^{256}$};
+
+% ---------------- stage arcs ----------------
+\draw[arr] (5.22,5.52) .. controls (6.10,5.95) and (7.30,5.95) .. (8.20,5.52)
+  node[pos=.5,above=1.5pt,tiny] {Stage 1 (exact, zero lin.)};
+\draw[arr] (4.58,5.52) .. controls (3.40,5.95) and (1.40,5.95) .. (0.30,5.52)
+  node[pos=.5,above=1.5pt,tiny] {Stage 2 (backward, $\Delta IV^* = 0^4$)};
+\draw[arr] (8.82,5.52) .. controls (9.75,5.92) and (10.95,5.92) .. (11.85,5.52)
+  node[pos=.5,above=1.5pt,tiny] {Stage 2 (forward)};
+
+% ---------------- dimension brackets ----------------
+\draw[measure] (-0.36,3.20)--(-0.36,4.80) node[midway,left=3pt,txt] {$u=4$\\(Bars)};
+\draw[measure] (-0.36,1.60)--(-0.36,3.20) node[midway,left=3pt,txt] {$r-u=4$};
+\draw[measure] (-0.36,0.00)--(-0.36,1.60) node[midway,left=3pt,txt] {$c=4$\\($IV^*$)};
+\draw[measure] (-2.30,1.60)--(-2.30,4.80) node[midway,left=3pt,txt] {$r=8$};
+\draw[measure] (12.40,3.20)--(12.40,4.80) node[midway,right=3pt,txt] {$d=4$\\(256\,b)};
+
+% ---------------- round spans ----------------
+\foreach \x in {0.00,1.71,4.91,8.51,12.07}
+  \draw[guide] (\x,0.00)--(\x,-0.78);
+\draw[measure] (0.00,-0.26)--(1.71,-0.26);
+\node[anchor=north,tiny] at (0.855,-0.35) {Init $M_{12}$};
+\draw[measure] (1.71,-0.26)--(4.91,-0.26);
+\node[anchor=north,txt] at (3.31,-0.35) {$R_1$ (0/4 Bars)};
+\draw[measure] (4.91,-0.26)--(8.51,-0.26);
+\node[anchor=north,txt] at (6.71,-0.35) {$R_2$ (Stage 1: 4/4 Bars)};
+\draw[measure] (8.51,-0.26)--(12.07,-0.26);
+\node[anchor=north,txt] at (10.29,-0.35) {$R_3$ (0/4 Bars)};
+
+\end{tikzpicture}
+\end{document}

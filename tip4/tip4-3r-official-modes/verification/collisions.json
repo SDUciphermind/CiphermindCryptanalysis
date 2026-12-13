@@ -1,0 +1,197 @@
+{
+  "description": "3-round Tip4 (m = 16, r = 12, c = 4, d = 4) in both official modes: a full 256-bit collision in the fixed-length mode (IV = 1^4) and a full 256-bit capacity (inner) collision in the variable-length mode (IV = 0^4, 10* padding, overwrite absorption), which extends to every common suffix.",
+  "encoding": "Each Goldilocks field element (p = 2^64 - 2^32 + 1) is a 16-digit big-endian hexadecimal integer in [0, p-1]. Whitespace in the Markdown blocks only separates elements.",
+  "instances": [
+    {
+      "id": "tip4_3r_fixed_iv_256bit",
+      "representative": true,
+      "variant": "tip4",
+      "rounds": 3,
+      "mode": "fixed_length",
+      "iv": [
+        "0000000000000001",
+        "0000000000000001",
+        "0000000000000001",
+        "0000000000000001"
+      ],
+      "m1": [
+        "3f96dd8d0caa958e",
+        "2ce11764b04f5575",
+        "69fd1812cd16c4de",
+        "43cd97ed3efbeb4e",
+        "570b0786dea84f01",
+        "3f6a351723509a7b",
+        "c52e18ac3528af69",
+        "bfc1706651a87cb9",
+        "d7e3d4b162f13598",
+        "0cf1998ee82003c7",
+        "6fcc45717f573aad",
+        "29fb97914da60911"
+      ],
+      "m2": [
+        "39c437aa3ca17adb",
+        "8b86f6ed6a2b67cf",
+        "f02cabd4b6a57fe4",
+        "7ea27d187255fc83",
+        "6ad5c3ada8b37c00",
+        "d67ad8baa92d3cd9",
+        "cc270f725255aec6",
+        "83411902e3f90a28",
+        "d657ea76ad54c87e",
+        "ab57b547b20f0198",
+        "5bc78c46ee155b50",
+        "246b9b36f376670a"
+      ],
+      "digest": [
+        "26cbf898c527416d",
+        "5b94b07d43b6c671",
+        "874cfadd33202386",
+        "877a613c8055c819"
+      ],
+      "search": {
+        "wall_clock": "10.9 h",
+        "hardware": "5 CPU nodes (1 Xeon AVX-512, 4 EPYC AVX2)",
+        "memory": "< 1 GiB per node",
+        "stage1_seed": 1
+      },
+      "markdown_section": "Fixed-length mode"
+    },
+    {
+      "id": "tip4_3r_varlen_inner_256bit",
+      "representative": true,
+      "variant": "tip4",
+      "rounds": 3,
+      "mode": "varlen_inner",
+      "iv": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "m1": [
+        "ad5ccbdb215c00cb",
+        "0e1f3e76ac44505d",
+        "bf7022716ba6039c",
+        "f98f079e911c3825",
+        "ad65f560aece4487",
+        "c569aadda9083931",
+        "edf2fe51ddc74c77",
+        "4d2f5d40a8d85461",
+        "72f68d9677f57e19",
+        "9f01b4140669adef",
+        "906bcd5a4e0a77d1",
+        "1520edebf8db033c"
+      ],
+      "m2": [
+        "234d859b49b0201b",
+        "f79b676207908631",
+        "0adfbff43c0a34bc",
+        "eb5f87e4d15fd5dd",
+        "a457425683af8260",
+        "350b1d9479df1c12",
+        "3d32028d0e67f6c4",
+        "1d63b9129a5b5607",
+        "a601776de622be29",
+        "75bc647c5b7527e2",
+        "31a0e05b023a4041",
+        "455dca380d9a085b"
+      ],
+      "capacity": [
+        "aa813d1881f47259",
+        "8f945fc1c263f713",
+        "8af895a4d21d37bd",
+        "d1654a7a6a72d138"
+      ],
+      "suffix_checks": [
+        {
+          "label": "empty_suffix_12w",
+          "suffix": [],
+          "digest": [
+            "e24e236173c0eb7c",
+            "37a297e1c02d27b1",
+            "4096d6d0630ec195",
+            "089e6e23f447b34b"
+          ]
+        },
+        {
+          "label": "1word_suffix_13w",
+          "suffix": [
+            "000000000000002a"
+          ],
+          "digest": [
+            "a7ae573eaaf7cfa9",
+            "0efeb253252db4ac",
+            "9ebcd321826a0435",
+            "8e11cfa4dbb615dc"
+          ]
+        },
+        {
+          "label": "12word_suffix_24w",
+          "suffix": [
+            "0000000000000001",
+            "0000000000000002",
+            "0000000000000003",
+            "0000000000000004",
+            "0000000000000005",
+            "0000000000000006",
+            "0000000000000007",
+            "0000000000000008",
+            "0000000000000009",
+            "000000000000000a",
+            "000000000000000b",
+            "000000000000000c"
+          ],
+          "digest": [
+            "948a4617b98f63b6",
+            "687bc2eafa87a7c1",
+            "91ba5b7390555978",
+            "afe20ea5bcae7fc1"
+          ]
+        },
+        {
+          "label": "25word_multiblock_37w",
+          "suffix": [
+            "123456789abcdef0",
+            "b06bd0321a075b05",
+            "4ea349ec9951d719",
+            "ecdac3a6189c532e",
+            "8b123d6097e6cf42",
+            "2949b71b17314b56",
+            "c78130d4967bc76b",
+            "65b8aa8f15c6437f",
+            "03f024499510bf93",
+            "a2279e03145b3ba8",
+            "405f17bd93a5b7bc",
+            "de96917712f033d1",
+            "7cce0b31923aafe5",
+            "1b0584ec11852bf9",
+            "b93cfea590cfa80e",
+            "57747860101a2422",
+            "f5abf2198f64a037",
+            "93e36bd40eaf1c4b",
+            "321ae58e8df9985f",
+            "d0525f480d441474",
+            "6e89d9028c8e9088",
+            "0cc152bd0bd90c9c",
+            "aaf8cc768b2388b1",
+            "493046310a6e04c5",
+            "e767bfea89b880da"
+          ],
+          "digest": [
+            "a97c50175ed9d7b3",
+            "98b61ea33cd6253e",
+            "62f4161d2951676c",
+            "65442da5a28edb05"
+          ]
+        }
+      ],
+      "search": {
+        "wall_clock": "7.1 h",
+        "hardware": "multi-node CPU cluster",
+        "memory": "< 1 GiB per node",
+        "stage1_seed": 1
+      },
+      "markdown_section": "Variable-length mode"
+    }
+  ]
+}

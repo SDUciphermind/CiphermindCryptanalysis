@@ -123,16 +123,11 @@
       const unit = ov.sota.steps != null ? "stepCount" : "roundCount";
       const baseline = pick(ov.sota.value) || (count != null ? t(unit, count) : "—");
       const value = setFormattedText(el("span", "analysis-sota-value"), baseline);
-      if (categoryOf(item) === "block") {
-        sota.append(value);
-        if (ov.sota.cite) sota.append(" ", setFormattedText(el("span"), "[" + ov.sota.cite + "]"));
-      } else {
-        const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
-        const primary = value.querySelector("a") ? null : sources.shift();
-        if (primary) primary.replaceChildren(value);
-        sota.append(primary || value);
-        for (const source of sources) sota.append(" ", source);
-      }
+      const sources = (ov.sota.cite || "").split(",").map((key) => S.citationLink(key.trim())).filter(Boolean);
+      const primary = value.querySelector("a") ? null : sources.shift();
+      if (primary) primary.replaceChildren(value);
+      sota.append(primary || value);
+      for (const source of sources) sota.append(" ", source);
     } else {
       sota.append("—");
     }

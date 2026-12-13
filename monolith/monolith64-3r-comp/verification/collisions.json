@@ -1,0 +1,394 @@
+{
+  "description": "3-round Monolith-64 2-to-1 feed-forward compression function H(L, R) = Trunc_4(P_3(L || R)) + L (t = 8, u = 4, d = 4): 10 distinct full 256-bit collisions.",
+  "encoding": "Each Goldilocks field element (p = 2^64 - 2^32 + 1) is a 16-digit big-endian hexadecimal integer in [0, p-1]. Whitespace in the Markdown blocks only separates elements.",
+  "reproducibility": {
+    "stage1_hits": 11,
+    "stage1_avg_ms_per_hit": 405.65,
+    "stage2_trials": 14,
+    "stage2_trials_with_roots": 7,
+    "avg_stage2_wall_s": 7.916,
+    "max_peak_ram_mb": 64.12
+  },
+  "instances": [
+    {
+      "id": "N6_truncated_01",
+      "representative": true,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "m1": [
+        "4a75d6421a18a6e3",
+        "ff0812fa1506312e",
+        "76e8de92c66e245f",
+        "3b5109ddc6f28e92",
+        "02c6192b6efe57cf",
+        "960842044a8bf93b",
+        "80b22de0e09a4286",
+        "4d80ce306be7c903"
+      ],
+      "m2": [
+        "bdaa4628148082f7",
+        "c2cc22a219cbe966",
+        "c95a513004449e56",
+        "7725a63e1402a325",
+        "92284b855099ed4d",
+        "b2178d02c0d08c11",
+        "4ecc2a819ca56cd4",
+        "7e3e43a5c6adf82f"
+      ],
+      "digest": [
+        "fcc615c88736778f",
+        "eb9f18d7ddcbcfb6",
+        "2b9f0c4b747071a9",
+        "91fbb88cd82c7472"
+      ],
+      "stage2": {
+        "total_s": 6.723,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "N6_truncated_02",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "m1": [
+        "73ed53c897b2f441",
+        "4817a8b2313eb41c",
+        "41ef2f150c92b229",
+        "fb456fccd67d5d99",
+        "9c661e8a793771ef",
+        "62fcefb165bc4363",
+        "d59267465d386be0",
+        "584ed05296b297e7"
+      ],
+      "m2": [
+        "1e0f40e0f214e234",
+        "c63724183dc16bf7",
+        "5881798b55e1bb21",
+        "864def827ca6c190",
+        "de4d8658595acfb5",
+        "bf457fdc2e4e1756",
+        "4788091535496b1b",
+        "f48fc2f14dc9396a"
+      ],
+      "digest": [
+        "1c04bcc2e88db97f",
+        "3ee796122cf4f4bb",
+        "5c2dbc37bfbfbd9b",
+        "33277c4091d72bd2"
+      ],
+      "stage2": {
+        "total_s": 6.723,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "N6_truncated_03",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "m1": [
+        "dc607edbe96734f2",
+        "a4da585eec38ba2a",
+        "04a119edfc1b497f",
+        "c500dc246a802821",
+        "15b6aabc801d5c25",
+        "3b8cd9596e994196",
+        "2b2575f515b207f3",
+        "854313a41b2cbfb4"
+      ],
+      "m2": [
+        "557b93462fad7574",
+        "1cd979ea8d9bf26b",
+        "4e030b66881e8878",
+        "34bf21f23257d6d4",
+        "bab792b109090618",
+        "0009d4ddee494897",
+        "3f77305d01ac768d",
+        "f51406d8ef6910fe"
+      ],
+      "digest": [
+        "63f25be129898866",
+        "1c331cbf9289b904",
+        "90875e6264a3ffe6",
+        "13b7c34512b57dbf"
+      ],
+      "stage2": {
+        "total_s": 6.604,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "N6_truncated_04",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "m1": [
+        "7da43e0b267dc8bc",
+        "71c2881accdeec22",
+        "d68cce1464e8c2d5",
+        "d0d83f6a06752613",
+        "c628478afba51f4d",
+        "4015db5d95d3829f",
+        "58fa70f9e1b667da",
+        "37b9f29a3574a802"
+      ],
+      "m2": [
+        "864a55337c5e7939",
+        "f4a956853ee9a54c",
+        "7b7669eda931a786",
+        "e0ca9cf23061d8ce",
+        "4d8e3e1f2d02291d",
+        "a7dcf58e4629ca95",
+        "b95e5a65a89a0a8b",
+        "1ab63f4e8f9df6c9"
+      ],
+      "digest": [
+        "bc38c2991984c7c2",
+        "91f40da0a0e3f591",
+        "c578b716bb2609d7",
+        "2afb98abac3536fc"
+      ],
+      "stage2": {
+        "total_s": 6.58,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "N6_truncated_05",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "N6_truncated",
+      "m1": [
+        "8e2dab2e878b3cd1",
+        "0f0fdec6f7d6174c",
+        "7e0f2d7b995deade",
+        "56255298f710988f",
+        "d2aa570168f00e42",
+        "e74f1016a52a977a",
+        "2b3027a97308a6c4",
+        "6dfabfb2732d692f"
+      ],
+      "m2": [
+        "71baffd40d7e03a4",
+        "bbdf4349e9d35ced",
+        "d14e10671cf8e1d5",
+        "52506163a5467615",
+        "3e669959f3a3e184",
+        "4bda1a697ab9675f",
+        "78e603f1cc0665eb",
+        "1acea08dad54772b"
+      ],
+      "digest": [
+        "07fed6551e95565e",
+        "761b03646a138440",
+        "4adc5bbac484112b",
+        "ef4261ed2c122753"
+      ],
+      "stage2": {
+        "total_s": 6.58,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "NR_tosc2024_01",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "m1": [
+        "117311703fedb01c",
+        "b3150462c66d5dea",
+        "e77e1bee42cc49b4",
+        "9f6fc98c404679d2",
+        "78530396bff70850",
+        "e6ae49559df48cc5",
+        "8df98a8fdbb3909f",
+        "0b9fe00e0583ed68"
+      ],
+      "m2": [
+        "f7bb275c39808fb9",
+        "d989bdba594e6a82",
+        "25250765daf364f1",
+        "a72ae22fa4213bb8",
+        "6e4f8e8cf74c740b",
+        "3156ccd350894f50",
+        "d51675ad376e9af8",
+        "d75b84dc29e653f7"
+      ],
+      "digest": [
+        "c776d4190b1daa81",
+        "97d60b9597dc2424",
+        "bb3a84345c490836",
+        "628da2f49653a35a"
+      ],
+      "stage2": {
+        "total_s": 6.597,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "NR_tosc2024_02",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "m1": [
+        "b69d5deeb5fb9050",
+        "3657a471553be93a",
+        "9e0565297e965f53",
+        "48d73e0cce4d2959",
+        "71d550b76a81f72a",
+        "60208cd4813e7221",
+        "c4482929aa768747",
+        "6212731ab86044b7"
+      ],
+      "m2": [
+        "86e0ecd3d6af42f6",
+        "eebe176c6ccf2557",
+        "e8bc7540894422c2",
+        "b06fcc1d1aa61554",
+        "2b1c05c418b5f0c4",
+        "ca45874e63af4c8b",
+        "725e0adb68be2599",
+        "dd4e8ed91c40c4a2"
+      ],
+      "digest": [
+        "f911d18e754844e7",
+        "6aa7f2cc95076829",
+        "591acc68e136aa89",
+        "e50f6873de4869db"
+      ],
+      "stage2": {
+        "total_s": 4.917,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "NR_tosc2024_03",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "m1": [
+        "2e513e235ca3c764",
+        "497548657fc87424",
+        "97dc5c5f860ed54e",
+        "be41462f551f69cd",
+        "a2347f319734cfdc",
+        "3c4fb50afeeeda9d",
+        "a77ba58898e45d56",
+        "bd4f2c5eaf10acd5"
+      ],
+      "m2": [
+        "8f97d51a3db970ec",
+        "8c2b6a0ee8b50346",
+        "e7359fc16e2780e4",
+        "f6a25c77283c47e5",
+        "aab336360a8d021a",
+        "c332e3247e0fe56d",
+        "1e827ab86d731926",
+        "96787d010bbd08c7"
+      ],
+      "digest": [
+        "b7ee4505738d7273",
+        "f42d7ff75020a03c",
+        "07c0cfaf11e87f15",
+        "c55f583fbc1036c8"
+      ],
+      "stage2": {
+        "total_s": 4.917,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "NR_tosc2024_04",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "m1": [
+        "09e48765d496cabd",
+        "148d13e8034dc7a6",
+        "d09a99e89dfefb4f",
+        "643d1086c70f874a",
+        "15cee2d044fdbca7",
+        "5642e37c45f2187e",
+        "8d553eadb0d0047b",
+        "0ef488e0f6fd1d37"
+      ],
+      "m2": [
+        "b3728be56890eca2",
+        "5403d848b38b6e5a",
+        "74c26d315d6d9025",
+        "07129e62bb3f0a42",
+        "8dcaaf57e5e08433",
+        "3d36babd27507f7d",
+        "3999f2009f064df8",
+        "775243c64de582be"
+      ],
+      "digest": [
+        "6e16b5ddbcf63b07",
+        "72882f5ab605f01c",
+        "656fc2e3e7182ed2",
+        "05bda191c389bb67"
+      ],
+      "stage2": {
+        "total_s": 6.486,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    },
+    {
+      "id": "NR_tosc2024_05",
+      "representative": false,
+      "mode": "compression_2to1",
+      "rounds": 3,
+      "rc_schedule": "NR_tosc2024",
+      "m1": [
+        "15579bedaad38ac6",
+        "8360e854ce8f8fa7",
+        "af5a778f7ef04556",
+        "e4a7474f1c146790",
+        "eade2fb013e03223",
+        "62ac38aa21cf9a8c",
+        "bc7992e159b08c11",
+        "5b361214924746bd"
+      ],
+      "m2": [
+        "9ba474046af27a58",
+        "961c12e068c8a437",
+        "b3823ca06316b328",
+        "fa1b1f2e6552e4e9",
+        "d84d056348a523f5",
+        "f5b5248bc7cb5e6d",
+        "21ec3faf898130b8",
+        "fc77dab0993bdb8f"
+      ],
+      "digest": [
+        "ce0a441c3eeb27ea",
+        "d6b3fd2eb6ec6809",
+        "88901a7d8204fead",
+        "cdf3e234e7e0725e"
+      ],
+      "stage2": {
+        "total_s": 7.007,
+        "peak_ram_mb": 32.09,
+        "d_I": 896
+      }
+    }
+  ]
+}

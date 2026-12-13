@@ -1,0 +1,121 @@
+% Attack geometry for the 3-round Tip4 variable-length inner (capacity) collision.
+% 16-word Goldilocks state (0.275 cm per word): words 0..3 S&L, words 4..11 rate
+% T-boxes (x^7), words 12..15 capacity (IV = 0^4 in the variable-length mode).
+% Active words of the displayed pair: input {0..11} -> {0,4,5,6,7} -> {4..15} -> {0..11};
+% the next block overwrites words 0..11, so every common suffix gives equal states.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{conn}{RGB}{148,201,115}
+\definecolor{diff}{RGB}{226,228,133}
+\definecolor{fixed}{RGB}{219,222,222}
+\definecolor{kern}{RGB}{232,243,252}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  frame/.style={draw=black,line width=.65pt},
+  band/.style={draw=black,line width=.65pt},
+  arr/.style={-{Latex[length=1.8mm,width=1.3mm]},line width=.65pt},
+  measure/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.5pt},
+  guide/.style={densely dashed,black!50,line width=.45pt},
+  lane/.style={densely dotted,black!40,line width=.45pt},
+  state/.style={font=\large,inner sep=2pt},
+  txt/.style={align=center,inner sep=2pt}
+]
+% --- Round 1: Stage-1 connector (rate words 0..11 -> active {0, 4, 5, 6, 7}) ---
+\path[band,fill=conn]
+  (0.34,4.40)--(2.55,4.40)--(4.20,4.40)--(4.20,4.125)
+  --(2.65,3.72)--(4.20,3.30)--(4.20,2.20)
+  --(1.65,1.10)--(0.34,1.10)--cycle;
+
+% --- Round 2: MDS spreads onto T-boxes 4..15, all round-3 S&L inputs inactive ---
+\path[band,fill=diff]
+  (4.54,4.40)--(5.15,4.12)--(5.72,3.30)--(8.60,3.30)
+  --(8.60,0.00)--(6.15,0.00)--(5.30,1.45)--(4.54,2.20)
+  --(4.54,3.30)--(5.18,3.52)--(4.54,4.125)--cycle;
+
+% --- Round 3: capacity words 12..15 cancel ---
+\path[band,fill=diff]
+  (8.94,3.30)--(10.10,4.40)--(13.00,4.40)--(13.00,1.10)
+  --(11.40,1.10)--(8.94,0.00)--cycle;
+
+\draw[lane] (0.34,3.30)--(13.00,3.30);
+\draw[lane] (0.34,1.10)--(13.00,1.10);
+\draw[frame] (0.00,0.00) rectangle (13.34,4.40);
+
+% --- Delta S_0 (first block B != B', IV = 0^4) ---
+\path[frame,fill=conn!60] (0.00,3.30) rectangle (0.34,4.40);
+\path[frame,fill=conn!45] (0.00,1.10) rectangle (0.34,3.30);
+\path[frame,fill=fixed]   (0.00,0.00) rectangle (0.34,1.10);
+\node[font=\footnotesize] at (0.17,0.55) {$0$};
+
+% --- Delta S_1 (round-2 input: word 0 and words 4..7 active, words 8..15 zero) ---
+\path[frame,fill=conn!70] (4.20,4.125) rectangle (4.54,4.40);
+\path[frame,fill=white]   (4.20,3.30)  rectangle (4.54,4.125);
+\path[frame,fill=conn!55] (4.20,2.20)  rectangle (4.54,3.30);
+\path[frame,fill=kern]    (4.20,0.00)  rectangle (4.54,2.20);
+\node[font=\scriptsize]   at (4.37,3.71) {$0$};
+\node[font=\footnotesize] at (4.37,1.10) {$0$};
+
+% --- Delta S_2 (round-3 input: S&L words zero, T-boxes 4..15 active) ---
+\path[frame,fill=white]   (8.60,3.30) rectangle (8.94,4.40);
+\path[frame,fill=diff!75] (8.60,0.00) rectangle (8.94,3.30);
+\node[font=\footnotesize] at (8.77,3.85) {$0$};
+
+% --- Delta S_3 (after the first block: capacity words equal) ---
+\path[frame,fill=diff!75] (13.00,1.10) rectangle (13.34,4.40);
+\path[frame,fill=white]   (13.00,0.00) rectangle (13.34,1.10);
+\node[font=\footnotesize] at (13.17,0.55) {$0$};
+
+% --- Next block overwrites the rate with a common suffix block ---
+\path[frame,fill=white] (15.40,0.00) rectangle (15.74,4.40);
+\node[font=\footnotesize] at (15.57,2.20) {$0$};
+\draw[arr] (13.42,2.75)--(15.32,2.75);
+\node[txt,font=\scriptsize,anchor=south] at (14.37,2.80) {overwrite};
+\node[txt,font=\scriptsize,anchor=north] at (14.37,2.65) {words $0\text{--}11$\\with a common\\suffix block};
+
+% --- headers ---
+\node[state,anchor=south] at (0.17,4.46)  {$\Delta S_0$};
+\node[state,anchor=south] at (4.37,4.46)  {$\Delta S_1$};
+\node[state,anchor=south] at (8.77,4.46)  {$\Delta S_2$};
+\node[state,anchor=south] at (13.17,4.46) {$\Delta S_3$};
+\node[state,anchor=south] at (15.57,4.46) {$\Delta S'_0$};
+
+% --- left partition labels ---
+\draw[measure] (-0.32,3.30)--(-0.32,4.40) node[midway,left=3pt,txt] {\footnotesize S\&L\\[-2pt]\footnotesize $0\text{--}3$};
+\draw[measure] (-0.32,1.10)--(-0.32,3.30) node[midway,left=3pt,txt] {\footnotesize $x^7$\\[-2pt]\footnotesize $4\text{--}11$};
+\draw[measure] (-0.32,0.00)--(-0.32,1.10) node[midway,left=3pt,txt] {\footnotesize $IV=0^4$\\[-2pt]\footnotesize $12\text{--}15$};
+\draw[measure] (-1.62,1.10)--(-1.62,4.40) node[midway,left=3pt,txt] {$r_{\mathrm{rate}}{=}12$};
+
+% --- right label: capacity ---
+\draw[measure] (13.66,0.00)--(13.66,1.10) node[midway,right=3pt,txt] {$c{=}4$\\[-2pt]\footnotesize (256-bit)};
+
+% --- stage arcs ---
+\draw[arr] (0.55,5.10) .. controls (1.35,5.68) and (3.15,5.68) .. (3.95,5.10)
+  node[pos=.5,above=2pt,txt] {Stage-1 connector ($s_1{=}1,\, t_1{=}4$)};
+\draw[arr] (4.80,5.10) .. controls (7.10,5.78) and (10.50,5.78) .. (12.80,5.10)
+  node[pos=.5,above=2pt,txt] {Stage-2 $\mu_7$-homogeneous nested trace-resultant};
+
+% --- annotations ---
+\node[txt,font=\footnotesize] at (2.05,2.62) {12 $\to$ 5 active\\[-1pt]1-byte S\&L: $p_S = 2^{-7}$};
+\node[txt,font=\footnotesize] at (2.10,0.55) {$\mu_7$-kernel $b_{8..15}{=}0$\\[-1pt](4 free vars)};
+\draw[arr,black!75] (3.32,0.58)--(4.18,0.86);
+\node[txt,font=\footnotesize] at (7.05,3.86) {R3 S\&L inactive\\[-1pt]($\Pr = 1$)};
+\node[txt,font=\footnotesize] at (6.95,1.65) {5 $\to$ 12 active\\[-1pt](T-boxes $4\text{--}15$)};
+\node[txt,font=\footnotesize] at (11.30,2.55) {4 eqs, $d_{\mathcal{I}} = 444{,}528$\\[-1pt]root prob $1 - e^{-1}$};
+\node[txt,font=\footnotesize] at (11.55,0.40) {$\Delta S_3[12..15] = 0$};
+
+% --- round spans ---
+\foreach \x in {0.00,4.37,8.77,13.34,15.74}
+  \draw[guide] (\x,0.00)--(\x,-0.92);
+\draw[measure] (0.00,-0.25)--(4.37,-0.25);
+\draw[measure] (4.37,-0.25)--(8.77,-0.25);
+\draw[measure] (8.77,-0.25)--(13.34,-0.25);
+\draw[measure] (13.34,-0.25)--(15.74,-0.25);
+\node[anchor=north,txt,font=\footnotesize] at (2.185,-0.34) {Round 1\\[-1pt](invertible to $B, B'$)};
+\node[anchor=north,txt,font=\footnotesize] at (6.57,-0.34)  {Round 2\\[-1pt](zero R3 S\&L)};
+\node[anchor=north,txt,font=\footnotesize] at (11.055,-0.34){Round 3\\[-1pt](capacity collision)};
+\node[anchor=north,txt,font=\footnotesize] at (14.54,-0.34) {Next block\\[-1pt](any suffix)};
+\end{tikzpicture}
+\end{document}

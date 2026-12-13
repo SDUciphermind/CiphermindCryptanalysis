@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3 and Ascon-Hash256. Each row links to the result report and the paper establishing its previous best.
+This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. Each row links to the result report and the paper establishing its previous best.
 
 [Target Algorithms & Results](#target-algorithms--results) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
 
@@ -26,6 +26,8 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3 and
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical 6-round Ascon-Hash256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs) | [4 rounds, practical semi-free-start collision](https://doi.org/10.46586/tosc.v2025.i3.577-632) | +2 rounds |
 | [First practical 5-round Ascon-Hash256 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs) | [4 rounds, practical free-start collision](https://doi.org/10.1186/s42400-024-00340-7) | +1 round |
+| [First practical 3-round Monolith-64 compression function collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp) | [2 rounds, theoretical collision](https://doi.org/10.46586/tosc.v2025.i3.337-367) | +1 round |
+| [First practical 3-round Tip4 collisions in both fixed- and variable-length modes](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=tip4-3r-official-modes) | [3 rounds, practical fixed-length near-collision](https://doi.org/10.46586/tosc.v2024.i4.97-137) | First full 3-round collision |
 
 ### Theoretical Collision Attacks
 
@@ -42,6 +44,11 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3 and
 ```text
 CiphermindCryptanalysis/
 ├── docs/                                         # Project website and current reports in reports/
+├── monolith/                                     # Monolith-64 compression function and sponge
+│   ├── monolith64-3r-comp/
+│   └── monolith64-3r-sponge-sfs/
+├── tip4/                                         # Fixed- and variable-length Tip4
+│   └── tip4-3r-official-modes/
 ├── sha3/                                         # SHA-3 practical cryptanalysis results & verifier
 │   ├── README.md
 │   ├── verify_results.py
@@ -96,7 +103,10 @@ CiphermindCryptanalysis/
 
 ## Verify the Results
 
-[Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [First practical 3-round Monolith-64 compression function collision (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
+- [First practical 3-round Monolith-64 sponge SFS collision (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
+- [First practical 3-round Tip4 collisions in both fixed- and variable-length modes (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
 
 Run the unified verifier from the repository root with Python 3.8+ (standard library only):
 
@@ -115,6 +125,11 @@ python3 -B ascon/verify_results.py
 
 # RIPEMD (64- and 60-step RIPEMD-128 SFS pairs and a 58-step RIPEMD-160 FS pair)
 python3 -B ripemd/verify_results.py
+
+# Monolith-64 & Tip4
+python3 -B monolith/monolith64-3r-comp/verification/verify_collisions.py --markdown monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md
+python3 -B monolith/monolith64-3r-sponge-sfs/verification/verify_collisions.py --markdown monolith/monolith64-3r-sponge-sfs/abstract_3r_monolith64_sponge_sfs_practical_collision.md
+python3 -B tip4/tip4-3r-official-modes/verification/verify_collisions.py --markdown tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md
 ```
 
 The full 8-gate suite of the archived SHA3-224 experiment (complexity models, connector and table checks) also needs `numpy`:

@@ -591,6 +591,16 @@ sub {
   background: var(--tone-blue-bg);
   border-color: var(--tone-blue-bd);
 }
+.badge-tone-amber {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.badge-tone-rose {
+  color: #be185d;
+  background: #fdf2f8;
+  border-color: #fbcfe8;
+}
 .badge-model {
   font-family: var(--sans);
   font-size: 0.8rem;
