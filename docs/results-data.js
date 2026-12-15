@@ -837,3 +837,26 @@ window.YISHAN_RESULTS = [
     },
   },
 ];
+
+// Mathematical questions have qualitative results and their own supporting material.
+// Local links here are relative to the Pages root (docs/).
+window.YISHAN_MATH_RESULTS = [
+  {
+    question: {
+      title: { en: "Same-dimensional algebraic approximation under tilting", zh: "倾斜映射下的同维代数逼近问题" },
+      hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
+      href: "mathematics/Tilting-Obstruction-v2.pdf",
+    },
+    known: {
+      title: { en: "Local approximation holds", zh: "局部逼近成立" },
+      hint: { en: "Scholze · Conjecture 2.15", zh: "Scholze 综述 · 猜想 2.15" },
+      href: "https://arxiv.org/pdf/1303.5948#page=9",
+    },
+    contribution: {
+      title: { en: "Candidate counterexample to global approximation (Lean 4 proof code)", zh: "提出全局情形的候选反例（Lean 4 证明代码）" },
+      hint: { en: "Download the conditional Lean 4 proof (ZIP)", zh: "下载 Lean 4 条件性证明（ZIP）" },
+      href: "mathematics/Tilting-Obstruction-Lean.zip",
+      download: true,
+    },
+  },
+];

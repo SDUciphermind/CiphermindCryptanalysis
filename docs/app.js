@@ -1,5 +1,5 @@
 /**
- * CipherMind Lab results. Hash rows open their reports and block cipher rows link to the paper.
+ * CipherMind Lab results. Cryptanalysis tables and mathematical research share the same layout.
  */
 (function () {
   "use strict";
@@ -62,11 +62,11 @@
   }
 
   // ---------- 3. Results grouped by collision type ----------
-  function appendTable(section) {
+  function appendTable(section, columns = ["colTarget", "colSota", "colGain"]) {
     const table = el("table", "analysis-table");
     table.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
     const header = table.createTHead().insertRow();
-    for (const key of ["colTarget", "colSota", "colGain"]) {
+    for (const key of columns) {
       const cell = el("th", null, t(key));
       cell.scope = "col";
       header.append(cell);
@@ -165,6 +165,39 @@
 
   const blockSection = document.querySelector('[data-result-group="block"]');
   appendTable(blockSection).replaceChildren(...blockResults.map(resultRow));
+
+  // Each math column links to a different document, independently of the hash filters.
+  const mathSection = document.querySelector('[data-result-group="math"]');
+  const mathBody = appendTable(mathSection, ["colQuestion", "colKnown", "colContribution"]);
+  for (const { question, known, contribution } of window.YISHAN_MATH_RESULTS) {
+    const row = mathBody.insertRow();
+    row.className = "math-row";
+    const name = el("th", "analysis-name");
+    name.scope = "row";
+    const wrap = el("div", "analysis-name-wrap");
+    wrap.append(el("span", "analysis-dot"), mathLink(question, true));
+    name.append(wrap);
+    const prior = dataCell(null, "colKnown");
+    prior.append(mathLink(known));
+    const progress = dataCell(null, "colContribution");
+    progress.append(mathLink(contribution));
+    row.append(name, prior, progress);
+  }
+
+  function mathLink(resource, isQuestion = false) {
+    const link = el("a", isQuestion ? "analysis-link" : "analysis-gain-value");
+    link.href = resource.href;
+    link.title = pick(resource.hint);
+    if (resource.download) {
+      link.download = "";
+    } else {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    link.append(el("span", null, pick(resource.title)));
+    if (isQuestion) link.append(svgFromMarkup(ICONS.arrow));
+    return link;
+  }
 
   S.setupReveal([".section-header", ".analysis-toolbar", ".analysis-group"]);
 

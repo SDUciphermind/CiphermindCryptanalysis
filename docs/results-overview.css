@@ -243,6 +243,28 @@
   font-weight: 700;
 }
 
+/* The short prior result leaves room for the linked Lean project. */
+[data-result-group="math"] .analysis-table thead th:nth-child(2) {
+  width: 18%;
+}
+@media (min-width: 641px) and (max-width: 1199px) {
+  [data-result-group="math"] .analysis-table thead th:first-child {
+    width: 39%;
+  }
+  [data-result-group="math"] .analysis-table :is(th, td) {
+    padding-inline: 0.95rem;
+  }
+}
+.math-row td a {
+  display: inline-block;
+  text-wrap: balance;
+  text-decoration: underline dotted var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+.math-row td a:hover {
+  text-decoration: underline;
+}
+
 /* The citation on a hash baseline inherits the same ink as its text. */
 .analysis-sota > .cite-link {
   color: inherit;
@@ -296,6 +318,10 @@
     gap: 0.65rem 0.75rem;
     padding: 1rem 1rem 1.05rem;
     border-bottom: 1px solid var(--border);
+  }
+  .analysis-table .math-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
   }
   .analysis-table tbody tr:last-child {
     border-bottom: 0;

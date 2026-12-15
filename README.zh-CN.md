@@ -4,9 +4,9 @@
 
 **AI for Crypto**
 
-本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3、Ascon-Hash256、Monolith-64 与 Tip4 的碰撞研究结果。下表链接到每项结果的报告和此前最优工作的论文。
+本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3、Ascon-Hash256、Monolith-64 与 Tip4 的碰撞研究结果，并收录倾斜映射下代数逼近问题的研究草稿和配套 Lean 4 工程。
 
-[目标算法与结果](#目标算法与结果) · [网站源码](docs/) · [仓库结构](#仓库结构) · [验证结果](#验证结果)
+[目标算法与结果](#目标算法与结果) · [数学理论研究](#数学理论研究) · [网站源码](docs/) · [仓库结构](#仓库结构) · [验证结果](#验证结果)
 
 ---
 
@@ -38,11 +38,22 @@
 
 ---
 
+## 数学理论研究
+
+| 研究问题 | 已有结果 | 本项进展 |
+| :--- | :--- | :--- |
+| [倾斜映射下的同维代数逼近问题](docs/mathematics/Tilting-Obstruction-v2.pdf) | [局部逼近成立](https://arxiv.org/pdf/1303.5948#page=9) | [提出全局情形的候选反例（Lean 4 证明代码）](docs/mathematics/Tilting-Obstruction-Lean.zip) |
+
+这份草稿讨论 Scholze 综述中的猜想 2.15，尚未经同行评审。Lean 4 证明依赖若干几何假设，仍需验证所提出的例子能同时满足这些假设。
+
+---
+
 ## 仓库结构
 
 ```text
 CiphermindCryptanalysis/
 ├── docs/                                         # 项目网站，reports/ 收录当前展示的报告
+│   └── mathematics/                              # 论文草稿（PDF）和 Lean 4 工程（ZIP）
 ├── monolith/                                     # Monolith-64 压缩函数与海绵模式
 │   ├── monolith64-3r-comp/
 │   └── monolith64-3r-sponge-sfs/

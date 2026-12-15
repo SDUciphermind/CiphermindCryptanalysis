@@ -4,9 +4,9 @@
 
 **AI for Crypto**
 
-This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. Each row links to the result report and the paper establishing its previous best.
+This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. It also includes a mathematical research draft on algebraic approximation under tilting and the accompanying Lean 4 project.
 
-[Target Algorithms & Results](#target-algorithms--results) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
+[Target Algorithms & Results](#target-algorithms--results) · [Theoretical Mathematics](#theoretical-mathematics) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
 
 ---
 
@@ -38,11 +38,22 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, As
 
 ---
 
+## Theoretical Mathematics
+
+| Research question | Known results | This work |
+| :--- | :--- | :--- |
+| [Same-dimensional algebraic approximation under tilting](docs/mathematics/Tilting-Obstruction-v2.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](docs/mathematics/Tilting-Obstruction-Lean.zip) |
+
+The draft addresses Conjecture 2.15 in Scholze’s survey and has not been peer-reviewed. The Lean 4 proof depends on geometric hypotheses that remain to be verified together for the proposed example.
+
+---
+
 ## Repository Structure
 
 ```text
 CiphermindCryptanalysis/
 ├── docs/                                         # Project website and current reports in reports/
+│   └── mathematics/                              # Research draft (PDF) and Lean 4 project (ZIP)
 ├── monolith/                                     # Monolith-64 compression function and sponge
 │   ├── monolith64-3r-comp/
 │   └── monolith64-3r-sponge-sfs/
