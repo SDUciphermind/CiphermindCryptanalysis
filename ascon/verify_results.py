@@ -32,22 +32,13 @@ def main() -> int:
     if p1.returncode != 0:
         ok_all = False
 
-    fs_dir = HERE / "5r-ascon-hash256-fs"
-    print("\n--- 5-round Ascon-Hash256 FS practical collisions (5r-ascon-hash256-fs) ---")
-    p2 = subprocess.run(
-        [sys.executable, "-B", "verification/verify_collisions.py"],
-        cwd=fs_dir,
-    )
-    if p2.returncode != 0:
-        ok_all = False
-
     sfs6_dir = HERE / "6r-ascon-hash256-sfs"
     print("\n--- 6-round Ascon-Hash256 SFS practical collisions (6r-ascon-hash256-sfs) ---")
-    p3 = subprocess.run(
+    p2 = subprocess.run(
         [sys.executable, "-B", "verification/verify_collisions.py"],
         cwd=sfs6_dir,
     )
-    if p3.returncode != 0:
+    if p2.returncode != 0:
         ok_all = False
 
     return 0 if ok_all else 1

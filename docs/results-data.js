@@ -79,8 +79,8 @@ window.YISHAN_ALGORITHMS = [
     verifyPath: "ascon/verify_results.py",
     variants: "Ascon-Hash256",
     description: {
-      en: "First practical 5-round semi-free-start (SFS) and free-start (FS) collisions for Ascon-Hash256.",
-      zh: "面向 5 轮 Ascon-Hash256 的首次实际半自由起始（SFS）与自由起始（FS）碰撞分析。",
+      en: "Practical semi-free-start (SFS) collisions on 5- and 6-round Ascon-Hash256.",
+      zh: "5 轮和 6 轮 Ascon-Hash256 实际半自由起始（SFS）碰撞。",
     },
   },
   {
@@ -168,10 +168,6 @@ window.YISHAN_REFERENCES = {
   LLLQS25: {
     url: "https://doi.org/10.46586/tosc.v2025.i3.577-632",
     title: "Liu et al. SAT-Based Space Partitioning and Applications to Ascon-Hash256 Cryptanalysis. IACR ToSC 2025(3); FSE 2026",
-  },
-  FLYS25: {
-    url: "https://doi.org/10.1186/s42400-024-00340-7",
-    title: "Fu et al. Preimage and collision attacks on reduced Ascon using algebraic strategies. Cybersecurity 8, 2025",
   },
   DEMS19: {
     url: "https://eprint.iacr.org/2024/908",
@@ -623,92 +619,6 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-sfs/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-sfs/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-sfs/verification", isDir: true },
-    ],
-  },
-  {
-    id: "ascon-hash256-5r-fs",
-    algorithm: "ascon",
-    primitive: "Ascon-Hash256",
-    witnessCount: 37,
-
-    title: {
-      en: "First Practical 5-Round Free-Start Collisions for Ascon-Hash256",
-      zh: "5 轮 Ascon-Hash256 首次实际自由起始碰撞",
-    },
-    parameters: {
-      en: "Ascon-Hash256 · 5 rounds · NIST last-5 constants · 256-bit digest",
-      zh: "Ascon-Hash256 · 5 轮 · NIST 后 5 轮常数 · 完整 256 比特摘要",
-    },
-    model: {
-      en: "Free-Start (FS) Collision",
-      zh: "自由起始（FS）碰撞",
-    },
-    shortTitle: {
-      en: "5-round Ascon-Hash256 · free-start collision",
-      zh: "5 轮 Ascon-Hash256 · 自由起始碰撞",
-    },
-    overview: {
-      name: { en: "First practical 5-round Ascon-Hash256 FS collision", zh: "首次 5 轮 Ascon-Hash256 实际自由起始碰撞" },
-      time: "2^{22}",
-      sota: { rounds: 4, value: { en: "4 rounds, practical free-start collision", zh: "4 轮实际自由起始碰撞" }, cite: "FLYS25" },
-      gain: { en: "+1 round", zh: "增加 1 轮" },
-    },
-    summary: {
-      en: "First practical free-start (FS) collisions for 5-round Ascon-Hash256 with a prescribed input difference and full 256-bit digests. Backward partial-word partition absorption (B3PA) and the W299 differential characteristic reduce the time complexity of Fu et al.'s attack [FLYS25] from 2^{41} to 2^{22}; the implementation finds 20 complete collision pairs in 0.181 s.",
-      zh: "首次给出指定输入差分、完整 256 比特摘要下 5 轮 Ascon-Hash256 的实际自由起始（FS）碰撞。借助反向部分字划分吸收（B3PA）与 W299 差分特征，Fu 等 [FLYS25] 攻击的时间复杂度由 2^{41} 降至 2^{22}；实现在 0.181 秒内得到 20 组完整碰撞对。",
-    },
-    comparisons: [
-      {
-        caption: { en: "Comparison with the previous best 5-round free-start attack", zh: "与此前最优 5 轮自由起始碰撞攻击的对比" },
-        columns: [
-          { en: "Attack", zh: "攻击" },
-          { en: "Absorbed round-3 conditions", zh: "吸收的第 3 轮条件", align: "right" },
-          { en: "Time complexity", zh: "时间复杂度", align: "right" },
-          { en: "Complete collision pairs", zh: "完整碰撞对" },
-        ],
-        rows: [
-          { cells: [{ en: "Previous best: Fu et al. [FLYS25]", zh: "此前最优：Fu 等 [FLYS25]" }, { en: "0 bits", zh: "0 比特" }, "2^{41}", { en: "None given", zh: "未给出" }] },
-          { ours: true, cells: [{ en: "Step 1: original trail + B3PA", zh: "第 1 步：原差分路径 + B3PA" }, { en: "11 bits", zh: "11 比特" }, "2^{30}", { en: "5 pairs in 1.520 s", zh: "1.520 s 得到 5 对" }] },
-          { ours: true, cells: [{ en: "Step 2: W299 + B3PA", zh: "第 2 步：W299 差分特征 + B3PA" }, { en: "19 bits", zh: "19 比特" }, "2^{22}", { en: "20 pairs in 0.181 s", zh: "0.181 s 得到 20 对" }] },
-        ],
-      },
-    ],
-    improvements: [
-      {
-        metric: { en: "Time complexity", zh: "时间复杂度" },
-        before: 41,
-        after: 22,
-        beforeLabel: { en: "Fu et al. [FLYS25]", zh: "Fu 等 [FLYS25]" },
-        afterLabel: { en: "Ours (W299)", zh: "我们（W299）" },
-      },
-    ],
-    keyFigures: [
-      { label: { en: "Time complexity", zh: "时间复杂度" }, value: "2^{22}", note: { en: "previous best 2^{41} [FLYS25], 19 bits lower", zh: "此前最优 2^{41} [FLYS25]，降低 19 比特" } },
-      { label: { en: "Time complexity incl. elimination overhead", zh: "时间复杂度（计入消元开销）" }, value: "≈ 2^{23.67}" },
-      { label: { en: "Runtime, 20 complete pairs", zh: "20 组完整碰撞耗时" }, value: "0.181 s", note: { en: "W299 implementation", zh: "W299 实现" } },
-      { label: { en: "Distinct collision pairs", zh: "不同碰撞对" }, value: { en: "37 pairs", zh: "37 对" }, note: { en: "over four configurations", zh: "四组配置累计" } },
-    ],
-
-    reportPath: "ascon/5r-ascon-hash256-fs/abstract_5r_ascon_hash256_fs_practical_collision.md",
-    routePath: "ascon/5r-ascon-hash256-fs/figures/technical_route.png",
-    verifyPath: "ascon/5r-ascon-hash256-fs/verification/verify_collisions.py",
-    verifyCommand: "python3 -B ascon/5r-ascon-hash256-fs/verification/verify_collisions.py",
-    figure: {
-      src: "reports/ascon-hash256-5r-fs/figures/technical_route.png",
-      width: 963,
-      height: 391,
-      alt: {
-        en: "W299 construction: a 2-round prefix (R1–R2), round 3 with absorbed (B3PA) and residual conditions, and a probability-1 connector (R4–R5) that merges the state.",
-        zh: "W299 构造：2 轮差分前缀（R1–R2）；第 3 轮条件部分由 B3PA 吸收、其余为剩余条件；再由概率为 1 的连接器（R4–R5）完成内部状态合并。",
-      },
-    },
-
-    materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/5r-ascon-hash256-fs/abstract_5r_ascon_hash256_fs_practical_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/5r-ascon-hash256-fs/figures/technical_route.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-fs/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-fs/tables", isDir: true },
-      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-fs/verification", isDir: true },
     ],
   },
   {

@@ -25,7 +25,6 @@
 | [首次 58 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 16 步 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
-| [首次 5 轮 Ascon-Hash256 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs&lang=zh) | [4 轮实际自由起始碰撞](https://doi.org/10.1186/s42400-024-00340-7) | 增加 1 轮 |
 | [首次 3 轮 Monolith-64 压缩函数实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp&lang=zh) | [2 轮理论碰撞](https://doi.org/10.46586/tosc.v2025.i3.337-367) | 增加 1 轮 |
 | [首次 3 轮 Tip4 定长与变长模式实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=tip4-3r-official-modes&lang=zh) | [3 轮定长模式实际近碰撞](https://doi.org/10.46586/tosc.v2024.i4.97-137) | 首次3轮完整碰撞 |
 
@@ -77,16 +76,11 @@ CiphermindCryptanalysis/
 │   │   ├── figures/                              # technical_route.{png,pdf,tex}
 │   │   ├── tables/                               # 结果对比、复杂度、实验、路径、差分簇与 7 轮分析表
 │   │   └── verification/                         # verify_collisions.py 与 6 组碰撞见证 JSON（8 种消息形式）
-│   ├── 5r-ascon-hash256-sfs/                     # 5 轮 Ascon-Hash256 首次实际 SFS 碰撞资料包
-│   │   ├── abstract_5r_ascon_hash256_sfs_practical_collision.md
-│   │   ├── figures/                              # technical_route.{png,pdf,tex}
-│   │   ├── tables/                               # 结果对比、复杂度、实验与路径表
-│   │   └── verification/                         # verify_collisions.py 与 collisions.json（7 对）
-│   └── 5r-ascon-hash256-fs/                      # 5 轮 Ascon-Hash256 首次实际 FS 碰撞资料包
-│       ├── abstract_5r_ascon_hash256_fs_practical_collision.md
+│   └── 5r-ascon-hash256-sfs/                     # 5 轮 Ascon-Hash256 首次实际 SFS 碰撞资料包
+│       ├── abstract_5r_ascon_hash256_sfs_practical_collision.md
 │       ├── figures/                              # technical_route.{png,pdf,tex}
 │       ├── tables/                               # 结果对比、复杂度、实验与路径表
-│       └── verification/                         # verify_collisions.py 与 fs_collisions.json（37 对）
+│       └── verification/                         # verify_collisions.py 与 collisions.json（7 对）
 ├── ripemd/                                       # RIPEMD 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
@@ -120,7 +114,7 @@ python3 -B verify_all.py
 # SHA-3（4 轮 SHA3-384；6 轮 SHAKE128 理论碰撞攻击早停幸存对；历史 SHA3-224 实验的见证消息）
 python3 -B sha3/verify_results.py
 
-# ASCON（6 轮 Ascon-Hash256 SFS；5 轮 SFS 与 FS）
+# ASCON（5 轮和 6 轮 Ascon-Hash256 半自由起始碰撞）
 python3 -B ascon/verify_results.py
 
 # RIPEMD（RIPEMD-128 的 64 步和 60 步半自由起始碰撞，以及 RIPEMD-160 的 58 步自由起始碰撞）

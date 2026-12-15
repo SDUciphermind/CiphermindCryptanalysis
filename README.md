@@ -25,7 +25,6 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, As
 | [First practical 58-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +16 steps |
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical 6-round Ascon-Hash256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs) | [4 rounds, practical semi-free-start collision](https://doi.org/10.46586/tosc.v2025.i3.577-632) | +2 rounds |
-| [First practical 5-round Ascon-Hash256 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-5r-fs) | [4 rounds, practical free-start collision](https://doi.org/10.1186/s42400-024-00340-7) | +1 round |
 | [First practical 3-round Monolith-64 compression function collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp) | [2 rounds, theoretical collision](https://doi.org/10.46586/tosc.v2025.i3.337-367) | +1 round |
 | [First practical 3-round Tip4 collisions in both fixed- and variable-length modes](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=tip4-3r-official-modes) | [3 rounds, practical fixed-length near-collision](https://doi.org/10.46586/tosc.v2024.i4.97-137) | First full 3-round collision |
 
@@ -77,16 +76,11 @@ CiphermindCryptanalysis/
 │   │   ├── figures/                              # technical_route.{png,pdf,tex}
 │   │   ├── tables/                               # Comparison, complexity, experiments, trails, cluster & 7-round analysis
 │   │   └── verification/                         # verify_collisions.py & 6 witness JSONs (8 message forms)
-│   ├── 5r-ascon-hash256-sfs/                     # First practical 5-round SFS collisions for Ascon-Hash256
-│   │   ├── abstract_5r_ascon_hash256_sfs_practical_collision.md
-│   │   ├── figures/                              # technical_route.{png,pdf,tex}
-│   │   ├── tables/                               # Comparison, complexity, experiments & trail
-│   │   └── verification/                         # verify_collisions.py & collisions.json (7 pairs)
-│   └── 5r-ascon-hash256-fs/                      # First practical 5-round FS collisions for Ascon-Hash256
-│       ├── abstract_5r_ascon_hash256_fs_practical_collision.md
+│   └── 5r-ascon-hash256-sfs/                     # First practical 5-round SFS collisions for Ascon-Hash256
+│       ├── abstract_5r_ascon_hash256_sfs_practical_collision.md
 │       ├── figures/                              # technical_route.{png,pdf,tex}
 │       ├── tables/                               # Comparison, complexity, experiments & trail
-│       └── verification/                         # verify_collisions.py & fs_collisions.json (37 pairs)
+│       └── verification/                         # verify_collisions.py & collisions.json (7 pairs)
 ├── ripemd/                                       # RIPEMD practical cryptanalysis results & verifier
 │   ├── README.md
 │   ├── verify_results.py
@@ -120,7 +114,7 @@ Or verify each algorithm or result independently:
 # SHA-3 (4-round SHA3-384; 6-round SHAKE128 theoretical collision attack survivor pair; archived SHA3-224 witness)
 python3 -B sha3/verify_results.py
 
-# ASCON (6-round Ascon-Hash256 SFS; 5-round SFS & FS)
+# ASCON (5- and 6-round Ascon-Hash256 SFS)
 python3 -B ascon/verify_results.py
 
 # RIPEMD (64- and 60-step RIPEMD-128 SFS pairs and a 58-step RIPEMD-160 FS pair)
