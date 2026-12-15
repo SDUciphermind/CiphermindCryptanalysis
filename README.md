@@ -42,7 +42,7 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, As
 
 | Research question | Known results | This work |
 | :--- | :--- | :--- |
-| [Same-dimensional algebraic approximation under tilting](docs/mathematics/Tilting-Obstruction-v2.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](docs/mathematics/Tilting-Obstruction-Lean.zip) |
+| [Same-dimensional algebraic approximation under tilting](docs/mathematics/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](docs/mathematics/Tilting-Obstruction-Lean.zip) |
 
 The draft addresses Conjecture 2.15 in Scholze’s survey and has not been peer-reviewed. The Lean 4 proof depends on geometric hypotheses that remain to be verified together for the proposed example.
 

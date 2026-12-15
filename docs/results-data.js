@@ -845,7 +845,7 @@ window.YISHAN_MATH_RESULTS = [
     question: {
       title: { en: "Same-dimensional algebraic approximation under tilting", zh: "倾斜映射下的同维代数逼近问题" },
       hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
-      href: "mathematics/Tilting-Obstruction-v2.pdf",
+      href: "mathematics/Tilting-Obstruction-v2-Chi-Zhang.pdf",
     },
     known: {
       title: { en: "Local approximation holds", zh: "局部逼近成立" },

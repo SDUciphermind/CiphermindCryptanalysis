@@ -42,7 +42,7 @@
 
 | 研究问题 | 已有结果 | 本项进展 |
 | :--- | :--- | :--- |
-| [倾斜映射下的同维代数逼近问题](docs/mathematics/Tilting-Obstruction-v2.pdf) | [局部逼近成立](https://arxiv.org/pdf/1303.5948#page=9) | [提出全局情形的候选反例（Lean 4 证明代码）](docs/mathematics/Tilting-Obstruction-Lean.zip) |
+| [倾斜映射下的同维代数逼近问题](docs/mathematics/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [局部逼近成立](https://arxiv.org/pdf/1303.5948#page=9) | [提出全局情形的候选反例（Lean 4 证明代码）](docs/mathematics/Tilting-Obstruction-Lean.zip) |
 
 这份草稿讨论 Scholze 综述中的猜想 2.15，尚未经同行评审。Lean 4 证明依赖若干几何假设，仍需验证所提出的例子能同时满足这些假设。
 
