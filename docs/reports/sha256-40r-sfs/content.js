@@ -1,6 +1,6 @@
 window.YISHAN_REPORT_CONTENT = window.YISHAN_REPORT_CONTENT || {};
 window.YISHAN_REPORT_CONTENT["sha256-40r-sfs"] = {
-  source: "sha2/sha256-40r-sfs/abstract_40r_sha256_sfs_practical_collision.md",
+  source: "HashCollision/sha2/sha256-40r-sfs/abstract_40r_sha256_sfs_practical_collision.md",
   markdown: {
     zh: `## 40 轮实际半自由起始碰撞
 

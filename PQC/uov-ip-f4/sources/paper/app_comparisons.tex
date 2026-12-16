@@ -1,0 +1,489 @@
+\section{Complexity comparisons}\label{app:comparisons}
+
+\subsection{Matrix exponents and the KNS finite sum}\label{app:kns-rate-proof}
+
+Table~\ref{tab:asymptotic-exponents} gives the width budgets and
+exponents at $\omega=2.81$. Table~\ref{tab:three-omega} gives the exponent $c(\omega)$ in $2^{c(\omega)m}$ and its values at three matrix multiplication exponents.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Matrix arithmetic exponents for square homogeneous quadrics. Both KNS rows assume a compatible trace. The published exponent $\beta_{\rm KNS}(\omega)$ is the limit as the exponential slack tends to zero.}
+\label{tab:three-omega}
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Analysis & $c(\omega)$ & $\omega=2.81$ & $\omega=2.37$ & $\omega=2.25$~\cite{AmanovVanDenBergZuiddam}\\
+\midrule
+Macaulay & $2\omega$ & $5.6200$ & $4.7400$ & $4.5000$\\
+KNS~\cite[Thm.~1.1]{KNS} & $\beta_{\rm KNS}(\omega)$ & $3.7829$ & $3.5248$ & $3.5028$\\
+KNS, finite sum (Prop.~\ref{prop:kns-rate}) & $\omega+\log_2(27/16)$ & $3.5649$ & $3.1249$ & $3.0049$\\
+\midrule
+Lefschetz (Thm.~\ref{thm:time}) & $\omega+\log_2(27/16)$ & $3.5649$ & $3.1249$ & $3.0049$\\
+Reachability (Cor.~\ref{cor:pathcost}) & $\omega$ & $2.8100$ & $2.3700$ & $2.2500$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Published KNS exponent.}
+For square quadratic systems in $m$ variables, KNS's published
+field-operation bound~\cite[Theorem~1.1]{KNS} is
+\[
+ \Ostar\!\left(2^{(\beta_{\rm KNS}(\omega)+\eta)m}\right)
+ \qquad\text{for every }\eta>0,
+\]
+where
+\[
+ \beta_{\rm KNS}(\omega)
+ =\omega+\frac{E_{1/2}(2)+E_{\ell(\omega)}(2)}{\ln 2},
+\]
+\[
+ E_p(2)=\ln\frac{1+p}{2}+p\ln\frac{1+p}{p},
+ \qquad
+ \ell(\omega)=\frac{1}{1+e^{-1/[2(\omega-2)]}}.
+\]
+
+\paragraph{KNS row formulas.}\label{app:kns-counts}
+Write
+$[z^d]P(z)$ for the coefficient of $z^d$, and let $\mathbf1_{d=0}$
+equal one for $d=0$ and zero otherwise. For square quadrics put
+\[
+ h^{\rm K}_{d,i}=[z^d]\left[\frac{(1-z^2)^m}{(1-z)^i}\right]_+,
+ \qquad h^{\rm K}_{d,0}=\mathbf1_{d=0}.
+\]
+Here $h^{\rm K}_{d,i}$ is the degree-$d$ Hilbert value of the quotient
+after setting $x_{i+1},\ldots,x_m$ to zero. The count $\gamma_{d,i}$
+records degree-$d$ minimal leading generators whose largest variable index is $i$,
+and $g^{\rm K}_{d,i}$ sums these counts over indices at least $i$. The reducer
+counts $R_{d,i}$ and $R_d^+$ enter the low- and high-degree blocks,
+respectively. These quantities are
+\begin{align*}
+ \gamma_{d,i}&=h^{\rm K}_{d-1,i}-h^{\rm K}_{d,i}+h^{\rm K}_{d,i-1},
+ \qquad g^{\rm K}_{d,i}=\sum_{j=i}^m\gamma_{d,j},\\
+ R_{d,i}&=\Nm(i,d)-\Nm(i-1,d)-h^{\rm K}_{d,i}+h^{\rm K}_{d,i-1},\\
+ R_d^+&=\sum_{j=0}^2\Nm(m-1,m+1-d+j).
+\end{align*}
+
+\paragraph{Recovering the KNS generator counts.}
+Let $J_i=J\cap R_i$ be the strongly stable prefix initial ideal,
+with $R_0=\kk$ and $J_0=(0)$. The multiplication map
+\[
+ \times x_i:(R_i/J_i)_{d-1}\longrightarrow(R_i/J_i)_d
+\]
+has cokernel $(R_{i-1}/J_{i-1})_d$. Its kernel therefore has dimension
+$h^{\rm K}_{d-1,i}-h^{\rm K}_{d,i}+h^{\rm K}_{d,i-1}$. Since $J_i$ is monomial,
+the kernel has a basis of standard monomials $u$ satisfying $x_i u\in J_i$.
+Each such $u$ yields a minimal generator
+$x_i u$. If a proper generator $v$ divided $x_i u$, it must contain
+$x_i$, since $u$ is standard. Writing $x_i u=vw$ with $w\ne1$,
+strong stability replaces one factor $x_i$ in $v$ by a variable factor
+of $w$ (or leaves it unchanged if that factor is $x_i$), producing
+an ideal monomial dividing $u$, a contradiction.
+Conversely, removing $x_i$ from a minimal generator whose largest
+variable is $x_i$ gives such a kernel monomial. This proves the count
+$\gamma_{d,i}$ used in~\eqref{eq:knssum}.
+
+\paragraph{Degree weights.}\label{app:kns-weights}
+Let $\gamma_{d,i}$ count degree-$d$ minimal leading generators whose
+largest variable index is $i$, and put
+$g^{\rm K}_{d,i}=\sum_{j=i}^m\gamma_{d,j}$.
+KNS's reducer counts are $R_{d,i}$ in the low-degree blocks and
+$R_d^+=\sum_{j=0}^2\Nm(m-1,m+1-d+j)$ in the high-degree blocks.
+The preceding formulas determine these counts.
+With $t=\lfloor m/2\rfloor+1$, define the nonnegative row weights
+\[
+ W_d=\begin{cases}
+ \displaystyle\sum_{i=1}^m\Phi_\omega(1,R_{d,i},g^{\rm K}_{d,i}),
+       &2\le d\le t+1,\\[1mm]
+ \gamma_{d,m}^{\omega-2}R_d^+, &t+2\le d\le m+1.
+ \end{cases}
+\]
+Zero effective row counts contribute zero.
+
+\paragraph{Effect on the complete cost sum.}
+Since $\Phi_\omega$ is linear in its column argument, we can write
+the KNS finite expression using nonnegative degree weights $W_d$:
+\begin{equation}\label{eq:knssum}
+ \mathcal K(C)=\sum_{d=2}^{m+1}W_dC_d.
+\end{equation}
+Thus the substitutions in Appendix~\ref{app:kns-substitution} give the exact reduction
+\begin{equation}\label{eq:kns-saving}
+ \mathcal K(C^{\rm amb})-\mathcal K(C^{\rm sup})
+ =\sum_{d=2}^{m+1}W_d(C_d^{\rm amb}-C_d^{\rm sup})\ge0.
+\end{equation}
+Each removed column saves its degree's row weight in this cost
+expression, and the savings add across all rounds. In the affine case,
+the lower-degree columns remain unchanged; they account for the fraction
+$d/(m+d)$ of the ambient width, about one third near the middle degree.
+
+\begin{proof}[Proof of Proposition~\ref{prop:kns-rate}]
+Write $a=\log_2(3\sqrt3/2)$ and use the entropy functions $f,h$ of
+Proposition~\ref{prop:ambient-rate}. In the low-degree range
+$d\le\lfloor m/2\rfloor+2$, the ambient width and every reducer count
+are at most $C=2^{am+O(\log m)}$. Every effective residual-row count is at
+most $G=2^{m+O(\log m)}$, since a minimal degree-$d$ generator has a
+standard divisor of degree $d-1$. Choose these envelopes with $C\ge G$.
+Monotonicity of $\Phi_\omega$ bounds each low-degree block by
+$O(C^2G^{\omega-2}+CG^{\omega-1})$. The polynomial number of blocks
+therefore has rate at most $2a+\omega-2$.
+
+For a high-degree block put $u=\min\{d/m,1\}$. Uniform binomial estimates give
+rates $f(u)$ for its ambient width, $f(1-u)$ for $R_d^+$, and at most
+$h(u)$ for $\gamma_{d,m}$, each with $O(\log m)$ logarithmic error.
+The summand has rate at most
+\[
+ f(u)+f(1-u)+(\omega-2)h(u).
+\]
+This function is concave and symmetric about $u=1/2$, where its value
+is $2a+\omega-2$. Summation preserves that upper rate.
+
+For the matching rate choose $d=\lfloor m/2\rfloor+3$. The prefix
+Hilbert function vanishes in this range, so
+\[
+ \gamma_{d,m}=\binom m{d-1}-\binom md=2^{m+O(\log m)}.
+\]
+At this degree both the ambient width and $R_d^+$ have rate $a$.
+The substituted top width $L_d$ also has rate $a$, as does its affine
+extension. Thus this single summand has rate $2a+\omega-2$ for each
+column choice. Since $2a-2=\log_2(27/16)$, the result follows.
+\end{proof}
+
+\subsection{Column substitutions in the traced model}\label{app:kns-substitution}
+
+KNS's original finite sums use ambient column counts. Keeping its
+supplied compatible trace, row formulas and elimination model fixed,
+our column-count bounds replace those counts as follows:
+\begin{center}\small
+\begin{tabular}{l c c}
+\toprule
+Input & KNS ambient columns & Refined column bounds\\
+\midrule
+Homogeneous & $\binom{m+d-1}{d}$ & $L_d$\\[2mm]
+Affine & $\binom{m+d}{d}$ & $L_d+\binom{m+d-1}{d-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $L_d$ is the square envelope of Corollary~\ref{cor:lefschetz}.
+The comparison uses KNS's regularity, position and staircase hypotheses,
+including MS and the prefix Hilbert profiles~\cite{KNS}, together with
+the common square Lefschetz conditions.
+
+\paragraph{Column substitution in the traced model.}
+KNS's selected-pair shape supplies a degree-$(d-1)$ minimal leading
+generator as one endpoint. A proper divisor gives the seed condition
+of Proposition~\ref{thm:support}. Its top-reduction rows belong to the
+preprocessing closure covered by that theorem. Hence the degree-$d$
+columns are bounded by $L_d$; affine rows additionally retain all
+lower-degree columns. This defines the KNS+S model in the tables.
+
+\paragraph{Finite savings and exponential rates.}
+KNS's existing high-degree leading-monomial structure also gives a
+column envelope $\Nm(m,m+3-d)$, one degree smaller than $L_d$ in that
+range. Table~\ref{tab:knscaps} compares both substitutions under the
+same row counts. The support results here apply under the weaker
+conditions of Section~\ref{sec:support}; the KNS-derived envelope uses
+its stronger staircase assumptions.
+
+\paragraph{Two column-count bounds in the KNS model.}
+For $d\ge\lfloor m/2\rfloor+3$, KNS's pair and reducer leading monomials
+contain $x_m^{2d-m-3}$. Grevlex forces every degree-$d$ term to contain
+this factor, leaving at most $\Nm(m,m+3-d)$ columns. This sharpens
+$L_d=\Nm(m,m+4-d)$ by one degree under KNS's stronger assumptions.
+Table~\ref{tab:knscaps} holds all KNS row counts and
+tracer conventions fixed while comparing three widths. The ambient
+choice is that of Appendix~\ref{app:kns-substitution}; our bound
+uses $L_d$ for highest-degree columns. The KNS-derived choice
+uses $\Nm(m,m+3-d)$ for $d\ge\lfloor m/2\rfloor+3$ and ambient
+highest-degree columns before that threshold. In affine matrices all
+three retain $\binom{m+d-1}{d-1}$ lower-degree columns. Thus the last
+column quantifies the stronger high-degree consequence of
+KNS's existing leading-monomial structure.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Column substitutions in the same KNS row formula,
+$\log_2$ field operations at $\omega=2.81$.}
+\label{tab:knscaps}
+\begin{tabular}{r r r r}
+\toprule
+$m$ & Ambient & Our bound & KNS-derived bound\\
+\midrule
+\multicolumn{4}{c}{Homogeneous}\\
+8 & 26.19 & 25.91 & 25.87 \\
+16 & 53.66 & 53.07 & 53.02 \\
+32 & 109.46 & 108.46 & 108.41 \\
+64 & 222.16 & 220.64 & 220.59 \\
+96 & 335.42 & 333.54 & 333.48 \\
+128 & 448.91 & 446.75 & 446.70 \\
+\midrule
+\multicolumn{4}{c}{Affine}\\
+8 & 27.01 & 26.86 & 26.84 \\
+16 & 54.39 & 54.07 & 54.04 \\
+32 & 110.13 & 109.60 & 109.57 \\
+64 & 222.81 & 222.03 & 222.01 \\
+96 & 336.05 & 335.14 & 335.12 \\
+128 & 449.54 & 448.53 & 448.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{KNS column substitution on uov-Ip.}
+On the 44-variable core at $k=0$ and $\omega=2.81$, the finite KNS
+formula gives $2^{152.28}$ field operations~\cite{KNS}. Keeping its
+supplied trace, row counts and elimination model, KNS+S replaces the
+cumulative column count $\binom{m+d}{d}$ by
+$L_d+\binom{m+d-1}{d-1}$, using Corollary~\ref{cor:lefschetz} for the
+highest-degree columns. This substitution gives $2^{151.63}$ field
+operations. Table~\ref{tab:knscaps} compares the column substitutions
+on the same KNS row formula.
+\FloatBarrier
+
+\subsection{Evaluation and column-only comparisons}
+
+All Hilbert coefficients and monomial counts are computed as exact
+integers. An equivalent coefficient formula, valid before truncation, is
+\[
+ h_{\nu,s}(d)=\sum_{j=0}^{\min(s,\lfloor d/2\rfloor)}
+ (-1)^j\binom sj\Nm(\nu,d-2j).
+\]
+The coefficient sequence stops before the first nonpositive entry.
+For zero variables the profile has value one in degree zero and zero
+otherwise. Finite costs are evaluated degree by degree and summed in
+base-two logarithms. For logarithmic summands $v_i$, put $v_{\max}=\max_i v_i$ and use
+$v_{\max}+\log_2\sum_i2^{v_i-v_{\max}}$; zero costs are omitted.
+This retains polynomial factors and avoids substituting a single
+asymptotic exponent for the finite sum.
+
+\subsection{Four arithmetic estimates}\label{app:cost-models}
+
+Unless stated otherwise, arithmetic-cost tables use $\omega=2.81$.
+They use exact integer Hilbert coefficients and
+base-two logarithms of the degree sums. Hidden multiplicative constants
+are set to one. They compare arithmetic proxies, separately from the
+measured widths and running times. The four models are:
+\begin{enumerate}
+\item \textbf{F5}: the Macaulay matrix term of the F5
+ estimate~\cite{BFS}, $s\Nm(m,d_{\rm reg})^\omega$, where
+ $d_{\rm reg}=D+1$ is obtained from the positive-truncation profile.
+ The dimension-only tables use the profile without finite-field
+ corrections. They evaluate this term for homogeneous and affine input;
+ the field-specific application tables use the implementation specified
+ in Section~\ref{sec:hybrid-applications}.
+\item \textbf{Untraced}: the all-pair bound for the specified algorithm. The
+ homogeneous square sum uses $U_d=L_d$ in Proposition~\ref{thm:general}.
+ The affine sum takes the smaller of~\eqref{eq:affinecost}
+ and~\eqref{eq:sparseproxy}. The square evaluations assume strong
+ stability, regular quadratic highest parts and strong Lefschetz. The homogeneous overdetermined
+ evaluations use the profile and cutoff in~\eqref{eq:profile} together
+ with the seed and pair-count conditions of Proposition~\ref{thm:general}.
+\item \textbf{KNS}: $\mathcal K(C)$ with ambient columns, under the
+ KNS assumptions and a supplied compatible trace.
+\item \textbf{KNS+S} (KNS with our column bound): the same KNS row formula
+ with our $L_d$ column envelope, adding all lower-degree columns in the affine case.
+\end{enumerate}
+The sparse
+choice in Untraced includes complete tail normalisation; the dense choices
+produce minimal bases. KNS+S isolates the column substitution and uses
+the same arithmetic scope as KNS. Table~\ref{tab:representative} compares
+the square models. Its final column applies~\eqref{eq:square-trace-price}
+to the affine input under the almost-revlex and prefix assumptions.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Finite square MQ estimates in $\log_2$ field operations at $\omega=2.81$. AR uses the prefix-refined homogeneous sum.}
+\label{tab:representative}
+\begin{tabular}{r r r r r r r}
+\toprule
+$m=s$ & F5 & Untraced & KNS & KNS+S & AR & Learn + replay\\
+\midrule
+\multicolumn{7}{c}{Homogeneous systems}\\
+16 & 85.70 & 63.85 & 53.66 & 53.07  & 61.05 & --- \\
+64 & 354.86 & 234.17 & 222.16 & 220.64  & 204.12 & --- \\
+128 & 714.17 & 462.66 & 448.91 & 446.75  & 388.11 & --- \\
+\midrule
+\multicolumn{7}{c}{Affine systems}\\
+16 & 85.70 & 65.79 & 54.39 & 54.07  & --- & 46.86 \\
+64 & 354.86 & 235.85 & 222.81 & 222.03  & --- & 188.21 \\
+128 & 714.17 & 464.59 & 449.54 & 448.53  & --- & 372.42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At all three sizes, the affine dense expression is smaller than the
+sparse expression. The tracer-based row counts give lower finite sums
+than Untraced. The F5 entries are standard degree-based matrix estimates, with
+their distinct algorithmic assumptions. For $m=128$, the matched column substitution saves about
+$2.16$ bits for homogeneous input and $1.01$ bits for affine input.
+The difference reflects the affine lower-degree columns retained in
+both formulas. Proposition~\ref{prop:kns-rate} shows that the ambient
+and substituted KNS sums have the same exponential rate $\beta$.
+
+Table~\ref{tab:overcost} evaluates F5 and Untraced on all $s$ homogeneous
+equations in $m=40$ variables using the profiles in~\eqref{eq:profile}.
+The Untraced estimate is smaller for $s=40,41,44,50$, and F5 gives
+the smaller estimate at $s=60,80$. Table~\ref{tab:overmatched} in
+Appendix~\ref{app:fixed-pair-comparison} holds the pair-row bound fixed to isolate
+the effect of the column bound.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Homogeneous overdetermined profiles in $m=40$ variables.
+$D,E$ are the last nonzero full and specialised Hilbert degrees;
+costs are in $\log_2$ field operations at $\omega=2.81$. AR uses the prefix-refined homogeneous sum.}
+\label{tab:overcost}
+\begin{tabular}{r r r r r r}
+\toprule
+$s$ & $D$ & $E$ & F5 & Untraced & AR\\
+\midrule
+40 & 40 & 20 & 220.21 & 148.37  & 134.06 \\
+41 & 20 & 18 & 153.80 & 142.25  & 129.46 \\
+44 & 16 & 14 & 136.06 & 126.84  & 119.64 \\
+50 & 12 & 11 & 115.82 & 112.71  & 107.95 \\
+60 & 9 & 8 & 98.46 & 98.53  & 96.03 \\
+80 & 6 & 6 & 78.47 & 84.94  & 82.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect of column bounds with the pair-row bound fixed}\label{app:fixed-pair-comparison}
+
+\begin{proposition}[Effect of the column bound]\label{prop:ambient-rate}
+Under the hypotheses of Theorem~\ref{thm:time}, define
+\[
+ \mathcal T_m(U)=A_2+\sum_{d=3}^{m+2}
+ \Phi_\omega(U_d,U_d-H_d,\widehat q_d).
+\]
+For $U_d^{\rm amb}=\Nm(m,d)$ and
+$U_d^{\rm sup}=\Nm(m,\min\{d,\lfloor m/2\rfloor+2\})$,
+\[
+ \mathcal T_m(U^{\rm amb})=2^{\kappa(\omega)m+O(\log m)},\qquad
+ \mathcal T_m(U^{\rm sup})=O^*(2^{(\omega+2a-2)m}),
+\]
+where $a=\log_2(3\sqrt3/2)$ and
+\begin{align*}
+ \kappa(\omega)&=\max_{0\le t\le1}\{2f(t)+(\omega-2)h(t)\},\\
+ f(t)&=(1+t)\log_2(1+t)-t\log_2t,\\
+ h(t)&=-t\log_2t-(1-t)\log_2(1-t),
+\end{align*}
+with $0\log_2 0=0$.
+These expressions compare two bounds on the same all-pair matrix phases.
+\end{proposition}
+\begin{proof}
+Put $t=(d-2)/m$. Uniform binomial estimates give exponents $f(t)$ for
+$U_d^{\rm amb}$ and $h(t)$ for $\binom m{d-2}$, with $O(\log m)$
+errors in their logarithms. Since
+$\widehat q_d\le2m(m-1)\binom m{d-2}$ and
+$\binom m{d-2}\le U_d^{\rm amb}$, the two cases of~\eqref{eq:Phi}
+bound each summand by $2^{m[2f(t)+(\omega-2)h(t)]+O(\log m)}$.
+The second term is no larger in exponential rate because $f(t)\ge h(t)$.
+There are $m$ summands and the input cost is polynomial.
+
+For fixed $0<t<1$, $f(t)>h(t)$: the difference has value zero at
+$t=0$ and derivative $\log_2((1+t)/(1-t))>0$.
+Thus $U_d^{\rm amb}-H_d$ has exponent $f(t)$, and~\eqref{eq:generalgamma}
+gives exponent $h(t)$ for $\widehat q_d$. The mixed term attains the
+claimed rate near the maximiser. The objective is strictly concave;
+its derivative $2\log_2((1+t)/t)+(\omega-2)\log_2((1-t)/t)$
+vanishes at a unique interior point. The refined column estimate follows from
+Theorem~\ref{thm:time}.
+\end{proof}
+
+The derivative is positive at $t=1/2$, so the ambient expression is
+dominated by degrees beyond the middle degree. The refined column bound prevents
+their growing ambient counts from dominating the sum, giving the exponent
+$\omega+\log_2(27/16)$ with the same pair-row bound.
+
+\paragraph{Keeping the pair-row bound fixed.}
+The F5 and Untraced columns in Table~\ref{tab:overcost} use a peak-degree
+Macaulay model and a degree-by-degree F4 model, respectively. A separate comparison isolates the
+column effect within the untraced model. Define
+\[
+ \mathcal T(U)=A_2+\sum_{d=3}^{D+2}
+ \Phi_\omega(U_d,U_d-H_d,\widehat q_d).
+\]
+Ambient uses $U_d=\Nm(m,d)$ and Ours uses $U_d=B_d$.
+Both retain the same pair-row envelope and triangular elimination;
+Proposition~\ref{prop:ambient-rate} gives their square-system rates.
+Table~\ref{tab:overmatched} evaluates this
+comparison under the two positive-truncation profiles. These are
+homogeneous overdetermined matrix sums.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Matched untraced sums in $m=40$ variables at $\omega=2.81$,
+in $\log_2$ field operations. Gain is Ambient minus Ours. AR uses the prefix-refined homogeneous sum.}
+\label{tab:overmatched}
+\begin{tabular}{r r r r r r r}
+\toprule
+$s$ & $D$ & $E$ & Ambient & Ours & Gain & AR\\
+\midrule
+40 & 40 & 20 & 172.61 & 150.33 & 22.28  & 134.06 \\
+41 & 20 & 18 & 146.27 & 142.25 & 4.02  & 129.46 \\
+44 & 16 & 14 & 129.56 & 126.84 & 2.72  & 119.64 \\
+50 & 12 & 11 & 114.20 & 112.71 & 1.49  & 107.95 \\
+60 & 9 & 8 & 100.34 & 98.53 & 1.80  & 96.03 \\
+80 & 6 & 6 & 84.94 & 84.94 & 0.00  & 82.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Choosing between direct F4 and Wiedemann XL}\label{sec:direct-wxl}
+
+For a fixed number of variables, the choice depends on the XL working
+degree and the cost of F4 block elimination. Consider an affine system
+with one target solution over a sufficiently large field. We exclude
+guessing and field equations. For F4 we use the Untraced sum of
+Proposition~\ref{thm:general} on the highest parts as a proxy for this direct affine comparison. For XL we homogenise in $m+1$
+variables and predict the first degree with kernel dimension at most
+one~\cite{NakamuraKernel} by
+\[
+ d_{\rm XL}=\min\left\{d\ge2:[z^d]\frac{(1-z^2)^s}{(1-z)^{m+1}}\le1\right\},
+ \qquad T=\binom{m+d_{\rm XL}}{d_{\rm XL}}.
+\]
+This rank heuristic assumes that the target accounts for the surviving
+kernel vector. On $T$ selected rows we use $T^\omega$ for dense XL and
+$\tfrac32 m^2 T^2$ field multiplications for WXL with heuristic row
+sampling~\cite{XLWorkingDegrees}. These are matrix-work estimates with
+the indicated normalisations.
+
+The second extra equation has a particularly large effect on WXL.
+For $s=m+1$ the series is $(1+z)^{m+1}$, so $d_{\rm XL}=m+1$.
+For $s=m+2$ its coefficients are first differences of $\binom{m+2}{d}$,
+giving $d_{\rm XL}=m/2+O(1)$. At $s=m$ the coefficients are cumulative
+binomial sums and the direct kernel criterion has no finite cutoff.
+Equation~\eqref{eq:hybridcost} gives the F4 estimate when variables are guessed on a square input.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Direct matrix estimates at $m=40$, in $\log_2$ operations. The three $\omega$ columns use the general-support bound. AR uses the almost-revlex prefix bound. AR and dense XL take $\omega=2.81$. At $\omega_*$ the general-support estimate equals WXL.}\label{tab:direct-xl}
+\begin{tabular}{rrrrrrrrr}\toprule
+$s$ & $d_{\rm XL}$ & Dense XL & WXL & $2.81$ & $2.37$ & $2.25$ & AR & $\omega_*$\\\midrule
+40 & --- & --- & --- & 148.37 & 126.99 & 121.16 & 134.06 & --- \\
+41 & 41 & 217.75 & 166.21 & 142.25 & 121.65 & 116.03 & 129.46 & --- \\
+42 & 22 & 154.35 & 121.09 & 135.16 & 115.06 & 109.58 & 125.57 & 2.502 \\
+44 & 18 & 136.78 & 108.58 & 126.84 & 107.64 & 102.44 & 119.64 & 2.392 \\
+50 & 14 & 116.79 & 94.35 & 112.71 & 95.41 & 90.70 & 107.95 & 2.343 \\
+60 & 10 & 93.46 & 77.74 & 98.53 & 83.22 & 79.08 & 96.03 & 2.211 \\
+80 & 8 & 80.06 & 68.21 & 84.94 & 71.54 & 67.92 & 82.91 & 2.260 \\
+\bottomrule\end{tabular}\end{table}
+
+
+At fixed $m=40$, the WXL estimate falls faster overall than the F4
+estimate as $s$ increases from 41 to 80 (Table~\ref{tab:direct-xl}).
+At $\omega=2.37$ the respective base-two logarithms fall by about 98
+and 50, with about 45 of the WXL decrease already occurring at the
+second extra equation. F4 has the lower estimate for $s=41,42,44$,
+and WXL for $s=50,60,80$. Lowering $\omega$ favours F4, and the
+working degrees change in integer steps. At $\omega=2.25$ WXL still
+has the lower estimate for $s=60$, while at $s=80$ the two logarithms
+differ by just $0.29$. For a given residual system, compute
+$d_{\rm XL}$ and compare the sparse kernel cost with the F4 sum at
+the chosen $\omega$.
+
+For $s=m+1$, Proposition~\ref{prop:oneextra} gives the Hilbert cutoffs.
+The resulting column and reducer bounds are $O^*(2^{am})$.
+Since $H_d\le\binom{m+1}{d}$, the pair-row envelope in
+Proposition~\ref{thm:general} is $O^*(2^m)$. Substitution in~\eqref{eq:Phi},
+as in Theorem~\ref{thm:time}, bounds the F4 matrix sum by
+$O^*(2^{(2a+\omega-2)m})$. For WXL, $T=\binom{2m+1}{m}$ gives a
+model cost of $2^{4m+O(\log m)}$. With two extra equations,
+$d_{\rm XL}=m/2+O(1)$ instead gives $2^{2am+O(\log m)}$ for WXL.
+Thus even one further equation changes the leading exponent of the
+direct sparse estimate.

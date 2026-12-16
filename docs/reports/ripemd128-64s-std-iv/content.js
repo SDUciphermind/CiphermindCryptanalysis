@@ -1,6 +1,6 @@
 window.YISHAN_REPORT_CONTENT = window.YISHAN_REPORT_CONTENT || {};
 window.YISHAN_REPORT_CONTENT["ripemd128-64s-std-iv"] = {
-  source: "ripemd/ripemd128-64s-std-iv/WEB_CARD_SUMMARY.md",
+  source: "HashCollision/ripemd/ripemd128-64s-std-iv/WEB_CARD_SUMMARY.md",
   markdown: {
     zh: `## 标准初始值下的碰撞
 

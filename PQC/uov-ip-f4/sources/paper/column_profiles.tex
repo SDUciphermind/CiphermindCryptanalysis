@@ -1,0 +1,73 @@
+% Columns: degree, full degree, reflection envelope, prefix envelope, reachable set, observed msolve width.
+% Observations: code/data/reachability/engine/rounds.csv (q=257, s=m).
+\begingroup
+\newcommand{\columnpanel}[3][]{%
+  \nextgroupplot[#1,title={$m=#2$},xtick={2,4,...,14},xmax=#2+2.3]
+  \pgfplotstableread[row sep=\\]{#3}\profiledata
+  \addplot[violet!80!black,densely dotted,thick,no marks] table[x=d,y=full]{\profiledata};
+  \addplot[teal!80!black,dash dot,thick,no marks] table[x=d,y=reflection]{\profiledata};
+  \addplot[black!65,dashed,thick,no marks] table[x=d,y=prefix]{\profiledata};
+  \addplot[orange!75!black,thick,no marks] table[x=d,y=reach]{\profiledata};
+  \addplot[blue!65!black,only marks,mark=o,mark size=1.5pt]
+    table[x=d,y=observed]{\profiledata};
+}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 2,horizontal sep=1.1cm,vertical sep=0.9cm,
+               xlabels at=edge bottom,ylabels at=edge left},
+  width=.46\linewidth,height=3.8cm,
+  ymode=log,log basis y=10,xmin=1.7,
+  xlabel={Degree $d$},ylabel={Columns},
+  tick label style={font=\scriptsize},label style={font=\small},
+  title style={font=\small},ymajorgrids,grid style={black!12},
+  legend columns=2,
+  legend style={draw=none,font=\footnotesize,column sep=2mm}]
+\columnpanel{6}{d full reflection prefix reach observed\\
+2 21 21 21 21 21\\
+3 56 56 56 55 55\\
+4 126 126 111 81 81\\
+5 252 252 166 76 76\\
+6 462 126 166 46 46\\
+7 792 56 166 21 21\\
+8 1287 21 166 6 6\\}
+\columnpanel{8}{d full reflection prefix reach observed\\
+2 36 36 36 36 36\\
+3 120 120 120 119 119\\
+4 330 330 315 250 250\\
+5 792 792 621 349 339\\
+6 1716 1716 927 350 316\\
+7 3432 792 927 208 208\\
+8 6435 330 927 107 107\\
+9 11440 120 927 36 36\\
+10 19448 36 927 8 8\\}
+\columnpanel{10}{d full reflection prefix reach observed\\
+2 55 55 55 55 55\\
+3 220 220 220 219 219\\
+4 715 715 680 560 560\\
+5 2002 2002 1610 1006 1006\\
+6 5005 5005 3010 1389 1289\\
+7 11440 11440 4410 1404 1222\\
+8 24310 5005 4410 862 862\\
+9 48620 2002 4410 499 499\\
+10 92378 715 4410 200 200\\
+11 167960 220 4410 55 55\\
+12 293930 55 4410 10 10\\}
+\columnpanel[legend to name=columnprofilelegend]{12}{d full reflection prefix reach observed\\
+2 78 78 78 78 78\\
+3 364 364 364 363 363\\
+4 1365 1365 1330 1146 1146\\
+5 4368 4368 3731 2511 2511\\
+6 12376 12376 8322 4551 4158\\
+7 31824 31824 15103 5929 5165\\
+8 75582 75582 21884 5602 4893\\
+9 167960 31824 21884 3637 3637\\
+10 352716 12376 21884 2278 2278\\
+11 705432 4368 21884 1040 1040\\
+12 1352078 1365 21884 341 341\\
+13 2496144 364 21884 78 78\\
+14 4457400 78 21884 12 12\\}
+\legend{Full degree columns,Reflection envelope $L_d$,Prefix envelope $|\PathSet_2(d)|$,Reachable set $|\Rset_d|$,msolve}
+\end{groupplot}
+\end{tikzpicture}\par
+\pgfplotslegendfromname{columnprofilelegend}
+\endgroup

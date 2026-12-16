@@ -1,0 +1,17 @@
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{1.6pt}
+\caption{Square-core reference estimates for MQOM v2.1, UOV and QR-UOV (base-two logarithms). Preprocessing reduces $s_0$ equations to $s$ (Hashimoto, $c=0$, for QR-UOV). HF5 counts CE bit operations. F4 prices matrix arithmetic, including learning and replay at $k=0$. Parentheses give optimal extra guesses per column. One guess assumes generic inconsistent branches. WXL follows the specifications. Target counts AES gates~\cite{NISTSigCall}.}
+\label{tab:reference-cores}\label{tab:applications-refined}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrr@{}}\toprule
+ & & & & & & \multicolumn{3}{c}{$\omega=2.81$} & \multicolumn{3}{c}{$\omega=2.25$} & \\
+\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+Scheme & $q$ & $n_0$ & $s_0$ & $s$ & WXL & HF5 bits & F4 ops & F4 gates & HF5 bits & F4 ops & F4 gates & Target\\\midrule
+MQOM2-L1-gf16 & 16 & 56 & 56 & 56 & 150.6 & 169.16 (21) & 151.70 (13) & 155.79 (13) & 149.57 (12) & 137.55 (1) & 142.46 (1) & 143 \\
+MQOM2-L3-gf16 & 16 & 84 & 84 & 84 & 210.8 & 241.67 (28) & 221.96 (20) & 226.05 (20) & 213.90 (22) & 201.57 (1) & 206.48 (1) & 207 \\
+MQOM2-L5-gf16 & 16 & 116 & 116 & 116 & 278.9 & 324.27 (35) & 301.13 (31) & 305.22 (31) & 286.60 (26) & 274.26 (1) & 279.16 (1) & 272 \\
+uov-Ip & 256 & 119 & 45 & 44 & 146 & 170.90 (5) & 128.96 (0) & 134.81 (0) & 144.98 (3) & 112.21 (0) & 118.95 (0) & 143 \\
+uov-III & 256 & 193 & 72 & 71 & 216 & 261.14 (7) & 208.94 (0) & 214.93 (0) & 221.14 (5) & 174.80 (0) & 181.54 (0) & 207 \\
+uov-V & 256 & 259 & 96 & 95 & 277 & 340.73 (8) & 278.78 (0) & 285.49 (0) & 287.91 (5) & 229.85 (0) & 236.59 (0) & 272 \\
+QR-UOV I & 127 & 210 & 54 & 51 & 160 & 189.44 (4) & 149.60 (0) & 157.24 (0) & 159.50 (4) & 128.39 (0) & 136.77 (0) & 143 \\
+QR-UOV III & 127 & 306 & 78 & 75 & 222 & 265.04 (10) & 220.64 (0) & 228.52 (0) & 225.95 (6) & 183.85 (0) & 192.23 (0) & 207 \\
+QR-UOV V & 127 & 411 & 105 & 103 & 288 & 358.72 (9) & 301.49 (0) & 309.87 (0) & 302.21 (9) & 247.91 (1) & 256.29 (1) & 272 \\
+\bottomrule\end{tabular}}\end{table}

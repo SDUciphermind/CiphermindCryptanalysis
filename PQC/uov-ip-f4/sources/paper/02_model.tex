@@ -1,0 +1,106 @@
+\section{The F4 matrix model and its cost}\label{sec:setup}
+
+Homogeneous F4 groups critical pairs by leading-monomial lcm degree.
+Each pair supplies two multiples whose normalised difference is its
+S-polynomial. Symbolic preprocessing adds reducers, and elimination
+produces new basis elements~\cite{F4}. The monomials appearing in the
+rows index the columns;
+distinct reducer leading monomials supply the triangular pivot block.
+Table~\ref{tab:notation} collects the notation for the column bounds and matrix costs.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Main notation.}
+\label{tab:notation}
+\begin{tabular}{l p{82mm}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$S_d,H_d,\tau_d$ & Degree-$d$ standard set, its size and its maximum\\
+$D,E$ & Full and last-variable-specialised Hilbert cutoffs\\
+$p_d,\gamma_d$ & Counts of selected pairs and degree-$d$ minimal generators\\
+$\Lset_d$ & Leading-monomial lcms of the selected pairs (seeds)\\
+$\Cset_d,\Aset_d$ & Monomials appearing in the rows and a containing region\\
+$\rho(d)$ & One-based grevlex rank of $\tau_d$ among all degree-$d$ monomials\\
+$P_\ell(M)$ & Smallest degree-$\ell$ divisor of the monomial $M$\\
+$\Bset_d,B_d$ & Containing set obtained by specialisation and its size\\
+$L_d$ & Column-count bound from the square Lefschetz property\\
+$V_d,h_d^{\rm seed}$ & Seed-segment size and the number of standard monomials in it\\
+$\Rset_d,W_m$ & Reachable monomials in degree $d$ and peak number of actual columns, $\max_d|\Cset_d|$\\
+$c,r,\nu$ & Numbers of columns, reducer rows and initial pair rows in one matrix\\
+$\widehat q_d$ & Upper bound on initial pair rows in degree $d$\\
+$\Phi_\omega(c,r,\nu)$ & Arithmetic cost expression for one matrix phase\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Monomials and standard sets}\label{sec:model}
+
+We use the standard terminology of leading ideals, standard monomials and
+Hilbert functions from~\cite[Chapters~2 and~9]{CLO} and~\cite{UsingAG}.
+
+Let $\kk$ be a field, let $R=\kk[x_1,\ldots,x_m]$ with $m\ge2$, and let
+$F=(f_1,\ldots,f_s)$ be homogeneous quadratic forms. Put $I=\langle F\rangle$
+and $J=\ini_\prec(I)$, where $\prec$ is grevlex with
+$x_1\succ\cdots\succ x_m$. We use $m$ for the number of variables and $s$
+for the number of equations. A system is square when $s=m$.
+
+Let $\LM(g)$ denote the leading monomial of $g$ and $\Mon_d(R)$ the set of degree-$d$ monomials. Write $S_d$ for the degree-$d$ standard monomials (those outside $J$)
+and $H_d=|S_d|$ for the Hilbert function of $R/I$. The residue classes of standard monomials
+form a basis in degree $d$. Write $G_d$ for the degree-$d$ minimal generators
+of $J$ and $\gamma_d=|G_d|$. In the Artinian case $D$ denotes the last
+degree with $H_d>0$. The number of ambient degree-$d$ monomials in $m$
+variables is $\Nm(m,d)=\binom{m+d-1}{d}$. We write $[\,\cdot\,]_+$ for truncation before the first nonpositive coefficient.
+
+\subsection{Symbolic preprocessing and matrix construction}
+\begin{model}[Homogeneous preprocessing]\label{model:pre}
+In a round of degree $d$, selected pairs of homogeneous polynomials have
+least common multiples of leading monomials of degree $d$. Let $\Lset_d$
+be the set of these least common multiples, called the \emph{seeds}.
+Let $p_d$ be the number of selected pairs;
+distinct pairs may have the same seed.
+The initial rows are the two polynomial multiples associated with each
+pair. Symbolic preprocessing appends
+\[
+ (M/\LM(g))g
+\]
+when a monomial $M$ appearing in the rows is divisible by the leading
+monomial of an available homogeneous polynomial $g$. For the matrix elimination
+algorithm, preprocessing continues until every
+monomial appearing in the rows and divisible by a maintained leading
+monomial has one associated reducer row. Each such monomial is processed
+exactly once. Let $\Cset_d$ be the union of the supports of all row
+polynomials. The matrix has one column for each monomial in $\Cset_d$,
+so its number of columns is $|\Cset_d|$.
+The support results also apply to a partial preprocessing closure.
+\end{model}
+
+Subtracting the two pair rows before inserting them can only reduce their
+initial support. The support bounds also apply to this convention.
+Every reducer has its leading monomial as its largest term; the support
+proof does not require its other terms to be standard.
+
+The degree-ordered algorithm selects all pending pairs of smallest lcm
+degree. Within a degree it inserts new basis elements in descending
+grevlex order of their leading monomials, using the Gebauer--M\"oller
+update of Definition~\ref{def:update}. When degree $d$ is selected,
+the basis already contains the minimal leading generators of all lower
+degrees (Lemma~\ref{lem:completion}).
+
+\subsection{Arithmetic cost model}
+We count additions, multiplications and divisions in $\kk$. An admissible
+exponent $\omega$ means that square matrices of size $n$ can be multiplied
+in $O(n^\omega)$ field operations; throughout $2<\omega\le3$. The notation
+$\Ostar$ suppresses factors polynomial in $m$; dependence on $s$ is
+displayed explicitly. The matrix
+phases comprise input elimination, construction of polynomial multiples,
+block elimination, and extraction of the new basis rows. The rows can be
+stored in echelon form and inserted directly; normalization, when used,
+costs at most one field operation per coefficient and is absorbed by
+the row-assembly bound in Proposition~\ref{lem:block}. Pair updates and reducer
+lookup operate on monomial exponents and indices. Their comparisons,
+divisibility tests and storage operations belong to the combinatorial
+cost of the implementation. The homogeneous model is extended to affine matrix phases and tail
+normalisation in Section~\ref{sec:affine}.
+
+\FloatBarrier

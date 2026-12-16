@@ -1,6 +1,6 @@
 window.YISHAN_REPORT_CONTENT = window.YISHAN_REPORT_CONTENT || {};
 window.YISHAN_REPORT_CONTENT["ripemd160-58s-fs"] = {
-  source: "ripemd/ripemd160-58s-fs/abstract_58step_ripemd160_fs_practical_collision.md",
+  source: "HashCollision/ripemd/ripemd160-58s-fs/abstract_58step_ripemd160_fs_practical_collision.md",
   markdown: {
     zh: `## 58 步实际自由起始碰撞
 

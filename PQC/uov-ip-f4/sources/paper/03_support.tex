@@ -1,0 +1,137 @@
+\section{Column bounds for square quadratic systems}\label{sec:support}
+We bound the monomials that can enter a single matrix. For generic
+square quadrics a constraint on the smallest divisor of each column
+already reduces the peak below the ambient count. An almost-revlex
+initial ideal imposes constraints at every prefix of the variable
+order. We then bound the actual peak from below using pivots that
+must occur together.
+
+\subsection{From selected pairs to a column bound}
+For a nonempty standard slice $S_b$, write $\tau_b=\max_\prec S_b$.
+For a monomial $M$, $P_b(M)$ denotes its smallest degree-$b$ divisor
+in grevlex order. It takes factors from the variables of largest index
+first. Write $\minv(M)$ and $\maxv(M)$ for the smallest and largest
+variable indices occurring in $M$, and $\rho(b)$ for the position of
+$\tau_b$ in ascending grevlex order among degree-$b$ monomials.
+
+\begin{hypothesis}[Seed condition]\label{hyp:seed}
+At each round under consideration, every $L\in\Lset_d$ has a divisor in
+$S_{d-2}$.
+\end{hypothesis}
+
+The degree-ordered update supplies such divisors under strong stability:
+if $x_j$ divides a monomial in $J$, replacing that factor by any $x_i$
+with $i<j$ keeps the monomial in $J$.
+
+\begin{theorem}[Pair shape and count]\label{thm:pairs}
+Suppose $J$ is strongly stable. For each selected polynomial pair $(f,g)$, with $g$ inserted later,
+write $u=\LM(f)$, $v=\LM(g)$ and $L=\lcmop(u,v)$. A pair selected at degree $d$ satisfies
+\[
+ v\in G_{d-1},\qquad L=x_kv\quad\text{with }k<\maxv(v).
+\]
+Consequently the seed condition holds, and
+\begin{equation}\label{eq:paircount}
+ p_d\le\sum_{v\in G_{d-1}}(\maxv(v)-1)\le(m-1)\gamma_{d-1}.
+\end{equation}
+\end{theorem}
+
+Indeed, deleting one factor from the minimal generator $v$ gives a
+standard divisor of the seed. The restriction on $k$ also bounds how
+many pairs can contribute rows. Appendix~\ref{sec:selection} gives
+the insertion update and the pair-deletion argument.
+
+Every monomial introduced by a reducer is at most the monomial it
+reduces. Thus a chain of reductions from a selected seed $L$ can only
+lead to $M\preceq L$. Taking the smallest degree-$(d-2)$ divisor
+preserves this order, so $P_{d-2}(M)$ is at most the standard divisor
+of $L$. This puts the entire matrix inside one region.
+
+\begin{proposition}[Support containment and column counts]\label{thm:support}\label{lem:count}
+Assume Model~\ref{model:pre} and the seed condition at degree $d\ge3$,
+with $S_{d-2}\ne\varnothing$. This nonemptiness holds for every nonempty
+selected round. Then
+\begin{equation}\label{eq:anchored}
+ \Cset_d\subseteq\Aset_d,\qquad
+ \Aset_d=\{M\in\Mon_d(R):P_{d-2}(M)\preceq\tau_{d-2}\}.
+\end{equation}
+Moreover $S_d\subseteq\Aset_d$, and the containing region has cardinality
+\begin{equation}\label{eq:exact}
+ |\Aset_d|=
+ \sum_{\substack{w\in\Mon_{d-2}(R)\\w\preceq\tau_{d-2}}}
+       \binom{\minv(w)+1}{2}
+ \ \le\ \binom{m+1}{2}\rho(d-2).
+\end{equation}
+\end{proposition}
+
+Counting by the divisor $P_{d-2}(M)$ gives the displayed sum
+(Appendix~\ref{app:support-count}). For a square complete intersection
+$H_t=\binom mt$. If multiplication by every power of $x_m$ has maximal
+rank between graded pieces (the strong Lefschetz property), reflection
+gives $S_t=x_m^{2t-m}S_{m-t}$ for $t\ge\lceil m/2\rceil$ through
+degree $m$. Every upper-degree standard monomial thus has a common
+power of $x_m$. Removing that power leaves a lower-degree slice to count.
+In characteristic zero the generic initial ideal is strongly
+stable~\cite{Galligo}, and Lemma~\ref{lem:generic-square} supplies
+the Lefschetz property for generic square quadrics.
+
+\begin{corollary}[Square column bounds]\label{cor:lefschetz}\label{cor:square}\label{lem:square}
+Assume $H_t=\binom mt$ for every $t$, that $x_m$ is strong Lefschetz
+on $R/I$, and that the seed condition holds.
+For every nonempty selected round, $3\le d\le m+2$, and
+\begin{equation}\label{eq:lefschetzcolumns}
+ |\Cset_d|\le|\Aset_d|\le L_d,
+ \qquad L_d=\Nm\bigl(m,2+\min\{d-2,m-d+2\}\bigr).
+\end{equation}
+Set $L_2=\Nm(m,2)$ for the input round. In particular,
+\begin{equation}\label{eq:terminal}
+ \tau_{m-1}=x_1x_m^{m-2},\qquad
+ |\Cset_{m+1}|\le|\Aset_{m+1}|=\binom{m+2}{3}.
+\end{equation}
+These statements hold for generic square quadrics in characteristic zero
+in the degree-ordered model.
+
+The uniform specialisation bound is
+\begin{equation}\label{eq:squarecolumns}
+ |\Cset_d|\le
+ \Nm\left(m,\min\left\{d,\left\lfloor\frac m2\right\rfloor+2\right\}\right).
+\end{equation}
+In particular, writing $a=\log_2(3\sqrt3/2)$,
+\[
+ \max_d|\Cset_d|=\Ostar(2^{am}),\qquad a=1.377443\ldots .
+\]
+The full column count at degree $m+1$ is
+$\Nm(m,m+1)=\Ostar(4^m)$.
+\end{corollary}
+
+The bound $L_d$ reaches its maximum near $d=m/2+2$ and decreases
+thereafter. Its peak has the same exponential rate as the uniform bound,
+while at degree $m+1$ the region contains only $\binom{m+2}{3}$
+monomials, compared with the ambient count $O^*(4^m)$.
+Proposition~\ref{prop:peak} proves that the containing region itself has peak
+$\Theta(m^{-1/2}(3\sqrt3/2)^m)$. Appendix~\ref{app:rank} gives rank formulas for measured staircases. This distinguishes the region bound from the smaller sets
+actually reached by preprocessing.
+
+At $m=4$ and $d=5$, for example, reflection gives
+$\tau_3=x_1x_4^2$. The resulting region has 20 columns out of 56
+ambient monomials (Example~\ref{ex:four}).
+
+Table~\ref{tab:support-bounds} summarises the degree-wise bounds according to the information available in a round.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Column bounds for a nonempty homogeneous round of degree
+$d\ge3$. The refined bounds use the seed condition. The square bounds use
+$H_t=\binom mt$ and strong Lefschetz; the generator bound uses strong
+stability. Here $E=D_{m-1}$.}
+\label{tab:support-bounds}
+\begin{tabular}{l l}
+\toprule
+Information used & Column bound\\
+\midrule
+Degree only & $\Nm(m,d)$\\
+Specialised cutoff & $B_d=\Nm(m,\min\{d,E+2\})$\\
+Square Lefschetz data & $L_d=\Nm(m,2+\min\{d-2,m-d+2\})$\\
+Generator positions & $V_d\le|\Aset_d|\le L_d$ (square case)\\
+\bottomrule
+\end{tabular}
+\end{table}

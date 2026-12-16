@@ -1,0 +1,123 @@
+\section{Finite-field experiments}\label{sec:finite}
+We test the structural hypotheses on sampled systems, compare predicted
+column counts with observed F4 matrices, and measure the work of affine
+replay. The parameter estimates in Section~\ref{sec:applications}
+use the same structural conditions at larger dimensions.
+
+\subsection{Structural conditions over finite fields}\label{sec:finite-conditions}
+For the finite-field cost estimates we use the numerical profile
+
+\begin{equation}\label{eq:profile}
+ \sum_d H_dz^d=\left[\frac{(1-z^2)^s}{(1-z)^m}\right]_+,
+ \qquad E=\deg\left[\frac{(1-z^2)^s}{(1-z)^{m-1}}\right]_+.
+\end{equation}
+In 3,900 random homogeneous systems over ten fields, every system passed
+the standard-divisor test on candidate seeds. Over $\mathbb F_2$,
+only 24.6\% passed the strong-stability check in the tested degrees.
+Table~\ref{tab:hyp} gives the individual checks by field.
+
+For each $m=3,\ldots,10$, we sampled 1,024 systems of $m$ independent,
+uniformly random homogeneous quadrics in $m$ variables over $\mathbb F_{256}$.
+We tested regularity, the almost-revlex condition on the initial ideal,
+and the predicted Hilbert profiles in every variable prefix. We measured
+the field operations for homogeneous learning on all systems that failed
+at least one test and on the first 16 that passed all three.
+
+\begin{table}[!htb]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Homogeneous F4 learning on random square quadrics over $\mathbb F_{256}$. For each metric we report the median of the first 16 runs passing all three hypotheses and the maximum over all failing runs. Model exponents use unrounded costs at $\omega=2.81$.}
+\label{tab:uov-joint-cost}
+\begin{tabular}{@{}rcrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Peak columns} & \multicolumn{3}{c}{Field operations}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$m$ & Passing systems & \shortstack{Passing\\median} & \shortstack{Failing\\max.} & \shortstack{Model\\budget}
+ & \shortstack{Passing\\median} & \shortstack{Failing\\max.} & \shortstack{Model\\estimate}\\\midrule
+3 & 1010/1024 (98.63\%) & 8 & 9 & 10 & $2^{7.91}$ & $2^{8.14}$ & $2^{8.18}$\\
+4 & 1006/1024 (98.24\%) & 20 & 20 & 30 & $2^{11.12}$ & $2^{11.10}$ & $2^{11.90}$\\
+5 & 1003/1024 (97.95\%) & 44 & 44 & 61 & $2^{14.03}$ & $2^{14.07}$ & $2^{14.93}$\\
+6 & 1004/1024 (98.05\%) & 81 & 90 & 146 & $2^{16.93}$ & $2^{17.09}$ & $2^{17.75}$\\
+7 & 998/1024 (97.46\%) & 163 & 163 & 306 & $2^{19.70}$ & $2^{19.70}$ & $2^{20.40}$\\
+8 & 1001/1024 (97.75\%) & 339 & 342 & 816 & $2^{22.74}$ & $2^{22.75}$ & $2^{23.58}$\\
+9 & 987/1024 (96.39\%) & 656 & 660 & 1562 & $2^{25.44}$ & $2^{25.47}$ & $2^{26.25}$\\
+10 & 996/1024 (97.27\%) & 1289 & 1310 & 3765 & $2^{28.38}$ & $2^{28.42}$ & $2^{29.17}$\\
+\bottomrule\end{tabular}
+\end{table}
+
+At ten variables, the widest failing run had 1,310 columns at its peak,
+compared with a median peak of 1,289 among the passing controls. The most expensive of
+the 28 failing runs used 2.69\% more field operations than the passing
+median, or 59.3\% of the learning estimate. Across the eight dimensions
+the largest increase over a passing median was 17.4\%, at $m=3$.
+The maximum observed failing cost was below the model estimate at every
+tested dimension (Table~\ref{tab:uov-joint-cost}).
+Table~\ref{tab:uov-square-joint} gives pointwise confidence intervals.
+
+\subsection{Observed matrix widths}\label{sec:experiments}
+
+A separate msolve 0.9.5 study uses 48 homogeneous systems with
+$m\in\{4,6,8,10\}$, $s\in\{m,m+1\}$ and $q\in\{17,257\}$,
+three seeds per cell, one thread and deterministic linear algebra.
+The logs contain 48 input rounds and 248 critical-pair rounds, excluding
+final interreduction. All pair-round widths lie within both the predicted
+envelope and the exact region computed from the returned leading ideal.
+
+Table~\ref{tab:engineconditions} reports joint checks at these dimensions.
+All 24 overdetermined systems pass Profile, Deg and SS; 17 of the 24
+square systems pass these checks together with reflection. The seven
+remaining square systems, including three non-Artinian profile failures,
+contribute 42 pair rounds, all within both column bounds. The engine
+study measures widths under msolve's pair conventions; the exact block
+study in Appendix~\ref{app:experiments} tests the pair-update invariants
+of the analysed algorithm.
+
+For ten square quadrics over $\mathbb F_{257}$, degree seven has
+11,440 ambient monomials. The prefix inequalities admit 4,410, the
+closure of the seeds contains 1,404, and the observed matrix contains
+1,222. The observed width peaks one degree earlier, at 1,289 columns
+in degree six. Thus a bound can be close to the largest measured width
+while attaining its maximum in a different round.
+Figure~\ref{fig:observedcolumns} shows the degree profiles;
+Tables~\ref{tab:actualcolumns} and~\ref{tab:peakwidths} give the
+degree-wise and peak counts.
+
+\begin{figure}[!htb]
+\centering
+\input{column_profiles}
+\caption{Column counts by degree for square quadrics over $\mathbb F_{257}$,
+from input elimination at $d=2$ through the last recorded round at $d=m+2$.
+The ambient curve counts all $\binom{m+d-1}{d}$ degree-$d$ monomials.
+The reflection bound $L_d$ uses the square Hilbert profile and reflection.
+The prefix and reachable sets use the square almost-revlex staircase.
+Each point gives the width recorded for both seeds.}
+\label{fig:observedcolumns}
+\end{figure}
+
+\subsection{Affine elimination and trace replay}\label{sec:affine-run-measurements}
+
+In the proof of Theorem~\ref{prop:square-trace}, a target whose
+degree-$d$ part is spanned by the recorded rows can leave a lower-degree
+tail after subtraction. We checked the reduction of these tails on 24
+affine systems over $\mathbb F_{257}$ with two through five variables.
+Across these systems, 426 discarded rows had nonzero lower tails, and
+every such tail reduced to zero in the completed lower-degree basis.
+Appendix~\ref{app:experiments} gives the protocols, round counts and checks.
+
+On three planted eleven-variable square systems over $\mathbb F_{17}$,
+we learned a trace on the quadratic highest parts and replayed it on the original affine input
+with lower-degree reducers. An instrumented single-threaded build of
+\texttt{msolve} returned the same reduced grevlex basis as direct F4 on
+each input. The median field-operation counts were approximately $2^{34.77}$
+for direct F4 and $2^{31.92}$ for learning and replay combined. The ratio
+of the medians was $7.19$.
+Table~\ref{tab:f17-square-trace-rounds} gives the model and measured dimensions and field-operation counts by degree for a ten-variable input.
+
+On six planted square systems over $\mathbb F_{17}$ we also compared one
+direct solve with the sum over all 17 assignments to one variable.
+Both methods recovered the same field points. At $m=10$ the hybrid
+run used $1.090$ times the mean basis-operation count of the direct
+run; at $m=11$ the ratio was $1.222$. Direct basis computation was
+faster on all six inputs. Including parametrization reversed the timing
+order on two of the three ten-variable inputs. The generic return
+counts of Theorem~\ref{thm:affine-one-extra} price inconsistent
+branches; each planted system has at least one consistent branch.
+Appendix~\ref{app:f17-hybrid} gives the counts by seed and the
+general and generic branch estimates.

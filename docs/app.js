@@ -24,7 +24,38 @@
   const categoryOf = (item) => algMap.get(item.algorithm)?.category || "hash";
   const listed = (window.YISHAN_RESULTS || []).filter((item) => item.overview?.listed !== false);
   const hashResults = listed.filter((item) => categoryOf(item) === "hash");
-  const blockResults = listed.filter((item) => categoryOf(item) === "block");
+
+  // ---------- 2. Research areas, with an independent algorithm filter for hashes ----------
+  const categoryButtons = document.querySelectorAll("[data-filter-category]");
+  const categories = Array.from(document.querySelectorAll(".analysis-category"));
+
+  function showCategory(key) {
+    const active = categories.some((section) => section.dataset.category === key) ? key : "all";
+    for (const button of categoryButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.filterCategory === active));
+    }
+    for (const section of categories) {
+      section.hidden = active !== "all" && section.dataset.category !== active;
+    }
+    if (active === "all" && activeAlgorithm !== "all") setAlgorithmFilter("all");
+  }
+
+  for (const button of categoryButtons) {
+    button.addEventListener("click", () => {
+      const key = button.dataset.filterCategory;
+      showCategory(key);
+      // Retain the selection on reload and language switches without jumping to a hidden heading.
+      if (location.protocol === "file:") return;
+      const url = new URL(location.href);
+      if (key === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", key);
+      url.hash = "results-title";
+      history.replaceState(history.state, "", url);
+      for (const link of document.querySelectorAll("[data-lang-switch]")) {
+        link.href = window.YISHAN_I18N.localizedHref(link.dataset.langSwitch);
+      }
+    });
+  }
 
   // The algorithm filter belongs to the hash section only.
   let activeAlgorithm = "all";
@@ -163,8 +194,11 @@
   buildFilterPills();
   renderList();
 
-  const blockSection = document.querySelector('[data-result-group="block"]');
-  appendTable(blockSection).replaceChildren(...blockResults.map(resultRow));
+  for (const category of ["pqc", "block"]) {
+    const section = document.querySelector(`[data-result-group="${category}"]`);
+    const items = listed.filter((item) => categoryOf(item) === category);
+    appendTable(section).replaceChildren(...items.map(resultRow));
+  }
 
   // Each math column links to a different document, independently of the hash filters.
   const mathSection = document.querySelector('[data-result-group="math"]');
@@ -199,6 +233,7 @@
     return link;
   }
 
+  showCategory(new URLSearchParams(location.search).get("category"));
   S.setupReveal([".section-header", ".analysis-toolbar", ".analysis-group"]);
 
   // Fragment navigation can run before the tables have their final height.

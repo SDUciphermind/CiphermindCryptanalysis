@@ -58,13 +58,27 @@ window.YISHAN_CONFIG = {
  */
 window.YISHAN_ALGORITHMS = [
   {
+    id: "uov",
+    category: "pqc",
+    name: "UOV",
+    shortName: "UOV",
+    tone: "blue",
+    dir: "PQC/uov-ip-f4",
+    verifyPath: "PQC/uov-ip-f4/verify/verify_all.py",
+    variants: "uov-Ip",
+    description: {
+      en: "F4 matrix cost estimates for the multivariate quadratic systems of UOV.",
+      zh: "UOV 多变量二次方程组的 F4 矩阵复杂度估计。",
+    },
+  },
+  {
     id: "sha2",
     category: "hash",
     name: "SHA-2",
     shortName: "SHA-2",
     tone: "cyan",
-    dir: "sha2",
-    verifyPath: "sha2/sha256-40r-sfs/verification/verify_collisions.py",
+    dir: "HashCollision/sha2",
+    verifyPath: "HashCollision/sha2/sha256-40r-sfs/verification/verify_collisions.py",
     variants: "SHA-256",
     description: {
       en: "Practical semi-free-start collision on the first 40 rounds of the SHA-256 compression function.",
@@ -76,8 +90,8 @@ window.YISHAN_ALGORITHMS = [
     name: "SHA-3",
     shortName: "SHA-3",
     tone: "indigo",
-    dir: "sha3",
-    verifyPath: "sha3/verify_results.py",
+    dir: "HashCollision/sha3",
+    verifyPath: "HashCollision/sha3/verify_results.py",
     variants: "SHA3-224, SHA3-256, SHA3-384, SHAKE128",
     description: {
       en: "Reduced-round classical fixed-IV collisions on SHA3-224, SHA3-256, SHA3-384 and SHAKE128.",
@@ -89,8 +103,8 @@ window.YISHAN_ALGORITHMS = [
     name: "ASCON",
     shortName: "ASCON",
     tone: "teal",
-    dir: "ascon",
-    verifyPath: "ascon/verify_results.py",
+    dir: "HashCollision/ascon",
+    verifyPath: "HashCollision/ascon/verify_results.py",
     variants: "Ascon-Hash256",
     description: {
       en: "Practical semi-free-start (SFS) collisions on 5- and 6-round Ascon-Hash256.",
@@ -151,6 +165,10 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
+  UOV: {
+    url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
+    title: "The UOV team. UOV: Unbalanced Oil and Vinegar. Specification Document, Round 3, version 3.0, 2026",
+  },
   LLW24: {
     url: "https://doi.org/10.1007/978-3-031-58716-0_6",
     title: "Li, Liu and Wang. New Records in Collision Attacks on SHA-2. EUROCRYPT 2024",
@@ -227,6 +245,31 @@ window.YISHAN_REFERENCES = {
  * overview.sota.value is the visible label for the cited baseline. The step or round count is the fallback.
  */
 window.YISHAN_RESULTS = [
+  {
+    id: "uov-ip-f4",
+    algorithm: "uov",
+    primitive: "uov-Ip",
+    theoretical: true,
+    title: {
+      en: "F4 Matrix Complexity for uov-Ip with Learning and Replay",
+      zh: "uov-Ip 的 F4 矩阵复杂度估计",
+    },
+    shortTitle: { en: "uov-Ip · F4 matrix complexity", zh: "uov-Ip · F4 矩阵复杂度" },
+    parameters: {
+      en: "UOV v3.0 · uov-Ip · 45 quadratic equations in 119 variables over GF(256)",
+      zh: "UOV v3.0 · uov-Ip · GF(256) 上 119 个变量的 45 个二次方程",
+    },
+    model: { en: "Classical algebraic attack · Conditional estimate", zh: "经典代数攻击 · 条件性估计" },
+    overview: {
+      name: { en: "Estimated F4 matrix cost for UOV (uov-Ip)", zh: "UOV（uov-Ip）F4 矩阵复杂度估计" },
+      time: "2^{136.05}",
+      sota: { value: { en: "PWXL estimate of 2^{146} gates", zh: "PWXL 估计 2^{146} 门等价" }, cite: "UOV" },
+      gain: { en: "9.95 bits lower", zh: "降低 9.95 比特" },
+    },
+    reportPath: "PQC/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md",
+    pdfPath: "reports/uov-ip-f4/uov-Ip_f4mq.pdf",
+    downloadPath: "reports/uov-ip-f4/uov-Ip_f4mq_release.zip",
+  },
   {
     id: "sha256-40r-sfs",
     algorithm: "sha2",
@@ -322,10 +365,10 @@ window.YISHAN_RESULTS = [
       { label: { en: "Memory complexity", zh: "存储复杂度" }, value: "2^{28}", note: { en: "previous best 2^{45.92} [HBDM22, CHCW26], 17.9 bits lower", zh: "此前最优 2^{45.92} [HBDM22, CHCW26]，降低 17.9 比特" } },
     ],
 
-    reportPath: "sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md",
-    routePath: "sha3/sha3-384-4r/figures/technical_route.png",
-    verifyPath: "sha3/sha3-384-4r/verification/verify_collisions.py",
-    verifyCommand: "python3 -B sha3/sha3-384-4r/verification/verify_collisions.py",
+    reportPath: "HashCollision/sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md",
+    routePath: "HashCollision/sha3/sha3-384-4r/figures/technical_route.png",
+    verifyPath: "HashCollision/sha3/sha3-384-4r/verification/verify_collisions.py",
+    verifyCommand: "python3 -B HashCollision/sha3/sha3-384-4r/verification/verify_collisions.py",
     figure: {
       src: "reports/sha3-384-4r/figures/technical_route.png",
       width: 1210,
@@ -337,11 +380,11 @@ window.YISHAN_RESULTS = [
     },
 
     materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/sha3-384-4r/figures/technical_route.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/sha3-384-4r/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-384-4r/tables", isDir: true },
-      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "sha3/sha3-384-4r/verification", isDir: true },
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/sha3/sha3-384-4r/abstract_4r_sha3_384_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/sha3/sha3-384-4r/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/sha3/sha3-384-4r/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/sha3/sha3-384-4r/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "HashCollision/sha3/sha3-384-4r/verification", isDir: true },
     ],
   },
   {
@@ -435,10 +478,10 @@ window.YISHAN_RESULTS = [
       { label: { en: "Witness data", zh: "见证数据" }, value: { en: "64 survivors", zh: "64 组幸存对" }, note: { en: "early-abort survivors, not full collisions", zh: "早停幸存对，并非完整碰撞" } },
     ],
 
-    reportPath: "sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md",
-    routePath: "sha3/shake128-6r/figures/technical_route.svg",
-    verifyPath: "sha3/shake128-6r/verification/verify_survivor_pair.py",
-    verifyCommand: "python3 -B sha3/shake128-6r/verification/verify_survivor_pair.py --markdown sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md",
+    reportPath: "HashCollision/sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md",
+    routePath: "HashCollision/sha3/shake128-6r/figures/technical_route.svg",
+    verifyPath: "HashCollision/sha3/shake128-6r/verification/verify_survivor_pair.py",
+    verifyCommand: "python3 -B HashCollision/sha3/shake128-6r/verification/verify_survivor_pair.py --markdown HashCollision/sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md",
     figure: {
       src: "reports/shake128-6r/figures/technical_route.svg",
       width: 900,
@@ -450,11 +493,11 @@ window.YISHAN_RESULTS = [
     },
 
     materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "sha3/shake128-6r/figures/technical_route.svg", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "sha3/shake128-6r/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/shake128-6r/tables", isDir: true },
-      { label: { en: "Verification", zh: "早停幸存对与验证" }, path: "sha3/shake128-6r/verification", isDir: true },
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/sha3/shake128-6r/abstract_6r_shake128_d256_collision_cost.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/sha3/shake128-6r/figures/technical_route.svg", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/sha3/shake128-6r/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/sha3/shake128-6r/tables", isDir: true },
+      { label: { en: "Verification", zh: "早停幸存对与验证" }, path: "HashCollision/sha3/shake128-6r/verification", isDir: true },
     ],
   },
   {
@@ -563,10 +606,10 @@ window.YISHAN_RESULTS = [
       { label: { en: "Preprocessing", zh: "预处理" }, value: { en: "< 10 min", zh: "< 10 分钟" }, note: { en: "multicore CPU", zh: "多核 CPU" } },
     ],
 
-    reportPath: "ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md",
-    routePath: "ascon/6r-ascon-hash256-sfs/figures/technical_route.png",
-    verifyPath: "ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
-    verifyCommand: "python3 -B ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
+    reportPath: "HashCollision/ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md",
+    routePath: "HashCollision/ascon/6r-ascon-hash256-sfs/figures/technical_route.png",
+    verifyPath: "HashCollision/ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B HashCollision/ascon/6r-ascon-hash256-sfs/verification/verify_collisions.py",
     figure: {
       src: "reports/ascon-hash256-6r-sfs/figures/technical_route.png",
       width: 1139,
@@ -578,11 +621,11 @@ window.YISHAN_RESULTS = [
     },
 
     materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/6r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/6r-ascon-hash256-sfs/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/6r-ascon-hash256-sfs/tables", isDir: true },
-      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/6r-ascon-hash256-sfs/verification", isDir: true },
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/ascon/6r-ascon-hash256-sfs/abstract_6r_ascon_hash256_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/ascon/6r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/ascon/6r-ascon-hash256-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/ascon/6r-ascon-hash256-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "HashCollision/ascon/6r-ascon-hash256-sfs/verification", isDir: true },
     ],
   },
   {
@@ -661,12 +704,12 @@ window.YISHAN_RESULTS = [
       { label: { en: "Runtime, NIST last-5 constants", zh: "耗时（NIST 后 5 轮常数）" }, value: "14.6 s", note: { en: "1× RTX PRO 6000 GPU", zh: "单卡 RTX PRO 6000" } },
     ],
 
-    reportPath: "ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md",
-    routePath: "ascon/5r-ascon-hash256-sfs/figures/technical_route.png",
-    verifyPath: "ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py",
+    reportPath: "HashCollision/ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md",
+    routePath: "HashCollision/ascon/5r-ascon-hash256-sfs/figures/technical_route.png",
+    verifyPath: "HashCollision/ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py",
     verifyCommand: [
-      "python3 -B ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py \\",
-      "  --markdown ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md \\",
+      "python3 -B HashCollision/ascon/5r-ascon-hash256-sfs/verification/verify_collisions.py \\",
+      "  --markdown HashCollision/ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md \\",
       "  --negative-controls",
     ].join("\n"),
     figure: {
@@ -680,11 +723,11 @@ window.YISHAN_RESULTS = [
     },
 
     materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ascon/5r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "ascon/5r-ascon-hash256-sfs/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ascon/5r-ascon-hash256-sfs/tables", isDir: true },
-      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ascon/5r-ascon-hash256-sfs/verification", isDir: true },
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/ascon/5r-ascon-hash256-sfs/abstract_5r_ascon_hash256_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/ascon/5r-ascon-hash256-sfs/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/ascon/5r-ascon-hash256-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/ascon/5r-ascon-hash256-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "HashCollision/ascon/5r-ascon-hash256-sfs/verification", isDir: true },
     ],
   },
   {
@@ -776,7 +819,7 @@ window.YISHAN_RESULTS = [
       sota: { steps: 42, value: { en: "42 steps, practical semi-free-start collision", zh: "42 步实际半自由起始碰撞" }, cite: "ZLW+25" },
       gain: { en: "+16 steps", zh: "增加 16 步" },
     },
-    reportPath: "ripemd/ripemd160-58s-fs/abstract_58step_ripemd160_fs_practical_collision.md",
+    reportPath: "HashCollision/ripemd/ripemd160-58s-fs/abstract_58step_ripemd160_fs_practical_collision.md",
     downloadPath: "reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip",
   },
   {
@@ -852,10 +895,10 @@ window.YISHAN_RESULTS = [
       { label: { en: "Memory", zh: "存储" }, value: "O(1)", note: { en: "256 KiB shared table, 17.8 KiB per thread", zh: "256 KiB 共享查找表，每线程 17.8 KiB" } },
     ],
 
-    reportPath: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
-    routePath: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
-    verifyPath: "ripemd/ripemd128-64s-sfs/verification/verify_collisions.py",
-    verifyCommand: "python3 -B ripemd/ripemd128-64s-sfs/verification/verify_collisions.py --markdown ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    reportPath: "HashCollision/ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
+    routePath: "HashCollision/ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
+    verifyPath: "HashCollision/ripemd/ripemd128-64s-sfs/verification/verify_collisions.py",
+    verifyCommand: "python3 -B HashCollision/ripemd/ripemd128-64s-sfs/verification/verify_collisions.py --markdown HashCollision/ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md",
     figure: {
       src: "reports/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png",
       width: 2080,
@@ -867,11 +910,11 @@ window.YISHAN_RESULTS = [
     },
 
     materials: [
-      { label: { en: "Full Report", zh: "完整报告" }, path: "ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md", isDir: false },
-      { label: { en: "Technical Route", zh: "技术路线图" }, path: "ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png", isDir: false },
-      { label: { en: "Figures", zh: "全部图表" }, path: "ripemd/ripemd128-64s-sfs/figures", isDir: true },
-      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "ripemd/ripemd128-64s-sfs/tables", isDir: true },
-      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "ripemd/ripemd128-64s-sfs/verification", isDir: true },
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/ripemd/ripemd128-64s-sfs/abstract_64step_ripemd128_sfs_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/ripemd/ripemd128-64s-sfs/figures/ripemd128_64step_sfs_geometry.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/ripemd/ripemd128-64s-sfs/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/ripemd/ripemd128-64s-sfs/tables", isDir: true },
+      { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "HashCollision/ripemd/ripemd128-64s-sfs/verification", isDir: true },
     ],
   },
   {

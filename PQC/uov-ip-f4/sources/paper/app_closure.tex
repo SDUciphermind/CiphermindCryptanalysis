@@ -1,0 +1,653 @@
+\subsection{Closure under a single reducer transition}\label{sec:closure}
+
+\subsubsection{Reachability rules and path counts}\label{sec:count}
+
+Fix the square almost-revlex staircase and Hilbert series $(1+z)^m$ as
+in Section~\ref{sec:statement}. For $d\ge3$ put
+\[
+ \begin{aligned}\Eset_d&=\{x_iv:v\in G_{d-1},\ 1\le i<\maxvar(v)\},\\
+ T(g)&=\{g\}\cup\{t\in S_e\cup G_e:t\prec g\}\quad(g\in G_e).\end{aligned}
+\]
+where $\maxvar(v)$ is the largest variable index dividing $v$.
+Set $\Eset_2=\Mon_2(R)$. Define $\Rset_d$ by the two rules
+\[
+ \frac{M\in\Eset_d}{M\in\Rset_d}\,,\qquad
+ \frac{qg\in\Rset_d\qquad g\in G_e\qquad 2\le e<d\qquad t\in T(g)}
+      {qt\in\Rset_d}.
+\]
+Taking the least set satisfying these rules gives induction on a finite
+derivation of reachability, even though $t=g$ is allowed. For the degree-ordered algorithm of Section~\ref{sec:setup} and Definition~\ref{def:update}, set $\Cset_d=\varnothing$ at an absent round.
+Proposition~\ref{prop:reachability} puts every actual column in $\Rset_d$:
+the selected lcms are seeds and a row with pivot $g$ has support in
+$T(g)$ after Schur extraction. This includes ordinary echelon rows,
+whose tails may contain other minimal generators of the same degree.
+
+Write $d_j(M)$ for the height of horizontal step $j$ and $H_s^{(j)}$ for the number of degree-$s$ standard monomials in the first $j$ variables.
+Allow a nonnegative integer excess $C$ above the standard cutoff at
+each proper prefix:
+\[
+ \PathSet_C(d)=\{M\in\Mon_d(R):d_j(M)\le D_j+C\quad(1\le j<m)\}.
+\]
+At excess two the path deletion of Appendix~\ref{app:support-count} gives an
+exact membership test for $d\ge2$:
+\[
+ M\in\PathSet_2(d)\quad\Longleftrightarrow\quad
+ P_{d-2}(M)\in\PathSet_0(d-2).
+\]
+To count the latter paths, expose one horizontal step at a time.
+The prefix Hilbert rows, determined in Appendix~\ref{sec:staircase},
+bound the number that arrive at a prescribed height.
+
+\begin{theorem}[Envelope count]\label{thm:count}
+Let $\operatorname{dp}_j(s)$ ($0 \le j \le m - 1$, $s \ge 0$) be the number of monomials $M \in
+\operatorname{Mon}_s(R_j)$ satisfying $d_i(M) \le D_i$ for all $1 \le i \le j$. Then
+$\operatorname{dp}_j(s) \le H_s^{(j + 1)}$ for all $0 \le j \le m - 1$ and $s \ge 0$.
+Consequently, for every $m \ge 2$, every $d \ge 0$, and every $C \ge 0$:
+\[
+\begin{aligned}|\mathcal{L}_0(d)| &< 2^m, \\ |\mathcal{L}_C(d)| &\le \binom{m + C - 1}{C}\, |\mathcal{L}_0(\max\{0,d - C\})| \;<\; \binom{m + C - 1}{C}\, 2^m.\end{aligned}
+\]
+Grouping the deleted factors by their largest index gives, uniformly in
+$d$, $|\mathcal L_C(d)|=O_C(m^{C/2}2^m)$ for fixed $C$. In particular
+the square homogeneous peak is $O(m2^m)$ under the hypotheses of
+Theorem~\ref{thm:width}.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item At $j=0$ the only monomial is $1$. Hence $\operatorname{dp}_0(0)=1$ and
+$\operatorname{dp}_0(s)=0$ for $s>0$.
+\item Assume $\operatorname{dp}_{j-1}(t)\le H_t^{(j)}$ for every $t$. If $s>D_j$ the last prefix
+constraint fails. If $s\le D_j$, fixing the preceding degree $t$ fixes the exponent of $x_j$ to
+be $s-t$. By Proposition~\ref{thm:rows}(2),
+\[
+\operatorname{dp}_j(s)=\sum_{t=0}^s\operatorname{dp}_{j-1}(t)\le\sum_{t=0}^s H_t^{(j)}=H_s^{(j+1)}.
+\]
+\item For each admissible $(m-1)$-prefix of degree $s\le d$ there is exactly one possible last
+exponent, $d-s$. Thus $|\mathcal L_0(d)|\le\sum_{s=0}^{\lfloor m/2\rfloor}\binom ms<2^m$. The
+full binomial sum contains the additional positive term at $s=m$.
+\item For $d\ge C$, delete the first $C$ factors in increasing variable-index order, counting
+multiplicities. The deleted monomial $q$ has degree $C$ and the remainder $v$ has
+$d_j(v)=\max(0,d_j(M)-C)\le D_j$. Multiplication recovers $M$ from $(q,v)$, giving the asserted
+injection. This also covers $C=0$.
+\item For $d<C$, multiplication by $x_m^{C-d}$ embeds the whole degree-$d$ slice into the degree-$C$
+slice. Since $|\mathcal L_0(0)|=1$, the non-strict comparison with $\binom{m+C-1}{C}|\mathcal
+L_0(0)|$ holds here as well. Apply Step 3 to obtain the strict upper bound.
+\end{enumerate}
+Appendix~\ref{app:peak-bounds} proves the fixed-$C$ estimate and gives an
+explicit finite bound for $C=2$.
+\end{proof}
+
+\subsubsection{Prefix ranks and the invariant under reduction}
+A seed $x_iv$ has a standard divisor $v/x_b$ for each $x_b\mid v$.
+Its path is obtained from a standard path by inserting two up-steps.
+A replacement $qg\mapsto qt$ can move an up-step to an earlier column.
+For example, in three variables $x_1x_3\prec x_2^2$, yet the first
+horizontal step is higher for $x_1x_3$. To carry the bound through
+successive replacements, we keep track of how a path entered a
+horizontal step at the boundary.
+
+\paragraph{Ordering the paths into a vertex.}
+Fix a prefix in $j$ variables with total degree $d$ and put
+$p=d_{j-1}(M)$. Among paths ending at degree $d$, those entering the
+last run at a smaller $p$ have a longer last run and occur earlier in
+ascending grevlex. For standard paths, the rank within the slice is
+therefore the number in earlier groups plus the rank within the group:
+\[
+ \Phi_j(M)=H_{p-1}^{(j)}+\Phi_{j-1}(M).
+\]
+Ranks start at zero, with $H_{-1}^{(j)}=0$ and $\Phi_1=0$.
+Here $\Phi_{j-1}$ is evaluated on $M_{\le j-1}$, the factors of $M$ in the first $j-1$ variables. Lemma~\ref{thm:rank} proves the formula and gives the membership
+test at each prefix. At degree $D_{j-1}+z$ on the decreasing side of
+the row, let $p_z$ be the first index on the increasing side whose
+Hilbert value reaches $H_{D_{j-1}+z}^{(j)}$. The shortest admissible
+last run has length $\tc_j(z)=D_{j-1}+z-p_z$. Among paths with this run,
+only the first
+$\keep_j(z)=H_{D_{j-1}+z}^{(j)}-H_{p_z-1}^{(j)}$ lower prefixes
+survive. Write $t_1^*(z)$ for the last one.
+
+Figure~\ref{fig:prefix-rank-cut} illustrates this rank cut.
+
+\paragraph{The boundary witness.}
+At an interior prefix $3\le j<m$, write $D=D_{j-1}$ and
+$A=d_j(M)-D-2$. The ordinary condition requires $A\le D_j-D$ and
+$e_j(M)\ge\tc_j(A)$, with threshold zero at nonpositive offsets.
+If the last run is one step short, its entering height is $p_A+3$.
+We record an earlier boundary group at offset $0\le z<A$ and compare
+the entering prefix with the last standard path in that group:
+\[
+ \delta_j(z,A)=3+p_A-p_z\in\{0,1\},\qquad
+ M_{\le j-1}\preceq x_1^{\delta_j(z,A)}t_1^*(z).
+\]
+Here $\delta_j(z,A)$ is the difference in degree between the two
+prefixes. The witness also records the order of the rounding errors.
+Let $c(d)$ be the degree displacement between opposite points of equal
+height on the smooth Hilbert row of Appendix~\ref{sec:mirror}, and put
+$\kappa_w=1+\tc_j(w)-c(D+w)$. The witness requires $D_j-D\ge2$ and $\kappa_z<\kappa_A$.
+Together with the endpoint conditions in Appendix~\ref{sec:closure},
+these alternatives define $\Bhat(d)$.
+
+Write $W_2(d)$ for the degree-$d$ monomials obtained by multiplying
+a standard monomial by a cofactor of degree at most two.
+\begin{theorem}[Closure under a reducer step]\label{thm:closure}
+Assume the mirror estimate of Lemma~\ref{thm:mirror} and the two
+comparisons of Lemma~\ref{thm:exceptions}. For every $d\ge3$,
+\[
+ \Eset_d\subseteq W_2(d)\subseteq\Bhat(d)\subseteq\PathSet_2(d).
+\]
+For every admissible transition $qg\mapsto qt$, $qg\in\Bhat(d)$ implies
+$qt\in\Bhat(d)$.
+\end{theorem}
+
+\paragraph{The cofactor in a reducer step.}
+Write the reachable head as $M=qg$ and let $x_k$ be the largest
+variable in $g$. For an interior $k$, put $D=D_{k-1}$,
+$A=d_k(M)-D-2$ and $y=\deg g-D$. Then $d_k(q)=A-y+2$.
+If $y\ge A$, at most two factors of $q$ lie in the first $k$ variables.
+If $1\le y<A$, the input invariant gives $e_k(M)\ge\tc_k(A)-1$,
+while the generator boundary gives $e_k(g)\le\tc_k(y)$. Subtracting
+the powers of $x_k$ bounds the degree strictly below $k$ by
+\[
+ d_{k-1}(q)\le A-y+3-\bigl(\tc_k(A)-\tc_k(y)\bigr)\le2 .
+\]
+The last inequality uses $A-y\ge1$. The threshold grows
+by at least two per unit increase of a positive offset
+(Lemma~\ref{thm:steps}). The endpoint cases follow from the first
+two cutoffs and reflection at $x_m$ (Appendix~\ref{sec:closure}).
+At $j<k$ the lower prefix of a replacement tail is standard, so
+the cofactor contributes at most two additional steps. At $j>k$ a
+tail staying below $j$ preserves the last run and lowers the grevlex
+position whenever the replacement is strict. A tail reaching $x_j$
+lengthens the run, and a tail passing $j$ lowers the prefix height.
+Each case preserves the invariant. It remains to consider $j=k$.
+
+\subsubsection{Preservation of the witness at the generator boundary}
+Write $M'=qt$ for the result of replacing $g$ by $t$, and let $b$ be
+the drop in $j$-prefix height. If $b=0$, grevlex gives
+$e_j(t)\ge e_j(g)$. A longer run absorbs an incoming deficit of one.
+For equal runs, multiplicativity of grevlex preserves the comparison
+with the same witness. Suppose now that $b>0$. The outgoing offset
+is $A'=A-b$, and the $j$-prefix of $t$ is standard at offset $z'=y-b$.
+If $A'\le0$ the threshold is zero. If $y\ge A$ and $A'>0$, the tail
+alone supplies a run of length at least $\tc_j(z')\ge\tc_j(A')$.
+For $b>y$ and $0<A'<A-y$, the threshold drop from $A-y$ to $A'$
+absorbs the rounding error (Appendix~\ref{sec:closure}).
+The remaining case is $1\le b\le y<A$.
+
+\paragraph{The outgoing deficit.}
+Put $\eta=\tc_j(A)-e_j(M)$ and $\eta'=\tc_j(A')-e_j(M')$.
+The generator and its replacement lie on opposite sides of their
+respective rank cuts, so
+$\epsilon_g=\tc_j(y)-e_j(g)\ge0$ and
+$\epsilon_t=e_j(t)-\tc_j(z')\ge0$. Subtracting the generator run
+and appending the tail run gives
+\[
+ \eta'=\eta+
+ \underbrace{[\tc_j(y)-\tc_j(z')]-[\tc_j(A)-\tc_j(A')]}_{\Delta}
+ -\epsilon_g-\epsilon_t .
+\]
+The mirror estimate (Lemma~\ref{thm:mirror}) gives $\Delta\le1$.
+Since $\eta\le1$, a deficit of two requires
+$(\eta,\Delta,\epsilon_g)=(1,1,0)$. We show below that this triple
+contradicts the incoming witness. Once it is excluded, a positive
+outgoing deficit forces $\eta'=1$ and $\epsilon_t=0$. Thus the
+replacement enters at the last admissible group and
+$t_{\le j-1}\preceq t_1^*(z')$. The entering heights now determine
+the cofactor exactly:
+\[
+ \deg(q_{\le j-1})=(p_{A'}+3)-p_{z'}=\delta_j(z',A') .
+\]
+When $\kappa_{z'}<\kappa_{A'}$, the witness criterion in
+Appendix~\ref{sec:closure} bounds this nonnegative degree by one.
+Since $x_1^{\delta_j(z',A')}$ is greatest in its degree, multiplication
+then gives $M'_{\le j-1}\preceq x_1^{\delta_j(z',A')}t_1^*(z')$.
+This constructs the witness for the next reduction.
+
+\paragraph{The two possible obstructions.}
+There are two points at which this construction could fail.
+One is the triple $(1,1,0)$ above. The other is a deficit of one with
+$\kappa_{z'}\ge\kappa_{A'}$. In the latter case the mirror estimate
+forces $(\eta,\Delta,\epsilon_g)=(1,0,0)$. In both cases the incoming
+witness $z$ and the proposed divisor $g$ satisfy
+$\kappa_z<\kappa_A<\kappa_y$, so $z$ and $y$ are distinct offsets below
+$A$. To locate them, put $s_w=\tc_j(w)-\tc_j(w-1)$. For $u=z,y$,
+\[
+ \sum_{w=u+1}^A(s_w-1)=3-\delta_j(u,A)\le3 .
+\]
+For $u=z$ this follows from the witness, and for $u=y$ it follows
+from $g\mid M$ and $\epsilon_g=0$. Each weight is at least one.
+The interval $(z,A]$ contains a weight of at least two, since a
+sequence of steps of size two would decrease $\kappa$ throughout.
+Consequently $A-z\le2$, and any interval of length three ending at
+$A$ would contain $(z,A]$ and have weight at least four. The two
+offsets must therefore be $A-2$ and $A-1$, with threshold increments
+$(3,2)$ or $(2,3)$.
+
+In the first order, $z=A-2$ and the incoming witness has $\delta_j(z,A)=0$.
+Divisibility would put the lower-prefix rank of $g$ both at least
+$\keep_j(y)$ and at most $\keep_j(z)-1$.
+Lemma~\ref{thm:exceptions}(1) gives $\keep_j(y)\ge\keep_j(z)$.
+In the second order, $z=A-1$ and $\delta_j(z,A)=1$. Here the witness
+allows one extra $x_1$, so the two ranks can lie in adjacent groups.
+Using the actual drop $b$, Lemma~\ref{thm:exceptions}(2) compares the
+ranks one prefix further down and again excludes $g\mid M$
+(Lemma~\ref{res:obstruction}). Thus both obstructions are excluded
+before the next reduction.
+
+A derivation of reachability starts at a seed in $W_2(d)$. At each
+replacement the ordinary bound holds or the next step inherits a
+witness. Induction therefore puts the entire derivation in $\Bhat(d)$.
+Appendix~\ref{sec:closure} gives the full proof of
+Theorem~\ref{thm:closure}, including the endpoint cases.
+Appendices~\ref{sec:mirror} and~\ref{sec:exceptions} establish the
+threshold and rank comparisons.
+
+\subsubsection{Threshold growth and the witness}
+A standard tail and a minimal generator lie on opposite sides of the
+rank boundary in Corollary~\ref{res:boundary}. We first bound how far the boundary moves
+between adjacent degrees.
+\begin{lemma}[Threshold growth]\label{thm:steps}
+For $2\le j\le m$ put $s_w=\tc_j(w)-\tc_j(w-1)$. Then $s_1\ge1$ if
+the row has positive span, and for $2\le w\le\spn_j$,
+\[
+      p_w\le p_{w-1}-1,\qquad s_w=1+p_{w-1}-p_w\ge2 .
+\]
+In particular $\tc_j(A)-\tc_j(y)\ge2(A-y)$ for $1\le y\le A\le\spn_j$.
+\end{lemma}
+\begin{proof}
+Write $k=m-j$, $D=D_{j-1}$, $h(t)=H_t^{(j)}$, $d_w=D+w$ and
+$r(t)=h(t+1)/h(t)$ for $0\le t<D_j$. The signed recurrence gives
+\[
+ (t+1)r(t)+(m+k+1-t)/r(t-1)=m-k\qquad(1\le t<D_j).
+\]
+An interior height cannot equal one. Indeed $h(t-1),h(t+1)\ge1$ would
+then give $m+k+2\le m-k$. Thus $p_w\ge1$ whenever $1\le w<\spn_j$,
+and the ratio $r(p_w-1)$ exists.
+
+We prove $r(d_w)r(p_w-1)\le1$ for $1\le w<\spn_j$. This implies
+$h(d_{w+1})\le h(p_w-1)$, since $h(d_w)\le h(p_w)$, and hence
+$p_{w+1}\le p_w-1$. For the induction use the three inequalities
+\[
+ r(d_w-1)r(p_w)\le1,\qquad (m+k+2)r(p_w)\ge m-k,\qquad
+ d_w+p_w\le m+k .
+\]
+Under the first one, comparing the recurrence at $d_w$ and $p_w$ gives
+\[
+\begin{aligned}
+ &(d_w+1)(m+k+1-p_w)
+      \left(\frac1{r(p_w-1)}-r(d_w)\right)\\
+ &\qquad\ge \big((m+k+2)r(p_w)-(m-k)\big)(m+k-d_w-p_w).
+\end{aligned}
+\]
+The last two inequalities give a nonnegative right-hand side.
+
+At $w=1$, if $p_1=D$ then $h(D-1)<h(D+1)\le h(D)$. The first
+inequality is $r(D)^2\le1$. For the second, use $1/r(D-1)<r(D)$ in
+the recurrence at $D$. The third follows from
+$D\le\lfloor m/2\rfloor$ whenever $k\ge1$ or $m$ is odd. If $k=0$
+and $m$ is even, symmetry gives $h(D+1)=h(D-1)$, excluding $p_1=D$.
+If $p_1<D$, then
+\[
+ r(D)r(p_1)=
+ \frac{h(D+1)}{h(p_1)}\frac{h(p_1+1)}{h(D)}\le1 .
+\]
+Strict increase gives $r(p_1)>1$, and $d_1+p_1\le2D\le m$.
+
+For the induction step, mirror descent at $w$ gives
+$p_{w+1}\le p_w-1<D$. Thus $r(p_{w+1})>1$ and
+$d_{w+1}+p_{w+1}\le d_w+p_w$. If $p_{w+1}=p_w-1$, the first
+inequality at $w+1$ is the induction hypothesis. Otherwise,
+\[
+ r(d_w)r(p_{w+1})=
+ \frac{h(d_{w+1})}{h(p_{w+1})}\frac{h(p_{w+1}+1)}{h(d_w)}
+ \le\frac{h(p_w-1)}{h(d_w)}<1 .
+\]
+This proves the descent. The definition of $s_w$ converts it into
+the step bound, and summing from $y+1$ to $A$ proves the final claim.
+\end{proof}
+
+For an interior prefix $3\le j<m$ put $D=D_{j-1}$,
+$Y_j(M)=d_j(M)-D$, and $A_j(M)=Y_j(M)-2$.
+On rows of span at least two, let $c(d)=d-\tilde\ell_k(d)$, where
+$\tilde\ell_k(d)$ is the opposite-branch point of equal height for the
+smooth row of order $k=m-j$ in Section~\ref{sec:mirror}. Put
+\[
+ \kappa_w=1-c(D+w)+\tc_j(w),\qquad
+ \delta_j(z,A)=3+p_A-p_z=3-\sum_{w=z+1}^A(s_w-1).
+\]
+We also use $\kappa_{\rm sm}(w)$ for $\kappa_w$ to indicate the dependence
+on the row. All offsets and defects are signed integers. An index $w\le0$
+has threshold zero and requires no lookup of $p_w$.
+
+\paragraph{The invariant.}
+A degree-$d$ monomial belongs to $\Bhat(d)$ when it satisfies the
+endpoint bounds and, at each interior prefix, at least one of the two
+alternatives below. Write $a_+=\max(0,a)$.
+\begin{itemize}
+\item Require $d_1(M)\le3$ and, if $m\ge3$, $d_2(M)\le3$. At the last
+variable require $e_m(M)\ge(2(d-2)-m)_+$.
+\item At each $3\le j<m$, write $A=A_j(M)$. The ordinary alternative
+$\mathcal B_j^{(0)}$ requires $A\le\spn_j$ and $e_j(M)\ge\tc_j(A)$.
+\item The witness alternative $\widehat{\mathcal B}_j^{(1)}$ is available
+only for $\spn_j\ge2$. It requires $1\le A\le\spn_j$,
+$e_j(M)=\tc_j(A)-1$, and an integer $0\le z<A$ such that
+\[
+ \delta=\delta_j(z,A)\in\{0,1\},\qquad
+ \kappa_z<\kappa_A,\qquad
+ M_{\le j-1}\preceq x_1^\delta t_1^*(z).
+\]
+\end{itemize}
+The degree of the last comparison is $p_A+3=p_z+\delta$, so both
+monomials lie in the same grevlex slice.
+
+\paragraph{A criterion for constructing the witness.}
+Suppose $0\le z<A\le\spn_j$, $\delta_j(z,A)\ge0$ and
+$\kappa_z<\kappa_A$. Then $\delta_j(z,A)\le1$, as follows.
+\begin{enumerate}
+\item If $z\ge1$, Lemma~\ref{thm:steps} gives $s_w\ge2$ for $z<w\le A$. If $z=0$, then $\kappa_{\rm
+sm}(0)<\kappa_{\rm sm}(A)\le1$, so L1 gives $D\ge d_k^*$. Strict convexity and $c'(d_k^*)=2$
+give $c(D+1)>c(D)+2\ge2$. Hence $s_1=\lfloor c(D+1)\rfloor\ge2$, and Lemma~\ref{thm:steps} supplies all
+later steps.
+\item At a step of size two whose left endpoint lies at or to the right of the smooth peak,
+$c(D+w)-c(D+w-1)>2$. Substitution of $c(D+u)=\tc_j(u)+1-\kappa_{\rm sm}(u)$ gives $\kappa_{\rm
+sm}(w)<\kappa_{\rm sm}(w-1)$. The preceding argument puts all left endpoints in this range,
+including $w=1$ when $z=0$.
+\item If every step had size two, summing these strict inequalities would give $\kappa_{\rm
+sm}(A)<\kappa_{\rm sm}(z)$. Thus some $s_w\ge3$. The integer sum $\sum_{w=z+1}^A(s_w-1)$ is at
+least two, and $\delta_j(z,A)=3-\sum(s_w-1)$ is either zero or one.
+\end{enumerate}
+
+Put $W_2(d)=\{qs:\deg(qs)=d,\ \deg q\le2,\ s\in S\}$.
+
+\subsubsection{Two rank obstructions}
+Write $D_i=D_{j-i}$ for $i=2,3,4$ \emph{locally in the rank comparisons},
+and $h_-,h_{--},h_{---}$ for the rows at $j-1,j-2,j-3$.
+For a row of order $N$ let $\rho_N(t)$ denote the ratio of its heights at
+$t+1$ and $t$ on the positive segment. Configuration~I compares a
+divisor with the last retained monomial. In Configuration~II the possible
+factor $x_1$ changes the degree, so one more rank block must be examined.
+For an interior prefix of span at least two, L1.1 gives $m\ge14$ and $7k\le m$. Thus
+$j=m-k\ge12$ and $j-4\ge8$. To justify the indices used below, put $v=j-4=m-k-4$. Here $v\ge8$
+and $v\ge2(k+4)-4$. The latter is $m\ge3k+8$, which follows from $m\ge7k$ when $k\ge2$ and from
+$m\ge14$ when $k=1$. The first three signed coefficients of the row of order $k+4$ are
+$1,v,\binom v2-(k+4)$. The last is positive because $k+4\le(v+4)/2$ and $v\ge8$. Hence
+$D_4:=D_{j-4}\ge2$. Prefix inclusion gives $D_4\le D_3:=D_{j-3}\le D_2:=D_{j-2}$. Use
+$h_-=H^{(j-1)}$, $h_{--}=H^{(j-2)}$ and $h_{---}=H^{(j-3)}$, the rows of orders $K,K+1,K+2$.
+
+\begin{lemma}[T1-Plus, boundary obstruction]\label{res:obstruction}
+Suppose $g\in G_{D+y}^{(j)}$ with $e_j(g)=\tc_j(y)$ divides a source with witness
+$z$, and put $Y=\keep_j(y)$, $Z=\keep_j(z)$.
+In Configuration~I ($\delta_j(z,A)=0$, $p_y=p_z-2$), inequality
+\eqref{eq:4.1} excludes this divisor. In Configuration~II
+($\delta_j(z,A)=1$, $p_y=p_z+1$), the same holds if $2\le q=r_j^*(y)\le D_2$
+and \eqref{eq:4.2} holds, where
+\[
+ F_r(b)=\frac{h_-(r)+h_{--}(\min(b+1,D_3))}
+                {h_-(r-1)+h_{--}(b-1)} .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $M \in \widehat{\mathcal{B}}_j^{(1)}$ has witness $z$ ($M_{\le j-1} \preceq
+x_1^{\delta_j(z, A)} t_1^*(z)$) and $g \in G_{D+y}^{(j)}$ divides $M$ with $e_j(g) = \tc_j(y)$
+(so $g_1 := g_{\le j-1} \in S_{p_y}^{(j-1)}$ and $\Phi_{j-1}(g_1) \ge \operatorname{keep}_j(y)$
+by Corollary~\ref{res:boundary}). Write $M=Qg$.
+\begin{enumerate}
+\item \textbf{Configuration I ($\delta_j(z, A) = 0$, $p_y = p_z - 2 < p_z$)}. Since $Q_{\le j-1} g_1 = M_{\le j-1} \preceq t_1^*(z)$, Lemma~\ref{res:divrank} yields
+$\operatorname{keep}_j(y) \le \Phi_{j-1}(g_1) \le \Phi_{j-1}(t_1^*(z)) =
+\operatorname{keep}_j(z) - 1 < \operatorname{keep}_j(z)$. Consequently this divisor is excluded if
+\begin{equation}\label{eq:4.1}
+\boxed{\;\operatorname{keep}_j(y) \;\ge\; \operatorname{keep}_j(z).\;}
+\end{equation}
+\item \textbf{Configuration II ($\delta_j(z, A) = 1$, $p_y = p_z + 1$, so $g_1 = M_{\le j-1} \preceq
+x_1 t_1^*(z)$)}:
+
+Both compared lower monomials have degree $p_y=p_z+1$.
+Indeed $d_{j-1}(M)=p_z+\delta_j(z,A)=p_y$. Thus the cofactor contributes no lower variable and
+$g_1=M_{\le j-1}$.
+
+Put $q=r_j^*(y)$ and $q_z=r_j^*(z)=d_{j-2}(t_1^*(z))$.
+The assumption $2\le q\le D_2$ gives $h_-(q-1)<Y\le h_-(q)$.
+\begin{itemize}
+\item \emph{If $q_z \le q - 2$}, $g_1 \preceq x_1 t_1^*(z)$ forces $d_{j-2}(g_1) \le d_{j-2}(x_1
+t_1^*(z)) = q_z + 1 \le q - 1$, so Lemma~\ref{thm:rank}(1) gives $\Phi_{j-1}(g_1) < h_-(q - 1) <
+\operatorname{keep}_j(y)$, contradiction.
+\item \emph{If $q_z \ge q$}, $\operatorname{keep}_j(z) > h_-(q - 1)$ and $\operatorname{keep}_j(y) \le
+h_-(q)$, so $\frac{\operatorname{keep}_j(y)}{\operatorname{keep}_j(z)} < \rho_K(q - 1) <
+\rho_K(q - 2) < F_{q-1}(0)$.
+\item \emph{If $q_z = q - 1$}, $d_{j-2}(g_1)$ must equal $q$ (else $\Phi_{j-1}(g_1) < h_-(q - 1) <
+\operatorname{keep}_j(y)$), so $e_{j-1}(g_1) = p_y - q = p_z - (q - 1) = e_{j-1}(x_1 t_1^*(z))$,
+forcing $g_{1, \le j-2} \preceq x_1 t_{1, \le j-2}^*(z)$ in $R_{j-2}$. Setting $b :=
+d_{j-3}(t_1^*(z)) \in [0, \min(q - 1, D_3)]$, grevlex comparison at $x_{j-2}$ gives
+$d_{j-3}(g_1) \le \min(b + 1, D_3)$ (since $g_1 \in S \implies d_{j-3}(g_1) \le D_3$), hence
+\[
+\begin{aligned}\operatorname{keep}_j(y) &\le \Phi_{j-1}(g_1) = h_-(q - 1) + \Phi_{j-2}(g_1)\\ &< h_-(q - 1) + h_{--}\!\big(\min(b + 1, D_3)\big),\end{aligned}
+\]
+while $\operatorname{keep}_j(z) = \Phi_{j-1}(t_1^*(z)) + 1 = h_-(q - 2) + \Phi_{j-2}(t_1^*(z)) +
+1 > h_-(q - 2) + h_{--}(b - 1)$ ($h_{--}(-1) := 0$).
+\end{itemize}
+\end{enumerate}
+
+In Configuration II the hypothesized divisor would therefore force $Y/Z$ strictly below at least
+one of the ratios in the following maximum. It is excluded whenever
+\begin{equation}\label{eq:4.2}
+       Y/Z\ge\max_{0\le b\le\min(q-1,D_3)}F_{q-1}(b).
+\end{equation}
+\end{proof}
+
+The next bound replaces this maximum by two ratios of consecutive entries in one row. Its strict inequality permits equality in the integer comparison.
+\begin{lemma}[T10, one-step bound]\label{res:oneratio}
+For every interior prefix with $\operatorname{span}_j \ge 2$ ($D_4 \ge 2$), every $r \in [1, D_2]$, and
+every $b \in [0, \min(r, D_3)]$, and $t_* = \min(r - 1, D_4 - 1)$, we have
+\begin{equation}\label{eq:4.3}
+\boxed{\;F_r(b) \;<\; \rho_K(r - 1) \;+\; \left(1 + \frac{1}{\rho_K(t_*)}\right)\big(\rho_K(t_*) - 1\big)^2.\;}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x>0$ the forward ratio update at $t\ge1$ is
+\[
+T_{K,t}(x)=\frac{m-K}{t+1}-\frac{m+K+1-t}{(t+1)x}.
+\]
+On the initial positive segment the update increases in $x$ and decreases in $K$. Start with
+$\rho_{K+1}(0)=m-K-1<\rho_K(0)$. To pass from $t-1$ to $t<D_3$, first increase the input to
+$\rho_K(t-1)$, then lower the order to $K$. This gives $\rho_{K+1}(t)<\rho_K(t)$. For $1\le t\le
+D_4$ both first differences are on their positive segments. Divide their identities by the
+respective positive heights to obtain
+\[
+\frac{h_{---}(t)}{h_-(t)} \;=\; \left(1 - \frac{1}{\rho_{K+1}(t - 1)}\right)\!\left(1 - \frac{1}{\rho_K(t - 1)}\right) \;<\; \left(1 - \frac{1}{\rho_K(t - 1)}\right)^2.
+\]
+Since $\rho_K(r - 1) > 1$ and $h_{--}(b - 1) \ge 0$,
+\[
+\begin{aligned}
+ F_r(b)-\rho_K(r-1)
+ &=\frac{h_{--}(\min(b+1,D_3))-\rho_K(r-1)h_{--}(b-1)}
+        {h_-(r-1)+h_{--}(b-1)}\\
+ &\le\frac{h_{---}(\min(b+1,D_3))+h_{---}(b)}{h_-(r-1)} .
+\end{aligned}
+\]
+(noting $h_{--}(1) = h_{---}(1) + h_{---}(0)$ at $b = 0$, $h_{--}(b+1) - h_{--}(b-1) =
+h_{---}(b+1) + h_{---}(b)$ for $1 \le b < D_3$, and $h_{--}(D_3) - h_{--}(D_3 - 1) =
+h_{---}(D_3) < 2\, h_{---}(D_3)$ at $b = D_3$).
+\begin{itemize}
+\item \textbf{Case 1 ($r \ge D_4$, so $t_* = D_4 - 1 \in [1, r - 1]$)}. $h_{---}$ peaks at $D_4$ and
+$h_-(r - 1) \ge h_-(D_4 - 1)$, giving
+\[
+\begin{aligned}
+ F_r(b)-\rho_K(r-1)
+ &\le \frac{2h_{---}(D_4)}{h_-(D_4-1)}
+      =2\rho_K(t_*)\frac{h_{---}(D_4)}{h_-(D_4)}\\
+ &< \frac{2(\rho_K(t_*)-1)^2}{\rho_K(t_*)}
+   < \left(1+\frac1{\rho_K(t_*)}\right)(\rho_K(t_*)-1)^2 .
+\end{aligned}
+\]
+\item \textbf{Case 2 ($1 \le r < D_4$).} The prefix inclusions $S_d^{(i)}\subseteq S_d^{(i+1)}$ give
+$D_4\le D_3\le D_2$. Thus $2\le r+1\le D_4$ and $t_*=r-1$. Since $0\le b\le r$ and $h_{---}$
+increases on $[0,D_4]$, the numerator is at most $h_{---}(r+1)+h_{---}(r)$. The strict increase
+of $h_K$ through $D_2$ gives $\rho_K(r)>1$, including when $r+1=D_2$. Strict log-concavity of
+$h_K$ gives $\rho_K(r)<\rho_K(r-1)$. Applying the preceding ratio bound at $t=r+1$ and $t=r$,
+together with $y(x-1)^2<x(y-1)^2$ for $1<x<y$ (the difference is $(y-x)(xy-1)$), gives
+\[
+\begin{aligned}
+ \frac{h_{---}(r+1)}{h_-(r-1)}
+ &<\frac{\rho_K(r-1)}{\rho_K(r)}(\rho_K(r)-1)^2<(\rho_K(r-1)-1)^2,\\
+ \frac{h_{---}(r)}{h_-(r-1)}
+ &<\frac{(\rho_K(r-1)-1)^2}{\rho_K(r-1)}.
+\end{aligned}
+\]
+Adding proves \eqref{eq:4.3}.
+\end{itemize}
+\end{proof}
+
+
+\subsubsection{Induction on reachability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+A seed $x_iv$ can be written as $(x_ix_b)(v/x_b)$ for any
+$x_b\mid v$. Minimality of $v$ makes $v/x_b$ standard.
+Now take $M=qs$ with $s$ standard and $\deg q\le2$. Every proper prefix
+has $d_j(M)\le D_j+2$. Proposition~\ref{res:reflect} gives
+$e_m(M)\ge e_m(s)\ge(2\deg s-m)_+\ge(2(d-2)-m)_+$.
+At $3\le j<m$ put $w=d_j(s)-D_{j-1}$. Then $A_j(M)\le w\le\spn_j$
+and $e_j(M)\ge e_j(s)\ge\tc_j(w)\ge\tc_j(A_j(M))$ by Corollary~\ref{res:boundary}
+and the zero convention. Thus $M$ meets the ordinary alternative.
+Conversely each alternative in $\Bhat(d)$ enforces the required
+proper-prefix degree bound, proving $\Bhat(d)\subseteq\PathSet_2(d)$.
+
+Fix $M=qg\in\Bhat(d)$, $g\in G_e$, $2\le e<d$, $t\in T(g)$ and $k=\maxvar(g)$.
+If $t=g$ there is nothing to prove. Otherwise $t\prec g$, and we write
+$M'=qt$. First bound the number of low-index variables in $q$. Then
+compare $k$ with each target prefix $j$. The only step that can require
+a new witness has $k=j$ and a tail that leaves the prefix.
+
+\paragraph{Step 2.1. Cofactor compression.}
+We claim $N_q(<k)\le2$ for every admissible generator.
+\begin{itemize}
+\item If $k=1$, then $N_q(< 1) = 0 \le 2$.
+\item If $k=2<m$, then $e \ge 2$ and $d_2(M) \le 3 \implies N_q(< 2) \le d_2(q) \le 1 \le 2$.
+\item $k=m$. For $e\le D_{m-1}$ the splitting excludes a generator ending in $x_m$. When $m$ is odd
+and $e=(m+1)/2$, Lemma~\ref{res:rankshift} and the equal adjacent binomial counts give $S_e=x_m S_{e-1}$, so
+this degree is also excluded. Minimality gives $e\le m+1$. The generator formula of Proposition~\ref{res:reflect} thus applies and gives $e_m(g)=2e-m-1$. Subtract from the input bound on $e_m(M)$ to get
+$e_m(q)\ge2(d-e)-3$, hence $N_q(<m)=d-e-e_m(q)\le3-(d-e)\le2$.
+\item For $3\le k<m$, write $e = D_{k-1} + y$ ($1 \le y \le \operatorname{span}_k + 1$), $A := A_k(M)
+\le \operatorname{span}_k$. If $y \ge A$, $N_q(< k) \le d_k(q) = A - y + 2 \le 2$. If $1 \le y
+\le A - 1$, Lemma~\ref{thm:steps} gives $\tc_k(A) - \tc_k(y) \ge 2(A - y)$, Corollary~\ref{res:boundary} gives $e_k(g) \le
+\tc_k(y)$, and $M \in \widehat{\mathcal{B}}_k$ gives $e_k(M) \ge \tc_k(A) - \eta$ ($\eta \in
+\{0, 1\}$), so $N_q(< k) = (d_k(M) - e_k(M)) - (d_k(g) - e_k(g)) \le (A - y) + 2 - (\tc_k(A) -
+\tc_k(y)) + \eta \le 2 + \eta - (A - y) \le 2$.
+\end{itemize}
+
+\paragraph{Step 2.2. The last variable.}
+At $j=m$, either $e_m(g)=0$ or grevlex gives $e_m(t)\ge e_m(g)$.
+In both cases the common-power bound persists. Use this case also at $m=2$.
+\paragraph{Step 2.3. A generator above the target.}
+Since $t \in S_e \cup G_e$ and $t \prec g \in G_e^{(k)}$, $t_{\le j} \in S^{(j)}$ (if $t \in
+G_e$ then $\operatorname{maxvar}(t) \ge k > j$ so $t_{\le j}$ is a proper divisor of $t$). By
+Step 2.1, $\deg(q_{\le j})\le2$. The seed calculation applied to this
+prefix gives $d_j(M')\le D_j+2$ and, at an interior prefix, the
+ordinary threshold bound. For $j=1$ or $j=2<m$, $D_j=1$ gives the
+required bound $d_j(M')\le3$.
+
+\paragraph{Step 2.4. A generator below the target.}
+For $j = 2$, $g = x_1^2 \implies d_2(t) \le 2 = d_2(g) \implies d_2(M') \le 3$. For $3 \le j \le
+m - 1$, consider the following possibilities.
+\begin{itemize}
+\item \emph{If $t\notin R_j$}, put $A=A_j(M)$ and $A'=A_j(M')$. Since $g\in R_{j-1}$ and $t$ has a
+variable of index greater than $j$, we have $A'\le A-1$ and $e_j(M')\ge e_j(M)$. In particular
+$A'\le\operatorname{span}_j$. If $A'\le0$, then $\tc_j(A')=0\le e_j(M')$. If $A'>0$, every step
+from $A'+1$ to $A$ has index at least two, so Lemma~\ref{thm:steps} gives $\tc_j(A)-\tc_j(A')\ge2(A-A')$.
+Hence $e_j(M')\ge e_j(M)\ge \tc_j(A)-1\ge \tc_j(A')$. Both cases give $M'\in\mathcal B_j^{(0)}$.
+\item \emph{If $t \in R_j \setminus R_{j-1}$}, $d_j(M') = d_j(M)$ and $e_j(M') \ge e_j(M) + 1 \ge
+\tc_j(A_j(M))$, entering $\mathcal{B}_j^{(0)}$.
+\item If $t\in R_{j-1}$, then $d_j(M')=d_j(M)$ and $e_j(M')=e_j(M)$. An input in $\mathcal B_j^{(0)}$
+therefore stays there. For an input with a witness $z$, multiplicative compatibility of grevlex
+gives
+\[
+M'_{\le j-1} \;=\; q_{\le j-1}\, t \;\prec\; q_{\le j-1}\, g \;=\; M_{\le j-1} \;\preceq\; x_1^{\delta_j(z, A)}\, t_1^*(z)
+\]
+so the same $z$ satisfies the lower-prefix comparison for $M'$.
+\end{itemize}
+
+\paragraph{Step 2.5. A generator ending at the target.}
+$j = 1, 2$ are immediate ($d_j(t) \le d_j(g)$). For $3 \le j \le m - 1$, put $D := D_{j-1}$, $e
+= D + y$ ($1 \le y \le \operatorname{span}_j + 1$), $d_j(t) = D + y - b$ ($b \ge 0$), $A :=
+A_j(M) \le \operatorname{span}_j$, $A' := A - b$, $z' := y - b$, $\eta := \tc_j(A) - e_j(M) \le
+1$, and (when $y \le \operatorname{span}_j$) $\epsilon_g := \tc_j(y) - e_j(g) \ge 0$.
+\begin{enumerate}
+\item If $b=0$, both $g,t$ lie in $R_j$. Equal degree and $t\prec g$ give $e_j(t)\ge e_j(g)$. An
+increase of at least one absorbs the allowed one-unit defect. If the exponents agree, the
+zero-defect alternative persists when it held at the source. Otherwise keep the source witness
+$z$ and use $q_{\le j-1}t_{\le j-1}\prec q_{\le j-1}g_{\le j-1}$. In all cases $A'=A$.
+\item If $b\ge1$, the prefix $t_{\le j}$ is a proper divisor of a standard monomial or of a minimal
+generator. Hence it is standard. If $z'\ge0$, Corollary~\ref{res:boundary} gives $e_j(t)\ge \tc_j(z')$. If
+$z'<0$ use $\tc_j(z')=0$. The prefix bound $A'\le\operatorname{span}_j$ persists because $A'\le
+A$.
+\item If $A'\le0$, nonnegativity of $e_j(M')$ closes the step. If $y\ge A$ and $A'>0$, then $z'\ge A'$
+and $\tc_j(z')\ge \tc_j(A')$. This proves the zero-defect alternative. For the remaining cases
+$1\le y<A\le\operatorname{span}_j$.
+\item If $b>y$, use L1 with the admissible drop $y$ and base offset $y-y=0$. It gives
+$\tc_j(A)-\tc_j(y)\ge \tc_j(A-y)-1$. Since $0<A'<A-y$, Lemma~\ref{thm:steps} gives
+$\tc_j(A-y)-\tc_j(A')\ge2$. Finally $e_j(M')\ge e_j(q)\ge \tc_j(A)-\eta-\tc_j(y)$ and
+$\eta\le1$. Combining these bounds gives $e_j(M')\ge \tc_j(A')$.
+\item Suppose $1\le b\le y$. Now $0\le z'<A'$ and the standard-tail bound applies. Form the signed
+quantities
+\[
+\epsilon_t=e_j(t)-\tc_j(z')\ge0,\qquad
+     \Delta=(\tc_j(y)-\tc_j(z'))-(\tc_j(A)-\tc_j(A'))\le1.
+\]
+Expanding $e_j(M')=e_j(M)-e_j(g)+e_j(t)$ gives the \textbf{equality}
+\[
+\eta'=\tc_j(A')-e_j(M')=\eta+\Delta-\epsilon_g-\epsilon_t.
+\]
+If $\eta<0$, this gives $\eta'\le0$. Otherwise $\eta\in\{0,1\}$. A triple
+$(\eta,\Delta,\epsilon_g)=(1,1,0)$ is excluded by Step 2.6 (Def-2). Every remaining triple
+satisfies $\eta+\Delta-\epsilon_g\le1$. If $\eta'>0$, integrality now forces $\eta'=1$ and
+$\epsilon_t=0$.
+\item At $\epsilon_t=0$, Corollary~\ref{res:boundary} yields $t_{\le j-1}\preceq t_1^*(z')$. Since
+$e_j(M')=\tc_j(A')-1$, the degree of its lower prefix is $p_{A'}+3$. The lower prefix of $t$ has
+degree $p_{z'}$. Their difference gives the exact cofactor degree $\deg(q_{\le
+j-1})=3+p_{A'}-p_{z'}=\delta_j(z',A')\ge0$.
+\item The possible triples with $\eta'=1$ are $(0,1,0)$, $(1,1,1)$ and $(1,0,0)$ (Cat-0, Cat-1 and
+Cat-2). For the first two, L1 gives $\kappa_{z'}<\kappa_{A'}$, writing $\kappa_u=\kappa_{\rm
+sm}(u)$. For Cat-2 test that same strict inequality. If it fails, the strict chord inequality in
+L1.4 with $\Delta=0$ gives $\kappa_A<\kappa_y$. Step 2.6 excludes that branch.
+\item In each surviving branch the witness construction criterion gives
+$\delta=\delta_j(z',A')\in\{0,1\}$. In degree $\delta$, $x_1^\delta$ is greatest in grevlex, so
+$q_{\le j-1}\preceq x_1^\delta$. Multiply this comparison and the tail comparison to obtain
+$M'_{\le j-1}\preceq x_1^\delta t_1^*(z')$. Together with $0\le z'<A'\le\operatorname{span}_j$,
+$\eta'=1$, and $\kappa_{z'}<\kappa_{A'}$, this constructs the new witness.
+\end{enumerate}
+
+\paragraph{Step 2.6. The two excluded branches.}
+\begin{enumerate}
+\item \textbf{Source data.} In both branches Step 2.5 has $\eta=1$, $\epsilon_g=0$ and a drop $1\le
+b\le y$. Take the witness $z$ supplied at the source. It gives $\delta_j(z,A)\in\{0,1\}$ and
+$\kappa_z<\kappa_A$. In Def-2, L1 at $\Delta=1$ gives $\kappa_A<\kappa_y$. In the failed Cat-2
+branch this follows from Step 2.5. Thus $y\ne z$. Since $e_j(g)=\tc_j(y)$, subtraction of the
+lower prefix degrees of $M$ and $g$ gives $\delta_j(y,A)=\deg(q_{\le j-1})\ge0$.
+\item \textbf{Distance bound.} For $u=y,z$, the sum of the integer weights $s_w-1$ over $(u,A]$ equals
+$3-\delta_j(u,A)\le3$. Each weight is at least one, and $(z,A]$ contains a weight of at least
+two by the witness construction criterion. Hence $A-z\le2$. If $A-y=3$, its interval
+contains $(z,A]$ and its weight sum is at least four. Larger distances also contradict the
+bound. The two distinct positive distances must therefore be one and two.
+\item \textbf{Step order.} The longer interval has weights one and two. If $z=A-2$, its first step
+cannot have size two, since that would decrease $\kappa$ from $z$ to $y$. At $z=0$ use the
+endpoint argument preceding the invariant. Thus the steps are $(3,2)$ and $\delta_j(z,A)=0$. If
+$z=A-1$, its last step cannot have size two because $\kappa_z<\kappa_A$. Thus the steps are
+$(2,3)$ and $\delta_j(z,A)=1$.
+\item \textbf{Configuration I.} In the first order $y=A-1$. The successive unit chords of $c=c_{\rm
+smooth,k}$ have increments $3+\kappa_z-\kappa_y$ and $2+\kappa_y-\kappa_A$. Strict convexity
+orders them strictly. Rearranging gives $2(\kappa_y-\kappa_z)>1+\kappa_A-\kappa_z>1$. The
+hypotheses of Lemma~\ref{thm:exceptions}(1) now hold. It supplies \eqref{eq:4.1}, which contradicts divisibility by
+T1-Plus(1).
+\item \textbf{Triggered Configuration II.} In the second order $y=A-2\ge1$, $z=A-1$. Keep the actual
+$b$ from Step 2.5 and set $A'=A-b$, $z'=y-b$. Since $\tc_j(A)-\tc_j(y)=5$, the definition of
+$\Delta$ gives $\tc_j(A')-\tc_j(z')=5+\Delta$. For Def-2 this is 6 and the smooth chord has
+increment $6+\kappa_{z'}-\kappa_{A'}>5$. For failed Cat-2 it is 5 and
+$\kappa_{z'}\ge\kappa_{A'}$, so the smooth increment is at least 5. The two successive unit
+increments on $[D+z',D+A']$ have sum strictly less than $2(c(D+z)-c(D+y))$ by strict convexity.
+At $b=1$ the second unit interval coincides with $[D+y,D+z]$ and the first is strictly earlier.
+Therefore $2(2+\kappa_y-\kappa_z)>5$. Lemma~\ref{thm:exceptions}(2) applies to this very $b$ and gives both $2\le
+r_j^*(y)\le D_2$ and \eqref{eq:4.2}. T1-Plus(2) contradicts divisibility.
+\end{enumerate}
+
+Every remaining step supplies either the ordinary bound or a witness
+for $M'$ at each proper prefix. Step 2.2 supplies the last-variable
+bound. This proves closure.
+\end{proof}

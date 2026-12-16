@@ -1,0 +1,87 @@
+\section{Lean formalization}\label{sec:lean}
+
+Table~\ref{tab:lean-results} links the main results to their Lean declarations.
+For the 44-variable uov-Ip core at $\omega=2.81$, the model exponent lies
+in $(128.964,128.965)$, giving the rounded estimate of $2^{128.96}$ field
+operations in Section~\ref{sec:hybrid-applications}. The proof assumes regular
+quadratic highest parts, an almost-revlex square staircase and a recorded
+homogeneous run. Section~\ref{sec:finite} tests the square hypotheses over finite fields.
+
+\begin{table}[ht]
+\caption{Selected results and the corresponding Lean declarations.}
+\label{tab:lean-results}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}p{18mm} >{\raggedright\arraybackslash}X p{48mm}@{}}
+\toprule
+Result & Verified conclusion & Lean declaration \\
+\midrule
+Theorem~\ref{thm:pairs} & Generator-sum bound on selected pairs
+  & \leanid{card_sel_le_generator_sum} \\
+Theorem~\ref{thm:width} & $|\Rset_d|<\binom{m+1}{2}2^m$ at every degree
+  & \leanid{width_all} \\
+& $m^{-1}\log_2 P_m\to1$ for the peak of the reachable sets
+  & \leanid{peakReachability_rate} \\
+\addlinespace
+Prop.~\ref{res:reflect} & All symbolic-round columns lie in $\Rset_d$
+  & \leanid{roundColumns_subset_reachable} \\
+Theorem~\ref{prop:square-trace} & Compatible replay of a recorded run, with both stages priced
+  & \leanid{quadratic_priced_trace} \\
+Eq.~\eqref{eq:square-trace-price} & Combined matrix price bounded for $2\le\omega\le3$
+  & \leanid{square_stages_price_le} \\
+\addlinespace
+Sect.~\ref{sec:hybrid-applications} & Model exponent in $(128.964,128.965)$ and compatible trace price below $2^{128.965}$
+  & \leanid{squareModel44_log_bounds}\newline\leanid{quadratic_trace_price_128965} \\
+\addlinespace
+Cor.~\ref{res:over} & Degree-wise column bound and coefficient identity
+  & \leanid{Over.degree_bound}\newline\leanid{Over.one_extra_coefficient} \\
+& $\Rset_d=\varnothing$ for $d>D_m+2$ & \leanid{Over.vanishing} \\
+& Upper and lower bounds on $\max_{d\ge2}|\Rset_d|$
+  & \leanid{Over.peak_bounds} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For homogeneous rounds, \leanid{support_containment} locates the row
+supports in Proposition~\ref{thm:support}, and \leanid{lefschetz_column_bound}
+gives the column bound in Corollary~\ref{cor:lefschetz} under its common-power
+hypothesis. The declaration \leanid{block_row_space} proves that block
+elimination preserves the row space. In Lemma~\ref{lem:completion},
+\leanid{MatrixRun.complete_selected_degree} proves that one round completes
+the least pending degree. Its new leading monomials are precisely the
+minimal generators of the initial ideal in that degree missing from the
+previous rows (\leanid{MatrixRun.new_minimal}).
+
+With one extra equation, \leanid{returns_of_square} derives the sequence
+of returning batches from the opening matrix through the first unit in
+Theorem~\ref{thm:affine-one-extra}, including the selected-pair counts
+and Schur ranks. In even homogenized dimension the theorem assumes the
+central kernel condition. In odd dimension \leanid{returns_of_square_odd}
+derives the sequence from the square staircase and opening matrix alone.
+
+The 44-variable proof uses \leanid{rowEstimates_44} to derive the
+required prefix and exceptional-rank estimates from the square
+staircase. The declaration \leanid{witnessEnvelope_step} proves the closure step
+in Theorem~\ref{thm:closure}. Lemma~\ref{thm:mirror} corresponds to
+\leanid{mirrorDisplacement_strictConvex}. The large-dimensional part
+of Lemma~\ref{thm:exceptions} corresponds to \leanid{exceptionalRanks_large}.
+
+For each non-input round, \leanid{selected_sparse_budget} bounds both
+the total number of nonzero entries in the reducer rows and the number
+of updates to the selected target rows. The certificate
+\leanid{PriceEval44.budgets_agree} checks the learning and replay budgets
+at each of the 44 non-input degrees. For the unreduced 45-variable model,
+\leanid{squareModel45_log_bounds} gives
+$131.979<\log_2 T<131.980$. Under the corresponding 45-variable hypotheses,
+\leanid{quadratic_trace_price_13198} gives a compatible trace whose combined
+learning and replay cost is below $2^{131.980}$ field operations.
+
+Corollary~\ref{cor:tw-affine} supplies the distribution argument for
+the Thomae--Wolf slice. The experimental frequencies and their
+extrapolation are reported separately in Section~\ref{sec:finite} and
+Appendix~\ref{app:experiments}.
+
+The Lean entry point on GitHub,
+\href{https://github.com/drsolve/f4-mq-complexity/blob/main/lean/F4Proofs.lean}{\mbox{\fontfamily{lmtt}\selectfont lean/F4Proofs.lean}},
+imports the
+algorithm and square-width proof modules through their respective overviews.

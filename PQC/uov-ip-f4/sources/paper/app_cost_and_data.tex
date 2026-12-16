@@ -1,0 +1,327 @@
+\section{Cryptographic parameter estimates}\label{app:application-survey}
+
+\input{app_application_survey}
+
+\paragraph{CryptographicEstimators settings.}
+The reference computations use F5 and HybridF5 with the linear-algebra
+exponent specified in each table, estimate mode, constant-cost
+memory access, zero external hybridisation and the default expected
+solution count. The independently optimised uov-Ip example uses CE bit-time output
+($\theta=2$), adding $2\log_2(\log_2 q)$ to each unrounded field-operation
+exponent. The reference field-operation comparisons elsewhere retain their
+original units. The implementation minimises over $0\le k<s$.
+Its F5 time is the maximum of $s\Nm(r,d_{\rm reg})^\omega$ and
+its FGLM estimate. The regularity degree is the first nonpositive
+coefficient of
+\[
+ \left(\frac{1-z^2}{1-z^{2q}}\right)^s
+ \left(\frac{1-z^q}{1-z}\right)^r.
+\]
+Terms beyond the precision needed for that first coefficient do not
+change the result. HybridF5 retains all $s$ equations of the square core at each
+$r=s-k$ and multiplies the residual estimate by $q^k$.
+
+\subsection{Independent guess optimisation and storage}
+
+\paragraph{Independent optimisation on a square core.}
+On the 44-variable uov-Ip core at $\omega=2.81$, optimising each solver's
+own guesses gives HybridF5 at $k=5$ with $2^{170.90}$ CE bit operations.
+F4 selects $k=0$ with $2^{128.96}$ field operations, or $2^{134.81}$
+gates when multiplications and sparse updates are priced separately.
+Table~\ref{tab:applications} fixes a common outer enumeration and applies
+the same field-operation conversion to both solvers.
+
+\paragraph{Cost of one assignment.}
+For each $r=s-k$, take the almost-revlex highest-part staircase with
+the prefix profiles in~\eqref{eq:affine-prefix-profile}. The square
+case uses~\eqref{eq:square-trace-price}, including both input matrices.
+For $k=1$, the generic inconsistent branch uses the actual return
+degrees, pair counts and Schur ranks of Theorem~\ref{thm:affine-one-extra}.
+For $k\ge2$, Theorem~\ref{thm:affine-falls} bounds the pairs created
+after a degree fall and Appendix~\ref{app:affine-return} assigns them
+to the returning matrices. The general budget is also available at $k=1$.
+In each case the earlier pair endpoint supplies a seed reducer. The
+finite model prices dense and sparse elimination using the reducer
+support counts in~\eqref{eq:affine-reducer-class}. At a batch opening with
+homogeneous heads, each extra half-row is charged only for reducers
+within its prefix bounds.
+With $C_2=\binom{r+2}{2}$ the input cost is
+$A_2=sC_2\min(s,\Nm(r,2))^{\omega-2}$. Adding the input and batch
+costs gives the single-assignment price $\widehat T(r,s)$
+in~\eqref{eq:hybridcost}.
+In the $k=1$ candidate, multiplying the generic branch cost by $q$
+models all assignments at that cost. For a slice with $a$ exceptional
+assignments, including any consistent ones, a bound for the complete
+enumeration charges those $a$ separately, for example at the general
+branch bound when the highest-part assumptions hold. If exactly one assignment
+has a single reduced solution and the other $q-1$ branches follow the generic
+inconsistent profile, the full cost is $(q-1)T_0+T_1$, where $T_0$ prices
+an inconsistent branch and $T_1$ prices the verified solution branch under
+the return assumptions in Appendix~\ref{app:one-guess-cost}.
+Different guesses within one core share their highest parts. The one-guess
+theorem also uses the lower coefficients of each residual system.
+Each sparse coefficient update counts one field multiplication and one addition
+or subtraction. The assembly, dense triangular and Schur formulas retain their
+unit multiplicative constants. Each batch takes the cheaper dense or sparse
+price before summation and minimisation over $k$.
+Table~\ref{tab:refinedhybrid} compares these affine estimates with a coarser budget for the same
+computation without the MS assumption. It also evaluates each model at lower
+bounds for the column widths, with a separate minimisation over $k$.
+
+\paragraph{Gate cost of the matrix phase.}
+Let $M_q$ denote the gate count for one field multiplication and $S_q$ the
+count for one update $a\leftarrow a-\lambda b$. We use
+$(M_q,S_q)=(30,34)$ for $q=16$, $(107,115)$ for $q=256$, and $(333,399)$ for $q=127$.
+In polynomial basis, field addition over $\mathbb F_{2^h}$ uses $h$ XOR gates.
+Jain gives a 30-gate multiplier modulo $x^4+x+1$ and a 107-gate multiplier
+modulo $x^8+x^4+x^3+x+1$ (35 AND and 72 XOR gates, depth 13)~\cite[Table~1]{Jain2026}.
+The model uses these bases throughout. Appendix~\ref{app:hybridcost}
+gives the multiplication and subtraction circuits for $\mathbb F_{127}$.
+
+For a batch let $D$ be its dense triangular price, $R$ its residual Schur
+price, $A$ its sparse assembly allowance and $U$ its number of budgeted
+sparse coefficient updates. The dense price includes its assembly allowance.
+In the two units the batch prices are
+\[
+ F_{\rm ops}= R+\min\{D,A+2U\},\qquad
+ F_{\rm gates}=M_q R+\min\{M_qD,M_qA+S_qU\}.
+\]
+Each unit of aggregate dense work, Schur work and assembly is charged at
+one multiplier price. The input contributes $M_q A_2$ gates in each stage. For pooled
+return budgets we apply these prices before taking the per-row maxima.
+We sum all batches, multiply by $q^k$ and minimise over $k$ in each unit.
+The gate column therefore covers all arithmetic terms in the matrix model.
+It uses the unit constants of the dense formulas; end-to-end circuit costs
+would also include preprocessing, data selection, solution extraction and unsuccessful slices.
+
+For uov-Ip the reduced square system minimises both prices. It costs
+$2^{134.81}$ modelled gates at $\omega=2.81$ and $2^{118.95}$ at $\omega=2.25$.
+To locate the crossing of the $2^{143}$-gate target, fix $q=256$ and
+$n_0=119$, increase the public equation count $s_0=o$ from 45 in unit
+steps and reoptimise $k$ on each Thomae--Wolf core of size $s_0-1$.
+At $\omega=2.81$ the exponent rises from $140.73$ at $s_0=47$ to
+$143.56$ at 48. At $\omega=2.37$ it rises from $142.88$ at 53 to
+$145.39$ at 54, and at $\omega=2.25$ from $142.26$ at 55 to $144.60$
+at 56. Thus the first public counts above target are 48, 54 and 56,
+respectively, for this matrix estimate. Every minimum in the scan has $k=0$.
+
+\paragraph{Change of order on the uov-Ip core.}
+On the square slice, the change from grevlex to lex under the shape and
+stability hypotheses of Berthomieu, Neiger and Safey El Din costs
+$\widetilde O(Dt^{\omega-1})$ field operations~\cite[Theorem~1.1]{BNS22}.
+Here $D=2^{44}$ is the quotient dimension and the almost-revlex staircase
+gives $t=\binom{44}{22}$ leading monomials of the reduced basis divisible
+by the last variable. At $\omega=2.81$, the exponent of the change-of-order
+term, before logarithmic factors, is $\log_2(Dt^{\omega-1})=118.09$
+to two decimal places, below the F4 two-stage matrix estimate of $128.96$.
+In their single-threaded benchmarks on random square quadratic systems
+in 11 to 16 variables over a 30-bit prime field, the Hermite normal form
+computation in PML took less time than F4 in \texttt{msolve} at every size
+(11\,359 versus 482\,515 seconds at 16 variables)~\cite[Table~2]{BNS22}.
+
+\paragraph{Hybrid estimates with and without the MS assumption.}\label{app:hybridcost}
+Each cell of Table~\ref{tab:refinedhybrid} minimises the estimated cost of
+one residual system times $q^k$ over $0\le k<s$, with ties resolved in
+favour of fewer guesses. Tables~\ref{tab:refinedhybrid} and~\ref{tab:hybridspace} use the
+MQOM v2.1 square systems of sizes $s=56,84,116$ over $\mathbb F_{16}$
+\cite[Table~6]{MQOM}. The UOV cores have sizes 44, 71 and 95 over
+$\mathbb F_{256}$ after Thomae--Wolf, and the QR-UOV cores have sizes
+51, 75 and 103 over $\mathbb F_{127}$ after Hashimoto with $c=0$. Write $r=s-k$. Both affine panels count the
+input, the elimination rounds and any returns after a degree fall. At $k=0$ both panels sum homogeneous learning and affine replay.
+
+Panel~A assumes the almost-revlex staircase and the prefix Hilbert
+profiles. Its full-width column uses the generic inconsistent branch estimate
+at $k=1$. In the square branch the two stages use the degree layers and retained-row counts of~\eqref{eq:square-trace-price}. Exceptional assignments require separate accounting
+for a complete enumeration.
+
+Panel~B uses the seed and pair-count hypotheses of
+Proposition~\ref{thm:general}. For the top degree use the column bound
+$U_d=L_d$ in the square case under Corollary~\ref{cor:lefschetz}, and
+$U_d=\Nm(r,\min(d,D_{r-1}+2))$ otherwise. Set $P_d=(r-1)\widehat\gamma_{d-1}$.
+The overdetermined numerical evaluations use the semi-regular Hilbert
+profile and specialised cutoff.
+
+For the affine column of panel~B take the same input cost as in panel~A. For $k>0$ assume that $J$ is Artinian and
+strongly stable and that the runs synchronise below $D+1$, as in
+Theorem~\ref{thm:affine-falls}. In a square round, or in an
+overdetermined round through completion of $J$, use
+$C_d=U_d+\binom{r+d-1}{d-1}$ columns and
+$R_d=C_d-\sum_{b\le d}H_b$ reducers. For $k>0$ charge $\Phi_\omega(C_d,R_d,P_d)$ once per pair degree in
+this range. At $k=0$ charge the homogeneous input and the affine input.
+Learning uses $\Phi_\omega(U_d,U_d-H_d,P_d)$ and replay uses
+$\Phi_\omega(C_d,R_d,\min(P_d,\widehat\gamma_d))$, where the generator
+bound $\widehat\gamma_d$ also bounds the number of independent targets. One half of each pair
+is already a reducer under the earliest-reducer rule.
+For $k>0$ the pending old queue at $d=D+2$ costs at most one matrix
+with $P_d$ extra rows and both column and reducer budgets set to
+$W_d=\binom{r+d}{d}$.
+
+After completion of $J$, at most $T_d=rH_{d-1}$ new pairs of degree
+$d$ are created, summed over all visits to that degree
+(Appendix~\ref{app:fall-proof}). A return containing $p$ pairs costs
+at most $\Phi_\omega(W_d,W_d,p)$. The mixed term is at most $W_d^2 p$,
+and $\sum p^{\omega-1}\le T_d^{\omega-1}$. Thus for $k>0$ we add
+\[
+  \sum_{d=1}^{D+1}\bigl(W_d^2 T_d+W_d T_d^{\omega-1}\bigr)
+\]
+for all new pairs. This coarse budget also applies at $k=1$ and uses
+neither the positions of the standard monomials nor the generic return
+ranks. Its first term is independent of $\omega$.
+
+\paragraph{A modular gate budget for $\mathbb F_{127}$.}
+Use seven-bit representatives $0,\ldots,126$. Count each two-input AND or
+XOR and each unary NOT as one gate; rotations and fan-out are wiring.
+Since $2^7\equiv1\pmod{127}$, an end-around-carry adder can retain 127 as
+a second encoding of zero internally. Its seven-bit sum and carry use
+one half-adder (two gates) and six full adders (five gates each).
+Folding the carry into the low seven bits uses seven XORs and six ANDs,
+for 45 gates in total. Canonicalising the output costs 14 gates: six
+ANDs test for all ones, one NOT inverts the flag, and seven ANDs mask
+the bits. A product uses 49 ANDs for its seven cyclically shifted
+partial words, six such adders and one canonicalisation, or 333 gates.
+To subtract a canonical product, complement its seven bits, add with
+end-around carry and canonicalise, for $7+45+14=66$ gates. This
+construction gives $333+66=399$ gates per update. The binary-extension
+circuits for $\mathbb F_{16}$ and $\mathbb F_{256}$ use Jain's polynomial-basis
+multipliers~\cite[Table~1]{Jain2026}.
+
+\paragraph{Substituting lower bounds for the width.}
+The narrow columns retain each panel's input charge, pair budgets, cost
+formula and optimisation range. For square learning use only its homogeneous seed and pivot width. For replay in panel~A, $z_d$ retained targets force at least $\lceil z_d/\min(r,d)\rceil$ distinct seed columns, since removing one variable from a seed determines its source head. Add the $z_d$ pivot columns. In panel~B apply the same argument to the forced count $g_d$. In an opening batch of degree $d$, new
+minimal heads give distinct pivots disjoint from the selected pair heads.
+In panel~A let $g_j$ count degree-$(d-1)$ heads with largest variable
+$x_j$, as determined by the prefix rows. Each such head $v$ forces
+$x_iv$ for $i<j$ by the insertion argument in
+Appendix~\ref{app:forced-peak}. A product has at most $\min(j-1,d)$
+preimages. Put $b_j=\min(j-1,\max\{b:\binom{b+1}2\le s\})$.
+Applying the quadratic block count to the standard monomials $v/x_j$
+also gives $(b_j+1)g_j/2$ products. Sum the larger of the two seed
+bounds, rounded up, over $j\ge2$, and add the known new pivots,
+including the forced fall rank when applicable. For a one-guess return
+from layer $e$ use the same collision and block counts on the $rH_e$
+products, together with its $H_{e-1}$ new pivots.
+
+Panel~A also takes the larger available width at the round of
+Proposition~\ref{prop:generic-square-widths} when the characteristic
+condition holds. For $r<s$, at the opening of degree $D+1$ on the
+generic synchronised branch, characteristic $p>D$ permits the bound
+\[
+ H_D+\tfrac12(b_r+1)(D-E)(H_{D-1}-H_D),\qquad E=D_{r-1}.
+\]
+Indeed the $H_D$ last-variable pivots have degree $D+1$. If $D>E$,
+the $H_{D-1}-H_D$ degree-$D$ last-variable heads each contain at least
+$D-E$ factors $x_r$ by the prefix cutoff on their standard predecessors.
+For each $1\le c\le D-E$, translation in $x_r$ exposes $v/x_r^c$
+in the row of each such head $v$, by the coefficient argument of
+Appendix~\ref{app:forced-peak}. Multiplication by the first $b_r$
+variables gives the block count in degree $D+1-c$. These degrees and
+the new pivot degree are disjoint.
+
+In panel~B let $g_e=\max(0,H_{e-1}-H_e)$. The proof of
+Proposition~\ref{prop:actual-width-lower} forces $g_e$ last-variable
+heads. We use $g_d$ pivots and at least
+$\lceil(r-1)g_{d-1}/\min(r-1,d)\rceil$ seed columns for $r>1$.
+For either panel a potential nonempty batch with no stronger width
+information uses one column. This applies also to the pending queue
+and unresolved returns after completion. We reserve the forced reducer
+and pivot columns and assign the remaining capacity using the original
+reducer fraction, rounded down and clipped to the available blocks.
+Row lengths and support counts are capped at the resulting capacities.
+These estimates measure how the operation count varies with column width.
+
+\begin{table}[tb]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Affine F4 costs with and without MS (base-two logarithms). Lower and Upper price field operations at the respective width bounds. F4 gates independently minimises the full-width gate cost. Parentheses give optimal extra guesses. Target counts AES gates~\cite{NISTSigCall}.}
+\label{tab:refinedhybrid}
+\textit{A. With the MS assumption (almost-revlex staircase)}\\[2pt]
+\begin{tabular}{lrrrrrrrr}\toprule
+ & & \multicolumn{2}{c}{$\omega=2.81$} & \multicolumn{3}{c}{$\omega=2.37$} & \multicolumn{2}{c}{$\omega=2.25$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Scheme & Target & Lower & Upper & Lower & Upper & F4 gates & Lower & Upper\\\midrule
+MQOM2-L1-gf16 & 143 & 141.57 (12) & 151.70 (13) & 126.04 (5) & 144.02 (1) & 148.93 (1) & 120.91 (3) & 137.55 (1) \\
+MQOM2-L3-gf16 & 207 & 208.47 (16) & 221.96 (20) & 186.38 (7) & 211.37 (1) & 216.27 (1) & 178.63 (7) & 201.57 (1) \\
+MQOM2-L5-gf16 & 272 & 284.60 (23) & 301.13 (31) & 253.62 (19) & 287.86 (1) & 292.77 (1) & 244.45 (12) & 274.26 (1) \\
+uov-Ip & 143 & 119.67 (0) & 128.96 (0) & 102.01 (0) & 116.62 (0) & 123.36 (0) & 97.20 (0) & 112.21 (0) \\
+uov-III & 207 & 195.28 (0) & 208.94 (0) & 165.83 (0) & 182.34 (0) & 189.09 (0) & 157.81 (0) & 174.80 (0) \\
+uov-V & 272 & 262.54 (0) & 278.78 (0) & 222.60 (0) & 240.21 (0) & 246.95 (0) & 211.72 (0) & 229.85 (0) \\
+QR-UOV I & 143 & 139.28 (0) & 149.60 (0) & 118.55 (0) & 133.60 (0) & 141.98 (0) & 112.91 (0) & 128.39 (0) \\
+QR-UOV III & 207 & 206.42 (0) & 220.64 (0) & 175.24 (0) & 191.86 (0) & 200.24 (0) & 166.75 (0) & 183.85 (0) \\
+QR-UOV V & 272 & 284.87 (0) & 301.49 (0) & 241.46 (0) & 259.45 (0) & 267.83 (0) & 229.63 (0) & 247.91 (1) \\
+\bottomrule\end{tabular}
+
+\smallskip
+\textit{B. Without the MS assumption (general support bound)}\\[2pt]
+\begin{tabular}{lrrrrrrr}\toprule
+ & & \multicolumn{2}{c}{$\omega=2.81$} & \multicolumn{2}{c}{$\omega=2.37$} & \multicolumn{2}{c}{$\omega=2.25$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Scheme & Target & Lower & Upper & Lower & Upper & Lower & Upper\\\midrule
+MQOM2-L1-gf16 & 143 & 153.31 (12) & 167.28 (15) & 135.13 (12) & 163.60 (19) & 129.01 (5) & 163.60 (19) \\
+MQOM2-L3-gf16 & 207 & 222.14 (19) & 239.44 (22) & 195.66 (16) & 236.83 (28) & 187.88 (7) & 236.83 (28) \\
+MQOM2-L5-gf16 & 272 & 299.50 (26) & 321.24 (35) & 263.92 (18) & 320.37 (35) & 253.59 (18) & 320.37 (35) \\
+uov-Ip & 143 & 135.10 (0) & 161.87 (4) & 112.51 (0) & 160.70 (4) & 106.44 (0) & 160.70 (4) \\
+uov-III & 207 & 212.47 (0) & 252.12 (7) & 177.54 (0) & 251.86 (7) & 168.09 (0) & 251.86 (7) \\
+uov-V & 272 & 280.67 (1) & 331.34 (8) & 235.06 (0) & 331.32 (8) & 222.65 (0) & 331.32 (8) \\
+QR-UOV I & 143 & 155.21 (0) & 180.92 (4) & 129.40 (0) & 180.09 (4) & 122.45 (0) & 180.09 (4) \\
+QR-UOV III & 207 & 223.17 (1) & 257.49 (9) & 187.14 (0) & 257.29 (9) & 177.19 (0) & 257.29 (9) \\
+QR-UOV V & 272 & 301.36 (4) & 347.51 (13) & 254.18 (1) & 347.47 (13) & 240.81 (0) & 347.47 (13) \\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Peak matrix storage.}
+For a batch with column bound $C$ and $u$ work rows, we store the raw
+reducer coefficients by support and reserve $uC$ dense work entries.
+The affine input uses $s\binom{r+2}{2}$ entries. For $k=0$ take the
+larger peak over the two stages, with $u_d$ work rows in learning and
+the retained rows in replay. A homogeneous reducer of input degree at
+most $d-1$ contributes at most $\binom{r+d-2}{d-1}$ terms in panel~B. In panel~A we use the reducer
+support sum $W_0$ at opening and the corresponding sum over reducer
+classes on a return (Appendix~\ref{app:affine-return}). In panel~B a
+degree-$d$ opening has at most $R_d\min\{C_d,\binom{r+d-1}{d-1}\}$
+reducer entries, since each raw row is a multiple of a polynomial of degree
+at most $d-1$. For the delayed queue and subsequent returns we allow
+$C$ entries per reducer. We apply the same width and reducer caps as in
+Table~\ref{tab:refinedhybrid}, and use the total pair budget at a returning
+degree as an upper bound for one visit. Table~\ref{tab:hybridspace} takes the
+maximum over batches and counts $\lceil\log_2 q\rceil$ bits per coefficient.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Peak coefficient storage in $\log_2$ bits for sequential assignments. Parentheses give the time-minimising guess counts from Table~\ref{tab:refinedhybrid}. Lower and Upper use the respective column-width bounds.}
+\label{tab:hybridspace}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{2}{c}{$\omega=2.81$} & \multicolumn{2}{c}{$\omega=2.37$} & \multicolumn{2}{c}{$\omega=2.25$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Scheme & Lower & Upper & Lower & Upper & Lower & Upper\\\midrule
+\multicolumn{7}{l}{\textit{A. With the MS assumption}}\\
+MQOM2-L1-gf16 & 69.60 (12) & 73.86 (13) & 91.89 (5) & 115.80 (1) & 98.80 (3) & 115.80 (1) \\
+MQOM2-L3-gf16 & 105.88 (16) & 103.46 (20) & 136.06 (7) & 172.00 (1) & 136.06 (7) & 172.00 (1) \\
+MQOM2-L5-gf16 & 140.17 (23) & 128.67 (31) & 152.32 (19) & 236.06 (1) & 176.85 (12) & 236.06 (1) \\
+uov-Ip & 87.87 (0) & 93.25 (0) & 87.87 (0) & 93.25 (0) & 87.87 (0) & 93.25 (0) \\
+uov-III & 141.54 (0) & 147.76 (0) & 141.54 (0) & 147.76 (0) & 141.54 (0) & 147.76 (0) \\
+uov-V & 189.32 (0) & 196.00 (0) & 189.32 (0) & 196.00 (0) & 189.32 (0) & 196.00 (0) \\
+QR-UOV I & 101.55 (0) & 107.14 (0) & 101.55 (0) & 107.14 (0) & 101.55 (0) & 107.14 (0) \\
+QR-UOV III & 149.26 (0) & 155.53 (0) & 149.26 (0) & 155.53 (0) & 149.26 (0) & 155.53 (0) \\
+QR-UOV V & 205.01 (0) & 211.87 (0) & 205.01 (0) & 211.87 (0) & 205.01 (0) & 210.91 (1) \\
+\midrule
+\multicolumn{7}{l}{\textit{B. Without the MS assumption}}\\
+MQOM2-L1-gf16 & 73.84 (12) & 78.69 (15) & 73.84 (12) & 67.75 (19) & 97.32 (5) & 67.75 (19) \\
+MQOM2-L3-gf16 & 102.60 (19) & 110.31 (22) & 111.23 (16) & 93.27 (28) & 142.54 (7) & 93.27 (28) \\
+MQOM2-L5-gf16 & 137.51 (26) & 131.27 (35) & 161.88 (18) & 131.27 (35) & 161.88 (18) & 131.27 (35) \\
+uov-Ip & 94.37 (0) & 100.35 (4) & 94.37 (0) & 100.35 (4) & 94.37 (0) & 100.35 (4) \\
+uov-III & 148.78 (0) & 145.00 (7) & 148.78 (0) & 145.00 (7) & 148.78 (0) & 145.00 (7) \\
+uov-V & 192.10 (1) & 195.69 (8) & 197.00 (0) & 195.69 (8) & 197.00 (0) & 195.69 (8) \\
+QR-UOV I & 108.30 (0) & 114.20 (4) & 108.30 (0) & 114.20 (4) & 108.30 (0) & 114.20 (4) \\
+QR-UOV III & 152.02 (1) & 146.60 (9) & 156.63 (0) & 146.60 (9) & 156.63 (0) & 146.60 (9) \\
+QR-UOV V & 193.14 (4) & 190.36 (13) & 207.86 (1) & 190.36 (13) & 212.86 (0) & 190.36 (13) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The measure covers matrix coefficients alone. At fixed $k$ the storage
+budget is independent of $\omega$. Each column uses the $k$ selected by its
+arithmetic estimate. For MQOM2-L1-gf16 in panel~B at $\omega=2.37$,
+Lower selects $k=12$ and Upper selects $k=19$. Holding $k=12$ fixed
+gives storage exponents of $73.84$ and $88.77$, respectively.
+Increasing $k$ from $12$ to $19$ lowers the full-width peak from
+$2^{88.77}$ to $2^{67.75}$ bits. The additional assignments run sequentially
+and reuse the same matrix storage.

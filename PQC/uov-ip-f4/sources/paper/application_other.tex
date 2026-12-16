@@ -1,0 +1,27 @@
+\begin{table}[!htb]\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Round-three QR-UOV, MQOM, MAYO and SNOVA.
+Gr{\"o}bner costs are $\log_2$ gate equivalents at $\omega=2.81$.
+WXL counts total guesses in the main residual system. The last $k$ counts outer guesses.
+Lower and Upper use the respective column-width bounds.}
+\label{tab:other-applications}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{WXL} & \multicolumn{4}{c}{Gr{\"o}bner basis}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Set & $(q,n_0,s_0)$ & Comp. & $k$ & HybridF5 & F4 (Lower) & F4 (Upper) & $k$\\\midrule
+QR-UOV I & $(127,210,54)$ & 160~\cite{QRUOV} & 5 & 190.54 & 145.99 & 156.31 & 0\\
+QR-UOV III & $(127,306,78)$ & 222~\cite{QRUOV} & 7 & 266.14 & 215.02 & 226.39 & 1\\
+QR-UOV V & $(127,411,105)$ & 288~\cite{QRUOV} & 7 & 353.77 & 289.94 & 303.59 & 1\\
+\midrule
+MQOM I & $(16,64,64)$ & 165.6~\cite{MQOMR3} & 15 & 190.38 & 170.63 & 177.12 & 17\\
+MQOM III & $(16,96,96)$ & 235.1~\cite{MQOMR3} & 17 & 275.40 & 246.00 & 257.09 & 21\\
+MQOM V & $(16,128,128)$ & 302.1~\cite{MQOMR3} & 25 & 357.36 & 318.31 & 336.28 & 30\\
+\midrule
+MAYO1 & $(16,880,80)$ & 150~\cite{MAYOR3} & 33 & 150.74 & 152.32 & 152.33 & 33\\
+MAYO3 & $(16,1298,108)$ & 222~\cite{MAYOR3} & 51 & 222.98 & 223.22 & 223.22 & 51\\
+MAYO5 & $(16,1848,142)$ & 296~\cite{MAYOR3} & 32 & 341.79 & 312.34 & 322.57 & 36\\
+\midrule
+SNOVA I-B & $(16,744,96)$ & 214~\cite{SNOVAR3} & 21 & 246.39 & 221.67 & 230.49 & 24\\
+SNOVA III-B & $(16,1032,120)$ & 262~\cite{SNOVAR3} & 24 & 308.64 & 277.27 & 289.30 & 24\\
+SNOVA V-B & $(16,1350,150)$ & 325~\cite{SNOVAR3} & 30 & 385.78 & 349.23 & 363.21 & 35\\
+\bottomrule\end{tabular*}
+\end{table}

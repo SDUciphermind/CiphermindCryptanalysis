@@ -1,6 +1,6 @@
 window.YISHAN_REPORT_CONTENT = window.YISHAN_REPORT_CONTENT || {};
 window.YISHAN_REPORT_CONTENT["monolith64-3r-comp"] = {
-  source: "monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md",
+  source: "HashCollision/monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md",
   markdown: {
     zh: `## 压缩函数的 3 轮碰撞
 

@@ -1,0 +1,291 @@
+\subsubsection{Convexity of the mirror displacement}\label{sec:mirror}
+The rank threshold compares two integer heights on opposite sides of
+a peak. Interpolating the signed coefficient row lets us compare
+equal-length chords with different starting points. Rounding a single
+chord can cost one unit. Its endpoint errors determine which witness
+to use in Step~2.5.
+Fix $m \ge 2$, $2 \le j \le m - 1$, $k := m - j \in \{1, \dots, m - 2\}$, $D := D_{j-1}$, $D_j
+:= \min\{t\ge0 : [z^t](1-z)^k(1+z)^m\le0\}-1$, and $\operatorname{span}_j := D_j - D$. Define
+the smooth real-analytic Krawtchouk--Gamma interpolation on $(-1, r_{k,1})$:
+\[
+h_{\text{smooth}, k}(t) \;:=\; \frac{m!\, 2^k}{\Gamma(t + 1)\,\Gamma(m + k + 1 - t)} \prod_{i=1}^k (r_{k,i} - t), \qquad G_k(t) \;:=\; \ln h_{\text{smooth}, k}(t).
+\]
+Use the reciprocal-Gamma expression for $h_{\rm smooth,k}$ also at the first root and in a
+neighborhood of it. Its logarithm $G_k$ is used only on the positive interval. On integers
+through $D_j$ this expression agrees with the Hilbert row. The polynomial identity proved after
+\eqref{eq:2.1} gives $h_{\rm smooth,k+1}(t)=h_{\rm smooth,k}(t)-h_{\rm smooth,k}(t-1)$ for the extended
+functions.
+\begin{enumerate}
+\item On $(-1,r_{k,1})$ one has $G_k''(t)=-\sum_i(r_{k,i}-t)^{-2}-\psi_1(t+1)-\psi_1(m+k+1-t)<0$. The
+height tends to zero at both endpoints. It attains its maximum in the interior and strict
+log-concavity makes the maximizer $d_k^*$ unique. The integer comparisons at $D-1,D,D+1$ give
+$D-1<d_k^*<D+1$ in the span regime of the lemma.
+\item On each side of the peak the height is continuous and strictly monotone, with range from zero up
+to the peak height. For any interior $d\ne d_k^*$ there is a unique point on the opposite branch
+with height $h_{\rm smooth,k}(d)$. Denote it by $\tilde\ell_k(d)$. Set
+$\tilde\ell_k(d_k^*)=d_k^*$. Uniqueness gives $\tilde\ell_k(\tilde\ell_k(d))=d$ and continuity
+at the peak follows by strict monotonicity on both branches.
+\item Define $c_{\rm smooth,k}(d)=d-\tilde\ell_k(d)$. Away from the peak, the opposite-branch
+derivative of the height is nonzero, so implicit differentiation is valid there. The peak limit
+is proved separately in L1.3.
+\end{enumerate}
+
+\begin{lemma}[L1, smooth mirror and rounding]\label{thm:mirror}
+Whenever $\operatorname{span}_j \ge 2$ (which implies $k \le \lfloor m/7 \rfloor$, and $m \ge
+14$ for $k = 1$, $m \ge 19$ for $k = 2$, $m \ge 24$ for $k \ge 3$):
+\begin{enumerate}
+\item $c_{\text{smooth}, k}$ is $C^1$ on $(-1, r_{k,1})$ with $c_{\text{smooth}, k}(d_k^*) = 0$,
+$c_{\text{smooth}, k}'(d_k^*) = 2$, and strictly convex on $[0, r_{k,1})$ ($c_{\text{smooth},
+k}''(d) > 0$ on $[0, r_{k,1}) \setminus \{d_k^*\}$). Moreover, $h_{\text{smooth}, k}''(r_{k,1})
+\le 0$, $h_{\text{smooth}, k}$ has a unique left inflection point $t_{\text{infl}} \in (0,
+d_k^*)$ with $h_{\text{smooth}, k}''(t) > 0$ on $(0, t_{\text{infl}})$ and $h_{\text{smooth},
+k}''(t) < 0$ on $(t_{\text{infl}}, r_{k,1})$, and $G_k'''(t) < 0$ on $[t_{\text{infl}},
+r_{k,1})$.
+\item $\lfloor c_{\text{smooth}, k}(D + w) \rfloor = \tc_j(w)$ for all $1 \le w \le
+\operatorname{span}_j$, and $c_{\text{smooth}, k}(D + w) = \tc_j(w) + 1 - \kappa_{\text{sm}}(w)$
+identically for all $0 \le w \le \operatorname{span}_j$, with $\kappa_{\text{sm}}(w) \in (0, 1]$
+($w \ge 1$) and $\kappa_{\text{sm}}(0) \in (0, 2]$ ($\kappa_{\text{sm}}(0) \le 1 \iff D \ge
+d_k^*$).
+\item For all $1 \le y < A \le \operatorname{span}_j$ and $1 \le b \le y$, $\Delta(y, A, b) \le 1$,
+and whenever $\Delta(y, A, b) = 1$ we have $\kappa_{\text{sm}}(A) < \kappa_{\text{sm}}(y)$ and
+$\kappa_{\text{sm}}(y - b) < \kappa_{\text{sm}}(A - b)$ (including $y - b = 0$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first restrict the order of a row of span at least two. We then
+bound the third derivative of its log height and propagate a curvature
+inequality from one order to the next. The integer chord estimate
+follows by rounding the two equal-height points.
+\paragraph{L1.1. Orders with span at least two.}
+\begin{enumerate}
+\item At $t=D+1$ use $h_k(D)\ge h_k(D+1)>0$ in \eqref{eq:2.1}. This gives $0<(D+2)h_k(D+2)\le(D-2k)h_k(D+1)$.
+Thus $D\ge2k+1$ and $r_{k,1}>D+2\ge2k+3$. In eigenvalue coordinates this says
+$\alpha_{k,1}<(m-3k)/2-3$.
+\item Suppose $m\le7k-1$. For $k=1$ the root $(m+1)/2$ would have to exceed five even though $m\le6$.
+For $k\ge2$ evaluate the Rayleigh quotient of $T_k$ on $v_i=i$ for $1\le i\le k$. In the
+off-diagonal sum use $m+k+1-i\ge m+2$. Apply the trapezoid bound to the convex function
+$x^{3/2}(x+1)$ on $[0,k-1]$. Dividing by $\sum_{i=1}^k i^2$ gives
+\[
+\alpha_{k,1} \;\ge\; \frac{\sqrt{m + 2}\left(\frac{2}{7}(k-1)^{7/2} + \frac{2}{5}(k-1)^{5/2} + \frac{1}{2}(k-1)^{3/2}k\right)}{\frac{1}{6}k(k+1)(2k+1)}.
+\]
+\item This lower bound is positive, so $m>3k+6$. On $[3k+6,7k-1]$ its difference from $(m-3k)/2-3$ is
+concave in $m$ and positive at the left endpoint. It suffices to prove positivity at the right
+endpoint whenever the interval is nonempty.
+\item At $m=7k-1$ put $u=1/k$. For $k\ge10$, apply $(1-u)^r\ge1-ru$ to the powers in the displayed
+bound. The remaining comparison follows by squaring positive quantities and checking
+$7(723/2800)^2>4/9$. For $2\le k\le9$ the verifier compares the two bounds by rational squaring.
+This contradicts Step 1 and proves $7k\le m$.
+\item At $k=1,2,3$, the initial coefficient recurrence also checks $\operatorname{span}_j\le1$ up to
+$m=13,18,23$ respectively. For $k\ge4$ use $m\ge7k\ge28$. Together these give all three
+dimension thresholds in Lemma~\ref{thm:mirror}.
+\end{enumerate}
+\paragraph{L1.2. Derivatives in the reflected coordinate.}
+Set $c := \frac{m+k}{2}$, $c' := c + \frac{1}{2}$, $x_0 := c + 1$, $s := c - t \in
+(\alpha_{k,1}, c + 1)$, $\tilde{G}(s) := G_k(c - s)$, $g := s/c'$, $h := s/x_0$, $u := 1/c'$,
+$\lambda := k/c'$.
+\begin{enumerate}
+\item Define $A_r(s)=\sum_i(s-\alpha_{k,i})^{-r}$,
+$D_r(s)=\sum_{n\ge0}[(x_0-s+n)^{-r}-(x_0+s+n)^{-r}]$, and
+$S_2(s)=\sum_{n\ge0}[(x_0-s+n)^{-2}+(x_0+s+n)^{-2}]$. For $r=1$ take the difference within each
+summand. On a compact subinterval of $\alpha_{k,1}<s<x_0$ this difference is $O((n+1)^{-2})$, as
+are summable majorants for the derivatives used here, by the mean value theorem. Termwise
+differentiation is therefore valid locally.
+\item Logarithmic differentiation of the root product and the digamma series gives $\tilde
+G'=A_1-D_1$, $-\tilde G''=A_2+S_2>0$, and $\tilde G'''=2(A_3-D_3)$. Increasing $s$ decreases
+each term of $A_3$ and increases each term of $D_3$. Thus $\tilde G'''$ strictly decreases.
+\item Integrate the positive decreasing summand of $D_3$ on $[0,\infty)$ for its lower bound. For
+$D_1$ the trapezoid inequality for its strictly convex summand adds half its value at zero to
+the integral lower bound for the sum. This gives
+\[
+D_3(s)>\frac{2h}{x_0^2(1-h^2)^2}=:D_3^{\text{lb}}(s),\qquad D_1(s)>\ln\frac{1+h}{1-h}+\frac{h}{x_0(1-h^2)}=:D_1^{\text{lb}}(s).
+\]
+For $\alpha_{k,1}<s<c'=x_0-\tfrac12$, the summands defining $D_3$ and $S_2$ are strictly convex
+functions of the summation variable on $[-\tfrac12,\infty)$. Each midpoint value at $n$ is
+bounded above by the integral on $[n-\tfrac12,n+\tfrac12]$. Summing and evaluating the integrals
+gives
+\[
+D_3(s)<\frac{2g}{c'^2(1-g^2)^2}=:D_3^{\text{ub}}(s),\qquad S_2(s)<\frac{2}{c'(1-g^2)}.
+\]
+Set $Q_k(s) := \tilde{G}'(s)^2 / (-\tilde{G}''(s))$ ($Q_k(s) < 1 \iff h_{\text{smooth}, k}''(c -
+s) < 0$).
+\end{enumerate}
+\begin{itemize}
+\item \textbf{Fact 1 (curvature beyond a zero of the third log derivative).}
+If $\tilde{G}'''(c) \ge 0$, then $\tilde{G}''' > 0$ on all of $(\alpha_{k,1}, c)$. Otherwise
+$\tilde{G}'''$ has a unique zero $s_0 \in (\alpha_{k,1}, c)$ ($A_3(s_0) = D_3(s_0)$). On $[s_0,
+c + 1)$: $A_1(s)$ and $A_2(s)$ are strictly decreasing, while $D_1'(s) = S_2(s)$ and $S_2'(s) =
+2 D_3(s)$. By the elementary $\ell_3 < \ell_2$ inequality on positive sequences ($\sum v_n^3 <
+(\sum v_n^2)^{3/2}$), $D_3(s) < \sum_{n \ge 0}(x_0 - s + n)^{-3} < (\sum_{n \ge 0}(x_0 - s +
+n)^{-2})^{3/2} < S_2(s)^{3/2}$, so
+\[
+\begin{aligned}\frac{d}{ds}\!\left[D_1(s) - \sqrt{A_2(s_0) + S_2(s)}\right] &=  S_2(s) - \frac{D_3(s)}{\sqrt{A_2(s_0) + S_2(s)}} \\ &> S_2(s) - \frac{S_2(s)^{3/2}}{\sqrt{S_2(s)}} = 0.\end{aligned}
+\]
+Consequently, if the strict estimate at $s_0$ in \eqref{eq:5.1} holds, then
+$D_1(s)-A_1(s)>\sqrt{A_2(s)+S_2(s)}$ throughout $[s_0,c+1)$. Squaring gives $Q_k(s)>1$ there. In
+particular an inflection must have $s_{\rm infl}<s_0$.
+\item \textbf{Exact-rational verification of $D_1(s_0) > A_1(s_0) + \sqrt{A_2(s_0) + S_2(s_0)}$}. Here
+$s_0<c<c'$, so both midpoint upper bounds apply at $s_0$. Together with Hölder at $s_0$ ($A_1
+\le k^{2/3} D_3^{1/3}$, $A_2 \le k^{1/3} D_3^{2/3}$), they reduce the claim to
+\begin{equation}\label{eq:5.1}
+D_1^{\text{lb}}(g_0, u) \;>\; \left(\frac{2\lambda^2 g_0}{(1 - g_0^2)^2}\right)^{1/3} + \sqrt{\left(\frac{4\lambda g_0^2}{(1 - g_0^2)^4}\right)^{1/3}\! u + \frac{2u}{1 - g_0^2}} \;=:\; \operatorname{RHS}(g_0, \lambda, u).
+\end{equation}
+Use $(k_{\min},u_{\max},\lambda_{\max})=(1,1/8,1/8),(2,1/11,2/11),(3,1/14,1/4)$ for the three
+regimes and put $g_0=s_0/(c+1/2)$. Jensen applied to $A_3(s_0)=D_3(s_0)$ (the eigenvalues have
+mean zero) gives $\lambda<2g_0^4/(1-g_0^2)^2$. For the upper endpoint, Gershgorin gives an upper
+bound $a$ on $\alpha_{k,1}/c'$ as in the prescribed-order corollary below. Then $A_3(s)\le
+k/(s-\alpha_{k,1})^3$. At $s=(89/100)c'$ the verifier checks that the integral lower bound for
+$D_3$ exceeds this upper bound for $A_3$, using the regime ceilings for $\lambda,u,a$. Since
+$A_3-D_3$ decreases strictly and vanishes at $s_0$, this gives $g_0<89/100$.
+
+For $g\le g_{\rm cut}$, substitute those bounds into the right side of \eqref{eq:5.1} and
+$u=\lambda/k\le\lambda/k_{\min}$ into the two radical terms to obtain
+$\operatorname{RHS}/(2g)<g(g+k_{\min}^{-1/2})/(1-g^2)^2$ and compare at the endpoints of
+$(0,2/5]$ and $[2/5,g_{\rm cut}]$. To see the directions, put $w=1+u/2$. The left side of \eqref{eq:5.1}
+is $\log((w+g)/(w-g))+gu/(w^2-g^2)$. Its derivative in $u$ equals $-guw/(w^2-g^2)^2\le0$, and
+after division by $2g$ it increases in $g$ by the positive power series. At $g=0$ its normalized
+limit is $(1+u)/w^2$. The displayed upper bound on the normalized right side increases in $g$.
+For the three regimes the small-$g$ comparisons extend to
+$g_{\rm cut}=0.44722,0.48132,0.51109$, respectively. The following lists
+give the exact decimal endpoints for the remaining comparisons:
+\[
+\begin{array}{c|l}
+ k & \text{successive endpoints}\\ \hline
+ 1 & 0.4472,\ 0.49,\ 0.58,\ 0.71,\ 0.82,\ 0.89\\
+ 2 & 0.4813,\ 0.55,\ 0.65,\ 0.76,\ 0.85,\ 0.89\\
+ \ge3 & 0.5110,\ 0.58,\ 0.68,\ 0.77,\ 0.84,\ 0.87,\ 0.89 .
+\end{array}
+\]
+The first interval in each list overlaps the small-$g$ range. On each
+interval the positive-term logarithm series supplies a lower endpoint for the left side and
+rational square- and cube-root brackets give an upper endpoint for the right side. Each lower
+endpoint exceeds the corresponding upper endpoint.
+\end{itemize}
+\paragraph{L1.3. Induction on the order.}
+For the induction, write $E_a$ for $h_a''(r_{a,1})\le0$ and $M_a$ for the inequality
+$Q_a(s_R)<Q_a(s_L)$ for every mirror pair $s_R<s_a^*<s_L\le c_a$, where $c_a=(m+a)/2$ and
+$s_a^*=c_a-d_a^*$. Prove $E_1$, then $E_a\Rightarrow M_a$ at the same order, then
+$(E_a,M_a)\Rightarrow E_{a+1}$. Fact 1 is applied at the order of the pair being compared. In
+the endpoint step the pair lies on the preceding positive branch by root separation. Its left
+argument is positive because in the target span regime $r_{k,1}>D+2\ge2k+3$ and earlier first roots are
+larger. The prescribed-order corollary below gives the corresponding degree-three check for its
+own hypotheses.
+
+To convert $M_a$ to a curvature statement, let $h=h_{\rm smooth,a}$, take $d>d_a^*$ and put
+$\ell=\tilde\ell_a(d)$. Differentiating the equal-height identity twice gives
+\[
+\ell'=\frac{h'(d)}{h'(\ell)},\qquad
+\ell''=\frac{h'(d)^2}{h'(\ell)}
+ \left(\frac{h''(d)}{h'(d)^2}-\frac{h''(\ell)}{h'(\ell)^2}\right).
+\]
+Here $h'(\ell)>0$. At equal heights, $h''/h'^2=(1-1/Q)/h$, and $Q>0$ off the peak. Thus
+$Q_R<Q_L$ gives $\ell''<0$ and $c''>0$.
+\begin{itemize}
+\item \textbf{Fact 2 (curvature on the right branch from endpoint curvature).}
+Write $h_{\text{smooth}, k'}(t) = (r_{k',1} - t) W_{k'}(t)$ with $W_{k'} > 0$ strictly
+log-concave on $[0, r_{k',1}]$, $g(t) := (\ln W_{k'})'(t)$ strictly decreasing, $\mu(t) :=
+-g'(t) > 0$. Now $h_{k'}'(d_{k'}^*) = 0 \implies (r_{k',1} - d_{k'}^*) g(d_{k'}^*) = 1$, and
+$h_{k'}''(r_{k',1}) = -2 W_{k'}'(r_{k',1}) \le 0 \implies g(r_{k',1}) \ge 0$. Hence for every $t
+\in [d_{k'}^*, r_{k',1})$, $0 \le (r_{k',1} - t) g(t) \le (r_{k',1} - d_{k'}^*) g(d_{k'}^*) = 1
+< 2$, so
+\[
+\frac{h_{\text{smooth}, k'}''(t)}{W_{k'}(t)} \;=\; g(t)\big((r_{k',1} - t) g(t) - 2\big) - (r_{k',1} - t)\mu(t) \;<\; 0
+\]
+\item \textbf{From $E_a$ to $M_a$.} At order $k'=a$, if $Q_{k'}(s_L)\ge1$, Fact 2 gives
+$Q_{k'}(s_R)<1\le Q_{k'}(s_L)$. Suppose $Q_{k'}(s_L)<1$. Then $\tilde G_{k'}'''>0$ on
+$(s_R,s_L)$. When $\tilde G_{k'}'''(c)\ge0$ this follows from strict decrease and $s_L\le c$,
+and otherwise Fact 1 forces $s_L<s_0$. The identity $\frac{d}{ds}(Q_{k'}+2\tilde G_{k'})=\tilde
+G_{k'}'^2\tilde G_{k'}'''/\tilde G_{k'}''^2$ gives a positive derivative on this open interval
+except at the peak. Integrating and using $\tilde G_{k'}(s_R)=\tilde G_{k'}(s_L)$ gives
+$Q_{k'}(s_L)>Q_{k'}(s_R)$.
+\item \textbf{Pass to the next endpoint.} At order one, $h_1$ is odd about $c_1=r_{1,1}$, so
+$h_1''(r_{1,1})=0$. Now suppose $E_a$ and $M_a$. Put $r=r_{a+1,1}$. The order-difference
+identity at $r$ gives $h_a(r)=h_a(r-1)>0$. Since $r-1<r$ and the height is strictly unimodal,
+the two points are on opposite branches. Write $s_L=c_a-(r-1)$ and $s_R=c_a-r$.
+\begin{itemize}
+\item If $Q_a(s_L)\ge1$, then $h_a''(r-1)\ge0$ and Fact 2 gives $h_a''(r)<0$.
+\item If $Q_a(s_L)<1$, the sign argument just used for $M_a$ gives $\tilde G_a'''>0$ between $s_R$ and
+$s_L$. Thus $-\tilde G_a''(s_R)>-\tilde G_a''(s_L)>0$. Also $1-Q_a(s_R)>1-Q_a(s_L)>0$ by $M_a$.
+Multiply the two inequalities and the common positive height, using $-h_a''=h_a(-\tilde
+G_a'')(1-Q_a)$.
+\item Either way $h_a''(r)<h_a''(r-1)$. Differentiate the real order-difference identity twice and
+subtract to obtain $h_{a+1}''(r)<0$, completing the induction.
+\end{itemize}
+\item \textbf{The opposite branch and the peak.} On the left branch differentiate the involution
+$\tilde\ell(\tilde\ell(d))=d$ twice. The inverse second-derivative formula is
+\[
+\tilde\ell''(d)=-\frac{\tilde\ell''(\tilde\ell(d))}{\tilde\ell'(\tilde\ell(d))^3}.
+\]
+The numerator before the leading minus sign is negative by the right-branch result, and the
+denominator is negative. This gives $\tilde\ell''(d)<0$ wherever that result applies to the
+pair.
+
+Write $p=d_k^*$, $d=p+x$ and $\tilde\ell(d)=p+v$. At the peak $h'(p)=0$ and
+$h''(p)=h(p)G''(p)<0$. Taylor's theorem on each branch and equality of heights give
+$v^2/x^2\to1$. The two displacements have opposite signs, so $v/x\to-1$, proving
+$\tilde\ell'(p)=-1$. For $x\ne0$, use $h'(p+x)/h'(p+v)$ and $h'(p+u)=h''(p)u+o(u)$ to get
+$\tilde\ell'(p+x)\to-1$. This gives $c\in C^1$ and $c'(p)=2$. On each side of $p$, $c''>0$ makes
+$c'$ strictly increasing. Continuity of $c'$ at $p$ joins the two inequalities and proves strict
+convexity on $[0,r_{k,1})$. For pairs with negative left argument use the following extension.
+\end{itemize}
+
+For the negative left mirror coordinates in L1.3, the zero-crossing argument of C1.2 works
+throughout $(-1,t^*)$. At a zero of $h''/h$ its derivative is strictly negative. The positive
+second difference gives a point of positive curvature in $(0,2)$, and the right branch from the
+peak has negative curvature by Fact 2. Consequently $h''>0$ on $(-1,0]$ once Fact 2 has been
+proved, so a negative left mirror has $Q_L>1>Q_R$. This extends the induction concluded for
+nonnegative left mirrors. The finite difference in this application is positive by C1.2. In the
+target span regime $t^*>2$ follows from $D\ge2k+1$ and $t^*>D-1$ in L1.1. The sign argument
+applies after the endpoint-curvature induction. Finally $s_{\rm infl}=c-t_{\rm infl}<c$. If
+$\tilde G'''(c)\ge0$, strict decrease of $\tilde G'''$ makes it positive for $\alpha_{k,1}<s\le
+s_{\rm infl}$. Otherwise Fact 1 gives $s_{\rm infl}<s_0$ and the same positivity follows from
+$\tilde G'''(s_0)=0$. With $s=c-t$ the third derivative changes sign, proving $G_k'''(t)<0$ from
+the inflection up to the first root.
+\paragraph{L1.4. Integer chords.}
+\begin{enumerate}
+\item For $w\ge1$, $D+w>d_k^*$. Put $\ell=\tilde\ell_k(D+w)$. By the defining inequalities of $p_w$
+and monotonicity on the increasing branch, $p_w-1<\ell\le p_w$. If $p_w$ itself lies to the
+right of the peak, $\ell\le p_w$ follows from $\ell<d_k^*$. The strict lower bound uses
+$p_w-1\le D-1<d_k^*$. The sentinel at $p_w=0$ is the left endpoint $-1$ of height zero.
+Consequently $\lfloor D+w-\ell\rfloor=D+w-p_w=\tc_j(w)$ and $0<\kappa_w\le1$.
+\item At $w=0$ the convention is $\tc_j(0)=0$. The inequalities $h(D-1)<h(D)$ and $h(D+1)\le h(D)$
+give $D-1<\tilde\ell_k(D)\le D+1$ by unimodality. Thus $0<\kappa_0=1-D+\tilde\ell_k(D)\le2$,
+with $\kappa_0\le1$ exactly when $D\ge d_k^*$.
+\item Take integers $1\le b\le y<A\le\operatorname{span}_j$ and set
+$\Delta=(\tc_j(y)-\tc_j(y-b))-(\tc_j(A)-\tc_j(A-b))$. Compare equal-length chords of $c$ on
+$[D+y-b,D+y]$ and $[D+A-b,D+A]$. Strict convexity gives
+\[
+\begin{aligned}
+ 0 &< [c(D+A)-c(D+A-b)]-[c(D+y)-c(D+y-b)]\\
+   &= -\Delta(y,A,b)+(\kappa_y-\kappa_A)+(\kappa_{A-b}-\kappa_{y-b}).
+\end{aligned}
+\]
+Since $\kappa_{\text{sm}}(y), \kappa_{\text{sm}}(A), \kappa_{\text{sm}}(A-b) \in (0, 1]$ and
+$\kappa_{\text{sm}}(y-b) > 0$, both parenthesized differences are strictly $< 1$, forcing
+$\Delta(y, A, b) \le 1$, and when $\Delta = 1$ forcing both strictly positive.
+\end{enumerate}
+\end{proof}
+\begin{corollary}[Prescribed order]\label{res:prescribed}
+For $m\ge24$ and $1\le N\le m/7$, the order-$N$ mirror displacement
+is strictly convex on $[0,r_{N,1})$, has derivative two at its peak,
+and satisfies $h_{\mathrm{smooth},N}''(r_{N,1})\le0$.
+\end{corollary}
+\begin{proof}
+To apply the induction in L1.3, fix any order $1\le a\le N$. The parameters $u=2/(m+a+1)$ and
+$\lambda=au$ satisfy the L1.2 bounds for their respective regimes $a=1$, $a=2$, and $a\ge3$. For
+the Gershgorin bound, the largest row sum of $T_a$ is at most $\sqrt{(a-1)(m+2)}$. At $a=1$ it
+is zero, at $a=2$ its ratio to $c'=(m+a+1)/2$ is at most $2\sqrt{m+2}/(m+3)\le\sqrt{21}/11$, and
+at $a\ge3$ the ratio is at most $2\sqrt{am}/(m+a)\le\sqrt7/4$. These are the three ceilings used
+in \eqref{eq:5.1}.
+
+It remains to locate the peak for L1.3. Write $v=m-a-1$. The first differences at degrees 1, 2
+and 3 of the signed order-$a$ coefficients are the corresponding coefficients of
+$(1-z^2)^{a+1}(1+z)^v$. They are $v$, $\binom v2-(a+1)$ and $\binom v3-(a+1)v$, all positive
+since $v\ge20$ and $6a\le v+1$. Thus the initial positive segment reaches degree 3, and
+$h_a(3)>h_a(2)$ puts the smooth peak to the right of 2 by strict log-concavity. The second
+difference at degree 2 is $\binom{v-1}{2}-(a+2)>0$, as needed in the inflection argument. In
+particular the unit chords in the endpoint induction have positive left coordinates, since
+$r_{a,1}>3$. L1.2 and L1.3 now apply successively through order $N$, including the
+negative-left-coordinate argument after Fact 2. This proves the corollary independently of the
+discrete span at order $N$. In the large-parameter comparisons with $m\ge5000$ and
+$k/m\le9/200$, the orders through $K+2=k+3$ all satisfy this corollary, since $9m/200+3<m/7$.
+\end{proof}

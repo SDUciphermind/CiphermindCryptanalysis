@@ -1,0 +1,726 @@
+\section{Experimental methods and results}\label{app:experiments}
+
+\subsection{Homogeneous systems and observed matrix widths}
+
+\subsubsection{Homogeneous staircases and exact block checks}
+
+The homogeneous campaign contains 3,900 systems with
+$m\in\{4,5,6\}$, $s\in\{m,m+1,2m\}$ and
+$q\in\{2,3,4,5,8,16,17,32,256,257\}$.
+There are 60, 50 and 20 samples per $(s,q)$ cell at $m=4,5,6$,
+respectively. Coefficients are independently uniform.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Fractions over 390 instances per field. Profile is the full
+Hilbert profile, SS strong stability in the tested degrees, Deg the
+specialised cutoff, and Seed the standard-divisor test.}
+\label{tab:hyp}
+\begin{tabular}{r r r r r}
+\toprule
+$q$ & Profile & SS & Deg & Seed\\
+\midrule
+2 & 0.531 & 0.246 & 0.569 & 1.000 \\
+3 & 0.703 & 0.479 & 0.785 & 1.000 \\
+4 & 0.826 & 0.628 & 0.890 & 1.000 \\
+5 & 0.856 & 0.708 & 0.903 & 1.000 \\
+8 & 0.933 & 0.826 & 0.962 & 1.000 \\
+16 & 0.979 & 0.936 & 0.977 & 1.000 \\
+17 & 0.956 & 0.946 & 0.977 & 1.000 \\
+32 & 0.974 & 0.951 & 0.985 & 1.000 \\
+256 & 0.997 & 1.000 & 1.000 & 1.000 \\
+257 & 0.997 & 1.000 & 0.995 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At degree two the Macaulay rows are the input forms. At each larger
+degree, multiply a row basis of the preceding ideal component by all
+variables and eliminate in descending grevlex order. The equality
+$I_d=\sum_{i=1}^m x_i I_{d-1}$ for $d>2$ ensures that the row space is exactly $I_d$.
+A pivot is a minimal leading generator precisely when none of its
+immediate divisors belongs to the preceding initial-ideal component.
+Repeating the calculation after last-variable specialisation supplies
+the specialised Hilbert data and standard monomials.
+
+Prime fields use modular arithmetic. The binary extension fields use
+the defining polynomials $x^2+x+1$, $x^3+x+1$, $x^4+x+1$,
+$x^5+x^2+1$ and $x^8+x^4+x^3+x^2+1$ for extension degrees two,
+three, four, five and eight.
+
+Profile compares the complete computed Hilbert function with the
+positive-truncation series. Deg compares the last nonzero degree after
+specialisation. SS checks strong-stability exchanges in the computed
+degrees. Seed tests whether removing some quadratic factor from each
+candidate lcm leaves a standard monomial. The lcms are formed from
+minimal generators of smaller degree and filtered by the chain
+criterion, so the test covers a superset of the selected seeds.
+These predicates are evaluated separately.
+
+For the exact support simulation, reduced Macaulay rows provide
+reducers. Insert the pair multiples and process each present reducible
+monomial once, selecting a lowest-degree available reducer. Equal-lcm
+filtering is local to each insertion. The block check compares the
+complete row space obtained by triangular reduction followed by residual
+elimination with ordinary elimination of the assembled matrix. It also
+compares new pivots with the independent Macaulay staircase and checks
+the pair and support inequalities. Table~\ref{tab:rounds} gives one
+six-variable trace from this study.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Six square quadrics over $\mathbb F_{257}$. The exact region
+uses the measured extremal standard monomial; $V_d$ uses the minimal
+generators. Columns and new pivots come from the exact preprocessing simulation. AR gives the exact model closure.}
+\label{tab:rounds}
+\begin{tabular}{r r r r r r r r}
+\toprule
+$d$ & Ambient & $L_d$ & $|\Aset_d|$ & $V_d$ & Columns & New pivots & AR\\
+\midrule
+3 & 56 & 56 & 56 & 55 & 53 & 8  & 55 \\
+4 & 126 & 126 & 111 & 101 & 81 & 10  & 81 \\
+5 & 252 & 252 & 161 & 141 & 76 & 9  & 76 \\
+6 & 462 & 126 & 111 & 46 & 46 & 5  & 46 \\
+7 & 792 & 56 & 56 & 21 & 21 & 1  & 21 \\
+8 & 1287 & 21 & 21 & 6 & 6 & 0  & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Finite enumeration of the path model}\label{app:enumerate}
+For Tables~\ref{tab:actualcolumns} and~\ref{tab:peakwidths} we started with $S_0=\{1\}$.
+In degree $e$, enumerate the monomials whose immediate divisors are
+all in $S_{e-1}$. In ascending grevlex keep the first $\binom me$ as
+$S_e$ and assign the remainder to $G_e$. The largest degree of a
+retained monomial in $R_j$ gives $D_j$.
+In each degree $2\le d\le m+2$ start a work list with $\Eset_d$.
+When removing $M$ from the list, try each dividing generator $g$
+of smaller degree and every strictly smaller $t\in S_{\deg g}\cup G_{\deg g}$.
+Insert $(M/g)t$ if it has not been seen. Count each visited monomial once.
+We checked these closure counts by scanning the degree in descending
+grevlex, which places each strict successor after its source.
+We also checked the enumerated envelopes by summing over entering
+heights: start with one empty prefix at height zero, take cumulative
+sums at each successive column, and discard entries above $D_j+2$.
+The sum through height $d$ after column $m-1$ gives the degree-$d$
+count, since the endpoint fixes the final run.
+
+\subsubsection{Observed degree profiles and peak widths}
+
+Table~\ref{tab:actualcolumns} compares the column bounds degree by
+degree for ten square quadrics. The square envelope $L_d$ uses the
+Hilbert profile and reflection. The seed bound $V_d$ uses the minimal
+generators of the measured initial ideal (Corollary~\ref{cor:seed-support}).
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Column counts for ten square quadrics over $\mathbb F_{257}$. Degree two is input elimination. The last two columns give the prefix envelope and exact closure for the square almost-revlex staircase.}\label{tab:actualcolumns}
+\begin{tabular}{rrrrrrr}\toprule
+$d$ & Ambient & $L_d$ & $V_d$ & $|\PathSet_2(d)|$ & $|\Rset_d|$ & msolve\\\midrule
+2 & 55 & 55 & 55 & 55 & 55 & 55 \\
+3 & 220 & 220 & 219 & 220 & 219 & 219 \\
+4 & 715 & 715 & 660 & 680 & 560 & 560 \\
+5 & 2002 & 2002 & 1594 & 1610 & 1006 & 1006 \\
+6 & 5005 & 5005 & 3353 & 3010 & 1389 & 1289 \\
+7 & 11440 & 11440 & 5205 & 4410 & 1404 & 1222 \\
+8 & 24310 & 5005 & 1274 & 4410 & 862 & 862 \\
+9 & 48620 & 2002 & 559 & 4410 & 499 & 499 \\
+10 & 92378 & 715 & 200 & 4410 & 200 & 200 \\
+11 & 167960 & 220 & 55 & 4410 & 55 & 55 \\
+12 & 293930 & 55 & 10 & 4410 & 10 & 10 \\
+\bottomrule\end{tabular}\end{table}
+
+For these initial ideals, fixing the pair-row envelope at
+$2(m-1)\widehat\gamma_{d-1}$ and $\omega=2.81$ gives
+$\log_2$ arithmetic costs of 42.51 for $L_d$, 41.58 for $|\Aset_d|$,
+and 41.19 for $V_d$ with the reducer count in~\eqref{eq:seed-rows}.
+The last estimate is smaller than the first by a factor of 2.50.
+
+For square systems over $\mathbb F_{257}$, Table~\ref{tab:peakwidths}
+compares the maximum observed width $W_m$ with the quotient dimension
+$2^m$ across twelve consecutive variable counts. We include the instances
+that pass the full-profile, specialised-cutoff, strong-stability and
+reflection checks.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Measured \texttt{msolve} and square almost-revlex peak widths over $\mathbb F_{257}$. The observed peak occurs at $d_{\rm obs}$. Model columns maximise independently over $2\le d\le m+2$.}\label{tab:peakwidths}
+\begin{tabular}{rrrrrr}\toprule
+$m$ & $d_{\rm obs}$ & msolve $W_m$ & $W_m/2^m$ & $\max_d|\Rset_d|$ & $\max_d|\PathSet_2(d)|$\\\midrule
+3 & 3 & 9 & 1.125 & 9 & 10 \\
+4 & 4 & 20 & 1.250 & 20 & 30 \\
+5 & 4 & 44 & 1.375 & 44 & 65 \\
+6 & 4 & 81 & 1.266 & 81 & 166 \\
+7 & 5 & 163 & 1.273 & 163 & 306 \\
+8 & 5 & 339 & 1.324 & 350 & 927 \\
+9 & 6 & 656 & 1.281 & 674 & 1722 \\
+10 & 6 & 1289 & 1.259 & 1404 & 4410 \\
+11 & 7 & 2586 & 1.263 & 2706 & 7656 \\
+12 & 7 & 5165 & 1.261 & 5929 & 21884 \\
+13 & 8 & 10185 & 1.243 & 10185 & 35889 \\
+14 & 8 & 19611 & 1.197 & 21743 & 82894 \\
+\bottomrule\end{tabular}\end{table}
+
+Appendix~\ref{app:enumerate} gives the counting procedures.
+
+\subsubsection{Independent engine measurements}
+
+The 48-system engine study uses msolve 0.9.5, one thread and deterministic
+linear algebra. Each input has independently uniform quadratic
+coefficients. Input elimination and critical-pair rounds are recorded
+separately; final basis interreduction is excluded. Matrices of the
+same selected degree are identified from the engine's round logs.
+The reported widths are compared both with the a priori envelope and
+with the exact region obtained from the returned staircase.
+
+A non-Artinian leading ideal remains in the dataset, with its staircase
+enumerated through the degrees needed for the observed rounds. The
+three full-profile failures occur at
+$(q,m,s)=(17,8,8),(17,10,10),(257,4,4)$, one seed each.
+Reflection checks the standard-set identity directly. Pair-selection
+conventions in the engine are distinct from those of the exact block
+simulation; the engine experiment tests observed widths, whereas the
+simulation also verifies the selected-pair invariants.
+An additional engine check uses the same 15 square inputs as the block
+study and retains all 60 parsed rounds of degree at least three.
+Figure~\ref{fig:observedcolumns} uses a further 32-system study with
+$m\in\{6,8,10,12\}$, $s\in\{m,m+1\}$,
+$q\in\{17,257\}$ and two seeds per case.
+
+Table~\ref{tab:peakwidths} pools the qualifying square instances over
+$\mathbb F_{257}$ from the 48- and 32-system studies with additional
+runs at $m=3,5,7,9,11,13,14$ under the same engine settings.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Independent engine widths grouped by recorded checks.
+Square checks include Profile, Deg, SS and reflection; overdetermined
+checks include Profile, Deg and SS. The last two columns count pair
+rounds within the predicted envelope and the measured exact region.}
+\label{tab:engineconditions}
+\begin{tabular}{l l r r r r}
+\toprule
+Input & Checks & Systems & Rounds & Envelope & Region\\
+\midrule
+Square & Pass & 17 & 122 & 122 & 122 \\
+Square & Fail & 7 & 42 & 42 & 42 \\
+Overdetermined & Pass & 24 & 84 & 84 & 84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the initial ideals in Table~\ref{tab:actualcolumns}, the largest
+candidate seed survives divisibility, equal-lcm and chain filtering
+at every listed pair degree in the specified insertion model.
+
+\paragraph{Exact elimination checks.}
+
+Over $\mathbb F_{257}$, for 15 square homogeneous systems in $m=2,\ldots,6$, all 42 upper-half
+layers satisfy reflection. Across 60 nonempty rounds, block elimination
+agrees with full elimination in row space and with independent Macaulay
+computation in new leading monomials, including 1,347 zero rows.
+For 24 affine systems in $m=2,\ldots,5$, 426 discarded rows have nonzero
+lower tails; every such tail reduces to zero in the completed
+smaller-degree basis. The final bases pass all S-pair checks, and the
+sparse variant has at most $2^m+1$ terms per maintained polynomial.
+An additional 36 systems test square-core quotients with planted
+solutions, redundant equations, inconsistent systems and nilpotent
+elements.
+
+\subsection{Affine systems and hybrid elimination}
+
+\subsubsection{Affine lifting and sparse tails}
+
+For each of the three quadratic seeds at $m=2,3,4,5$, choose two
+independent uniform sets of linear and constant coefficients over
+$\mathbb F_{257}$. Before lifting, verify the square Hilbert function,
+strong stability, reflection and all required Lefschetz ranks.
+The affine and homogeneous runs use identical pair updates and reducer
+choices based on their highest-degree data. At every round compare
+selected pairs, top columns, reducers and new top pivots. A discarded
+row with zero top part is reduced by the basis available before that
+round, which tests the degree-completion argument directly.
+
+The final bases pass Buchberger's S-pair criterion and input-membership
+checks. Independent SymPy calculations for $m\le3$ also check membership
+and equality of leading ideals. Table~\ref{tab:affinechecks} gives the
+round counts and separates zero top parts from nonzero
+lower tails. All 102 tested Lefschetz maps have the required rank.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Affine top-degree checks over $\mathbb F_{257}$.
+The last column counts discarded rows with nonzero lower tails;
+all have zero normal form in the completed smaller-degree basis.}
+\label{tab:affinechecks}
+\begin{tabular}{r r r r r}
+\toprule
+$m$ & Systems & Pair rounds & Zero top rows & Nonzero tails\\
+\midrule
+2 & 6 & 12 & 18 & 6 \\
+3 & 6 & 18 & 78 & 30 \\
+4 & 6 & 24 & 264 & 108 \\
+5 & 6 & 30 & 660 & 282 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Repeat these 24 affine systems with complete lower-tail normalisation.
+Check that each maintained tail is standard for the final initial ideal,
+and record the monomials visited and coefficient updates during division.
+The largest observed numbers of terms in a basis element are
+$5,9,17,33$ for $m=2,3,4,5$, respectively, agreeing with $2^m+1$.
+These are sparsity measurements for the maintained basis; residual
+pair rows are allowed to be dense in both the proof and the experiment.
+
+\subsubsection{Additional equations in the finite quotient}
+
+Use the nine square quadratic cores with $m=2,3,4$ and three seeds
+per dimension. Set core constants to zero for the first three cases
+below, so the origin is a solution. Each core is extended in four ways:
+\begin{enumerate}
+\item a random quadratic-plus-linear equation vanishing at the origin;
+\item the redundant equation $f_1+f_2$;
+\item the inconsistent equation $f_1+1$;
+\item the equation $x_m^2$ added to the homogeneous quadratic core.
+\end{enumerate}
+The last case retains a nonradical quotient and tests the handling of
+nilpotent elements. In every case, verify border normal forms
+by direct division, commutativity of the variable multiplication
+matrices, closure of the additional-equation subspace, input membership
+and all output S-pairs. Independent SymPy computations check ideal
+membership and equality of the leading ideals for all 36 systems.
+
+\begin{table}[tb]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Dimensions of the full quotients after one extra equation.
+Each cell is the common value for three independently seeded cores.}
+\label{tab:quotientdims}
+\begin{tabular}{r r r r r r}
+\toprule
+$m$ & Core & Planted & Redundant & Inconsistent & Nonradical\\
+\midrule
+2 & 4 & 1 & 4 & 0 & 3 \\
+3 & 8 & 1 & 8 & 0 & 6 \\
+4 & 16 & 1 & 16 & 0 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:quotientdims}, the redundant equation preserves the
+core dimension, the planted equation leaves dimension one, and the
+inconsistent equation gives the zero quotient. The nonradical quotients
+have dimensions 3, 6 and 10.
+
+\subsubsection{Direct and one-variable hybrid elimination over $\mathbb F_{17}$}
+\label{app:f17-hybrid}
+
+We compare two ways to find the $\mathbb F_{17}$-points of $m$ affine
+quadrics in $m$ variables. The direct run uses the original equations.
+The hybrid run fixes $x_m=a$ for each $a\in\mathbb F_{17}$ and retains
+all $m$ equations in the remaining $m-1$ variables. For each seed in
+Table~\ref{tab:f17-measured}, we sampled a uniform point and independent
+uniform quadratic and linear coefficients, then chose the constants so
+that all equations vanished at that point. The direct parametrization
+and the union of the 17 branch parametrizations gave the same
+$\mathbb F_{17}$-points, verified in the original equations.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Single-threaded \texttt{msolve} over $\mathbb F_{17}$. Hybrid entries sum all 17 branches. Basis costs are in billions of field operations. Times are medians of three runs, in seconds, and include basis computation for parametrization.}
+\label{tab:f17-measured}
+\begin{tabular}{@{}rr rr rr rr@{}}\toprule
+ & & \multicolumn{2}{c}{Basis operations} & \multicolumn{2}{c}{Basis time}
+ & \multicolumn{2}{c}{Parametrization time}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$m$ & Seed & Direct & Hybrid & Direct & Hybrid & Direct & Hybrid\\\midrule
+10 & 1701 & 3.960 & 4.321 & 1.45 & 2.38 & 3.11 & 2.46\\
+10 & 1702 & 3.947 & 4.199 & 1.42 & 2.35 & 1.54 & 2.37\\
+10 & 1703 & 4.006 & 4.461 & 1.50 & 2.48 & 3.18 & 2.48\\\midrule
+11 & 1701 & 29.263 & 36.395 & 10.74 & 14.71 & 11.48 & 14.85\\
+11 & 1702 & 29.262 & 36.036 & 10.57 & 13.91 & 12.65 & 16.47\\
+11 & 1703 & 29.122 & 34.674 & 10.52 & 13.90 & 10.82 & 14.71\\\bottomrule
+\end{tabular}
+\end{table}
+
+We ran \texttt{msolve} 0.11.0 with exact sparse elimination on one
+pinned hardware thread of an Intel Core i7-11700. Wall time includes
+process startup and input and output for each call. We prepared the
+17 substitutions before timing and checked the solutions afterwards.
+A separate instrumented run counted coefficient arithmetic through final
+grevlex basis interreduction. Each coefficient update contributes one
+multiplication and one addition. Each pivot negation, normalization
+product and field inversion contributes one operation. The instrumented
+and timed runs returned identical leading ideals.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Matrix cost estimates for the systems in Table~\ref{tab:f17-measured},
+in $\log_2$ field operations. At $k=1$ every estimate includes the factor 17.
+At $k=0$ we give direct F4 and the sum of homogeneous learning and affine replay.}
+\label{tab:f17-budgets}
+\begin{tabular}{@{}rr rr rrrr@{}}\toprule
+ & & \multicolumn{2}{c}{HybridF5} & \multicolumn{4}{c}{Affine F4}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+$m$ & $\omega$ & $k=0$ & $k=1$ & Direct & Two stages & $k=1$, general & $k=1$, generic\\\midrule
+10 & 2.81 & 52.097 & 39.871 & 32.340 & 30.128 & 33.934 & 32.870\\
+10 & 2.25 & 42.377 & 33.402 & 30.596 & 29.327 & 33.047 & 29.773\\
+11 & 2.81 & 57.700 & 42.079 & 35.112 & 32.714 & 36.803 & 35.928\\
+11 & 2.25 & 46.890 & 35.197 & 33.086 & 31.817 & 35.775 & 32.874\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:f17-budgets} fixes the guess count in the HybridF5
+field-operation model. For affine F4, the
+general column charges the returning rounds by the budget of
+Appendix~\ref{app:affine-return}. The generic column uses the return
+ranks of Theorem~\ref{thm:affine-one-extra} and the matrix costs of
+Appendix~\ref{app:one-guess-cost} for all 17 assignments. This last
+column estimates the cost of generic inconsistent branches. A bound
+for a planted instance must charge its consistent branches and any
+other exceptional assignments separately.
+
+At $m=11$ and $\omega=2.81$, the general and generic budgets give
+hybrid-to-direct ratios of $3.229$ and $1.760$. The ratio of the mean
+measured basis counts is $1.222$. At $m=10$, the corresponding estimates
+are $3.018$ and $1.444$, with measured ratio $1.090$. Direct basis
+computation took less time on all six inputs. Including parametrization
+changed the ordering for two of the three inputs at $m=10$.
+
+\paragraph{Square trace replay by degree.}
+Table~\ref{tab:f17-square-trace-rounds} follows one of the ten-variable
+planted systems through both stages of~\eqref{eq:square-trace-price}.
+The homogeneous run processes the last degree-12 batch and finds no new
+pivot. The trace therefore ends affine replay after degree 11. On this
+input the most expensive measured batch moves from degree 7 in learning
+to degree 8 in replay. The complete reduced affine basis agrees
+coefficient for coefficient with direct F4.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Ten quadrics in ten variables over $\mathbb F_{17}$, seed 1701. Dimensions are rows by columns. Model costs are rounded at $\omega=2.81$. Single-threaded \texttt{msolve} 0.11.0 counts two field operations per sparse coefficient update.}
+\label{tab:f17-square-trace-rounds}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Matrix dimensions}&\multicolumn{2}{c}{Field operations}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Degree or step & Model & Measured & Model & Measured\\\midrule
+\multicolumn{5}{l}{\textit{Homogeneous learning}}\\
+Input normalization & --- & --- & --- & 1,060\\
+2 & $10\times 55$ & $10\times 55$ & 3,551 & 6,919\\
+3 & $100\times 220$ & $99\times 219$ & 170,858 & 189,693\\
+4 & $530\times 680$ & $410\times 560$ & 4,106,128 & 4,071,609\\
+5 & $1554\times 1610$ & $950\times 1006$ & 32,611,103 & 28,346,370\\
+6 & $3030\times 2835$ & $1484\times 1289$ & 125,129,114 & 83,692,755\\
+7 & $4269\times 3765$ & $1726\times 1222$ & 237,393,286 & 115,171,231\\
+8 & $2300\times 1610$ & $1552\times 862$ & 146,504,122 & 71,111,275\\
+9 & $1310\times 680$ & $1129\times 499$ & 54,151,410 & 17,976,664\\
+10 & $525\times 220$ & $505\times 200$ & 5,287,707 & 1,169,715\\
+11 & $135\times 55$ & $135\times 55$ & 112,823 & 20,296\\
+12 & $19\times 10$ & $19\times 10$ & 593 & 72\\
+Final interreduction & --- & $426\times 1439$ & --- & 1,402\\
+Stage total & & & 605,470,695 & 321,759,061\\
+\multicolumn{4}{l}{Learning time (s)} & 0.181\\\midrule
+\multicolumn{5}{l}{\textit{Affine replay}}\\
+Input normalization & --- & --- & --- & 1,264\\
+2 & $10\times 66$ & $10\times 66$ & 4,261 & 8,440\\
+3 & $110\times 286$ & $109\times 285$ & 237,263 & 270,806\\
+4 & $580\times 966$ & $401\times 787$ & 3,290,917 & 2,625,240\\
+5 & $1938\times 2576$ & $1017\times 1655$ & 21,395,927 & 15,373,778\\
+6 & $4563\times 5411$ & $1840\times 2688$ & 80,975,048 & 43,089,131\\
+7 & $8208\times 9176$ & $2598\times 3566$ & 181,552,659 & 70,397,725\\
+8 & $7618\times 8631$ & $3047\times 4060$ & 164,455,207 & 80,916,164\\
+9 & $7358\times 8381$ & $3200\times 4223$ & 87,513,776 & 43,133,582\\
+10 & $7117\times 8141$ & $1767\times 2791$ & 24,147,373 & 11,302,596\\
+11 & $7007\times 8031$ & $672\times 1696$ & 3,962,059 & 1,094,140\\
+12 & --- & --- & 0 & 0\\
+Final interreduction & --- & $426\times 1450$ & --- & 1,734\\
+Stage total & & & 567,534,491 & 268,214,600\\
+\multicolumn{4}{l}{Replay time (s)} & 0.195\\\midrule
+Both stages & & & 1,173,005,186 & 589,973,661\\
+\multicolumn{4}{l}{Total wall time, both stages (s)} & 0.474\\\bottomrule
+\end{tabular}
+\end{table}
+
+The model charges input elimination at degree two and ends at degree
+completion. Measured totals also include the separately counted input
+normalizations and final basis interreductions. Measured round counts
+are differences of successive cumulative counters. Model totals use
+the unrounded round prices.
+
+For the three round tables we timed three runs on the same pinned
+hardware thread with arithmetic counters disabled. Each total wall
+time is the median time from process launch through output of the full
+reduced grevlex basis. Learning and replay times are measured inside
+their shared process, from F4 initialization through final
+interreduction and cleanup. The two-stage wall time also includes
+input, stage setup and output. For hybrid F4 we sum the 17 process
+times within each repetition before taking the median. Substitution
+and solution verification are outside these timings.
+
+\paragraph{Direct elimination and one-variable specialization by degree.}
+Tables~\ref{tab:f17-direct-rounds} and~\ref{tab:f17-hybrid-rounds}
+use the same ten quadrics as Table~\ref{tab:f17-square-trace-rounds}.
+For the hybrid calculation we substitute each $a\in\mathbb F_{17}$ for
+$x_{10}$ in all ten equations and compute a grevlex basis in the nine
+remaining variables. Sixteen assignments give the unit ideal.
+The assignment $a=16$ gives a basis of nine linear polynomials defining
+the planted point.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Direct affine F4 on ten quadrics in ten variables, seed 1701.
+Dimension budgets and field-operation prices at $\omega=2.81$ are paired
+with instrumented \texttt{msolve} counts over $\mathbb F_{17}$.}
+\label{tab:f17-direct-rounds}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Matrix dimensions}&\multicolumn{2}{c}{Field operations}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Degree or step & Model & Measured & Model & Measured\\\midrule
+Input normalization & --- & --- & --- & 1,264\\
+2 & $10\times66$ & $10\times66$ & 4,261 & 8,440\\
+3 & $110\times286$ & $109\times285$ & 237,263 & 270,806\\
+4 & $640\times966$ & $500\times826$ & 7,006,424 & 7,264,882\\
+5 & $2134\times2576$ & $1329\times1771$ & 72,828,933 & 68,477,959\\
+6 & $4968\times5411$ & $2473\times2916$ & 389,379,764 & 309,608,448\\
+7 & $8832\times9176$ & $3547\times3891$ & 1,134,160,495 & 765,585,643\\
+8 & $8353\times8631$ & $4115\times4393$ & 1,496,450,132 & 1,105,822,745\\
+9 & $7998\times8381$ & $4146\times4529$ & 1,445,503,079 & 1,056,618,208\\
+10 & $7423\times8141$ & $3712\times4430$ & 696,383,458 & 504,218,012\\
+11 & $7087\times8031$ & $3396\times4340$ & 175,353,813 & 128,323,798\\
+12 & $6981\times7996$ & $3273\times4288$ & 20,349,853 & 14,062,836\\
+Final interreduction & --- & $426\times1450$ & --- & 1,734\\
+\midrule
+Total &  &  & 5,437,657,476 & 3,960,264,775\\
+\multicolumn{4}{l}{Total wall time (s)} & 1.592\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{One-variable hybrid F4 for the same input. Matrix dimensions
+and operation counts for $a=0$ are paired with the generic one-branch
+model at $\omega=2.81$. The last column sums measured operations over
+all 17 assignments, grouped by degree and visit within that degree.}
+\label{tab:f17-hybrid-rounds}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Matrix dimensions}&\multicolumn{3}{c}{Field operations}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Degree (visit) & Model & $a=0$ & Model & $a=0$ & All assignments\\\midrule
+Input normalization & --- & --- & --- & 1,060 & 18,034\\
+2 (1) & $10\times55$ & $10\times55$ & 3,551 & 6,963 & 117,902\\
+3 (1) & $100\times220$ & $99\times219$ & 170,858 & 190,749 & 3,241,033\\
+4 (1) & $530\times680$ & $410\times560$ & 4,106,128 & 4,090,167 & 69,453,608\\
+5 (1) & $1554\times1610$ & $950\times1006$ & 32,611,103 & 28,403,175 & 481,400,822\\
+6 (1) & $3030\times2835$ & $1484\times1289$ & 125,129,114 & 83,749,467 & 1,422,762,155\\
+6 (2) & $1220\times1052$ & $1210\times1042$ & 92,684,093 & 54,292,445 & 866,753,952\\
+5 (2) & $1562\times872$ & $1552\times862$ & 154,126,638 & 71,208,608 & 1,138,018,074\\
+5 (3) & --- & --- & --- & --- & 8,544,036\\
+5 (4) & --- & --- & --- & --- & 60,912,983\\
+4 (2) & $1129\times499$ & $1129\times499$ & 48,362,117 & 17,999,744 & 251,099,787\\
+3 (2) & $505\times200$ & $505\times200$ & 4,435,711 & 1,174,015 & 17,113,100\\
+3 (3) & --- & --- & --- & --- & 1,359,967\\
+2 (2) & $135\times55$ & $99\times55$ & 112,823 & 12,393 & 186,898\\
+Final interreduction & --- & $1\times1$ & --- & 0 & 0\\
+\midrule
+Total &  &  & 461,742,137 & 261,128,786 & 4,320,982,351\\
+\multicolumn{4}{l}{Total wall time (s)} & 0.170 & 2.683\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 17 branches reach degree six. The $a=0$ branch returns through
+degrees $6,5,4,3,2$. The branches $a=1,8$ revisit degree three, and
+$a=7$ visits degree five four times. The branches $a=3,11$ finish at
+degree three. The generic estimate in Table~\ref{tab:f17-budgets}
+charges the same one-branch price for every assignment, giving
+approximately $2^{32.870}$ field operations for the 17 branches. The measured
+sum includes the basis interreduction for each assignment.
+
+\subsection{UOV slices and the square hypotheses}
+
+\subsubsection{Transverse UOV slices}\label{app:transverse-uov}
+
+A UOV public map is obtained from quadratic forms with no oil--oil terms
+by an invertible change of variables~\cite{UOVOriginal,UOV}. Direct
+forgery seeks a preimage of a target, often after restricting the public
+variables to an affine subspace. For a public map $P$, a target $v$ and
+a slice $x=By+b$, the equations to be solved are $P(By+b)-v=0$.
+The translation and the target enter the lower-degree terms. The
+quadratic leading forms depend only on the direction of the slice. We use $N$ for the
+original number of variables, $o$ for the oil dimension and $r$
+for the dimension of the slice.
+
+Let $O\subset\kk^N$ be the oil subspace and let $\mathcal Q_O$ be the
+vector space of homogeneous quadratic forms whose restriction to $O$
+is identically zero as a polynomial. In secret coordinates these are
+exactly the forms with oil--vinegar and vinegar--vinegar terms.
+
+\begin{proposition}[Quadratic forms on a transverse slice]\label{prop:uovrestriction}
+Let $B:\kk^r\to\kk^N$ be an injective linear map with image $W$ and
+$W\cap O=\{0\}$. The linear restriction map
+\[
+ \mathcal Q_O\longrightarrow\kk[y_1,\ldots,y_r]_2,
+ \qquad Q\longmapsto Q(By)
+\]
+is surjective. Over $\Fq$, for fixed $B$ and $O$, independent uniform
+forms in $\mathcal Q_O$ restrict to independent uniform quadratic forms
+in $r$ variables. For every translation $b\in\kk^N$, the quadratic
+homogeneous part of $Q(By+b)$ is $Q(By)$.
+\end{proposition}
+\begin{proof}
+Choose a vinegar projection $\pi_V:\kk^N\to\kk^{N-o}$ with kernel $O$.
+The map $C=\pi_VB$ is injective, so it has a left inverse
+$L:\kk^{N-o}\to\kk^r$. For any homogeneous quadratic form $q(y)$,
+put $Q(x)=q(L\pi_Vx)$. This form uses only vinegar variables, belongs
+to $\mathcal Q_O$, and satisfies $Q(By)=q(LCy)=q(y)$. This proves
+surjectivity over every field. A surjective linear map between finite
+vector spaces has fibres of equal cardinality; it therefore sends the
+uniform distribution to the uniform distribution, independently for each
+input form. Finally, translation changes only terms of degree at most
+one in a quadratic polynomial.
+\end{proof}
+
+When $r\le N-o$, the condition $\operatorname{rank}(\pi_VB)=r$ defines
+a nonempty open set of slicing matrices. For a fixed transverse slice
+in characteristic zero, surjectivity pulls back every nonempty open set
+of quadratic systems to a nonempty open set of UOV coefficient tuples.
+In particular, for $s=r$, generic sliced systems satisfy the
+square-core hypotheses of Proposition~\ref{thm:affine}.
+
+Over $\Fq$, the uniform coefficient model and a transverse slice chosen
+independently of the secret quadratic coefficients give the same
+distribution of leading forms as general quadratic input. An invertible
+secret change of variables transports this statement to public
+coordinates. Subspaces of a transverse direction remain transverse, so
+the statement also applies to fixed coordinate guesses within that
+slice. Different guessed assignments can share the same leading forms.
+
+For the UOV parameters in Table~\ref{tab:applications}, the public quadrics generically form a
+regular sequence~\cite[Theorem~3 and Corollary~1]{UOVGenericity}.
+The Thomae--Wolf reduction~\cite{ThomaeWolf} chooses its slice using
+the equations~\cite[Section~7.1]{UOVGenericity}. When just one equation
+determines the slice, we can describe the full affine distribution of
+the remaining equations.
+
+\begin{proof}[Proof of Corollary~\ref{cor:tw-affine}]
+Since $Q_1$ vanishes on $O$, the slice $A$ is disjoint from $O$.
+Put $S=W+\langle b\rangle$. A vector $w+\lambda b\in O$ with
+$\lambda\ne0$ would give $b+w/\lambda\in A\cap O$. For $\lambda=0$
+use $W\cap O=0$. Thus $S\cap O=0$ and $b\notin W$.
+Proposition~\ref{prop:uovrestriction} gives uniform quadratic forms on $S$
+for the remaining independent inputs. In coordinates $(y,z)$ on $S$
+with $A=\{z=1\}$, dehomogenisation is a linear bijection from quadratic
+forms on $S$ to polynomials of degree at most two on $A$. Subtracting
+a fixed target preserves uniformity.
+\end{proof}
+Appendix~\ref{app:tw-example} gives an exact small-field example.
+
+\subsubsection{An exact Thomae--Wolf slice over $\mathbb F_4$}\label{app:tw-example}
+Take three vinegar variables $v_i$, three oil variables $o_i$, and three
+equations. Fix $Q_1=\sum_{i=1}^3 v_io_i+v_1^2+v_2^2$ and sample the
+other two UOV quadrics independently. On $o_i=v_i$ the first equation
+becomes $v_3^2=t_1$. For $t_1\ne0$ its unique root $h$ is nonzero.
+Set $v_1=x,v_2=y,v_3=h$. The six vinegar monomials restrict to
+$x^2,xy,y^2,hx,hy,h^2$, spanning all affine quadrics in $x,y$.
+An exact count over the $4^{15}$ coefficient choices of each remaining
+equation gives $4^9$ preimages for each of the $4^6$ affine polynomials.
+For $t_1=0$ on the same slice and zero remaining targets, only the
+three quadratic coefficients vary. Each of the $4^3$ homogeneous forms
+has $4^{12}$ preimages.
+
+\subsubsection{Joint frequency of the square hypotheses on transverse UOV slices}
+\label{app:uov-square-joint}
+
+At the uov-Ip parameters $(q,n_0,s_0)=(256,119,45)$, all 4,096 independent
+Thomae--Wolf trials with uniformly sampled free coordinates produced
+transverse directions, each with a $74\times44$ vinegar projection of rank 44.
+
+For each sample in Table~\ref{tab:uov-square-joint} we drew independent uniform vinegar--vinegar and
+vinegar--oil coefficients for $m$ quadratic forms over $\mathbb F_{256}$.
+On the fixed transverse direction the first $m$ vinegar coordinates and
+the $m$ oil coordinates both restrict to $(y_1,\ldots,y_m)$, and the
+remaining vinegar coordinates restrict to zero. By
+Proposition~\ref{prop:uovrestriction} the resulting highest parts have
+the uniform distribution on square quadratic systems.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Square hypotheses on 1,024 transverse UOV slices per dimension over $\mathbb F_{256}$. Intervals are pointwise 95\% Wilson intervals for the observed frequency. The model predicts $\widehat p_m(256)$.}
+\label{tab:uov-square-joint}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$m$ & Slices & Regular & Square model & Rate (\%) & 95\% interval (\%) & Predicted (\%)\\\midrule
+3 & 1024 & 1017 & 1010 & 98.63 & 97.72--99.18 & 98.83\\
+4 & 1024 & 1021 & 1006 & 98.24 & 97.24--98.89 & 98.45\\
+5 & 1024 & 1018 & 1003 & 97.95 & 96.89--98.65 & 98.06\\
+6 & 1024 & 1019 & 1004 & 98.05 & 97.00--98.73 & 97.68\\
+7 & 1024 & 1020 & 998 & 97.46 & 96.31--98.26 & 97.30\\
+8 & 1024 & 1022 & 1001 & 97.75 & 96.65--98.50 & 96.92\\
+9 & 1024 & 1018 & 987 & 96.39 & 95.06--97.37 & 96.54\\
+10 & 1024 & 1020 & 996 & 97.27 & 96.08--98.10 & 96.16\\\bottomrule
+\end{tabular}
+\end{table}
+
+We computed the grevlex standard monomials through degree $m+1$ by
+exact elimination. The regularity test compares their layer sizes with
+the coefficients of $(1+z)^m$, including the zero layer at $m+1$.
+The square-model column also requires the almost-revlex condition on
+every minimal generator and the Hilbert functions
+in~\eqref{eq:affine-prefix-profile} on all variable prefixes.
+The additional SL check computes the ranks of multiplication by
+$y_m^{m-2d}$ from degree $d$ to degree $m-d$ for $0\le d<m/2$.
+Every slice counted in the square-model column passed this check.
+
+Let $p_m(q)$ denote the joint probability in the square-model column
+for a fixed transverse slice over $\mathbb F_q$. A necessary condition
+already appears at degree two. A regular sequence has $m$ independent
+quadrics. Since all degree-two leading monomials are minimal generators,
+the almost-revlex condition makes them the first $m$ quadratic monomials
+in descending grevlex order. The first $m$ columns of the input
+coefficient matrix must therefore form an invertible square matrix.
+Its entries are independent and uniform by
+Proposition~\ref{prop:uovrestriction}. Counting successive independent
+columns gives
+\[
+ p_m(q)\leq\prod_{j=1}^{m}(1-q^{-j}).
+\]
+At $m=44$ and $q=256$ the right-hand side is approximately $0.99607849$.
+
+Joux and Vitse~\cite{JouxVitse} estimate the probability that an F4 run
+follows a generic trace by modelling the pivot blocks as random matrices
+and treating the full-rank events at successive steps as independent.
+Their estimate uses the limiting nonsingularity probability for a uniform
+square matrix, $c(q)=\prod_{j\ge1}(1-q^{-j})=1-q^{-1}+O(q^{-2})$.
+We use its first-order approximation for the homogeneous staircase.
+At each degree $d=3,\ldots,m+1$, given agreement at all earlier degrees,
+we model the probability of retaining the predicted staircase and prefix
+profiles as $1-q^{-1}$. Multiplying these conditional probabilities by
+the exact degree-two probability gives
+\[
+ \widehat p_m(q)=\left(\prod_{j=1}^{m}(1-q^{-j})\right)(1-q^{-1})^{m-1}.
+\]
+At $q=256$ and up to ten variables, this estimate differs from each observed joint frequency in
+Table~\ref{tab:uov-square-joint} by at most $1.11$ percentage points.
+Across degrees $d\ge 3$, 153 of the 44,515 tests reached with all
+earlier degrees passing recorded a first failure ($0.344\%$, compared
+with $1/256=0.391\%$).
+For the 44-variable uov-Ip core the model gives $\widehat p_{44}(256)
+\approx84.18\%$ for the joint square hypotheses underlying the $2^{128.96}$
+matrix estimate, conditional on the transverse reduction. Using $c(256)$
+for each of the 43 higher-degree factors gives $84.12\%$.
+
+For Table~\ref{tab:uov-joint-cost} we ran the homogeneous
+F4 implementation on the first 16 passing seeds per dimension and all
+187 failing slices, to exhaustion of the pair queue on all 315 inputs.
+The counts include input elimination, sparse reducer updates and Schur
+elimination, charging one operation per field addition, multiplication or
+inversion. The model column evaluates
+$A_2^{\rm h}+\sum_d F_d^{\rm h}(u_d)$ from~\eqref{eq:square-trace-price}
+with unit constants. This comparison covers the learning stage only.
+
+Of the 187 failing slices, 36 used more operations than the most expensive
+passing run at their dimension. The largest increase over a passing median
+was $17.4\%$ at $m=3$ (283 operations versus 241). At $m=10$ the largest
+increase was $2.69\%$. Among the 77 slices whose first failure occurred
+at degree six or later, 27 exceeded the passing median and none exceeded
+the passing maximum. The model estimate exceeds both observed maxima
+at each tested dimension. Its staircase and prefix hypotheses limit its
+use as a cost bound on exceptional slices.

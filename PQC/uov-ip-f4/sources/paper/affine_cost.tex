@@ -1,0 +1,245 @@
+\section{Affine and overdetermined systems}\label{sec:affine}\label{sec:implications}\label{sec:affine-falls}
+In a square system the homogeneous highest parts can determine which
+target rows are needed in the affine run. Fixing $k>0$ variables leaves
+an overdetermined affine system of $s$ equations in $r=s-k$ variables,
+where degree falls may occur. We first establish what can be reused
+in a square solve, then account for the extra matrices after a fall.
+
+\subsection{The regular square branch ($k=0$)}\label{sec:affine-zero}
+Write $f_i=q_i+\ell_i+c_i$ with homogeneous parts of degrees two, one
+and zero, respectively. Here $m=r=s$, $I=(f_1,\ldots,f_m)$ and
+$Q=(q_1,\ldots,q_m)$. Let $H_d$, $L_d$ and $\widehat q_d$ refer to
+the homogeneous system of highest parts. If the $q_i$ form a regular
+sequence, $H_d=\binom md$, the quotient dimension is $\Delta=2^m$, and $\ini(I)=\ini(Q)$
+(Lemma~\ref{lem:affine-filtered}).
+
+For arbitrary lower terms, the top-degree pivots therefore follow the
+homogeneous run. Proposition~\ref{prop:actual-width-lower} applies
+when $\ini(Q)$ is strongly stable. The cost of carrying all lower
+coefficients through top-degree elimination is given by
+Proposition~\ref{thm:affine}. For replay we use full symbolic preprocessing
+of the lower-degree columns.
+
+Joux and Vitse~\cite{JouxVitse} record polynomial multiples in one F4
+computation and reuse them on other systems of the same shape.
+When the highest parts form a regular sequence, KNS show that they
+determine the new leading monomials of the affine run~\cite[proof of
+Corollary~5.30]{KNS}. We use this property to select the target rows on
+the quadratic highest parts $q_i$ and process their lower-degree terms
+during affine replay. Among the
+$u_d$ candidate target rows in degree $d$, the row rank profile of the
+homogeneous Schur block selects $z_d$ independent rows. For each selected
+row we record its basis indices and monomial multipliers before echelon
+extraction, together with its top-degree reducers. Write $F_d^{\rm h}(k)$
+and $F_d^{\rm a}(k)$ for the homogeneous and affine matrix prices with
+$k$ target rows, and $A_2^{\rm h},A_2^{\rm a}$ for the input prices.
+
+\begin{theorem}[Homogeneous learning and affine replay for square systems]\label{prop:square-trace}\label{sec:square-trace}
+Let $q_1,\ldots,q_m$ form a regular sequence. Use the same pair, reducer
+and top-degree pivot orders in both runs, completing lower degrees before
+each new degree. For arbitrary linear and constant terms, replaying the
+$z_d$ recorded target rows in each degree with full symbolic preprocessing
+of the lower-degree columns computes a grevlex Gr\"obner basis of $I$.
+Under the seed condition (Hypothesis~\ref{hyp:seed}), the matrix cost
+model assigns one square solve the field-operation estimate
+\begin{equation}\label{eq:square-trace-price}
+ A_2^{\rm h}+\sum_{d=3}^{m+2}F_d^{\rm h}(u_d)
+ +A_2^{\rm a}+\sum_{d=3}^{m+2}F_d^{\rm a}(z_d).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Input elimination gives the same quadratic pivots in both runs. Suppose
+the two bases agree in their highest parts at the start of degree $d$.
+Projection onto degree $d$ gives the homogeneous Schur block, so its
+recorded rows span the top parts of all targets after reduction. Subtracting
+the corresponding combination from any omitted target leaves an element
+of $I$ of degree below $d$. Since $\ini(I)=\ini(Q)$
+(Lemma~\ref{lem:affine-filtered}) and the lower degrees are complete,
+this element reduces to zero. The recorded pivots thus give all new heads,
+and induction gives the affine basis. The seed condition requires
+$S_{d-2}\ne\varnothing$ in every selected round, so $d\le m+2$.
+Learning processes all $u_d$ targets, including zero reductions, and
+replay processes the $z_d$ recorded targets. Adding the two input prices
+gives~\eqref{eq:square-trace-price}.
+\end{proof}
+
+The two stages price different matrices. In learning, every candidate
+target is charged and all columns have degree $d$. Replay charges the
+recorded independent targets and includes columns in all degree layers
+through $d$. Under the square almost-revlex hypothesis the layer bound
+below gives the same asymptotic exponent for both stages. Their finite
+operation counts and peak coefficient storage are evaluated separately
+(Appendix~\ref{app:replay-price}).
+
+\begin{proposition}[Affine prefix bound]\label{prop:affine-prefix}
+For regular square highest parts with almost-revlex initial ideal, under degree-ordered pairs, full symbolic preprocessing and Schur extraction, every degree-$b$ column in round $d$ lies in
+$\PathSet_2(b)$. In particular the whole round has at most
+\[
+ \sum_{b=0}^d |\PathSet_2(b)|\le (d+1)|\PathSet_2(d)|
+ < (d+1)\binom{m+1}{2}\,2^m
+\]
+columns. Its peak width is $O(m^{3/2}2^m)$ by Appendix~\ref{app:peak-bounds}, and the matrix phases cost
+$\Ostar(2^{\omega m})$ field operations.
+\end{proposition}
+
+A reducer with a lower-degree tail introduces columns in an earlier
+layer. The prefix invariant bounds that layer at its own degree;
+multiplying by a power of the last variable embeds its envelope in
+the degree-$d$ envelope. Appendix~\ref{app:affine-prefix-cost}
+proves the layer bound and evaluates the finite sum.
+
+\begin{corollary}[Explicit square peak bounds]
+\label{cor:explicit-square-peaks}\label{cor:explicit-square-rows}
+Under the generic square almost-revlex hypotheses of
+Proposition~\ref{prop:generic-square-widths} in characteristic zero,
+with the preprocessing assumptions of Proposition~\ref{prop:affine-prefix}
+in the affine case, for $m\ge5$ the actual peak widths satisfy
+\[
+ \frac{2^m}{32}\le W_m^{\rm h}\le256m2^m,
+ \qquad
+ \frac{\sqrt m\,2^m}{32}\le W_m^{\rm a}\le256m^{3/2}2^m.
+\]
+Let
+$R_m^{\rm h}$ and $R_m^{\rm a}$ count the largest number of initial
+pair-half and appended reducer rows in one matrix, including input
+elimination. The affine count concerns the full run before trace-based
+target selection. For $m\ge5$, both counts satisfy
+\[
+ \frac{2^m}{4m^{3/2}}\le R_m^{\rm h},R_m^{\rm a}
+ \le512m^{3/2}2^m.
+\]
+\end{corollary}
+The column and row bounds are proved in Appendix~\ref{app:explicit-square-proof}.
+
+\subsection{Overdetermined systems with one extra equation ($k=1$)}\label{sec:affine-one}
+Consider $s$ quadrics in $r$ variables, with independent quadratic
+parts. Use Definition~\ref{def:update} and select all pairs of minimum
+actual lcm degree. At every present reducible column choose the earliest
+available reducer. Clear all its pivot columns, including lower-degree
+pivots, by Schur elimination. Retain all nonzero residual rows, insert
+them in descending grevlex order of their heads, and keep the old rows.
+Thus one degree can contribute several matrices.
+
+
+Here $r=s-1$. Let $J$ be the initial ideal of the quadratic highest
+parts. Write $S_b$ for its degree-$b$ standard monomials and $G_b(J)$
+for its degree-$b$ minimal generators.
+\begin{theorem}[Generic affine returns with one extra equation]\label{thm:affine-one-extra}
+Fix any characteristic. For $r\ge2$ and $s=n=r+1$, consider the
+degree-ordered affine model of this section, stopping at the first
+constant pivot. On a nonempty Zariski open set of the affine quadratic
+coefficient space over the algebraic closure, the system is inconsistent
+and the following counts hold. With $\binom n{-1}=0$, put
+\[
+ D=\lfloor n/2\rfloor,\qquad f=n-D+1,\qquad
+ h_b=\binom nb-\binom n{b-1}\quad(0\le b\le D).
+\]
+Then $|S_b|=h_b$ through degree $D$, and $S_b$ is empty above $D$.
+The first degree fall occurs in the batch of actual lcm degree $f$.
+Its new heads are $G_f(J)$ and all of $S_D$. Exactly $D$ further
+batches occur. For $e=D,D-1,\ldots,1$, the next batch has
+\[
+ \text{lcm degree }e+1,\qquad
+ \text{selected pairs }r h_e,\qquad
+ \text{Schur rank }h_{e-1}.
+\]
+Its new heads are precisely $S_{e-1}$. The final quadratic batch
+produces $1$, whose minimum input certificate degree is $n+1$.
+\end{theorem}
+
+Appendix~\ref{app:affine-one-extra} proves the theorem using the
+homogenized quadratic complete intersection. The counts hold without
+an almost-revlex assumption. For example, with five variables and six
+equations the first fall at degree four gives five cubic heads. The
+three returns select $25,45,25$ pairs and have ranks $9,5,1$ in actual
+degrees $4,3,2$, respectively.
+
+Branches containing a solution must be priced separately: a constant
+pivot certifies inconsistency. The sum in Appendix~\ref{app:one-guess-cost}
+combines these exact return counts with the assumed prefix widths.
+
+\subsection{Overdetermined systems with several extra equations}\label{sec:affine-many}
+For $k\ge2$, returns need not follow the one-equation schedule.
+Let $J$ be the highest-part initial ideal in $r$ variables, let $G_{d-1}(J)$
+be its minimal generators of degree $d-1$, and write $H_{d-1}$ for the
+quotient Hilbert function in that degree. For the same earliest-reducer
+rule, suppose $J$ is Artinian and strongly stable and the affine run
+synchronizes with the homogeneous run below the first zero Hilbert degree
+in the sense of Appendix~\ref{app:affine-budgets}.
+Theorem~\ref{thm:affine-falls} bounds the total number of degree-$d$
+pairs across all visits by $\sigma_d+rH_{d-1}$, where
+$\sigma_d=\sum_{v\in G_{d-1}(J)}(\maxv(v)-1)$ is the homogeneous pair
+budget. Each new pair is charged once, to the insertion that first covers its
+associated monomial. With the almost-revlex initial ideal and prefix
+profiles of~\eqref{eq:affine-prefix-profile}, Theorem~\ref{thm:affine-over-width}
+also bounds the width of each matrix, including its lower-degree columns.
+Appendix~\ref{app:affine-budgets} gives the hypotheses and both bounds.
+
+\subsection{Accounting for guessed variables}\label{sec:application-costs}
+
+At fixed $q$ and $\omega$, write $\widehat T(r,s)$ for the F4 matrix cost
+of $s$ equations in $r$ variables under the staircase and prefix assumptions
+of Section~\ref{sec:affine}. A square solve charges homogeneous learning
+and affine replay in~\eqref{eq:square-trace-price}. Pricing each assignment
+of $k$ guessed variables at the generic residual cost gives
+\begin{equation}\label{eq:hybridcost}
+ \widehat H(s,q)=\min_{0\le k<s} q^k\widehat T(s-k,s).
+\end{equation}
+
+With one guess, suppose the generic inconsistent branches share a trace and
+one exceptional assignment has a single reduced solution. Write $T_L$ for
+one full inconsistent run, $T_A$ for one replay attempt and $T_E$ for the
+cheaper of WXL and verified one-point F4 on the exceptional branch.
+Trying replay on all $q$ assignments and solving the exceptional branch
+separately costs
+\begin{equation}\label{eq:survey-shared}
+ T_L+qT_A+T_E .
+\end{equation}
+Appendix~\ref{app:one-guess-cost} derives the three branch costs.
+
+For a variable partition~\cite{AsanumaPartition} with $u$ outer guesses,
+let $L_j$ be the number of calls to auxiliary square system $j$ of size
+$t_j$. When these calls share a compatible homogeneous trace, the two
+stages of~\eqref{eq:square-trace-price} cost $T_{\rm learn}(t_j)$ once
+and $T_{\rm replay}(t_j)$ per call. With $C_{\rm lin}$ total linear work
+and a terminal F4 solve of $r+u$ equations in $r$ variables per assignment,
+the field-operation estimate is
+\begin{equation}\label{eq:survey-partition}
+ C_{\rm lin}+\sum_j
+ \bigl(T_{\rm learn}(t_j)+L_j T_{\rm replay}(t_j)\bigr)
+ +q^u\widehat T(r,r+u).
+\end{equation}
+The sum ranges over all auxiliary square stages of the partition.
+For a terminal system whose quadratic coefficient matrix has full column
+rank, Appendix~\ref{app:application-survey} gives an alternative dense
+F4 budget for $\widehat T(r,r+u)$.
+
+\paragraph{Column widths used for Lower.}
+For a nonempty batch after input elimination, let $z$ be its forced
+pivot count, $d$ its degree, and $r$ the number of variables.
+Let $S_d^{\rm seed}$ denote the lower count of distinct
+opening seed columns obtained by grouping heads by largest variable
+(Appendix~\ref{app:application-survey}). Write $A_d$ for the additional
+opening width available under the characteristic condition in that
+appendix, taking $A_d=0$ when it does not apply. Put
+$O_d=\max\{S_d^{\rm seed}+z,A_d\}$ and
+$R_d=z+\lceil z/\min(r,d)\rceil$. In replay each of the $z$ retained
+targets contributes a seed, and removing one of its variable factors
+gives at most $\min(r,d)$ possible source heads per seed.
+The width substitutions in Tables~\ref{tab:applications}
+and~\ref{tab:other-applications} are
+\begin{align}
+ (c_{\rm learn},c_{\rm replay})_{\rm square}
+   &=(S_d^{\rm seed}+z,\ R_d),\label{eq:narrow-square}\\
+ (c_{\rm open},c_{\rm unresolved})_{k\ge2}
+   &=(O_d,\ 1),\label{eq:narrow-many}\\
+ (c_{\rm open},c_{\rm return},c_{\rm replay})_{\rm shared}
+   &=(O_d,\ z+S_e^{\rm ret},\ R_d).\label{eq:narrow-shared}
+\end{align}
+In~\eqref{eq:narrow-many}, the one-column substitution applies to a
+pending or returning batch with no stronger width information.
+In~\eqref{eq:narrow-shared}, a learning return from layer $e$ has
+$d=e+1$, $z=H_{e-1}$ and at least
+$S_e^{\rm ret}=\max\{\lceil rH_e/\min(r,d)\rceil,
+\lceil(b+1)H_e/2\rceil\}$ seed columns, where $b$ is the largest
+integer with $\binom{b+1}{2}\le s$ for $s$ input quadrics.

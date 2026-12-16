@@ -1,0 +1,158 @@
+\subsection{Square cores and variable partitions}
+For the four UOV rows, $2s_0\le n_0<3s_0$ and $q$ is even.
+Thomae--Wolf eliminates one equation, leaving cores of sizes 44, 63,
+71 and 95. For uov-Ip a basis of the slice projects to a $74\times44$
+vinegar matrix. Full column rank is the transversality condition of
+Corollary~\ref{cor:tw-affine}.
+For the QR-UOV square-core estimates we use Hashimoto's $c=0$ reduction. With $m=s_0$ the choice
+of $a$ requires
+\[
+ n_0\ge\max\{(a+1)(m-a+1),\;am-(a-1)^2\}.
+\]
+The core has dimension $m-a$. Over $\mathbb F_{127}$ we take $a=3,3,2$
+in level order. At level~V, $a=3$ requires 412 public variables and
+the system has 411. Over $\mathbb F_{31}$ we take $a=2$ at level~I.
+The core entries price the dominant solve. The $m-a+1$ auxiliary
+systems of size $a$ and one of size $a-1$ contribute less than
+$2^{17}$ field operations in the square F4 model at $\omega=2.81$.
+
+For the WXL guess counts in Tables~\ref{tab:applications}
+and~\ref{tab:other-applications}, the UOV counts follow the direct-attack
+formulas in Section~4.2 of the UOV specification, and MQOM reports its counts
+directly. The QR-UOV, MAYO3 and MAYO5 counts follow the partitions
+in~\cite[Tables~3 and~4]{AsanumaPartition}, the MAYO1 count follows
+Table~\ref{tab:survey-partitions}, and the SNOVA counts follow the partition
+model of~\cite{AsanumaPartition}.
+
+For an admissible partition of~\cite{AsanumaPartition}, write
+$a=(a_1,\ldots,a_h)$ for the block sizes and $b=(b_1,\ldots,b_{h-1})$
+for the linearisation counts. Table~\ref{tab:survey-partitions} gives these parameters and the
+resulting terminal dimensions for each partitioned row of
+Table~\ref{tab:other-applications}.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Partitions used in Table~\ref{tab:other-applications}. The terminal system has
+$r$ variables and $r+u$ equations on each of the $q^u$ assignments.}
+\label{tab:survey-partitions}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrr@{}}\toprule
+Set & Block sizes $a$ & Linearisations $b$ & $r$ & $r+u$ & $k=u$\\\midrule
+QR-UOV V & $(101,3)$ & $(0)$ & 101 & 102 & 1\\
+\midrule
+MAYO1 & $(19,12,8,6,2)$ & $(16,10,6,5)$ & 3 & 36 & 33\\
+MAYO3 & $(23,14,9,8,2,1)$ & $(21,13,8,7,1)$ & 2 & 53 & 51\\
+MAYO5 & $(88,18)$ & $(2)$ & 86 & 122 & 36\\
+\midrule
+SNOVA I-B & $(62,10)$ & $(1)$ & 61 & 85 & 24\\
+SNOVA III-B & $(86,10)$ & $(1)$ & 85 & 109 & 24\\
+SNOVA V-B & $(105,10)$ & $(1)$ & 104 & 139 & 35\\
+\bottomrule\end{tabular*}
+\end{table}
+
+In~\eqref{eq:survey-partition}, $u=s_0-\sum_i a_i$, $r=a_1-b_1$ and
+$C_{\rm lin}=q^u\sum_{i<h}a_i b_i^2$. For each $i<h$, setup calls a
+square system of size $b_i+\sum_{j>i}a_j$ with multiplicity $a_i$.
+Each assignment calls one square system of size $a_h$ and one of size
+$a_i-b_i$ for each $2\le i<h$, followed by the terminal solve.
+
+\paragraph{Dense terminal budget for MAYO1 and MAYO3.}
+Put $s=r+u$ and $C=\binom{r+2}{2}$. We assume on each assignment
+that the degree-two coefficient block has rank $\binom{r+1}{2}$.
+Dense echelonisation of the full $s\times C$ affine input is priced at
+$sC^{\omega-1}$ for these two cases ($s\ge C$). In graded order every
+quadratic monomial is then a pivot. After reduction by these pivots,
+any new head is linear or constant. With Buchberger's product criterion,
+at most $r\binom r2$ pairs of distinct quadratic heads share a variable,
+and at most $r^2$ pairs have a linear head dividing a quadratic head.
+Distinct linear heads are coprime. Thus at most $P=r\binom r2+r^2$
+pairs need processing, all at degree at most three.
+With $W=\binom{r+3}{3}$ columns and at most two target rows per pair,
+summing~\eqref{eq:Phi} over batches gives the per-assignment budget
+\[
+ \widehat T(r,s)=sC^{\omega-1}+W^2(2P)+W(2P)^{\omega-1}.
+\]
+Indeed the mixed term for a batch of $v$ target rows is at most $W^2v$,
+and $\sum v^{\omega-1}\le(2P)^{\omega-1}$. Upper and Lower charge this
+budget on every assignment, including those that stop at input elimination.
+For these two rows the width substitution therefore affects only the
+auxiliary stages.
+
+\subsection{Matched costs for the application parameters}
+
+\paragraph{HybridF5 costs.}
+Fix the F4 route at the indicated $\omega$, including its explicit
+guesses and its choice of auxiliary solvers. For a residual with $r$
+variables and $m$ equations, let $H_\omega(r,m)$ be the field-operation
+time of HybridF5 in CryptographicEstimators 2.1.1, with $h=0$,
+constant-cost memory access, and its internal guess count optimised.
+We use the default solution-count model.\footnote{\url{https://github.com/Crypto-TII/CryptographicEstimators}}
+If F4 guesses $k$ variables on a square core of size $s$, its comparator
+costs $q^kH_\omega(s-k,s)$. At $k=0$ this is one call on the entire
+core. 
+For the shared trace in~\eqref{eq:survey-shared}, HybridF5 solves
+all $q$ residuals independently. For a partition in~\eqref{eq:survey-partition}
+it charges $L_jH_\omega(t_j,t_j)$ for each auxiliary system and
+$q^uH_\omega(r,r+u)$ for the terminal solves, with the same linear work.
+The matrix estimates condition on the stated staircase and pivot profiles
+and exclude slice selection, memory traffic and final solution extraction.
+
+\paragraph{Width sensitivity at fixed routes.}
+For each Lower entry in Tables~\ref{tab:applications}, \ref{tab:other-applications} and~\ref{tab:survey-exponents},
+we keep the Upper choice of reduction, guesses, auxiliary solvers and
+exceptional-branch solver. Equations~\eqref{eq:narrow-square}--\eqref{eq:narrow-shared}
+give the batch widths. The seed count $S_d^{\rm seed}$ and the
+characteristic-dependent width $A_d$ are derived below in the paragraph
+on substituting lower bounds for the width of Table~\ref{tab:refinedhybrid}.
+For MAYO5 and SNOVA, the dominant terminal stage uses
+\eqref{eq:narrow-many}. The auxiliary square stages use
+\eqref{eq:narrow-square}. Both estimates include the same input charges, WXL calls,
+linear work and enumeration multiplicities.
+
+For the MQOM rows below, each of the $q$ assignments is priced as a
+generic inconsistent branch. Lower uses the opening and return widths
+of~\eqref{eq:narrow-shared} for every assignment.
+
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{2pt}
+\caption{Sensitivity to $\omega$ and F4 column width, in $\log_2$ gate equivalents. Both exponent groups share the reduction and outer guess count. HybridF5 optimises internal guesses at each $\omega$.}
+\label{tab:survey-exponents}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{$\omega=2.37$} & \multicolumn{3}{c}{$\omega=2.25$} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Set & HybridF5 & Lower & Upper & HybridF5 & Lower & Upper & $k$\\\midrule
+uov-Ip & 151.91 & 109.10 & 123.70 & 146.07 & 104.29 & 119.30 & 0\\
+uov-Is & 171.24 & 161.18 & 164.66 & 166.17 & 146.01 & 157.96 & 1\\
+uov-III & 231.24 & 174.13 & 189.42 & 222.22 & 166.18 & 181.84 & 1\\
+uov-V & 300.46 & 230.82 & 246.68 & 289.00 & 219.99 & 236.29 & 1\\
+\midrule
+QR-UOV I & 167.02 & 126.52 & 140.02 & 160.60 & 120.93 & 134.74 & 1\\
+QR-UOV III & 236.23 & 183.10 & 197.46 & 227.05 & 174.64 & 189.39 & 1\\
+QR-UOV V & 315.42 & 249.28 & 264.45 & 303.31 & 237.48 & 253.10 & 1\\
+\midrule
+MQOM I & 174.03 & 158.38 & 168.39 & 168.62 & 151.20 & 160.97 & 1\\
+MQOM III & 250.02 & 234.12 & 245.23 & 242.62 & 223.12 & 234.01 & 1\\
+MQOM V & 324.50 & 309.83 & 321.72 & 314.77 & 295.01 & 306.68 & 1\\
+\midrule
+MAYO1 & 150.32 & 151.75 & 151.76 & 150.24 & 151.68 & 151.69 & 33\\
+MAYO3 & 222.96 & 223.10 & 223.10 & 222.95 & 223.08 & 223.08 & 51\\
+MAYO5 & 314.85 & 287.37 & 321.25 & 307.02 & 280.57 & 321.25 & 36\\
+\midrule
+SNOVA I-B & 226.27 & 203.38 & 229.19 & 220.46 & 198.40 & 229.19 & 24\\
+SNOVA III-B & 280.64 & 250.30 & 288.24 & 272.30 & 242.96 & 288.24 & 24\\
+SNOVA V-B & 352.16 & 317.91 & 362.18 & 342.25 & 309.38 & 362.18 & 35\\
+\bottomrule\end{tabular*}
+\end{table}
+
+\paragraph{Sources for WXL.}
+For UOV we quote the direct PWXL entry in the RAM model~\cite[Table~5]{UOV}.
+For QR-UOV at $q=127$ we use the classical WXL column~\cite[Table~11]{QRUOV}.
+At $q=31$ the round-three specification lists $(q,v,m,\ell)=(31,165,60,3)$
+among its additional parameters~\cite[Table~16]{QRUOV}. The classical
+WXL cost for this identical tuple is published in the round-two
+specification~\cite[Table~14]{QRUOVR2}. MQOM reports WXL guess counts of 15, 17 and 25 at levels I, III and V,
+respectively~\cite[Table~23]{MQOMR3}. The matched estimates in
+Table~\ref{tab:other-applications} use $k=17,21,30$ in that order.
+For MAYO we quote the direct column, which uses the partition estimate
+of Asanuma et al.\ with hybrid WXL~\cite[Table~5.1]{MAYOR3}~\cite[Theorem~1]{AsanumaPartition}.
+For SNOVA we use the \emph{Variable Partitioning} column~\cite[Table~12]{SNOVAR3}.
+Its hybrid sparse-matrix formula in Section~5.1.1 of the specification,
+with $N=n+1$ homogeneous variables, is the WXL formula of
+\cite[Theorem~1]{AsanumaPartition} in $n$ affine variables.

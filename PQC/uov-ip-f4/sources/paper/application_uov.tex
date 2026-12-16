@@ -1,0 +1,16 @@
+{\small\setlength{\tabcolsep}{2pt}
+\caption{Round-three UOV. Direct PWXL costs follow Table~5 of the UOV specification (RAM model).
+Gr{\"o}bner costs are $\log_2$ gate equivalents at $\omega=2.81$.
+WXL counts total guesses in the main residual system. The last $k$ counts outer guesses.
+Lower and Upper use the respective column-width bounds.}
+\label{tab:applications}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{WXL} & \multicolumn{4}{c}{Gr{\"o}bner basis}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Set & $(q,n_0,s_0)$ & Comp. & $k$ & HybridF5 & F4 (Lower) & F4 (Upper) & $k$\\\midrule
+uov-Ip & $(256,119,45)$ & 146~\cite{UOV} & 5 & 171.99 & 126.76 & 136.05 & 0\\
+uov-Is & $(16,160,64)$ & 162~\cite{UOV} & 14 & 189.25 & 166.59 & 174.83 & 12\\
+uov-III & $(256,193,72)$ & 216~\cite{UOV} & 7 & 262.23 & 209.96 & 215.85 & 1\\
+uov-V & $(256,259,96)$ & 277~\cite{UOV} & 6 & 341.82 & 270.80 & 284.86 & 1\\
+\bottomrule\end{tabular*}
+\par}

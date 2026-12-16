@@ -1,6 +1,6 @@
 window.YISHAN_REPORT_CONTENT = window.YISHAN_REPORT_CONTENT || {};
 window.YISHAN_REPORT_CONTENT["tip4-3r-official-modes"] = {
-  source: "tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md",
+  source: "HashCollision/tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md",
   markdown: {
     zh: `## 两种模式均得到 256 比特完整碰撞
 

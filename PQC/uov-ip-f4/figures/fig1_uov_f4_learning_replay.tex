@@ -1,0 +1,28 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{connector}{HTML}{D6E9D8}
+\definecolor{stage}{HTML}{FFF1BC}
+\definecolor{ink}{HTML}{233441}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, font=\sffamily\small, text=ink,
+ box/.style={draw=ink,thick,align=center,minimum height=12mm,text width=30mm,inner sep=5pt},
+ edge/.style={->,thick,draw=ink},lab/.style={font=\sffamily\footnotesize,align=center}]
+\node[box,fill=white] (public) at (0,0) {UOV public system\\45 quadrics\\119 variables};
+\node[box,fill=connector] (slice) at (4,0) {Transverse\\Thomae--Wolf\\slice};
+\node[box,fill=white] (core) at (8,0) {Affine square core\\44 quadrics\\44 variables};
+\node[box,fill=stage] (learn) at (8,-2.5) {Homogeneous F4\\learn independent\\rows and reducers};
+\node[box,fill=stage] (replay) at (13.5,-2.5) {Affine replay\\reduce lower-\\degree tails};
+\node[box,fill=white] (basis) at (13.5,0) {Reduced\\grevlex basis};
+\draw[edge] (public)--(slice);
+\draw[edge] (slice)--(core);
+\draw[edge] (core)--node[lab,left]{quadratic\\highest parts}(learn);
+\draw[edge,draw=green!40!black] (learn)--node[lab,below]{recorded\\trace}(replay);
+\draw[edge] (replay)--(basis);
+\draw[edge] (core.east)--++(.35,0) |- ([yshift=3mm]replay.west)
+ node[lab,pos=.35,right]{affine\\input};
+\node[lab] at (6,1.2) {$\mathbb F_{256}$\quad $\cdot$\quad no outer guessing};
+\node[lab] at (10,-3.65) {Regular highest parts, almost-revlex staircase and square prefix profiles};
+\end{tikzpicture}
+\end{document}

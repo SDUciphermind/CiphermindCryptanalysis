@@ -1,0 +1,135 @@
+\documentclass[runningheads,envcountsame,envcountsect]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext}\usepackage[varvw]{newtxmath}}{\usepackage{mathptmx}}
+\usepackage{booktabs,array,longtable,tabularx,graphicx,microtype,placeins,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{etoolbox}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\spnewtheorem{hypothesis}[theorem]{Hypothesis}{\bfseries}{\itshape}
+\spnewtheorem{model}[theorem]{Model}{\bfseries}{\rmfamily}
+\let\lncsendproof\endproof
+\renewcommand{\endproof}{\qed\lncsendproof}
+\providecommand{\qedhere}{\qed}
+\hypersetup{pdftitle={On the Complexity of the F4 Algorithm for MQ Systems},
+pdfauthor={Haohai Suo, Guowei Liu, Shiyao Chen, Meiqin Wang},
+pdfkeywords={MQ systems, F4, Multivariate cryptography, UOV}}
+\numberwithin{equation}{section}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\newcommand{\kk}{\mathbb K}
+\newcommand{\Fq}{\mathbb F_q}
+\newcommand{\LM}{\operatorname{LM}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Mon}{\operatorname{Mon}}
+\newcommand{\vars}{\operatorname{vars}}
+\newcommand{\minv}{\operatorname{minvar}}
+\newcommand{\maxv}{\operatorname{maxvar}}
+\newcommand{\lcmop}{\operatorname{lcm}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\Lset}{\Lambda}
+\newcommand{\Bset}{\mathcal B}
+\newcommand{\Ostar}{O^*}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\HS}{\operatorname{HS}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\maxvar}{\operatorname{maxvar}}
+\newcommand{\keep}{\operatorname{keep}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Rset}{\mathcal R}
+\newcommand{\Eset}{\mathcal E}
+\newcommand{\PathSet}{\mathcal L}
+\newcommand{\Bhat}{\widehat{\mathcal B}}
+\DeclareUrlCommand\leanid{\urlstyle{tt}\def\UrlBreaks{\do\_}}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.75}
+\allowdisplaybreaks
+\title{On the Complexity of the F4 Algorithm for MQ Systems}
+\titlerunning{Complexity of F4 for MQ Systems}
+\author{Haohai Suo\inst{1,2,3} \and Guowei Liu\inst{1,2,3} \and
+  Shiyao Chen\inst{1,2,3} \and Meiqin Wang\inst{1,2,3}}
+\authorrunning{H. Suo et al.}
+\institute{School of Cyber Science and Technology, Shandong University,
+  Qingdao, Shandong, China
+  \and State Key Laboratory of Cryptography and Digital Economy Security,
+  Shandong University, Qingdao, 266237, Shandong, China
+  \and Key Laboratory of Cryptologic Technology and Information Security,
+  Ministry of Education, Shandong University, Jinan, China\\
+  \email{haohai.suo@mail.sdu.edu.cn, guoweiliu@mail.sdu.edu.cn}\\
+  \email{shiyao.chen@sdu.edu.cn, mqwang@sdu.edu.cn}}
+\begin{document}
+\maketitle
+\begin{abstract}
+F4 estimates inform the security analysis of multivariate signatures.
+For $m$ regular homogeneous quadrics in $m$ variables, the dense Macaulay bound is
+$O^*(2^{2\omega m})$. At $\omega=2.81$, Kouba, Neiger and Safey El Din
+derive an $O^*(2^{3.783m})$ bound for traced F4 under the
+Moreno--Soc\'ias (MS) conjecture. Their analysis
+suggests learning the trace on the homogeneous parts for affine replay.
+
+In this work, without assuming MS, we prove that the peak F4 column
+count is $O^*((3\sqrt{3}/2)^m)$ for generic square systems of quadrics
+in characteristic zero. Under MS, a lattice-path upper bound and a one-round pivot lower bound
+give a peak of $2^{m+o(m)}$. The matrix
+phases cost $O^*(2^{\omega m})$ field operations. We also extend the
+matrix-cost analysis to affine and overdetermined systems.
+
+These bounds refine F4 complexity estimates for MQ-based multivariate
+signature schemes. In particular, for the uov-Ip square core at
+$\omega=2.81$, our model estimates the matrix cost at $2^{128.96}$ field
+operations, or $2^{136.05}$ gate equivalents, below the $2^{143}$-gate
+security target.
+
+We verify most of the main results in Lean, including the derivation of the
+matrix cost bound underlying the uov-Ip estimate from the model hypotheses.
+\keywords{MQ systems \and F4 \and Multivariate cryptography \and UOV}
+\end{abstract}
+\input{01_introduction}
+\input{02_model}
+\input{03_support}
+\input{04_paths}
+\input{05_cost}
+\input{affine_cost}
+\input{06_experiments}
+\input{07_applications}
+\input{08_conclusion}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\clearpage\appendix
+\section*{Appendix contents}
+\makeatletter
+\begingroup
+\c@tocdepth=2
+\small
+\@starttoc{apc}
+\endgroup
+% Copy appendix contents entries with their existing hyperlink destinations.
+\let\paperaddtocontents\addtocontents
+\renewcommand{\addtocontents}[2]{%
+  \paperaddtocontents{#1}{#2}%
+  \ifstrequal{#1}{toc}{\paperaddtocontents{apc}{#2}}{}}
+\makeatother
+\clearpage
+\setcounter{secnumdepth}{3}
+\input{app_round_bounds}
+\FloatBarrier
+\input{app_peak_bounds}
+\FloatBarrier
+\input{app_matrix_costs}
+\FloatBarrier
+\input{app_comparisons}
+\FloatBarrier
+\input{app_experiments}
+\FloatBarrier
+\input{app_cost_and_data}
+\FloatBarrier
+\input{app_lean}
+\end{document}

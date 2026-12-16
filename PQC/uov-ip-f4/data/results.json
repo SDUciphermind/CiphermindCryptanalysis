@@ -1,0 +1,361 @@
+{
+  "omega": 2.81,
+  "applications": [
+    {
+      "name": "uov-Ip",
+      "q": 256,
+      "n": 119,
+      "equations": 45,
+      "wxl": 146.0,
+      "wxl_guesses": 5,
+      "hybrid_f5": 171.99,
+      "f4_lower": 126.76,
+      "f4_upper": 136.05,
+      "outer_guesses": 0,
+      "source": "application_uov.tex"
+    },
+    {
+      "name": "uov-Is",
+      "q": 16,
+      "n": 160,
+      "equations": 64,
+      "wxl": 162.0,
+      "wxl_guesses": 14,
+      "hybrid_f5": 189.25,
+      "f4_lower": 166.59,
+      "f4_upper": 174.83,
+      "outer_guesses": 12,
+      "source": "application_uov.tex"
+    },
+    {
+      "name": "uov-III",
+      "q": 256,
+      "n": 193,
+      "equations": 72,
+      "wxl": 216.0,
+      "wxl_guesses": 7,
+      "hybrid_f5": 262.23,
+      "f4_lower": 209.96,
+      "f4_upper": 215.85,
+      "outer_guesses": 1,
+      "source": "application_uov.tex"
+    },
+    {
+      "name": "uov-V",
+      "q": 256,
+      "n": 259,
+      "equations": 96,
+      "wxl": 277.0,
+      "wxl_guesses": 6,
+      "hybrid_f5": 341.82,
+      "f4_lower": 270.8,
+      "f4_upper": 284.86,
+      "outer_guesses": 1,
+      "source": "application_uov.tex"
+    },
+    {
+      "name": "QR-UOV I",
+      "q": 127,
+      "n": 210,
+      "equations": 54,
+      "wxl": 160.0,
+      "wxl_guesses": 5,
+      "hybrid_f5": 190.54,
+      "f4_lower": 145.99,
+      "f4_upper": 156.31,
+      "outer_guesses": 0,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "QR-UOV III",
+      "q": 127,
+      "n": 306,
+      "equations": 78,
+      "wxl": 222.0,
+      "wxl_guesses": 7,
+      "hybrid_f5": 266.14,
+      "f4_lower": 215.02,
+      "f4_upper": 226.39,
+      "outer_guesses": 1,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "QR-UOV V",
+      "q": 127,
+      "n": 411,
+      "equations": 105,
+      "wxl": 288.0,
+      "wxl_guesses": 7,
+      "hybrid_f5": 353.77,
+      "f4_lower": 289.94,
+      "f4_upper": 303.59,
+      "outer_guesses": 1,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MQOM I",
+      "q": 16,
+      "n": 64,
+      "equations": 64,
+      "wxl": 165.6,
+      "wxl_guesses": 15,
+      "hybrid_f5": 190.38,
+      "f4_lower": 170.63,
+      "f4_upper": 177.12,
+      "outer_guesses": 17,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MQOM III",
+      "q": 16,
+      "n": 96,
+      "equations": 96,
+      "wxl": 235.1,
+      "wxl_guesses": 17,
+      "hybrid_f5": 275.4,
+      "f4_lower": 246.0,
+      "f4_upper": 257.09,
+      "outer_guesses": 21,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MQOM V",
+      "q": 16,
+      "n": 128,
+      "equations": 128,
+      "wxl": 302.1,
+      "wxl_guesses": 25,
+      "hybrid_f5": 357.36,
+      "f4_lower": 318.31,
+      "f4_upper": 336.28,
+      "outer_guesses": 30,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MAYO1",
+      "q": 16,
+      "n": 880,
+      "equations": 80,
+      "wxl": 150.0,
+      "wxl_guesses": 33,
+      "hybrid_f5": 150.74,
+      "f4_lower": 152.32,
+      "f4_upper": 152.33,
+      "outer_guesses": 33,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MAYO3",
+      "q": 16,
+      "n": 1298,
+      "equations": 108,
+      "wxl": 222.0,
+      "wxl_guesses": 51,
+      "hybrid_f5": 222.98,
+      "f4_lower": 223.22,
+      "f4_upper": 223.22,
+      "outer_guesses": 51,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "MAYO5",
+      "q": 16,
+      "n": 1848,
+      "equations": 142,
+      "wxl": 296.0,
+      "wxl_guesses": 32,
+      "hybrid_f5": 341.79,
+      "f4_lower": 312.34,
+      "f4_upper": 322.57,
+      "outer_guesses": 36,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "SNOVA I-B",
+      "q": 16,
+      "n": 744,
+      "equations": 96,
+      "wxl": 214.0,
+      "wxl_guesses": 21,
+      "hybrid_f5": 246.39,
+      "f4_lower": 221.67,
+      "f4_upper": 230.49,
+      "outer_guesses": 24,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "SNOVA III-B",
+      "q": 16,
+      "n": 1032,
+      "equations": 120,
+      "wxl": 262.0,
+      "wxl_guesses": 24,
+      "hybrid_f5": 308.64,
+      "f4_lower": 277.27,
+      "f4_upper": 289.3,
+      "outer_guesses": 24,
+      "source": "application_other.tex"
+    },
+    {
+      "name": "SNOVA V-B",
+      "q": 16,
+      "n": 1350,
+      "equations": 150,
+      "wxl": 325.0,
+      "wxl_guesses": 30,
+      "hybrid_f5": 385.78,
+      "f4_lower": 349.23,
+      "f4_upper": 363.21,
+      "outer_guesses": 35,
+      "source": "application_other.tex"
+    }
+  ],
+  "experiments": [
+    {
+      "m": 3,
+      "trials": 1024,
+      "passing": 1010,
+      "passing_peak": 8,
+      "failing_peak": 9,
+      "bound_peak": 10,
+      "passing_ops": 7.91,
+      "failing_ops": 8.14,
+      "model_ops": 8.18
+    },
+    {
+      "m": 4,
+      "trials": 1024,
+      "passing": 1006,
+      "passing_peak": 20,
+      "failing_peak": 20,
+      "bound_peak": 30,
+      "passing_ops": 11.12,
+      "failing_ops": 11.1,
+      "model_ops": 11.9
+    },
+    {
+      "m": 5,
+      "trials": 1024,
+      "passing": 1003,
+      "passing_peak": 44,
+      "failing_peak": 44,
+      "bound_peak": 61,
+      "passing_ops": 14.03,
+      "failing_ops": 14.07,
+      "model_ops": 14.93
+    },
+    {
+      "m": 6,
+      "trials": 1024,
+      "passing": 1004,
+      "passing_peak": 81,
+      "failing_peak": 90,
+      "bound_peak": 146,
+      "passing_ops": 16.93,
+      "failing_ops": 17.09,
+      "model_ops": 17.75
+    },
+    {
+      "m": 7,
+      "trials": 1024,
+      "passing": 998,
+      "passing_peak": 163,
+      "failing_peak": 163,
+      "bound_peak": 306,
+      "passing_ops": 19.7,
+      "failing_ops": 19.7,
+      "model_ops": 20.4
+    },
+    {
+      "m": 8,
+      "trials": 1024,
+      "passing": 1001,
+      "passing_peak": 339,
+      "failing_peak": 342,
+      "bound_peak": 816,
+      "passing_ops": 22.74,
+      "failing_ops": 22.75,
+      "model_ops": 23.58
+    },
+    {
+      "m": 9,
+      "trials": 1024,
+      "passing": 987,
+      "passing_peak": 656,
+      "failing_peak": 660,
+      "bound_peak": 1562,
+      "passing_ops": 25.44,
+      "failing_ops": 25.47,
+      "model_ops": 26.25
+    },
+    {
+      "m": 10,
+      "trials": 1024,
+      "passing": 996,
+      "passing_peak": 1289,
+      "failing_peak": 1310,
+      "bound_peak": 3765,
+      "passing_ops": 28.38,
+      "failing_ops": 28.42,
+      "model_ops": 29.17
+    }
+  ],
+  "trace": [
+    {
+      "name": "Direct affine F4",
+      "field_ops": 133.46,
+      "peak_degree": 27,
+      "peak_rows": 49.67,
+      "peak_columns": 49.67,
+      "coefficient_bits": 96.57
+    },
+    {
+      "name": "One guess, separate F4 runs",
+      "field_ops": 134.73,
+      "peak_degree": 23,
+      "peak_rows": 47.13,
+      "peak_columns": 47.08,
+      "coefficient_bits": 92.7
+    },
+    {
+      "name": "Learning and replay",
+      "field_ops": 128.96,
+      "peak_degree": 26,
+      "peak_rows": 46.65,
+      "peak_columns": 46.46,
+      "coefficient_bits": 93.25
+    },
+    {
+      "name": "Homogeneous learning",
+      "field_ops": 128.1,
+      "peak_degree": 26,
+      "peak_rows": 46.65,
+      "peak_columns": 46.46,
+      "coefficient_bits": 93.25
+    },
+    {
+      "name": "Affine replay",
+      "field_ops": 127.82,
+      "peak_degree": 26,
+      "peak_rows": 49.58,
+      "peak_columns": 49.61,
+      "coefficient_bits": 91.35
+    }
+  ],
+  "arithmetic": {
+    "rounded_stage_sum": 128.96678220783613,
+    "uniform_gate_factor": 136,
+    "gate_interval": [
+      136.05146284125033,
+      136.05246284125033
+    ],
+    "direct_to_trace_ratio": 22.627416997969522,
+    "storage_ratio": 9.986644391212849,
+    "coefficient_bytes_log2": 90.25,
+    "target_gap": 6.949999999999989,
+    "hypothesis_probability": 0.8417881591323788,
+    "change_order_log2": 118.09477485748907,
+    "lefschetz_exponent": 3.5648875021634687,
+    "macaulay_exponent": 5.62
+  }
+}

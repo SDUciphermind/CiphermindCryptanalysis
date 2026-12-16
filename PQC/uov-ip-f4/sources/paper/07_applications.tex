@@ -1,0 +1,124 @@
+\section{Applications to post-quantum MQ parameters}\label{sec:applications}
+
+We estimate F4 costs for five MQ-based signature schemes. The
+Thomae--Wolf and Hashimoto reductions give square cores for UOV and
+QR-UOV, respectively~\cite{ThomaeWolf,Hashimoto}. The MQOM systems are
+already square, while for MAYO and SNOVA we estimate the auxiliary and
+terminal solves arising from variable partitions~\cite{AsanumaPartition}.
+We compare F4 with HybridF5 on the same subproblems and report the
+published WXL estimates alongside them.
+F4 costs are computed by the accompanying estimator, which provides
+the model and parameter details.
+
+\subsection{UOV}\label{sec:hybrid-applications}
+
+For each round-three UOV parameter set, eliminating one equation leaves
+a square core of dimension $s_0-1$ without enumeration~\cite{ThomaeWolf,UOV}.
+\paragraph{The uov-Ip square core.}
+For uov-Ip, the Thomae--Wolf slice reduces the 45 public quadrics in
+119 variables to 44 quadrics in 44 variables over $\mathbb F_{256}$. To relate the slice to the finite-field
+experiments, let $O$ denote the oil subspace and $\mathcal Q_O$ the
+space of homogeneous quadratic forms that vanish identically on $O$.
+
+\begin{corollary}[Affine distribution on a transverse UOV slice]\label{cor:tw-affine}
+Fix $O$ and sample $Q_1,\ldots,Q_{s_0}$ independently and uniformly from
+$\mathcal Q_O$ over $\Fq$. Let $A=b+W$ be an affine slice chosen using
+only $Q_1$, a fixed target and independent randomness. Suppose that
+$Q_1|_A=t_1\ne0$ and $W\cap O=0$. Conditional on $Q_1$ and $A$, the
+remaining equations restricted to $A$, with their fixed targets
+subtracted, are independent uniform polynomials of degree at most two
+in $\dim W$ variables.
+\end{corollary}
+
+By Corollary~\ref{cor:tw-affine}, the quadratic highest parts on a
+transverse slice have the same distribution as a uniform homogeneous
+square system of the same dimension (proof in Appendix~\ref{app:transverse-uov}).
+For dimensions three through ten over $\mathbb F_{256}$,
+Table~\ref{tab:uov-joint-cost} reports learning costs and the observed
+frequency with which the highest parts are regular, their initial ideal
+is almost-revlex and all square prefix profiles hold. For a transverse
+slice in 44 variables, the degree-wise pivot model predicts that these
+conditions hold jointly with probability about $84\%$
+(Appendix~\ref{app:uov-square-joint}).
+
+Under these conditions and at $\omega=2.81$, homogeneous learning and
+affine replay on the 44-variable core together require an estimated
+$2^{128.96}$ field operations and peak storage of $2^{93.25}$ coefficient
+bits (Table~\ref{tab:uov-trace}). Learning accounts for $2^{128.10}$
+field operations and sets the storage peak. Replay reaches a wider
+matrix but retains fewer target rows and costs an estimated $2^{127.82}$
+field operations. Direct affine F4 has an estimated matrix cost
+$22.5$ times as high and a storage peak about ten times as large.
+
+\begin{table}[!htb]\centering
+
+\small
+\caption{Matrix costs for the 44-variable uov-Ip core, in base-two logarithms at $\omega=2.81$. The one-guess row prices 256 sequential assignments at the generic branch cost.}
+\label{tab:uov-trace}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & & \multicolumn{4}{c}{Batch at peak storage}\\\cmidrule(l){3-6}
+Computation & Field ops & Degree & Rows & Columns & Coeff. bits\\\midrule
+Direct affine F4     &133.46&27&49.67&49.67&96.57\\
+One guess, separate F4 runs &134.73&23&47.13&47.08&92.70\\\midrule
+\textbf{Learning and replay} &\textbf{128.96}&26&46.65&46.46&\textbf{93.25}\\
+\quad Homogeneous learning &128.10&26&46.65&46.46&93.25\\
+\quad Affine replay        &127.82&26&49.58&49.61&91.35\\\bottomrule
+\end{tabular}
+\end{table}
+
+The zero-guess computation costs $2^{136.05}$ gate equivalents at 136 gate equivalents per field operation,
+below the $2^{143}$-gate security bound in Table~\ref{tab:refinedhybrid}.
+Pricing multiplications and sparse updates separately in the binary-field
+circuit model gives $2^{134.81}$ gates for the same matrix work.
+
+These prices cover matrix arithmetic. The coefficient storage is for
+one batch at a time; trace indices and monomial tables require
+additional storage. Appendix~\ref{app:application-survey} gives the
+circuit prices and the separate change-of-order estimate.
+
+With one guess, sharing a trace across the inconsistent branches lowers
+the estimate from $2^{134.73}$ to $2^{130.50}$ field operations, still
+above the zero-guess square cost.
+
+Applying the same cost model to the round-three UOV parameter sets gives
+the estimates in Table~\ref{tab:applications}. The published WXL costs
+refer to $s_0$ public equations in $n_0$ variables over $\mathbb F_q$. At $\omega=2.81$, Upper gives the lowest F4 estimate on the unpartitioned core among the routes
+in Section~\ref{sec:application-costs}. Lower evaluates the same
+route and guess count using lower bounds on the F4 column widths.
+For uov-Ip the two-stage matrix estimate changes from $2^{136.05}$
+to $2^{126.76}$ gate equivalents under this substitution.
+The last column gives the outer guess count $k$ shared by HybridF5 and the two F4 estimates. HybridF5 uses CryptographicEstimators on these
+subproblems and optimises its internal guesses separately. All three columns use
+$2(\log_2 q)^2+\log_2 q$ gate equivalents per field
+operation~\cite{AsanumaPartition}. The published WXL costs retain their source's choice of guesses, cost
+convention and precision. Table~\ref{tab:survey-exponents} gives the fixed-guess comparisons at $\omega=2.37$ and $\omega=2.25$.
+
+At $\omega=2.81$ and $2.25$ (Tables~\ref{tab:applications} and~\ref{tab:survey-exponents}), the lowest F4
+estimate for uov-Ip uses the square core without guessing.
+
+\begin{table}[!htb]\centering
+\input{application_uov}
+\end{table}
+
+\FloatBarrier
+
+\subsection{QR-UOV, MQOM, MAYO and SNOVA}
+
+Table~\ref{tab:other-applications} samples round-three parameters over
+$\mathbb F_{16}$ and $\mathbb F_{127}$.
+For QR-UOV we use the public scalar system with $\ell=3$ and compare
+Hashimoto reductions with variable partitions~\cite{Hashimoto,QRUOV,AsanumaPartition}.
+The GF(16) MQOM systems are already square~\cite{MQOMR3}.
+
+For the partitioned QR-UOV, MAYO and SNOVA instances, we use
+\eqref{eq:survey-partition}, with F4 for every auxiliary and terminal solve.
+The matched HybridF5 column uses the same subproblems and multiplicities.
+For the small terminal systems, Lower and Upper share the same dense
+cost budget, assuming that the terminal quadratic coefficients span all
+quadratic monomials on each assignment; only auxiliary stages use
+different width bounds.
+Table~\ref{tab:survey-partitions} gives the fixed partitions, and
+Appendix~\ref{app:application-survey} derives the dense terminal budget.
+
+\input{application_other}
+\FloatBarrier

@@ -1,0 +1,384 @@
+\section{Peak widths and their tightness}\label{app:peak-bounds}
+
+\subsection{Peak size of the containing region}
+
+\begin{proposition}[Peak size of the containing region]\label{prop:peak}
+Suppose the specialised quotient has last nonzero degree
+$E=\lfloor m/2\rfloor$. For
+$\mathcal D=\{d\ge3:S_{d-2}\ne\varnothing\}$,
+\[
+ \Nm(m,E+1)\le |\Aset_{E+2}|\le\max_{d\in\mathcal D}|\Aset_d|\le\Nm(m,E+2).
+\]
+Consequently the peak size of this region is
+$\Theta(m^{-1/2}(3\sqrt3/2)^m)$.
+\end{proposition}
+\begin{proof}
+The specialised standard set $S_E^{(m-1)}$ is nonempty. Restriction
+therefore shows that $\tau_E$ has $x_m$-exponent zero.
+Every degree-$(E+2)$ monomial divisible by $x_m$ has a tail strictly
+below $\tau_E$, and hence lies in $\Aset_{E+2}$. There are
+$\Nm(m,E+1)$ such monomials. The upper bound is
+Corollary~\ref{thm:uniform}; Stirling's formula gives the stated order.
+\end{proof}
+
+\begin{proposition}[Middle-degree seed count]\label{prop:seed-rate}
+Let $m=2E\ge4$. Suppose $J$ is strongly stable and the last nonzero
+degree after setting $x_m=0$ is $E$. Then
+\[
+ \Nm(m,E+1)\le V_{E+2}\le\Nm(m,E+2).
+\]
+In particular $V_{E+2}=2^{am+O(\log m)}$.
+\end{proposition}
+\begin{proof}
+Strong stability and a nonempty specialised standard set in degree $E$
+give $x_{m-1}^E\notin J$. The cutoff gives $x_{m-1}^{E+1}\in J$,
+so this pure power is a minimal generator. Hence
+$x_1x_{m-1}^{E+1}\in\mathcal E_{E+2}$. Every degree-$(E+2)$ monomial
+containing $x_m$ precedes this seed. These monomials number
+$\Nm(m,E+1)$; the upper bound is the ambient degree count.
+Stirling's formula gives the rate.
+\end{proof}
+
+Under the square Hilbert and Lefschetz conditions,
+$\gamma_{E+1,m}=\binom mE/(E+1)=2^{m+O(\log m)}$, by the
+strong-stability kernel count in Appendix~\ref{app:kns-counts}.
+Thus the pair envelope $\sum_i(i-1)\gamma_{E+1,i}$ has rate $1$ at
+this same degree. Also $h_{E+2}^{\rm seed}\le H_{E+2}=O^*(2^m)$,
+so $V_{E+2}-h_{E+2}^{\rm seed}$ has rate $a$. Substitution into the
+triangular elimination expression retains the exponent $2a+\omega-2$.
+A smaller exponential rate requires tighter control of the actual column count
+or reducer elimination within the seed segment.
+
+\subsection{Upper bounds for the reachable columns}
+
+For $i<m$, let $F_j(s)$ count degree-$s$ monomials in $x_i,\ldots,x_j$
+satisfying the zero-excess prefix caps. Start at $F_{i-1}(s)={\bf1}_{s=0}$
+and extend each row by zero beyond $D_j$. For $s\le D_j$,
+$F_j(s)=\sum_{t=0}^s F_{j-1}(t)$. Put $n=\lfloor m/2\rfloor$,
+$N_w(i)=\sum_{s=0}^n w(s)F_{m-1}(s)$ and $B_w=\sum_{s=0}^n w(s)\binom ms$.
+We use the weights $1$ and $v(s)=m+1-2s$.
+
+In Theorem~\ref{thm:count}, let $i$ be the index of the last deleted
+factor. Its predecessors form an arbitrary degree-$(C-1)$ monomial in
+the first $i$ variables. The remaining factors have indices at least $i$
+and satisfy the zero-excess caps. Conversely these data recover the
+monomial, with the final exponent fixed by its degree. For $d\ge C\ge1$,
+\[
+ |\mathcal L_C(d)|=
+ \binom{m+C-2}{C-1}
+ +\sum_{i=1}^{m-1}\binom{i+C-2}{C-1}
+    \sum_{s=0}^{\min(n,d-C)} F^{(i)}_{m-1}(s),
+\]
+where the superscript records the starting index. For the affine union
+$\mathcal A=\{M\in\mathcal L_2(\deg M):\deg M+d_{m-1}(M)\le m+4\}$
+of Proposition~\ref{prop:affine-prefix}, a retained prefix of degree $s$
+with $i<m$ permits total degrees $s+2,\ldots,m+2-s$. Thus
+\[
+ |\mathcal A|=(m+1)(m+2)+\sum_{i=1}^{m-1}i N_v(i).
+\]
+The boundary term counts degrees zero and one, the products
+$x_jx_m^{d-1}$ with $j<m$, $2\le d\le m+3$, and the pure powers
+$x_m^d$ with $2\le d\le m+4$.
+
+\paragraph{Decay in the starting index.}
+For either weight we claim
+\[
+ N_w(i)\le A_w B_w\exp\bigl(-(i+1)^2/(120m)\bigr),
+ \qquad A_1=4.61,\quad A_v=4.64 .
+\]
+Set $q_j(s)=F_j(s)/H_s^{(j+1)}$ on $0\le s\le D_j$, zero above.
+Dividing the prefix recurrence by its Hilbert row gives
+\[
+ q_j(s)=\theta q_j(s-1)+(1-\theta)q_{j-1}(s),\qquad
+ \theta=H_{s-1}^{(j+1)}/H_s^{(j+1)},\qquad q_j(0)=1 .
+\]
+The row operator taking $q_{j-1}$ to $q_j$ is positive and has row
+sums at most one by Proposition~\ref{thm:rows}. In particular $0\le q\le1$.
+Induction on $j+s$ gives $q_j(s-1)\ge q_j(s)\ge q_{j-1}(s)$, since
+$q_j(s-1)\ge q_{j-1}(s-1)\ge q_{j-1}(s)$ and the recurrence is convex.
+
+For $1\le s\le(j+1)^2/(16m)$ we have $s\le D_j$ and
+$\theta<(6/5)s/(j+1)$. Indeed, logarithmic differentiation of
+$(1-z)^{m-j-1}(1+z)^m$ gives its signed coefficients $h_t$ the recurrence
+$(t+1)h_{t+1}=(j+1)h_t-(2m-j-t)h_{t-1}$. For $0\le t<s$
+the larger root $R_t$ of $(t+1)X^2-(j+1)X+2m-j-t=0$ exceeds
+$5(j+1)/(6(t+1))>1$, since $4(t+1)(2m-j-t)<(j+1)^2/2$.
+It decreases with $t$, since $(t+1)(2m-j-t)$ increases in this range.
+Starting at $h_1/h_0=j+1>R_0$, the recurrence gives
+$h_{t+1}/h_t>R_t$. Hence the differences $h_s-h_{s-1}$ stay positive
+and the reciprocal ratio satisfies the claimed bound.
+
+On a block $a<j\le b$ take $0\le l\le h\le(a+2)^2/(16m)$ and $a+2\le m$.
+For $u=3/5$ and $\beta_j=1-(1-u)((a+2)/(j+2))^{7/5}$, propagation of
+the indicator of $s\le l$ from row $a$ gives at most $u^{-l}\beta_j^s$ for
+$s\le h$. The comparison holds initially and at $s=0$. To check its
+recurrence, write $y=1/\beta_j-1$ and
+$\delta=1-\beta_{j-1}/\beta_j\ge(7/5)y/(j+1)$ by Bernoulli's inequality.
+The required inequality is $1-(1-\delta)^s\ge\theta y/(1-\theta)$.
+Its left side is at least $s\delta/(1+s\delta)$. Substituting the lower
+bound on $\delta$ and upper bound on $\theta$ reduces the claim to
+$s/((j+1)\beta_j)\le5/6-5/7$, which follows from $5/48<5/42$.
+
+Start at $r_0=i-1$ and take $r_k=\min(2^k(i+1)-2,m-1)$ up to the
+first terminal row $r_L=m-1$. Put $s_0=0$,
+$s_1=\lfloor(i+1)^2/(16m)\rfloor$ and $s_k=4^{k-1}s_1$ for $k\ge1$.
+If $s_1=0$, $q\le1$ suffices. Otherwise each block satisfies the height
+condition with $h=s_k\le m/16$. At its start monotonicity bounds $q$ by
+the indicator of $s\le s_{k-1}$ plus $q_{r_{k-1}}(s_{k-1})$, with
+additive term zero on the first block. The terminal $\beta$ on each block
+is at most $f=1-(2/5)2^{-7/5}$. Both $f$ and $f^4/u$ are below $\rho=7/8$.
+Propagation contracts constants, so summing the block estimates gives
+\[
+ q_{m-1}(s_L)\le \rho^{s_1}+\sum_{j\ge0}\rho^{4^j s_1}
+ \le (1+(1-\rho^3)^{-1})\rho^{s_1}
+ \le (5448/1183)e^{-(i+1)^2/(120m)} .
+\]
+Here $\log(8/7)>16/120$. Monotonicity controls every $s\ge s_L$.
+For smaller heights the binomial generating function at $1/16$
+bounds their unweighted mass by $(16^{1/16}17/16)^m<2^m e^{-0.459m}$.
+Both $B_w\ge2^{m-1}$. For $m\ge16$, after division by $B_w$ and the
+claimed exponential factor the remaining mass is at most
+$2e^{-(0.459-1/120)m}<0.0015$ for $w=1$ and
+$2(m+1)e^{-(0.459-1/120)m}<0.026$ for $w=v$. For $m<16$ this range
+is empty. This proves the two constants.
+
+\paragraph{Summing the stripped counts.}
+Binomial symmetry gives $B_1\le(1+1/\sqrt{m+1})2^{m-1}$.
+Telescoping $(m-2s)\binom ms=m(\binom{m-1}s-\binom{m-1}{s-1})$
+gives $B_v=B_1+m\binom{m-1}n\le(1+\sqrt{m+1})2^{m-1}$.
+Both estimates use $4^{-t}\binom{2t}t\le(2t+1)^{-1/2}$, by induction.
+Since $\sum_{i=1}^{m-1}i e^{-(i+1)^2/(120m)}
+\le\int_0^\infty x e^{-x^2/(120m)}\,dx=60m$, we obtain
+\begin{align*}
+ |\mathcal L_2(d)|&\le m+139m(1+1/\sqrt{m+1})2^m,\\
+ |\mathcal A|&\le (m+1)(m+2)+140m(1+\sqrt{m+1})2^m .
+\end{align*}
+For a finite homogeneous instance one can take the smaller of this bound
+and the original binomial bound in Theorem~\ref{thm:count}, or evaluate
+the stripped count at its actual degree. For fixed $C\ge1$ the same integral with $O_C(x^{C-1})$ in place
+of $x$ gives $O_C(m^{C/2}2^m)$. The $i=m$ term and all degrees
+$d<C$ contribute only polynomially in $m$.
+
+\subsection{Peak width and its exponential rate}\label{app:width-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+Fix $m,J,d$. For $d\ge3$, Theorem~\ref{thm:closure} gives
+$\Rset_d\subseteq\Bhat(d)\subseteq\PathSet_2(d)$.
+Theorem~\ref{thm:count} with $C=2$ gives the strict upper bound, and
+Proposition~\ref{res:reflect} gives the column inclusion. At $d=2$ the closure has
+exactly $\binom{m+1}{2}$ elements. At $d>m+2$ a seed would require a
+generator with a standard divisor of degree $d-2>m$. The seed set and
+its closure are empty.
+
+For the lower bound let $m\ge4$, $e=\lceil m/2\rceil+1$ and $d=e+1\le m$.
+The reflected degree $m+1-e=\lfloor m/2\rfloor$ has a nonempty standard
+slice in the first $m-1$ variables by Proposition~\ref{thm:rows}.
+Proposition~\ref{res:reflect} gives a generator $v\in G_e$ with $\maxvar(v)=m$.
+For each $u\in S_d$ other than $x_m^d$, choose a factor $x_i$ with $i<m$.
+The divisor $w=u/x_i$ is standard, and almost-revlex gives $w\prec v$.
+Thus the seed $x_i v$ reaches $u=x_iw$ in one step. In particular
+\[
+       |\Rset_{\lceil m/2\rceil+2}|
+           \ge \binom m{\lceil m/2\rceil+2}-1 .
+\]
+The ratio of this binomial coefficient to the central one tends to one
+by the adjacent-binomial formula. Stirling's formula gives order
+$2^m/\sqrt m$. Taking binary logarithms of the two bounds and dividing
+by $m$ gives the rate for $P_m$. Since an almost-revlex ideal is strongly
+stable, Proposition~\ref{prop:actual-width-lower} gives
+$W_m=\Omega(2^m/m)$. Together with $W_m\le P_m$, this gives the actual
+peak rate.
+\end{proof}
+
+\subsection{Columns forced in one square round}\label{app:forced-peak}
+
+Let $b$ be largest with $\binom{b+1}{2}\le m$. The first $m$ quadratic
+pivots contain all degree-two monomials in $x_1,\ldots,x_b$ on the
+generic input locus. Thus each standard monomial has degree at most one
+in this block. For a set $T$ of standard monomials of one degree,
+\[
+ \left|\bigcup_{i=1}^b x_iT\right|\ge (b+1)|T|/2 .
+\]
+Indeed, group by the factor outside the block. A singleton of block
+degree zero gives $b$ products. A group of $\ell$ distinct block
+variables gives $b\ell-\binom{\ell}{2}$ products.
+
+\begin{proposition}[Generic square widths]\label{prop:generic-square-widths}
+For generic square quadrics in characteristic zero, the homogeneous
+and affine peak widths of the pair-half model are respectively
+$\Omega(2^m/\sqrt m)$ and $\Omega(2^m)$. On a nonempty generic
+square almost-revlex locus, put
+\[
+ a=D_{m-2}=\left\lceil(m+2-\sqrt{m+2})/2\right\rceil-1,\quad
+ e=m+1-a,\quad \nu=m+1-2a .
+\]
+For $m\ge5$, round $e+1$ has at least
+$\tfrac{b+1}{2}\binom m{a-1}$ homogeneous columns, or
+$\tfrac{b+1}{2}\nu\binom ma$ affine columns, generically in each
+parameter space. These are $\Omega(2^m)$ and $\Omega(\sqrt m\,2^m)$.
+The finite bounds hold in characteristic zero, and also in characteristic
+$p>a$ for the homogeneous bound and $p>\max(a,\nu)$ for the affine bound.
+Genericity is over the algebraic closure.
+\end{proposition}
+\begin{proof}
+For a minimal head $v$ with largest variable $x_j$, every $x_iv$ with
+$i<j$ is a selected pair head at the next degree. Indeed,
+$x_iv/x_j$ lies in the ideal by strong stability. A minimal divisor
+of this monomial precedes $v$ in degree or in the decreasing order of
+insertion at the same degree. Its lcm with $v$ is $x_iv$.
+A proper mixed lcm dividing $x_iv$ would equal $v$, contradicting
+minimality. This proves both survival of a pair with endpoint $v$ at
+insertion and survival under subsequent chain deletion. The pair-halves
+therefore include $x_i f_v$, where $f_v$ is the extracted row.
+
+For the regular square staircase with strongly stable heads and strong
+Lefschetz last variable, write $S_t^{(m-1)}$ for the standard monomials
+of degree $t$ avoiding $x_m$. For $t<m/2$, the heads divisible by $x_m$
+in degree $e=m+1-t$ are exactly
+$x_m^{m+1-2t}S_t^{(m-1)}$. Indeed these heads are
+$x_m S_{e-1}\setminus S_e$ by strong stability. Reflection gives
+$S_{e-1}=x_m^{2e-2-m}S_t$ and $S_e=x_m^{2e-m}S_{t-1}$,
+with $S_{-1}$ empty. These hypotheses hold generically in characteristic
+zero as in Section~\ref{sec:support}. Take
+$t=\lfloor(m-\sqrt m)/2\rfloor$. The block count gives
+$(b+1)H_t^{(m-1)}/2$ distinct seeds in one round.
+Here $H_t^{(m-1)}=\binom mt-\binom m{t-1}=\Theta(2^m/m)$.
+
+For the stronger bounds take $t=a$. The displayed cutoff follows from
+the first nonpositive second binomial difference, whose sign is that of
+$(m+2-2t)^2-(m+2)$. Injectivity of multiplication by $x_{m-1}$ in
+the specialised staircase through degree $a$ gives
+$w=x_{m-1}^{a-h}u\in S_a^{(m-1)}$ for $u\in S_h^{(m-1)}$, $h\le a$.
+Indeed, a grevlex relation with head divisible by the last variable of
+the specialised ring is divisible by that variable and injectivity
+allows cancellation. Put $v=x_m^\nu w$.
+
+First consider homogeneous reduced rows. Apply the shear
+$x_{m-1}\mapsto x_{m-1}+\lambda x_m$. It preserves leading monomials.
+Standard tails stay standard by strong stability. Every moved term of
+$v$ is standard as well: its factor outside $x_m$ divides $w$, has
+degree at most $a-1=m-e$, and extends to a standard degree-$e$ monomial
+by injectivity and reflection in $x_m$. Hence the sheared row remains
+the reduced row. For $h<a$ its coefficient at $x_m^{e-h}u$ has leading
+$\lambda$-term $\binom{\deg_{x_{m-1}}w}{a-h}\lambda^{a-h}$ from the head.
+The standard degree-$e$ tails have outside degree at most $a-1$, so
+contribute lower powers. The coefficient is nonzero in the stated
+characteristics. Multiplication by the first $b$ variables gives
+disjoint slices by last exponent. Summing the block count and using
+$\sum_{h=0}^{a-1}H_h^{(m-1)}=\binom m{a-1}$ proves the homogeneous bound.
+
+For affine rows translate the homogeneous system by $x\mapsto x+\alpha$.
+Proper divisors of a minimal head are standard, as are divisors of
+standard tails. Translation therefore preserves reduced form. For
+$0\le c<\nu$, the coefficient at $x_m^c u$ contains the parameter
+monomial $\alpha_m^{\nu-c}\alpha_{m-1}^{a-h}$ with coefficient
+$\binom{\nu}{c}\binom{\deg_{x_{m-1}}w}{a-h}$ from $v$ alone.
+It survives under the affine characteristic condition. The block products
+for distinct $(c,h)$ have distinct last exponents or total degrees.
+Summing up to $a$ gives the claimed factor $\nu\binom ma$.
+Without the almost-revlex assumption, take instead
+$t=\lfloor(m-\sqrt{2m})/2\rfloor$, $w=u\in S_t^{(m-1)}$ and
+$\nu=m+1-2t$. The same translation gives
+$(b+1)\nu H_t^{(m-1)}/2=\Omega(2^m)$ in characteristic zero,
+using only the last-variable reflection.
+
+On the generic staircase locus the pivot minors are nonzero and reduced
+row coefficients are regular there by elimination. Each shear or
+translation exhibits a nonzero coefficient function. Their finitely
+many nonvanishing loci intersect on this irreducible open set.
+For ordinary echelon extraction after Schur clearing, a row with head
+divisible by $x_m$ differs from its reduced row only by smaller pivot
+rows, whose heads are again divisible by $x_m$. This unitriangular change
+preserves the union of supports after multiplication by a fixed $x_i$.
+Finally $b,\nu=\Theta(\sqrt m)$ and
+$a=m/2-\sqrt m/2+O(1)$, so Stirling's formula gives the asserted orders.
+\end{proof}
+
+\subsubsection{Proof of Corollary~\ref{cor:explicit-square-peaks}}
+\label{app:explicit-square-proof}
+\begin{proof}[Proof of the column bounds]
+For the upper bounds use the refined envelope counts above. For $m\ge5$,
+$1+1/\sqrt{m+1}<3/2$, $1+1/\sqrt m<3/2$, and
+$(m+1)(m+2)\le m^{3/2}2^m$ (the last inequality follows by induction).
+Consequently the two upper bounds are at most
+$(1+139\cdot3/2)m2^m$ and $(1+140\cdot3/2)m^{3/2}2^m$,
+respectively, both smaller than the displayed bounds.
+
+For the lower bounds first let $m\ge64$, put $n=\lfloor m/2\rfloor$
+and $k=n-a+1$. The formula for $a$ gives
+$0\le k\le3\sqrt m/4$. The adjacent-binomial product and
+$\log(1+x)\le x$ give
+\[
+ \log\frac{\binom mn}{\binom m{n-k}}
+ =\sum_{i=0}^{k-1}\log\frac{m-n+i+1}{n-i}
+ \le\frac{k(k+1)}{m/2-k}
+ \le\frac{21}{13}<2.
+\]
+The elementary central-binomial bound
+$\binom m{\lfloor m/2\rfloor}\ge2^m/\sqrt{2m}$
+(obtained by induction) therefore gives
+\[
+ \binom m{a-1}\ge\frac{2^m}{8\sqrt{2m}},
+ \qquad \binom ma\ge\binom m{a-1}.
+\]
+Also $b+1\ge\sqrt m$ and
+$\nu\ge\sqrt{m+2}-1\ge7\sqrt m/8$.
+Substitution in Proposition~\ref{prop:generic-square-widths} gives
+constants $1/(16\sqrt2)>1/32$ and $7/(128\sqrt2)>1/32$.
+For $5\le m<64$, direct integer evaluation of the same finite lower
+bounds verifies
+\[
+ 16(b+1)\binom m{a-1}\ge2^m,
+ \qquad
+ \left(16(b+1)\nu\binom ma\right)^2\ge m4^m,
+\]
+which are precisely the two required inequalities.
+\end{proof}
+
+\begin{proof}[Proof of the row bounds]
+Put $P=\binom m{\lfloor m/2\rfloor}$. In a non-input round there
+are at most $2p_d$ pair-half rows and at most one appended reducer
+per column. Theorem~\ref{thm:pairs} and~\eqref{eq:gamma} give
+$p_d\le m(m-1)P$. For regular square highest parts the full affine
+run follows the same top-degree pairs and pivots as the homogeneous
+run (Lemma~\ref{lem:affine-filtered}). Hence, for either run,
+\[
+ R\le\max\{m,W+2m(m-1)P\}.
+\]
+The elementary binomial estimates
+$2^m/(2\sqrt m)\le P\le2^m/\sqrt m$ and
+Corollary~\ref{cor:explicit-square-peaks} bound this by
+$258m^{3/2}2^m$, and thus by the stated upper bound.
+
+Let $t=\lfloor m/2\rfloor$. Since $H_t=P$ and $H_{m+1}=0$,
+some $d\in\{t+1,\ldots,m+1\}$ has
+$H_{d-1}-H_d\ge P/(m+1)$.
+The minimal generators forced by this drop are pivots in one matrix
+(Proposition~\ref{prop:actual-width-lower}), so its row count is at
+least $P/(m+1)$. The same pivots occur in the affine run. Finally,
+$P/(m+1)\ge2^m/(4m^{3/2})$.
+\end{proof}
+
+\paragraph{A limitation of the static two-factor envelope.}
+Let $t=\lfloor m/2\rfloor$. The set $W_2(t+2)$ of the path analysis contains
+all products of $S_t$ with the $\binom{b+1}2$ block quadratics.
+Each product has block degree at most three, so at most three distinct
+quadratic divisors in the block. Consequently
+\[
+ |W_2(t+2)|\ge \tfrac13\binom{b+1}2\binom mt
+             =\Omega(\sqrt m\,2^m).
+\]
+An $O(2^m)$ homogeneous upper bound for the actual columns would
+therefore require information about which of these products preprocessing
+can reach.
+
+\subsection{The lower rate for higher-degree complete intersections}\label{app:higher-drop}
+For $m$ generic forms of fixed degree $d$ in characteristic zero the
+grevlex initial ideal is Artinian and strongly stable in general
+coordinates. The complete-intersection Hilbert series is
+$(1+z+\cdots+z^{d-1})^m$.
+
+Its coefficients sum to $d^m$
+over $M+1$ degrees, where $M=m(d-1)$. From the largest coefficient to
+zero, some adjacent drop is therefore at least $d^m/(M+1)^2$.
+Proposition~\ref{prop:actual-width-lower} turns that drop into pivots in
+one matrix.

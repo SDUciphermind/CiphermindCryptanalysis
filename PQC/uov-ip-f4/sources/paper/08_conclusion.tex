@@ -1,0 +1,40 @@
+\section{Conclusion}\label{sec:conclusion}
+For generic square homogeneous quadrics in characteristic zero, a
+standard divisor of each selected lcm and Lefschetz reflection bound the
+support introduced by symbolic preprocessing. Together with the selected-pair
+count, this gives an upper bound of $O^*(2^{(\omega+\log_2(27/16))m})$
+field operations for the matrix phases, including all zero reductions.
+
+Under the MS conjecture, the prefix constraints give
+an $O(m2^m)$ upper bound on the peak width for every permitted reducer
+policy. Pivots forced into a single round give the matching exponential
+rate $W_m=2^{m+o(m)}$. Combining the width upper bound with the
+selected-pair count gives a matrix-phase upper bound of
+$O^*(2^{\omega m})$ field operations.
+
+On the generic square almost-revlex locus, a factor of order $m$ separates our
+upper and lower peak-width bounds in both the homogeneous and affine cases.
+These lower bounds concern peak matrix dimensions in the prescribed F4 model;
+establishing time lower bounds for unrestricted MQ-solving algorithms
+remains a separate challenge.
+
+At finite MQ parameters the distinction between learning and replay
+affects both arithmetic and storage. On the uov-Ip square core,
+the square model gives $2^{128.96}$ field operations at $\omega=2.81$
+and peak storage of $2^{93.25}$ coefficient bits. The gate equivalent
+of the matrix work falls below the $2^{143}$-gate security bound.
+
+For fixed $d\ge3$, we conjecture that degree-ordered F4 on $m$ generic
+homogeneous forms of degree $d$ in $m$ variables in characteristic zero
+has peak width $W_{m,d}=d^m m^{O_d(1)}$ for every
+permitted reducer policy.
+The Hilbert-function drop gives the lower exponential rate
+(Appendix~\ref{app:higher-drop}). The open direction is to control the
+columns introduced by arbitrary reducer choices for these higher-degree
+Hilbert profiles, even on the almost-revlex staircase.
+
+\subsubsection*{Declaration of AI use.}
+We used Claude Fable 5 to help prove the column bound and derive the corresponding
+F4 complexity bounds, and we used GPT Astra 6 to assist with formalizing the proofs in Lean and editing the
+manuscript. The authors take full responsibility for the mathematical
+results, the Lean formalization and the final text.

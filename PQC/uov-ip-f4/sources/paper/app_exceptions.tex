@@ -1,0 +1,1160 @@
+\subsection{Rank bounds completing the reachability proof}\label{sec:exceptions}
+The two configurations require different comparisons. The first uses
+only the two keep counts. The second also uses the position of the
+first keep count on the rising branch of the preceding prefix row.
+Here and throughout this section $Y=\keep_j(y)$ and $Z=\keep_j(z)$.
+\begin{lemma}[L2, exceptional steps]\label{thm:exceptions}
+Fix $m\ge2$, $3\le j<m$ and a row of span at least two.
+For the row indices below let $\delta=\delta_j(z,A)$. The two assertions
+depend only on the indicated step pattern and rounding errors.
+\begin{enumerate}
+\item \textbf{Configuration I} ($\delta = 0$, $z = A - 2 \ge 0$, $y = A - 1$, $A \le
+\operatorname{span}_j$, $(s_y, s_A) = (3, 2)$, $\kappa_z < \kappa_A < \kappa_y$, $\kappa_y -
+\kappa_z > \frac{1}{2}$):
+\begin{equation}\label{eq:6.1a}
+\operatorname{keep}_j(y) \;\ge\; \operatorname{keep}_j(z)
+\end{equation}
+\item \textbf{Triggered Configuration II} ($\delta = 1$, $y = A - 2 \ge 1$, $z = A - 1$, $A \le
+\operatorname{span}_j$, $(s_z, s_A) = (2, 3)$, $\kappa_z < \kappa_A < \kappa_y$, $\kappa_y -
+\kappa_z > \frac{1}{2}$, and some integer $1\le b\le y$ satisfying one of the two trigger
+conditions below). For that same $b$, write $z'=y-b$ and $A'=A-b$. The trigger holds if
+$\Delta(y,A,b)=1$, or $\Delta(y,A,b)=0$ together with $\kappa_{z'}\ge\kappa_{A'}$. For such a
+move we have $q := r_j^*(y) \in [2, D_2]$ and
+\begin{equation}\label{eq:6.1b}
+\frac{\operatorname{keep}_j(y)}{\operatorname{keep}_j(z)} \;\ge\; \max_{0 \le i \le \min(q - 1,\, D_3)} F_{q - 1}(i)
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[part~\textup{(1)}]
+Let $D=D_{j-1}$ and let $h$ be the smooth interpolation of the $j$th
+prefix Hilbert row from Appendix~\ref{sec:mirror}. Write $d_w=D+w$ for
+the absolute degree at offset $w\in\{z,y,A\}$. With $v=p_y$, the
+threshold increments $(3,2)$ give $p_z=v+2$ and $p_A=v-1$, so $v\ge1$.
+If $z>0$, then $d_z\ge D+1>d_k^*$, where $k=m-j$ and $d_k^*$ is the
+peak of $h$. At $z=0$, the endpoint criterion of
+Lemma~\ref{thm:mirror}(2) gives $D\ge d_k^*$ since
+$\kappa_0<\kappa_y\le1$. In either case $h$ is concave from $d_z$
+to $d_A$, and the consecutive unit drops satisfy
+$h(d_z)-h(d_y)\le h(d_y)-h(d_A)$.
+
+Suppose $Y<Z$. The keep counts are $Y=h(d_y)-h(v-1)$ and
+$Z=h(d_z)-h(v+1)$. By the first-crossing definition,
+$h(d_y)\le h(v)$ and $h(v-2)\le h(d_A)$, using $h(-1)=0$ when $v=1$.
+Combining these bounds with the unit-drop inequality gives
+\[
+ h(v-1)-h(v-2)>h(v+1)-h(v).
+\]
+The mean value theorem gives $c\in(v-2,v-1)$ and $d\in(v,v+1)$ with
+$h'(c)>h'(d)$. By Lemma~\ref{thm:mirror}(1), $h'$ increases up to
+the left inflection point and then decreases. For $v=1$ this comparison
+also uses $h''>0$ on $(-1,0]$, established in the proof of that lemma.
+Thus for $c\le u\le d\le w$ within the interpolation interval,
+$h'(u)\ge\min\{h'(c),h'(d)\}=h'(d)\ge h'(w)$.
+
+By the mirror rounding identity of Lemma~\ref{thm:mirror}(2), $Y$
+and $Z$ are the increments of $h$ on intervals starting at $v-1$
+and $v+1$ of lengths $\kappa_y$ and $\kappa_z$, respectively. Since
+$0<\kappa_z<\kappa_y\le1$, the first interval lies between $c$ and
+$d$ and the second lies to the right of $d$. Comparing their mean
+slopes gives $Y/\kappa_y\ge Z/\kappa_z$. As $Z>0$, this contradicts
+$Y<Z$.
+\end{proof}
+
+For part~\textup{(2)}, the maximum in \eqref{eq:6.1b} ranges over block
+indices independently of the drop that triggered the configuration. A
+sufficient test is $Y/Z\ge U$, where $U$ is the right-hand side of
+\eqref{eq:4.3} at $r=q-1$. Section~\ref{sec:certfinite} treats
+$m\le5000$ by exact enumeration and also checks part~\textup{(1)} for
+every $(3,2)$ candidate before filtering by rounding errors.
+For $m\ge5000$, Section~\ref{sec:boxes} combines the analytic estimates
+over intervals in $k/m$ for both configurations.
+Sections~\ref{sec:dec-discrete} and~\ref{sec:inc-discrete} give discrete
+bounds for the decreasing and increasing branches of Configuration II
+in their stated ranges. Section~\ref{sec:large-discrete} collects the
+remaining large-dimensional comparisons for that configuration.
+
+\subsubsection{Coefficient ratios and integer step patterns}\label{sec:ratio}
+Fix $k := m - j \ge 1$, $K := k + 1$, $\rho := k/m$, $\rho_K := K/m = \rho + \varepsilon$
+($\varepsilon := 1/m$), $D := D_{j-1}$, $D_2 := D_{j-2}$, $D_3 := D_{j-3}$, $D_4 := D_{j-4}$, $h
+:= h_k$, $h_- := h_K$, $\rho_k(t) := h_k(t+1)/h_k(t)$, $\rho_K(t) := h_-(t+1)/h_-(t)$, and $R_p
+:= \rho_k(p - 1)$.
+
+There are two uses of the symbol $\rho_K$ in the estimates. A symbol with an argument,
+$\rho_K(t)$, denotes the ratio of consecutive coefficients. In a scaled expression without an
+argument, $\rho_K=K/m$ is a parameter. For an unscaled degree $t$, write $\tau_t=t/m$. Here $D,D_2,D_3,D_4$ are the cutoffs at levels
+$j-1,j-2,j-3,j-4$ respectively. Thus $D$ is the last positive degree of order $K$, whereas $D_2$
+is its integer peak. The index $q=r_j^*(y)$ in this section is a degree, distinct from the
+cofactor monomial in Theorem~\ref{thm:closure}.
+\paragraph{T2. Forward and backward ratio bounds.}
+From $(t + 1)\rho_K(t) + \frac{m + K + 1 - t}{\rho_K(t - 1)} = m - K$ ($\rho_K(0) = m - K$):
+\begin{enumerate}
+\item \emph{Forward upper bound}. $\rho_K(t) < W_0(t) := \frac{m - K - t}{t + 1}$ ($1 \le t \le D_2 -
+1$), and identically $R_{t+1} = \rho_k(t) < \frac{m - k - t}{t + 1}$.
+\item \emph{Forward lower bound}. For $0 \le t \le t_{\text{crit}}(m, K) := \frac{m+K}{2} -
+\sqrt{(K+1)(m+1)}$, $\rho_K(t) > R_+(t) > 1$, hence \textbf{$D_2 > t_{\text{crit}}(m, K)$}
+unconditionally.
+\item \emph{Backward upper bound on the positive-denominator branch.} Write $a_t=[z^t](1-z)^K(1+z)^m$
+and $r_t=a_{t+1}/a_t$ for $0\le t\le n:=D_2$. Start with $b_0=1\ge r_n$ since $n$ is the integer
+peak and $a_{n+1}$ is either in the initial positive segment or is its first nonpositive
+successor. Given $b_{s-1}\ge r_t$ at $t=n-s+1\ge1$, take a step only if $(m-K)-(t+1)b_{s-1}>0$.
+On that branch
+\[
+B_{K,t}(x)=\frac{m+K+1-t}{(m-K)-(t+1)x}
+\]
+increases with $x$. Equation \eqref{eq:2.1} gives $\rho_K(t-1)=r_{t-1}=B_{K,t}(r_t)\le
+B_{K,t}(b_{s-1})=:b_s$. All coefficients in $r_{t-1}$ are in the initial positive segment. The
+same argument starting at $D$ for order $k$ bounds $R_D,R_{D-1},\dots$ through the last
+admissible step. For the scaled estimates, writing $\tau=t/m$ gives
+$B=(1+\rho_K+\varepsilon-\tau)/(1-\rho_K-(\tau+\varepsilon)x)$. For fixed $x\ge0$ on this branch
+it increases in $\rho_K$ and $\varepsilon$, and for $x\ge1$ it also increases in $\tau$.
+\item \emph{Right-branch 1-step lower bound}. $\rho_K(D_2 - 1) > 1 \implies \rho_K(D_2) > 1 -
+\frac{2(K+1)}{D_2 + 1}$.
+\end{enumerate}
+
+For T2.2, on the interval up to the lower discriminant zero the upper fixed point of the ratio
+update at degree $t$ is
+\[
+R_+(t)=\frac{m-K+\sqrt{(m-K)^2-4(t+1)(m+K+1-t)}}{2(t+1)} .
+\]
+For integer $t$ in this interval the discriminant is nonnegative and decreases with $t$. At its
+lower zero, $2(t+1)<m-K$ follows from $m>K$. Thus $R_+(t)>1$, and the displayed formula shows it
+decreases. Start with $\rho_K(0)=m-K>R_+(0)$ whenever the interval contains zero. At $t\ge1$ the
+preceding ratio exceeds $R_+(t-1)\ge R_+(t)$. The increasing update sends $R_+(t)$ to itself, so
+the new ratio again exceeds $R_+(t)>1$. This induction also proves positivity of the next
+coefficient at each step. Taking $t=\lfloor t_{\rm crit}\rfloor$ in the nonnegative range gives
+a positive first difference at $t+1$, so $D_2\ge\lfloor t_{\rm crit}\rfloor+1>t_{\rm crit}$. If
+$t_{\rm crit}<0$, use $D_2\ge0$ directly.
+
+\paragraph{T3. Location and height of the smooth peak.}
+\begin{enumerate}
+\item \emph{Peak shift.} Assume $\operatorname{span}_j\ge2$ and write $n=D_2$, the integer peak of
+order $K=k+1$. Then $n-\tfrac12<t_K^*<n+1$ and $D-\tfrac12<d_k^*<D+1$.
+
+For any of these orders with strictly convex mirror displacement $c$ and smooth peak $t^*$, the
+tangent at the peak gives $c(t^*+x)>2x$ for $x>0$. If its integer peak $n_0$ satisfied
+$n_0-t^*\ge1/2$, its left mirror would lie strictly below $n_0-1$. Strict unimodality would then
+give $h(n_0-1)>h(n_0)$, a contradiction. The upper bound $t^*<n_0+1$ follows from unimodality
+and $h(n_0)\ge h(n_0+1)$ when $n_0+1$ lies before the first root, and from $t^*<r_1$ otherwise.
+Lemma~\ref{thm:mirror} gives convexity at order $k$. For order $K$, the corollary after L1.4 applies whenever
+$m\ge24$ and $7K\le m$.
+
+The remaining parameters have $m\le195$. Indeed L1.1 gives $m\ge7k$ and
+$\alpha_{k,1}<(m-3k)/2-3$. If $m<7K$, then $m\le7k+6$ and the latter bound is at most $2k$. For
+$k\ge28$, the Rayleigh quotient on the vector equal to 1 in the last eight coordinates and 0
+elsewhere gives
+\[
+\alpha_{k,1}\ \ge\ \frac78\sqrt{(k-7)(m+2)}
+       \ \ge\ \frac78\sqrt{(3k/4)\,7k}\ >\ 2k .
+\]
+Thus $k\le27$ and $m\le195$ in this case. For $2\le m\le195$, recurrence \eqref{eq:2.1} enumerates the
+exceptional triples $(m,k,n)$ with $\operatorname{span}_j\ge2$ and either $m<24$ or $7K>m$. They
+are $(14,1,4),\allowbreak(16,1,5),\allowbreak(18,1,6),(19,2,6),\allowbreak(20,1,7),\allowbreak(21,2,6),\allowbreak(22,1,8),\allowbreak(23,1,8),(24,3,7)$.
+
+For each triple, $t=n-1/2$ lies before the first root since $n\le D$. With $B=m+K$ and $P_K$ the
+Krawtchouk polynomial factor from Proposition~\ref{thm:rows}, the digamma recurrence $\psi(x+1)-\psi(x)=1/x$
+gives the rational identity
+\[
+G_K'(t)=\frac{P_K'(t)}{P_K(t)}
+          +\sum_{i=0}^{B-2n}\frac{1}{t+1+i}.
+\]
+The tridiagonal determinant recurrence in Proposition~\ref{thm:rows} computes $P_K$ and its derivative at $t$.
+The exact evaluation gives $G_K'(t)>1/12$ for all nine triples. Strict log-concavity therefore
+gives $t<t_K^*$ in each case. The upper bound follows by the same integer-peak argument above.
+\item \emph{Curvature lower bound}. For $q < t_K^*$ with $d := t_K^* - q > 0$ and $a := D - D_2 +
+\frac{3}{2} > r_{K,1} - t_K^*$, keeping the pole at $r_{K,1} \le D + 1$ and $\psi'(z) > 1/z$
+gives $-(\ln h_K)''(t) > (D + 1 - t)^{-2} + \frac{4}{m + K + 2}$, integrating twice to
+\[
+\ln\frac{h_K(t_K^*)}{h_-(q)} \;>\; \left(\frac{d}{a} - \ln\!\left(1 + \frac{d}{a}\right)\right) + \frac{2}{m + K + 2}\, d^2.
+\]
+\item \emph{Peak factor.} Put $n=D_2$, $P=h_K(t_K^*)$, and $G_K=\log h_{\mathrm{smooth},K}$. If
+$t_K^*\ge n$, concavity of $G_K$ bounds $\log(P/h_-(n))$ by $(t_K^*-n)\log(h_-(n)/h_-(n-1))$, so
+$P/h_-(n)\le h_-(n)/h_-(n-1)$. If $t_K^*<n$, the tangent at $n$ and part 1 give
+$P/h_-(n)\le\exp(-G_K'(n)/2)$. Both bounds are real throughout the stated range.
+
+For the rational estimate in M4, assume additionally $a=1-2(K+1)/(n+1)>0$. T2.4 gives
+$h_-(n+1)/h_-(n)>a$ (the positive signed coefficient is in the initial segment). When $t_K^*<n$,
+the secant slope of $G_K$ on $[t_K^*,n]$ is at least its secant slope on $[n,n+1]$. Hence
+$P/h_-(n)\le(h_-(n)/h_-(n+1))^{n-t_K^*}\le a^{-1/2}$. Together with the backward ceiling $b_1\ge
+h_-(n)/h_-(n-1)$, this gives $\mathrm{peak\_fac}=\max(b_1,a^{-1/2})$. M4a and each box of M4b
+explicitly check a positive lower bound for $a$ before taking the reciprocal.
+\end{enumerate}
+
+\paragraph{T4. Configuration I at the endpoint.}
+Put $a_t=[z^t](1-z)^K(1+z)^m$. These signed coefficients agree with $h_-(t)$ for $0\le t\le D$.
+Since $D+1\le D_j$, the order-$k$ coefficients still agree with $h$ through $D+1$, so
+$a_t=h(t)-h(t-1)$ for $D-1\le t\le D+1$. Now $s_1=3$ gives $p_1=D-2$, and the definition of
+$p_1$ yields
+\[
+a_{D+1}+a_D+a_{D-1}=h(D+1)-h(D-2)\le0.
+\]
+Substituting $a_{D+1}\le-a_D-a_{D-1}$ in \eqref{eq:2.1} at $t=D$ gives $(m+K-2D)a_{D-1}\ge(m-K+D+1)a_D$.
+Here $D<r_{K,1}\le(m+K)/2$, so the factor on the left is positive. At $t=D-1$, \eqref{eq:2.1} reads
+$(m+K+2-D)a_{D-2}=(m-K)a_{D-1}-D a_D$. Combining these inequalities and using $a_D=h_-(D)>0$
+gives
+\[
+\begin{aligned}
+ \frac{h_-(D-2)}{h_-(D)}
+ &\ge \frac{(m-K)(m-K+D+1)-D(m+K-2D)}{(m+K-2D)(m+K+2-D)}\\
+ &= \frac{(1-\rho_K)^2-2\rho_K\tau_D+2\tau_D^2+(1-\rho_K)\varepsilon}
+          {(1+\rho_K-2\tau_D)(1+\rho_K+2\varepsilon-\tau_D)}
+   =:L_{\mathrm{Ia}}(m,K,D),
+\end{aligned}
+\]
+and log-concavity with $\kappa_1 > \frac{1}{2}$ yields
+$\frac{\operatorname{keep}_j(1)}{\operatorname{keep}_j(0)} \ge \frac{L_{\text{Ia}}(m, K,
+D)}{\sqrt{R_{D-2}} + 1}$.
+
+\paragraph{T5. Integrals near the peak.}
+\begin{enumerate}
+\item In Case Ib with $p_y\ge D_2+1$, part 1 of C6 gives $t_{\text{infl}} < D_2 + 1 \le p_y < p_y
++ 1 < \ell_z < d_k^*$, so $h_k'$ is strictly decreasing on $[p_y, p_y + 2]$ and
+$\operatorname{keep}_j(z) < \kappa_z h_k'(p_y + 1)$.
+\begin{itemize}
+\item If $t_{\text{infl}} \le p_y - 1$ (automatic for all $p_y \ge D_2 + 2$, and for $p_y = D_2 + 1$
+when $t_{\text{infl}} \le D_2$): $h_k'$ decreases on $[p_y - 1, p_y + 2]$, so $\min_{[p_y - 1,
+p_y]} h_k' = h_k'(p_y) > h_k'(p_y + 1)$.
+\item If $p_y = D_2 + 1$ and $t_{\text{infl}} \in (D_2, D_2 + 1)$: $h_k'$ increases on $[D_2 - 1,
+t_{\text{infl}}]$ and decreases on $[t_{\text{infl}}, D_2 + 3]$, so $h_k'(D_2 + 1) > h_k'(D_2 +
+2)$ and $h_k'(D_2) > \int_{D_2 - 1}^{D_2} h_k' = h_-(D_2) > h_-(D_2 + 2) = \int_{D_2 + 1}^{D_2 +
+2} h_k' > h_k'(D_2 + 2)$, whence $\min_{[D_2, D_2 + 1]} h_k' = \min(h_k'(D_2), h_k'(D_2 + 1)) >
+h_k'(D_2 + 2)$.
+In both cases, $\frac{\operatorname{keep}_j(y)}{\operatorname{keep}_j(z)} >
+\frac{\kappa_y}{\kappa_z} > 2 > 1$.
+\end{itemize}
+\item In Configuration II on the increasing side, $p_z=p_y-1$ and $p_y\le t_{\rm infl}$. Write
+$f=h_k'$, strictly increasing up to $t_{\rm infl}$. The keep at $y$ integrates $f$ on the
+initial fraction $\kappa_y$ of $[p_y-1,p_y]$. Its average exceeds that on $[p_y-2,p_y-1]$, which
+is $h_-(p_y-1)$. The keep at $z$ integrates the initial fraction $\kappa_z$ of this earlier
+interval, whose average is at most the whole-interval average. The ratio is therefore greater
+than $\kappa_y/\kappa_z>2$. C6.1 puts $p_y\le D_2-2$ in this case in the range where it is used.
+\end{enumerate}
+
+\paragraph{T7.2. The derivative after the peak of the difference row.}
+Write $f=h_k'$ and $n=D_2$. If the left inflection is at or before $n$, $f$ decreases on
+$[n,n+1]$, giving $f(n+1)<h_-(n+1)$. An inflection at or beyond $n+1$ is impossible because $f$
+would strictly increase on $[n-1,n+1]$, forcing $h_-(n+1)>h_-(n)$ by integration. When the
+inflection lies in $(n,n+1)$, $f(n)>h_-(n)\ge h_-(n+1)$. If $f(n+1)\ge h_-(n+1)$ as well, strict
+unimodality would give $f>h_-(n+1)$ on the open interval $(n,n+1)$, contradicting its integral
+there. Thus again $f(n+1)<h_-(n+1)$.
+
+\paragraph{T9. Step patterns before a triggered move.}
+Here $z=y+1$, $A=y+2$ and the last two steps have sizes $(2,3)$.
+\begin{enumerate}
+\item Keep the actual trigger $b$ from Step 2.6. Its shifted two-step sum is at least 5. At least one
+of those steps is at least 3 and has index at most $y$: when $b=1$ the only later index is
+$y+1=z$, where the step has size 2. All other terms $s_w-1$ through $y$ are nonnegative. Summing
+gives $D-p_y\ge2$.
+\item Each $s_w$ with $1\le w\le y$ is at most 3. For $w\ge2$, compare its unit smooth chord with the
+later chord at $z$. The latter equals $2+\kappa_y-\kappa_z<3$. Rounding adds less than one to
+the former. For $w=1$ the same upper bound follows from $s_1=c(D+1)-c(D)-\kappa_0+\kappa_1$ and
+$\kappa_0>0$, $\kappa_1\le1$.
+\item At $A=3$, $y=1$ forces the prefix $(3,2,3)$. At $A=4$, the first two steps are
+$(1,3),(2,3),(3,2)$ or $(3,3)$ since $s_2\ge2$ and one of the first two is at least 3. Append
+$(2,3)$ to each. At $A=5$, summing the five upper bounds gives $\tc_j(5)\le14$, hence $p_5\ge
+D-9$ and $h(D+5)>h(D-10)$ in the range used in M5. At $A\ge6$ use the six-step span test. These
+are the inputs of the M5 filters in Section~\ref{sec:use}.
+\end{enumerate}
+
+\paragraph{R11. A lower bound for descending ratios.}
+For integer $D_2+1\le t\le D$ put $\mu(t)=h_-(t)/h_-(t-1)>0$. In the interval estimates below $r_{K1}\le K/m\le r_{K2}$,
+$\varepsilon_0=1/5000$, and $\tau_{D,\mathrm{ub}}$ bounds $D/m$ from above.
+The inverse update is
+$B_{K,t}(x)=(m+K+1-t)/[m-K-(t+1)x]$. For $t<D$ it satisfies $\mu(t)=B_{K,t}(\mu(t+1))$.
+\begin{enumerate}
+\item On the positive-denominator branch $B_{K,t}$ increases in $x$. Its derivative in $t$ has the
+sign of $(m+K+2)x-(m-K)$. Cap the lower input at
+$\mathrm{cap}_{R11}=(1-r_{K2})/(1+r_{K2}+2\varepsilon_0)\le(m-K)/(m+K+2)$, so increasing $t$
+gives a lower bound.
+\item Start with $\tilde\mu_0=0<\mu(D)$. At step $s\ge1$ first use $\tilde\mu_{s-1}$ as lower input,
+then increase $t=D-s$ to $m\tau_{D,\rm ub}-1$. In the scaled fraction use $K/m\ge r_{K1}$ to
+decrease the numerator and increase the denominator. Dropping the positive $2/m$ in the
+numerator also decreases it. This gives the next lower bound
+\[
+\tilde\mu_s=\min\left(\mathrm{cap}_{R11},\frac{1+r_{K1}-\tau_{D,\rm ub}}{(1-r_{K1})-\tau_{D,\rm ub}\tilde\mu_{s-1}}\right).
+\]
+The implementation may round the cap and the successive lower bounds down on its rational grid.
+The denominators are positive since at the capped input $x\le(m-K)/(m+K+2)$ it suffices that
+$t+1<m+K+2$, which holds at the degree ceiling used in the certificate.
+\item Induction gives $0<\tilde\mu_s\le\mu(D-s)$ for $1\le s\le D-D_2-1$. Multiply the reciprocal
+estimates for $s=d,\ldots,D-D_2-1$ to get
+$h_-(D_2)/h_-(D-d)\le\prod_{s=d}^{D-D_2-1}\tilde\mu_s^{-1}$ when $1\le d\le D-D_2$.
+\end{enumerate}
+
+\subsubsection{Finite certificate through dimension 5000}\label{sec:certfinite}
+\begin{enumerate}
+\item \textbf{Enumerate the rows.} Fix $2\le m\le5000$. For $m\le200$ loop over $1\le k\le m-3$. For
+$m>200$ stop at $\min(m-3,\lfloor m/7\rfloor+1)$. Lemma L1.1 puts every relevant $k$ in these
+limits. At iteration $k$ the five arrays contain the initial positive rows at orders
+$k,\ldots,k+4$. To initialize, start with binomial coefficients through $\lfloor m/2\rfloor+2$,
+which includes the first nonpositive difference of the top row. For each new array retain the
+constant term and successive differences strictly before the first nonpositive one.
+Proposition~\ref{thm:rows} identifies these with the next prefix row. Shifting the window by one preserves the
+five-array assertion.
+\item \textbf{Generate the candidate configurations.} The array lengths give the cutoffs. If
+$\operatorname{span}_j\ge2$, use binary search in degrees $0,\ldots,D$ for the first height at
+least $h(D+w)$. By Corollary~\ref{res:boundary} this gives $p_w$, hence $\tc_j(w)$ and $s_w$. For Configuration
+I visit every $(3,2)$ ending at $2\le A\le\operatorname{span}_j$. For Configuration II visit
+every $(2,3)$ ending at $3\le A\le\operatorname{span}_j$ and retain it if some $1\le b\le A-2$
+has $\tc_j(A-b)-\tc_j(A-2-b)\ge5$. The two trigger identities in Step 2.6 give 6 or 5, so every
+triggered move passes this filter. When the scan reads $h(p_w-1)$ for the keep count,
+$0<w<A\le\operatorname{span}_j$ implies $p_w\ge1$ by Lemma~\ref{thm:steps}. At $w=0$ it reads the lower row
+at $D$.
+\item \textbf{Check the conclusion or emit the tuple.} Configuration I tests \eqref{eq:6.1a} directly. For
+Configuration II search the increasing branch of $h_-$ for $q$ using \eqref{eq:2.3}, and test $q\ge2$.
+Write $u/v=\rho_K(q-2)$, $a/b_0=\rho_K(t_*)$ with positive integer denominators,
+$Y=\operatorname{keep}_j(y)$ and $Z=\operatorname{keep}_j(z)>0$. The integer comparison in the
+code is
+\[
+Yvab_0^2\ \ge\ Z\big(uab_0^2+v(a+b_0)(a-b_0)^2\big).
+\]
+Division by $Zvab_0^2>0$ gives the sufficient T10 comparison. Every candidate failing the test
+is recorded as $(m,k,A,q,D_4)$. There are 851,148 rows of span at least two, 84,138
+Configuration I candidates with zero failures, and 164,339 pairs of steps $(2,3)$. Of the
+latter, 67,666 satisfy the integer trigger filter, with minimum $q=23$. The comparison accepts
+67,617 of these and emits 49 tuples.
+\item \textbf{Discharge the emitted tuples.} Match the sorted emitted tuples with the five integer
+fields of the stored list. For 40 of the 49 tuples direct evaluation of all $F_{q-1}(b)$ proves
+\eqref{eq:6.1b} with minimum reported ratio $1.004204$. For the other nine it suffices to contradict the
+strict trigger condition $\kappa_y-\kappa_z>1/2$. Concavity and T7.2 give the following
+applicable one-sided bounds.
+\begin{itemize}
+\item $p_y \ge D_2 + 2 \implies \kappa_y \le \frac{\operatorname{keep}_j(y)}{h_-(p_y)}$.
+\item $p_z \ge D_2 + 2 \implies \kappa_z > \frac{\operatorname{keep}_j(z)}{h_-(p_z - 1)}$.
+\item $p_z\in[D_2+1,D-1]$ gives $\kappa_z\ge1-[h_-(p_z)-\operatorname{keep}_j(z)]/h_-(p_z+1)$.
+\end{itemize}
+
+To see the directions, set $n=D_2$, $B=h_-$ and $f=h'$. The keep at an index with crossing $p$
+integrates $f$ on $[p-1,p-1+\kappa]$. For $p\ge n+2$ the whole unit interval is after the
+inflection, so its initial part has average at least $B(p)$ and strictly less than $B(p-1)$. For
+the latter bound at $p=n+2$ use $f(n+1)<B(n+1)$ from T7.2. For the third test, the unused part
+has average at least $B(p+1)$ whenever it has positive length. If $p\ge n+2$ this follows by
+decrease. At $p=n+1$, $f(n+1)>B(n+2)$ by decrease on $[n+1,n+2]$. Also $f(n)>B(n+2)$. If the
+inflection is at or before $n$ use decrease to the right, otherwise use $f(n)>B(n)\ge B(n+2)$.
+Unimodality gives the same lower bound throughout $[n,n+1]$. Multiplying by the unused length
+also covers $\kappa=1$.
+
+Each of the nine upper bounds for $\kappa_y-\kappa_z$ is below $1/2$ by more than $0.076$. This
+excludes the trigger for each of those tuples and completes the finite case.
+\end{enumerate}
+
+\subsubsection{Analytic comparisons for large dimension}\label{sec:analytic}
+Fix $m \ge M_0 := 5000$, $\varepsilon := 1/m \le \varepsilon_0 := 1/5000$, $L_k := r_{k,1} -
+d_k^*$, $L_K := r_{K,1} - t_K^*$, $M_k(t) := -G_k''(t) = \sum_{i=1}^k (r_{k,i} - t)^{-2} +
+S_2(c_k - t)$, and $W_K(t) := h_{\text{smooth}, K}(t)/(r_{K,1} - t)$.
+The comparisons use two successive orders. Apply C1 to control the nonleading curvature at the
+peak. At order $K$ use C2 and C3 to bound the two ratios in T10. At order $k$ use C4 to locate
+$p_y$ and C5 to bound the keep ratio on the decreasing side. C6 bounds the mirror slope for the
+increasing side and Configuration I, Case Ib. The proof of the first-root separation used by C1
+is given before the Hilbert-row induction in Proposition~\ref{thm:rows}.
+\paragraph{C1. Root spacing and curvature.}
+\begin{itemize}
+\item \textbf{Root separation.} Use the sign intervals in Step 3 of the proof of Proposition~\ref{thm:rows}. Thus
+$r_{K,2}>r_{K,1}+1$ when $K\ge2$. On $[0,r_{K,1}+1]$ cancel the first linear factor in
+$W_K=h_{\rm smooth,K}/(r_{K,1}-t)$ and extend through the removable value at $r_{K,1}$. Its
+remaining root factors and the Gamma factors are positive. Twice differentiating their
+logarithms gives $\mu_K=-(\log W_K)''>0$, including order one with an empty remaining root sum.
+\item \textbf{Unique left inflection.} On the increasing branch use the auxiliary function
+$Q(t)=h_k''(t)/h_k(t)=G_k'(t)^2-M_k(t)$. This $Q$ denotes the signed curvature ratio, distinct
+from $Q_k$ in L1.2. At a zero, $G_k'=\sqrt{M_k}>0$. Differentiation using $s=c_k-t$ gives
+$Q'=-2(M_k^{3/2}-D_3(s))-2A_3(s)<0$ since $D_3<S_2^{3/2}<M_k^{3/2}$. Thus every zero crosses
+strictly from positive to negative and there can be at most one. For existence, the positive
+second difference at degree two is $[(m-k-2)^2-(m+k+2)]/2$ in the stated range. It gives a point
+of positive curvature between zero and two (integrate $h''$ against the triangular kernel). The
+peak lies to the right of two and $Q(d_k^*)=-M_k(d_k^*)<0$. Continuity gives the zero and the
+preceding sign argument gives the sign on either side. This argument at a zero also applies on
+$(-1,0]$ when used in L1.3.
+\item \emph{$h_k'' < 0$ on $[d_k^*, r_{k,1})$}. Fact 2 of Step L1.3 gives $h_k''(t) < 0$ on all
+$[d_k^*, r_{k,1})$, so $h_k'' < 0$ on all of $(t_{\text{infl}}, r_{k,1})$.
+\item \emph{Strict log-concavity of $h_k'$ on $(-1, d_k^*)$}. For $t \in (-1, d_k^*)$, $G_k'(t) > 0$,
+$0 < A_3 \le A_2^{3/2} < M_k^{3/2}$ ($S_2 > 0$), and $0 < D_3 < S_2^{3/2} < M_k^{3/2}$, so
+$|M_k'| = 2|A_3 - D_3| < 2 M_k^{3/2}$. Hence the quadratic discriminant $\Delta = (M_k')^2 - 4
+M_k^3 < 0$, proving $-(\ln h_k')'' = \frac{M_k(G_k')^2 + M_k' G_k' + M_k^2}{(G_k')^2} > 0$.
+\item \emph{$L_k$ \& $\mu_k$ bounds}. Integrating $\mu_k$ on $[d_k^*, r_{k,1}]$ with $(\ln
+W_k)'(r_{k,1}) \ge 0$ gives $\frac{1}{L_k} \ge \int_{d_k^*}^{r_{k,1}} \mu_k(t)\,dt$ and using
+$\mu_k \ge S_2(0) > \frac{4}{m + k + 2}$ yields $L_k < \frac{1}{2}\sqrt{m + k + 2}$ (identically
+$L_K < \frac{1}{2}\sqrt{m + K + 2}$) and $L_k^2 \mu_k(d_k^*) \le 1 + L_k^2(S_2(c_k - d_k^*) -
+S_2(c_k - r_{k,1}))$.
+\end{itemize}
+
+\paragraph{C2. Curvature at the peak.}
+Write $r=r_{K,1}$, $p=t_K^*$ and $L=r-p$. The real three-term recurrence follows by clearing
+Gamma factors in \eqref{eq:2.1}. The resulting polynomial identity is
+\[
+(m+K-t)P_K(t+1)+tP_K(t-1)=(m-K)P_K(t).
+\]
+It holds at the integer interpolation nodes and hence identically. At $t=r$ the middle height
+vanishes. The two adjacent heights are $-W_K(r+1)$ and $W_K(r-1)$, so
+\[
+\frac{W_K(r+1)}{W_K(r-1)}=\frac{m+K+1-r}{r+1}=\exp(2g_{\rm lb,K}).
+\]
+Concavity of $\log W_K$ bounds its derivative at $r-1$ below by the secant slope $g_{\rm lb,K}$.
+Use the peak identity $(\log W_K)'(p)=1/L$ and integrate $\mu_K$ from $p$ to $r-1$ for the
+refined bound, assuming $L>1$. On this interval the nonleading pole sum increases, while the
+background $S_2(c_K-t)$ is bounded below by its value at $r$. Hence
+$\mu_K(t)\ge\mu_K(p)-[S_2(c_K-p)-S_2(c_K-r)]$. Using length $L-1$ gives the second term of the
+minimum below. The first comes from the same integrated bound on $[p,r]$ of length $L$ in C1.
+Taking the smaller upper bound gives
+\begin{equation}\label{eq:6.2}
+L_K^2 \mu_K(t_K^*) \;\le\; \min\!\left(1,\; \frac{L_K}{L_K - 1}\big(1 - L_K g_{\text{lb}, K}\big)_+\right) + L_K^2\big(S_2(c_K - t_K^*) - S_2(c_K - r_{K,1})\big)
+\end{equation}
+(with $L \mapsto \frac{L}{L-1}(1 - Lg)_+$ strictly decreasing on $(1, 1/g)$ for $g \in (0, 1)$,
+and identical identities for $(k, d_k^*, L_k)$).
+
+\paragraph{C3. From curvature to two ratio bounds.}
+Fix $q \in [2, D_2]$ with $C \ge \ln\frac{h_K(t_K^*)}{h_-(q)}$ ($x_C \ge 0$ solving $G_K(t_K^*)
+- G_K(t_K^* - x_C) = C$), integer $G \ge D - D_2$ with $D_2 - D_4 \le 2G$, $q_{\min} \in (0,
+\min(t_K^* - x_C - 2, t_K^* - 2G - 2)]$, $1 < L_{K,\text{lb}} \le L_K \le L_{K,\text{ub}}$, $0 <
+g_{\text{lb}, K} < 1$, $c'_K := c_K + \frac{1}{2}$, and $s_q := c_K - q_{\min} \in (0, c'_K)$.
+\begin{itemize}
+\item \emph{Curvature bound}. Midpoint-Jensen on strictly convex $u \mapsto
+(c_K+1-s+u)^{-3}-(c_K+1+s+u)^{-3}$ gives $D_3(s) < \frac{2 c'_K s}{((c'_K)^2 - s^2)^2}$. For
+every $t \in [q_{\min}, t_K^*]$, combining $\sum_{i \ge 2}(r_{K,i}-t)^{-2} \le \sum_{i \ge
+2}(r_{K,i} - t_K^*)^{-2}$, \eqref{eq:6.2}, and convexity $S_2(s_q) - S_2(c_K - r_{K,1}) \le 2(r_{K,1} -
+q_{\min}) D_3(s_q)$ certifies
+\begin{equation}\label{eq:6.3}
+\begin{aligned}
+ L_K^2\mu_K(t)
+ &\le \min\left(1,\frac{L_{K,\mathrm{lb}}}{L_{K,\mathrm{lb}}-1}
+                     (1-L_{K,\mathrm{lb}}g_{\mathrm{lb},K})_+\right)\\
+ &\quad+2L_{K,\mathrm{ub}}^2(r_{K,1}-q_{\min})
+              \frac{2c'_K s_q}{((c'_K)^2-s_q^2)^2}
+   =:\alpha_{\mathrm{ub}} .
+\end{aligned}
+\end{equation}
+For $L>1$ and $g=g_{\text{lb},K}>0$, the factors $L/(L-1)$ and $(1-Lg)_+$ are nonnegative and
+nonincreasing in $L$. Thus substituting $L_{K,\text{lb}}$ for $L_K$ in their product in \eqref{eq:6.2}
+gives the upper bound in \eqref{eq:6.3}.
+\item \emph{Differential comparison}. Setting $f(x) := G_K(t_K^*) - G_K(t_K^* - x)$ and $\bar{f}(x) :=
+\bar{F}(x / L_K)$ with $\bar{F}(y) := y - \ln(1 + y) + \frac{1}{2}\alpha_{\text{ub}} y^2$
+($\bar{F}(\bar{y}) \ge C$) gives $f'' \le \bar{M} = \bar{f}''$ (decreasing) on $[0, t_K^* -
+q_{\min}]$, hence $f'(x_C) \le \bar{f}'(\bar{x}_C)$ ($\bar{x}_C/L_K \le \bar{y}$). Since $x_q :=
+t_K^* - q \le x_C$ and $x_q + 1 > \frac{1}{2} > 0$ (covering even $q = D_2 > t_K^*$),
+integrating over $[1, 2]$ gives (using monotonicity in $1/L_K \le 1/L_{K,\text{lb}}$):
+\begin{equation}\label{eq:6.4}
+\begin{aligned}
+ \ln\rho_K(q-2)&\le
+ \bar F\left(\bar y+\frac2{L_{K,\mathrm{lb}}}\right)
+ -\bar F\left(\bar y+\frac1{L_{K,\mathrm{lb}}}\right),\\
+ \ln\rho_K(D_4-1)&\le
+ \bar F\left(\frac{2G+2}{L_{K,\mathrm{lb}}}\right)
+ -\bar F\left(\frac{2G+1}{L_{K,\mathrm{lb}}}\right).
+\end{aligned}
+\end{equation}
+where the second inequality uses $t_K^* < D_2 + 1 \implies t_K^* - D_4 < 2G + 1$.
+\end{itemize}
+
+\paragraph{C4. Mirror slopes and the midpoint estimate.}
+Let $\phi_R(x) := -\ln(1 - x) - x$, $\phi_L(y) := y - \ln(1 + y)$, and $\phi_R(x(y)) =
+\phi_L(y)$.
+\begin{itemize}
+\item \emph{Comparison with the first pole}. Since $s \mapsto \frac{\phi_L(sy) - \phi_R(sx)}{s^2}$
+decreases on $(0, 1]$, every mirror pair satisfies $\phi_R(y_R) > \phi_L(y_L)$ and $y_L <
+\frac{y_R}{1 - y_R}$. Evaluating at $(r_{K,1} - 1, r_{K,1})$ gives $r_{K,1} - d_k^* >
+\frac{1}{2} - \frac{1}{8 L_k}$ (identically $r_{K+1,1} - t_K^* > \frac{1}{2} - \frac{1}{8
+L_K}$), bootstrapping $L > G - 1 \ge 2$ to $L > L_{\text{quad}}(G) := \frac{(G - \frac{1}{2}) +
+\sqrt{(G - \frac{1}{2})^2 - \frac{1}{2}}}{2}$ whenever $G \ge 3$.
+\item \textbf{The pure-pole comparison.} Write $x=x(y)$ for $\phi_R(x)=\phi_L(y)$ with $0<x<1$, $y>0$.
+Since $\phi_R(x)>\phi_L(x)$, $y>x$. Differentiation gives
+\[
+x'=\frac{y(1-x)}{x(1+y)},\qquad
+     x''=\frac{1-x}{x(1+y)^2}\left(1-\frac{y^2}{x^2}\right)<0.
+\]
+A second logarithmic differentiation (of $-x''$) gives
+\[
+\frac{x'''}{x''}=\frac1{1+y}\left(\frac{2x}{y-x}-\frac{y(3-2x)}{x^2}\right).
+\]
+To determine the sign, the function $\phi_R(x)-\phi_L(3x/(3-2x))$ vanishes at zero and has
+derivative $4x^4/[(1-x)(3+x)(3-2x)^2]>0$. Hence $y>3x/(3-2x)$, which implies
+$y(y-x)(3-2x)>2x^3$. The displayed ratio is negative and $x''<0$, so $x'''>0$. In particular
+$x'$ is strictly convex. For the full mirror, Chebyshev's comparison below gives
+$dy_R/dy_L>x'(y_L)$ while $0<y_R\le0.6838$. The scalar check $\phi_R(0.6838)<(0.6838)^2$
+establishes the derivative sign used in that comparison.
+\item \emph{Midpoint pinch}. Whenever $\frac{6838}{10000} - \frac{1}{2 L_k} > \frac{33424}{100000}$
+(as checked in M4, together with the logarithmic comparison below at $0.33424$), Case 1 ($y_R(y_2) \ge \frac{6838}{10000}$) and Case 2 (Jensen on convex
+$x'$) yield
+\begin{equation}\label{eq:6.5}
+A \;:=\; d_k^* - p_y \;>\; \max\!\left(\frac{3}{2},\; \frac{33424}{100000}\, L_k - \frac{3 - \kappa_y - \kappa_z}{2}\right).
+\end{equation}
+\end{itemize}
+
+\paragraph{C5. Comparing the two keep integrals.}
+Define $\widetilde{W}_k(t) := h_{\text{smooth}, k}'(t)/(d_k^* - t) > 0$ on $[0, d_k^*)$, and fix
+$t_{\min} \in (0, d_k^*)$ with $u_{\max} := d_k^* - t_{\min}$. Setting $u := d_k^* - t \in (0,
+u_{\max}]$, $L_i := r_{k,i} - d_k^*$ ($L_1 = L_k$), $p_i := \frac{1}{L_i(L_i + u)}$, and $R :=
+\sum_{i=2}^k p_i + \bar{S}_2(t)$ ($\bar{S}_2(t) := \int_0^1 S_2(c_k - d_k^* +
+(1-\theta)u)\,d\theta$), integrating $-G_k'' = M_k$ gives $G_k'(t) = u\,\bar{M}(t)$ ($\bar{M} =
+p_1 + R$), $\widetilde{W}_k(t) = h_k(t)\,\bar{M}(t)$, and $(\ln \widetilde{W}_k)'(t) =
+u\,\bar{M}(t) + \bar{M}'(t)/\bar{M}(t)$. Since $p_i' = \frac{p_i}{L_i + u} > 0$ and
+$\bar{S}_2'(t) \ge -D_3(c_k - t_{\min})$, the exact identity $u p_1^2 + \frac{p_1}{L_k + u} =
+\frac{p_1}{L_k}$ gives, for any $c \in [0, 1/L_k]$:
+\[
+\frac{\bar{M}(t)}{p_1}\big((\ln \widetilde{W}_k)'(t) - c\big) \;\ge\; \left(\frac{1}{L_k} - c\right) + \big(\underbrace{(2 - c L_k)}_{\ge 1} u - c L_k^2\big) R - L_k(L_k + u)\, D_3(c_k - t_{\min}).
+\]
+For the following bound assume $1-L_k^2(L_k+u_{\max})D_3(c_k-t_{\min})>0$, as verified for the
+applications in Section~\ref{sec:use}. Bounding $L_k^2 R$ by \eqref{eq:6.2} + $2 L_k^2(L_k + u_{\max}) D_3(c_k -
+t_{\min})$ proves $(\ln \widetilde{W}_k)'(t) > \gamma_{\text{pure}}(t_{\min})$ on all $t \in
+[t_{\min}, d_k^*)$, where
+\begin{equation}\label{eq:6.6}
+\gamma_{\text{pure}}(t_{\min}):= \frac{1 - L_k^2(L_k + u_{\max}) D_3(c_k - t_{\min})}{L_k + L_k \min\!\left(1,\, \frac{L_k}{L_k - 1}(1 - L_k g_{\text{lb}, k})_+\right) + 2 L_k^3(L_k + u_{\max}) D_3(c_k - t_{\min})} \;\ge\; 0.
+\end{equation}
+Integrating on $[p_y - 2, p_y - 1 + \kappa_y] \subset [D_2 - 3, d_k^*)$ ($t_{\min} = D_2 - 3$
+for DEC $p_y \ge D_2 - 1$) gives, with $\gamma := \gamma_{\text{pure}}(D_2 - 3)$:
+\begin{equation}\label{eq:6.7}
+\frac{\operatorname{keep}_j(y)}{\operatorname{keep}_j(z)} \;>\; \frac{e^{\gamma}\int_0^{\kappa_y} (A + 1 - u)\, e^{\gamma u}\,du}{\int_0^{\kappa_z} (A + 2 - v)\, e^{\gamma v}\,dv}
+\end{equation}
+To verify the monotonicities in \eqref{eq:6.7}, write the logarithmic derivative in $A$ as a
+numerator-weighted mean of $1/(A+1-u)$ minus a denominator-weighted mean of $1/(A+2-v)$. The
+first exceeds the second pointwise since $u\ge0$, $v\le\kappa_z<1$ and both denominators are
+positive by \eqref{eq:6.5}. The logarithmic derivative in $\gamma$ is $1+\mathbb E_{\rm num}u-\mathbb
+E_{\rm den}v>0$. Increasing $\kappa_y$ adds a positive numerator integrand and increasing
+$\kappa_z$ adds a positive denominator integrand. These four signs give the stated choices of
+endpoints.
+\begin{itemize}
+\item \textbf{C5.1. Reduction to one endpoint.} Fixing $\kappa_y \in [\kappa_{y1}, \kappa_{y2}]
+\subseteq (\frac{1}{2}, 1]$, setting $\kappa_z = \kappa_y - \frac{1}{2} =: w \in (0,
+\frac{1}{2}]$, and splitting $\int_0^{w + 1/2} = \int_0^{1/2} + \int_{1/2}^{w + 1/2}$ yields
+\[
+\frac{\int_0^{w + 1/2}(A + 1 - u)e^{\gamma u}\,du}{\int_0^w (A + 2 - v)e^{\gamma v}\,dv} \;=\; \frac{\int_0^{1/2}(A + 1 - u)e^{\gamma u}\,du}{\int_0^w (A + 2 - v)e^{\gamma v}\,dv} \;+\; e^{\gamma/2}\frac{\int_0^w r(v)\, p(v)\,dv}{\int_0^w p(v)\,dv},
+\]
+where $p(v) := (A + 2 - v)e^{\gamma v} > 0$ and $r(v) := 1 - \frac{3/2}{A + 2 - v}$ is strictly
+decreasing in $v$. Both terms are strictly decreasing in $w$, so the global minimum over
+$\kappa_y \in [\kappa_{y1}, \kappa_{y2}]$, $0 < \kappa_z \le \kappa_y - \frac{1}{2}$ occurs at
+the \textbf{single point} $(\kappa_{y2}, \kappa_{y2} - \frac{1}{2})$.
+\end{itemize}
+
+\paragraph{C6. The slope at the inflection.}
+At the right mirror of the left inflection, $c'_{\mathrm{sm},k}(d_{\mathrm{infl}})>5/2$.
+The estimates here assume $m\ge5000$ and $1\le k\le9m/200$.
+\begin{enumerate}
+\item \emph{$D_2 - \frac{3}{2} < t_{\text{infl}} < D_2 + 1$}. $h_k'(D_2 - \frac{1}{2}) - h_k'(D_2 -
+\frac{3}{2}) = h_K'(D_2 - \frac{1}{2}) > 0$ (since $t_K^* > D_2 - \frac{1}{2}$) forces
+$t_{\text{infl}} > D_2 - \frac{3}{2}$. Also $h_-(D_2) \ge h_-(D_2 + 1)$ forces $t_{\text{infl}} < D_2
++ 1$.
+\item \emph{Uniform $S_2$ variation}. Evaluating $\frac{2.04(L_k/c')(s_+/c')(1 + \frac{1}{2c'})}{(1 -
+(s_+/c')^2)^2}$ ($s_+ := c_k-d_k^* + 1.02 L_k$) on 4 intervals covering $[0, \frac{9}{200}]$ in Module
+1 certifies $\varepsilon_S \le 0.00285 < \frac{3}{1000}$, hence $a_R + (1 + \varepsilon_S) a_S <
+\alpha_{\max} := \frac{1007}{1000}$ and $\varepsilon_S a_S < \delta_\varepsilon :=
+\frac{31}{10000}$ (and $s_+ < c' \implies d_k^* - 1.02 L_k > 0$).
+\end{enumerate}
+
+\subsubsection*{Proof of the slope inequality in C6}
+Set $L=r_1-t^*$, $G=\log h_k$, $t_{\rm infl}=t^*-Lx$ and let $t^*+Ly$ be its right mirror. Thus
+$0<y<1$. Put $m_L(u)=-L^2G''(t^*-Lu)$ and $m_R(v)=-L^2G''(t^*+Lv)$. Define two linear
+functionals of these kernels:
+\[
+H=\int_0^y(y-v)m_R(v)\,dv-\int_0^x(x-u)m_L(u)\,du,\qquad
+ S=\int_0^y m_R(v)\,dv-\tfrac32\int_0^x m_L(u)\,du .
+\]
+Twice integrating from the peak gives $H=0$ by equal heights. Differentiating the mirror
+equation gives $c'=1+\int m_R/\int m_L$, so it suffices to show $S-\lambda H>0$, with
+$\lambda=5/2$.
+
+The denominator in the mirror derivative is $\int_0^x m_L>0$ by positivity of curvature and
+$x>0$. Thus $c'>5/2$ is equivalent to $S>0$. The identity $H=0$ permits subtracting $(5/2)H$
+separately from the contribution of each kernel before summing.
+
+Let $a_i=L/(r_i-t^*)$ and $b=L^2 S_2(c-t^*)$. The first root has $a_1=1$. The root kernels are
+$a_i^2/(1+a_i u)^2$ and $a_i^2/(1-a_i v)^2$. The remaining kernels $b_L,b_R$ satisfy
+\[
+(1-\epsilon)b\le b_R\le b\le b_L\le(1+\epsilon)b,
+ \qquad \epsilon=0.003
+\]
+on $u\le1.02,v\le1$, from C6.2 and M1. Indeed $S_2'=2D_3$ in its $s$ coordinate, and the
+midpoint upper bound on $D_3$ at the leftmost physical point bounds the variation over either
+displacement from the peak. The lower bound $S_2\ge2/(c'+1/2)$ gives the relative bound used in
+M1. C1's peak curvature estimate then gives $\sum_{i>1}a_i^2+(1-\epsilon)b\le1$. In particular
+$\sum_{i>1}a_i^2+(1+\epsilon)b<\alpha=1.007$ and $\epsilon b<\delta=0.0031$.
+
+\textbf{Location of the inflection.} At $U=1.02$ let $E$ be the total endpoint curvature except
+for the first pole. The integral of the nonleading curvature on $[0,U]$ is at least
+$UE/(1+\epsilon)$, by decrease of the left pole kernels and the relative bound for $b_L$. Thus
+\[
+(\int_0^U m_L)^2-m_L(U)\ge
+ (U^2-1)/(1+U)^2+[2U^2/((1+U)(1+\epsilon))-1]E>0.
+\]
+This has the sign of $h''(t^*-LU)$. Uniqueness of the inflection gives $x<U$. Each left pole
+kernel has interval average equal to the geometric mean of its endpoint values. The background
+average is at most $\sqrt{(1+\epsilon)b\, b_L(x)}$ by monotonicity and the relative bound. Bound
+each average by the square root of its peak weight times its endpoint value as above, using
+$(1+\epsilon)b$ for the background peak weight. Sum and apply Cauchy--Schwarz. The inflection
+identity then gives
+$m_L(x)=(\int_0^x m_L)^2\le x^2(1+\alpha)m_L(x)$, so $x>x_0=0.7058$.
+
+\textbf{Pole comparison.} Write
+\[
+\begin{aligned}
+  S(a)&=\frac{y}{1-ay}-\frac{3x}{2(1+ax)},\qquad J(a)=S(a)-\lambda H(a),\\
+  H(a)&=\int_0^y \frac{v}{1-av}\,dv-\int_0^x\frac{u}{1+au}\,du .
+\end{aligned}
+\]
+Integration of each pole gives exactly $a_i^2 J(a_i)$. Since $H'(a)>0$, if $H(1)\le0$ then all
+poles contribute nonpositively to $H$ and $H(0)<0$. The background contributes at most $b
+H(0)<0$, contradicting $H=0$. Thus $\phi_R(y)>\phi_L(x)$ for $\phi_R(y)=-\log(1-y)-y$ and
+$\phi_L(x)=x-\log(1+x)$. Since $\phi_L(x_0)>\phi_R(0.475)$, $y>y_0=0.475$. This dominance
+argument holds for any such mirror pair on the positive branch, using only the ordering of the
+background kernels.
+
+Now $H'(a)=\int_0^y v^2/(1-av)^2+\int_0^x u^2/(1+au)^2$, with the respective integration
+variables understood. The first term is at most $y^3/[3(1-ay)^2]$. In the second put $u=xz,t=ax$
+and use $(1+t)/(1+tz)\le 1+t(1-z)$. Integrating $z^2(1+t(1-z))^2$ bounds this term by
+$x^3(1/3+t/6+t^2/30)/(1+ax)^2$. Comparing termwise with $S'(a)$ proves $J'(a)>0$, since $\lambda
+y/3<1$ and $\lambda U(1/3+U/6+U^2/30)<3/2$.
+
+The deviation of the background kernels from $b$ contributes nonpositively to $H$ and at least
+$-\delta(y+3x/2)$ to $S$. Therefore
+\[
+S=S-\lambda H\ge \min\{J(1),J(1)+\alpha J(0)\}-\delta(y+3x/2).
+\]
+Indeed all poles other than the first contribute at least their weight times $J(0)$. The total
+weight including $b$ lies in $[0,\alpha]$. Both branches of this minimum after subtracting the
+error are increasing on $[x_0,U]\times[y_0,1)$. Differentiating the displayed elementary
+functions gives the two lower bounds in M1. The bounds for the $x$ derivatives exceed
+$0.514$ and $0.780$, and the $y$ derivative bounds exceed $0.371$ for the first branch and
+$0.602,2.653$ on the two subintervals for the second. Here the $x$ derivatives increase in $x$
+and the $y$ bounds use $y(1-y)\le1/4$. The rational logarithm enclosures at $(x_0,y_0)$ give
+positive lower bounds exceeding $0.285$ and $0.040$, respectively. Hence $S>0$.
+\subsubsection*{Proof of the mirror comparison in C4}
+Let $v=v(u)$ and $v_0=v_0(u)$ be the full and pure-pole right displacements for the same
+positive left displacement $u$, in units of $L$. The pole comparison above gives
+$\phi_R(v)>\phi_L(u)=\phi_R(v_0)$, hence $v>v_0$.
+\begin{enumerate}
+\item On the left, divide full curvature by the first-pole kernel $(1+w)^{-2}$. Each other root
+contributes a positive multiple of $(1+w)^2/(1+a_iw)^2$, which increases since $a_i\le1$. The
+background ratio increases as well. On the right the corresponding ratios with minus signs
+decrease.
+\item On either side write $I=\int_0^a m(w)\,dw$ and $H=\int_0^a(a-w)m(w)\,dw$. With first-pole
+weights, $H/I$ is the mean of $a-w$ after reweighting by the full-to-pole curvature ratio.
+Chebyshev's integral inequality decreases this mean on the left and increases it on the right.
+Thus $H_L/I_L\le\phi_L(u)/\phi_L'(u)$ and $H_R/I_R\ge\phi_R(v)/\phi_R'(v)$.
+\item Equal heights give $H_L=H_R>0$. Differentiate this equality to get $v'(u)=I_L/I_R$. The two
+inequalities in Step 2 yield
+\[
+v'(u)=\int m_L/\int m_R\ \ge \frac{\phi_L'(u)}{\phi_L(u)}\frac{\phi_R(v)}{\phi_R'(v)}.
+\]
+Equal full heights cancel in this calculation. The last factor has derivative
+$1-\phi_R(v)/v^2>0$ for $0<v\le0.6838$ (the power series of $\phi_R(v)/v^2$ is increasing and M4
+checks the upper endpoint). Thus $v'(u)>v_0'(u)$ in that range. The dominance inequality also
+gives $u<v/(1-v)$ since $\phi_L(v/(1-v))-\phi_R(v)>0$ by differentiation. For a unit mirror
+chord with physical right displacement $s$, this implies $(1-2s)L<s(1-s)\le1/4$, the unit-chord estimate used in C4.
+\end{enumerate}
+
+For Configuration II take the left displacements $u_1,u_2$ of the mirrors at $D+y,D+z$ with
+$z=y+1$. Their physical separation is $L(u_2-u_1)=1+\kappa_y-\kappa_z>3/2$. Their right images
+have physical separation one. Thus the secant slope of $v$ is less than $2/3$. Write $\bar
+u=(u_1+u_2)/2$.
+\begin{enumerate}
+\item If the larger right coordinate is at least $0.6838$, their mean is at least $0.6838-1/(2L)$. For
+each pair the left displacement exceeds the right one by strict convexity of the mirror
+displacement and its peak slope $2$. The scalar hypothesis in C4 gives $\bar u>0.33424$.
+\item Otherwise $v'(u)>v_0'(u)$ throughout the interval by the preceding calculation. Jensen's
+inequality for the strictly convex $v_0'$ gives $v_0'(\bar u)\le
+[v_0(u_2)-v_0(u_1)]/(u_2-u_1)<2/3$. Here $v_0''<0$, and M4 verifies $v_0'(0.33424)>2/3$ by
+evaluating $\log(1+5u/2)-3u/(2+5u)-u>0$ at that point. Indeed the expression is
+$\phi_R(3u/(2+5u))-\phi_L(u)$, and $v_0(u)<3u/(2+5u)$ is equivalent to $v_0^{\prime}(u)>2/3$. It
+follows that $\bar u>0.33424$ in this case as well.
+\item Substitute $L\bar u=t^*-p_y+(3-\kappa_y-\kappa_z)/2$. This is the second bound of \eqref{eq:6.5}. For the
+first, combine $D-p_y\ge2$ from T9.1 with $D-t^*<1/2$ from T3.1.
+\end{enumerate}
+\subsubsection{Applying the comparisons}\label{sec:use}
+In this section $h=h_k$, $K=k+1$, $B(t)=h_K(t)=h(t)-h(t-1)$, $n=D_2$ and
+$Y=\operatorname{keep}_j(y)$. The $b_i$ are backward ratio ceilings from T2.3.
+For a cell $[r_1,r_2]$ in $\rho=k/m$ we use $r_{K1}=r_1$ and
+$r_{K2}=r_2+\varepsilon_0$. Each backward interval step checks positivity of the denominator
+at the upper input. M4b stops the iteration if the denominator is at
+most $1/20$ and uses the forward bound from T2.1 beyond that point.
+\subsubsection*{Configuration I with positive starting offset}
+Write $p=p_y$, so $p_z=p+2$. The chord of $c$ from $D+z$ to $D+y$ has slope
+$3+\kappa_z-\kappa_y<5/2$. Hence $c'(D+z)<5/2<c'(d_{\rm infl})$. In particular $\ell_z>t_{\rm
+infl}>n-3/2$ and $p+2\ge\ell_z$ gives $p\ge n-3$. In this range $n-5>0$ by T2.2 for $m\ge5000$,
+$k/m\le0.045$.
+
+Let $g=h'$ on the increasing branch of $h$. By C1, $g$ is positive and log-concave there. At any
+$v\ge p-1$ in this branch,
+\[
+(\log g)'(v)\le\log[B(p-1)/B(p-2)]\le\log b_5 .
+\]
+Indeed on each unit interval $[s,s+1]$ with $s\in[p-3,p-2]$ the integral of the decreasing log
+derivative dominates its value at $p-1$. Exponentiate and integrate in $s$. The second
+inequality uses $p-2\ge n-5$, log-concavity of $B$ and the backward recurrence. Shifting
+everything by one gives the bound $\log b_4$ at $v\ge p$. For $0\le u\le1$, compare
+$v=p-1+\kappa_y u$ with $v'=p+1+\kappa_z u$. Both points are on the positive branch and $1\le
+v'-v\le2$. Split at $v+1$. Then $g(v')\le b_5 b_4 g(v)$, as both bounds exceed one. Integration
+gives $Y/\operatorname{keep}_j(z)\ge (\kappa_y/\kappa_z)/(b_5b_4)>2/(b_5b_4)>1$. M3b now checks
+the last inequality directly on each of its eight boxes. This argument covers the admissible
+locations of the boundary index.
+\subsubsection*{Gap bounds for C3}
+Put $g_j=D_j-D_{j-1}$. The common upper iteration in M4b bounds each of
+$g_{j-1},g_{j-2},g_{j-3}$ separately. Indeed for a coefficient sequence of order $N=K,K+1,K+2$,
+the ratio at its discrete peak is at most 1. Advancing past that peak uses
+\[
+x\longmapsto 1-2(N+1)/(t+1)+[(m+N+1-t)/(t+1)](1-1/x).
+\]
+For a row of order $N$ let $n_0$ be its integer peak and $u$ its last positive degree.
+Initialize the upper iterate at $x_0=1\ge r_{n_0}$, where $r_t=h_N(t+1)/h_N(t)$ is interpreted
+using signed coefficients at the last successor. The update at $t=n_0+s$ bounds $r_{n_0+s}$ from
+the previous ratio for $s\ge1$. As long as the true ratio is positive and at most one, the
+coefficient of $\lambda$ is $1-1/r\le0$. Lower bounds on $a=2(N+1)/(t+1)$ and $\lambda=(m+N+1-t)/(t+1)$ thus give an
+upper update, and the update increases in its input. Its positive iterates stay at most one even
+after rounding upwards to a grid containing one. If update $s$ is already nonpositive then $u\le
+n_0+s$, so its stopping index $G$ bounds the gap. Apply this separately at $N=K,K+1,K+2$. Adding
+the latter two gap bounds gives $D_2-D_4\le2G$ and the first gives $D-D_2\le G$. With T3.1 and
+$r_{K,1}\le D+1$ this yields $L_K\le G+3/2$, used in the curvature bound $\alpha_{\mathrm{ub}}$.
+
+For a lower bound initialize instead with $x_0=1\le r_{n_0-1}$ by strict increase to $n_0$. The
+first update uses $t=n_0$. For a positive lower input $x\le1$, using upper bounds for
+$a,\lambda$ in $1-a+\lambda(1-1/x)$ decreases the update. Both coefficients decrease with $t$,
+so bounds at $n_0$ suffice throughout. After $s$ positive, downward-rounded updates we have
+$0<x_s\le r_{n_0+s-1}$ and $h_N(n_0+s)>0$. If the next value or its rounded value is
+nonpositive, the $s$ preceding positive steps still certify $u-n_0\ge s$. If the iteration
+reaches its cap, use the actual number of positive updates. In either case the count of positive steps is a lower bound on the gap.
+
+When M4b evaluates \eqref{eq:6.3}, it checks that the certified lower gap $G_{\rm lo}$ is at least three and sets
+$L_{K,\mathrm{lb}}$ to a downward-rounded $L_{\rm quad}(G_{\rm lo})$. In the formula of C4, the
+term $(G_{\rm lo}-1/2)/2$ alone is at least $5/4$. The rounded square-root contribution is
+nonnegative, and the final rounding down to a multiple of $2^{-32}$ preserves the lower bound
+$5/4$, which lies on that grid. Hence every such invocation satisfies
+$L_{K,\mathrm{lb}}\ge5/4>1$.
+\subsubsection*{Configuration II on the decreasing side}
+Use $h=h_k$, $B=h_K=h(\cdot)-h(\cdot-1)$, $P=B(t_K^*)$, $p=p_y$, $\theta=\kappa_y$,
+$Y=\operatorname{keep}_j(y)$, and $\theta_1\le\theta$. Thus
+\[
+Y=h(p-1+\theta)-h(p-1),\qquad B(q)\ge Y,\qquad
+ B(p)=h(p)-h(p-1).
+\]
+Write $n=D_2$, $R=h(p)/h(p-1)$, and $f=\max(b_1,a^{-1/2})\ge P/B(n)$, with $a$ from T3.3. Log-concavity gives the
+elementary interpolation bound
+\[
+Y/B(p)\ge (R^\theta-1)/(R-1).
+\]
+For $0<\theta\le1$ this last ratio decreases in $R\ge1$ (it is the secant slope of the concave
+function $R^\theta$ from 1). For $\theta\ge1/2$ it is also at least $1/(\sqrt R+1)$. Throughout
+the triggered configurations $p\le D-2$, so the indicated denominators are positive.
+
+\textbf{Near case, $n-1\le p\le n+1$.} Backward recurrence from the peak gives $B(n)/B(n-1)\le
+b_1$. At $p=n+1$, T2.4 gives $B(n)/B(n+1)\le d_+$, where
+$d_+$ is a rational upper bound on $[1-2(K+1)/(n+1)]^{-1}$.
+At $p=n$ the ratio is one.
+Starting the backward recurrence for $h$ at $\rho_k(D)\le1$ and taking $D-p+1\le G+2$ steps
+gives $R\le R_{\rm near}$ for the integer gap ceiling $G$. The common upper recurrence iterates
+increase from 1 as long as their denominators are positive. Hence
+\[
+P/B(q)\le f\max(b_1,d_+)
+       (R_{\rm near}-1)/(R_{\rm near}^{\theta_1}-1).
+\]
+This is exactly the exponentiated bound in $C_{\rm near}$. The code rounds the power in the
+denominator down.
+
+\textbf{Far case, $p\ge n+2$.} The whole segment $[p-1,p]$ is to the right of the left
+inflection and before $t_k^*$ by C4. Concavity gives $Y\ge\theta B(p)$. Let $r=r_{K,1}$ and
+$\Delta$ be the certified lower bound on $r-p$. By \eqref{eq:6.5}, the unit-chord bound and $D-p\ge2$, we have
+$r-p>\Delta$ (or at least 2 from $r>D$). Thus $D-p\ge\lfloor\Delta\rfloor$, including an
+integral endpoint, since $D=\lceil r\rceil-1$ and the unit-chord comparison is strict. Two independent
+estimates follow.
+\begin{enumerate}
+\item $B(n)/B(p)=\prod_{t=n+1}^p[B(t)/B(t-1)]^{-1}$. R11 bounds each factor from above by the
+reciprocal of its lower iterate at $s=D-t$. With $d_{\min}=\min(G,\max(2,\lfloor\Delta\rfloor))$, extending the product to $d_{\min}\le
+s<G$ only adds factors at least one, so $P/B(p)\le f\,P_{11}$, where $P_{11}$ denotes this extended product.
+\item Factor $B(t)=(r-t)W_K(t)$. By C1, $W_K$ is log-concave and $W_K'(r)\ge0$, so it increases up to
+$r$. Here $p\ge n+2>t_K^*$, so
+\[
+P/B(p)\le L_K/(r-p)\le (G+3/2)/\Delta .
+\]
+The last inequality uses $r\le D+1$ and $t_K^*>n-1/2$.
+\end{enumerate}
+
+Both estimates apply to the same $p$, which licenses taking their minimum in $C_{\rm far}$,
+then dividing by $\theta_1$. Taking the maximum of the near and far logarithms covers every
+integer $p\ge n-1$. Thus $C_y$ satisfies C3's input hypothesis.
+\subsubsection*{Configuration II on the increasing side}
+Here $p\le n-2$. First bound the height at $j_0=p+1$, then at $q$. Write $t_i=t_{\rm infl}$,
+$d_i$ for its mirror and $\ell_y=p-1+\theta$. The chord of $c$ on $[D+y,D+z]$ has slope
+$2+\kappa_y-\kappa_z\le3$. Convexity gives $c'(D+y)<3$. If $p+1\le t_i$, then $\ell_y<t_i$ and
+$D+y>d_i$. Concavity of $h$ on the right and the mirror derivative give
+\[
+h'(\ell_y)=|h'(D+y)|/(c'(D+y)-1)
+   > |h'(d_i)|/2 > 3h'(t_i)/4 .
+\]
+The final comparison is C6. Since $h'$ increases on $[\ell_y,p+1]$,
+$B(p+1)=\int_p^{p+1}h'>3h'(t_i)/4\ge3P/4$. The last inequality uses
+$B(t_K^*)=\int_{t_K^*-1}^{t_K^*}h'\le h'(t_i)$. Otherwise $p+1>t_i>n-3/2$ forces $p+1=n-1$, and
+$P/B(p+1)\le f b_1$. This proves the input $C_0$ at $j_0$.
+
+C3 applied there bounds $\rho_K(p-1)$ by $r_0$. Log-concavity bounds
+$B(p+1)/B(p)=\rho_K(p)$ by the same number. Integrating $-(\log B)''>4/(m+K+2)$ from the peak
+gives $|j_0-t_K^*|\le\sqrt{(m+K+2)C_0/2}$. Combining with $t_K^*>n-1/2$ gives the lower scaled
+location $\tau_{p,\min}$. Applying T2.1 at that lower location gives
+an upper bound $w_p$ on $R$. Therefore
+\[
+P/B(q)\le[P/B(p+1)][B(p+1)/B(p)][B(p)/Y]
+ \le e^{C_0}\,r_0(\sqrt{w_p}+1).
+\]
+Taking an upper bound on the logarithm of the right-hand side gives
+$C_{\rm inc}$. To justify the index of the first C3 application, apply
+the Gaussian height bound at $p+1$ with $C_0$ first. At the final index
+use $B(q)\ge Y$ and the height bound just derived to obtain $q>2$
+before applying C3. The same order of deductions applies on the decreasing side.
+
+\textbf{Small $k/m$ branch.} Write $M(m)=\sqrt{1.002m}/2$ and $w=(1-\tau_S)/\tau_S$.
+\begin{enumerate}
+\item The function $\log M(m)/m$ decreases on $[5000,\infty)$. At an index with log-height loss at
+most $\log M(m)$, the Gaussian bound and the peak shift give the lower scaled location
+$\tau_S$ for its two preceding indices.
+\item For the location at $D_4-1$, the first root at order $i+1$ satisfies
+$h_i(r_{i+1,1})=h_i(r_{i+1,1}-1)>0$. These equal-height points straddle the peak, so
+$r_{i,1}-r_{i+1,1}<r_{i,1}-t_i^*=L_i$. Sum for $i=K+1,K+2$. Using $D_2=\lceil r_{K+1,1}\rceil-1$
+and $D_4=\lceil r_{K+3,1}\rceil-1$ gives $D_2-D_4<L_{K+1}+L_{K+2}+1$.
+\item T2.1 therefore supplies $w$ for the indicated adjacent ratios at the peak and its neighbors. Use
+T2.4 for the reciprocal in the first descending step. Thus $f\le w$. Near DEC gives
+$P/Y\le w^2(\sqrt w+1)$. In the far decreasing case we have $P/Y\le L_K/[\theta(r-p)]\le M(m)$.
+\item In INC first use $P/B(p+1)\le\max(4/3,w^2)\le M(m)$. Step 1 then locates $p-1$. Using T2.1 on
+the two ratios in the INC product gives $P/Y\le w^3(\sqrt w+1)<M(5000)$. In each branch $B(q)\ge
+Y$, so the final application of Step 1 locates $q-2$. M4a now evaluates the T10 polynomial at
+$w$.
+\end{enumerate}
+\subsubsection*{From heights to the rank obstruction}
+In DEC the lower side of \eqref{eq:6.7} uses \eqref{eq:6.5} with the lower endpoint of the $\kappa_y$ interval and
+$\kappa_z\ge0$. The left endpoint for the C5 derivative estimate is $n-3\le p-2$. The identity
+in C5 shows that its lower derivative bound follows by taking a nonnegative $c$ with
+\[
+c[L+L^3 R]\le1-L^2(L+u_{\max})D_3 .
+\]
+Here $R$ is the sum of the nonleading averaged curvatures in C5. The positive $uR$ term was
+dropped. The verifier checks positivity of its numerator in every intermediate box before
+rounding the lower bound. In the small-ratio range M4a checks the corresponding condition at
+$c=0$. These checks establish the numerator hypothesis of \eqref{eq:6.6} in both applications. On the two
+integration intervals in \eqref{eq:6.7}, every evaluation point in the numerator lies to the right of
+every point in the denominator. Factoring out $e^{ct}$ and using monotonicity of $\widetilde W_k
+e^{-ct}$ proves the stated comparison of integrals. C5.1 then puts the worst pair at the upper
+right endpoint of its one-dimensional interval.
+
+To justify the slope comparison in \eqref{eq:6.4}, work on nonnegative displacements and use $F$ for the
+rescaled comparison loss.
+\begin{enumerate}
+\item Both losses start at zero with zero slope. Their curvatures are positive, $f''\le F''$, and
+$F''$ decreases. Integration gives $f(x)\le F(x)$. For each height $u\in(0,C]$, let $x(u),X(u)$
+be its locations for $f,F$. Then $x(u)\ge X(u)$ and $f''(x(u))\le F''(X(u))$. At $C=0$ both
+locations and slopes are zero.
+\item Differentiation with respect to height gives $d[f'(x(u))^2]/du=2f''(x(u))$. Both
+slopes are positive for $u>0$. Integrate the comparison with the corresponding identity for $F$
+from $\epsilon$ to $C$, then take $\epsilon\downarrow0$ using the zero initial slopes. It
+follows that $f'(x(C))\le F'(X(C))$.
+\item For $s\in[0,2]$, use $x_C=x(C)\ge X(C)$, $f''\le F''$ and monotonicity of $F''$ again. The
+location hypothesis $q_{\min}\le t_K^*-x_C-2$ keeps every argument in range. Integrating gives
+$f'(x_C+s)\le F'(X(C)+s)$. An upper trial location with $F(\bar x_C)\ge C$ can replace $X(C)$
+because $F'$ increases.
+\item Set $x_q=t_K^*-q$. Even if $x_q<0$, $0<x_q+1$ by T3.1. Integrate over $1\le s\le2$, using
+$x_q\le x_C$ and increasing $f'$, to bound the unit log ratio at $q-2$. For $D_4-1$ use
+$t_K^*-D_4<2G+1$ and the second location bound in C3. This yields \eqref{eq:6.4} with positive
+denominators $L_{K,\rm lb}>1$. The T10 correction $(1+1/r)(r-1)^2$ is increasing for $r\ge1$, so
+the two certified ceilings give the required upper bound in \eqref{eq:4.3}.
+\end{enumerate}
+\subsubsection*{The recurrence filters}
+Put $u_i=h(D+i+1)/h(D+i)$ for $i\ge0$, $v_i=h(D-i+1)/h(D-i)$ for $i\ge1$. Then $u_0\le1$ and
+$v_i>1$ on the ascending segment. A pattern with $p_A=D-b+1$ implies
+\[
+1<h(D+A)/h(D-b)=\prod_{i=0}^{A-1}u_i\prod_{i=1}^b v_i.
+\]
+If $p_A\ge D-b+1$, strict increase to $D$ and the definition of the first crossing still give
+$h(D-b)<h(D+A)$. Use this necessary condition in the following order.
+\begin{enumerate}
+\item Upper-bound each $u_i$ by the forward recurrence and each $v_i$ by the backward recurrence. If a
+forward upper bound becomes nonpositive before the required degree, the proposed positive row is
+already excluded. A backward step requires a positive denominator over its interval.
+\item A prescribed $s_1=3$ gives $p_1=D-2$, hence $u_0v_1v_2\le1$. A prescribed prefix $(2,3)$ gives
+$u_0u_1v_1v_2v_3\le1$. In a product containing these factors an upper bound for the remaining
+factors alone suffices to contradict the strict inequality above.
+\item To tighten an upper endpoint for $u_0$, substitute a trial value into the \textbf{lower} product
+implied by the pattern. If that lower product exceeds one, monotonicity of the updates excludes
+the trial value and all larger admissible inputs. For fixed input the first backward step is
+linear fractional in the location parameter, with derivative of constant sign on a pole-free
+interval. Its two endpoint values therefore bound the whole interval.
+\item M2 applies these comparisons at $A=2,b=4$. M5 uses the exact short prefixes in T9, the estimate
+$p_5\ge D-9$ at $A=5$, and a forward positivity test at $A\ge6$. The successive subdivisions in
+M5 exclude $A\ge6,5,4,3$ on their respective ranges.
+\end{enumerate}
+
+For the complementary low-$k/m$ M2 pass, apply the same log-concave interpolation bound as in
+DEC at $p_1=D-2$, with $\theta>1/2$, and divide by $B(D)$. T4 supplies $B(D-2)/B(D)$. In its
+scaled rational lower bound the numerator increases with $D/m$ above $K/(2m)$, decreases with
+$K/m$ after dropping the nonnegative $\varepsilon$ term, and each denominator factor decreases
+with $D/m$. This explains the endpoint choices for the lower bound on $L_{\rm Ia}$.
+
+\subsubsection{Coverage by rational intervals}\label{sec:boxes}
+Each interval calculation encloses a bound already proved for the
+real functions. Square roots are bracketed by squaring nonnegative
+rational endpoints. Directed rounding gives lower and upper bounds on
+a dyadic grid. Logarithms use range reduction and the positive-term
+series for $\operatorname{atanh}$. Exponentials use a Taylor remainder,
+halving and repeated squaring. A reciprocal reverses the two endpoints
+after positivity of the denominator has been checked. Rayleigh
+quotients on vectors $v_i=i^p(J+1-i)$ give lower bounds on the largest
+Jacobi eigenvalue and hence upper bounds on the first root.
+To apply the following numerical results, fix a tuple satisfying Lemma~\ref{thm:exceptions} with $m\ge5000$ and
+retain its integer indices and its actual rounding errors. L1.1 gives $0<\rho=k/m\le1/7$.
+\begin{enumerate}
+\item In Configuration I, split at $z=0$ and then at $\rho=9/200$. The low-ratio cases prove a lower
+bound on the keep ratio (M2 for Ia, M1 and M3b for Ib). The high-ratio cases exclude the
+required prefix pattern (M2 or M3a). Each outcome proves the implication \eqref{eq:6.1a}.
+\item In triggered Configuration II, for $\rho\ge3/250$ use T9 and the M5 filters. For
+$0<\rho\le1/2000$ use M4a. For $1/2000\le\rho\le3/250$ use M4b and split the integer $p_y$ at
+$D_2-2$ versus $D_2-1$. The latter branch is split further by $1/2<\kappa_y\le1$. The two
+neighboring ratio intervals include their common endpoint.
+\item For each retained M4 branch the required output is $2\le q\le D_2$ and a lower bound for $Y/Z$
+exceeding the T10 ceiling at the actual $q,t_*$. The upper bound $q\le D_2$ is \eqref{eq:2.3}. Section~\ref{sec:use} obtains the lower location from $B(q)\ge Y$ before using a ratio at $q-2$. Take the
+appropriate certified interval containing the tuple, apply its one-sided bounds, then \eqref{eq:4.3}.
+Decimal margins in the table summarize rational comparisons.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Move & Range of $k/m$ & Certificate & Comparison obtained\\
+\midrule
+I, $z=0$ & $(0,9/200]$ & M2 & The lower bound for $Y/Z$ exceeds $1.14$.\\
+I, $z=0$ & $[9/200,1/7]$ & M2 & The necessary product is below one on 13 intervals.\\
+I, $z>0$ & $[9/200,1/7]$ & M3a & The span is at most two on 13 intervals.\\
+I, $z>0$ & $(0,9/200]$ & M1, M3b & The eight interval bounds give $2/(b_5b_4)>1$.\\
+II & $[3/250,1/7]$ & M5 & The span and step tests exclude the six prefix families.\\
+II & $(0,1/2000]$ & M4a & The lower bound for $(Y/Z)/U$ exceeds $1.53$ on the increasing side and $1.19$ on the decreasing side.\\
+II & $[1/2000,3/250]$ & M4b & The lower bound for $(Y/Z)/U$ exceeds $1.25$ on the 55 increasing-side intervals and $1.05$ on the $55\cdot3$ decreasing-side intervals.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In M4b the scaled location used in C3 exceeds $1/5$ on every interval.
+It lies below both location ceilings in C3, which puts the required
+preceding indices in the positive range. In M4a the separate lower
+location at $D_4-1$ follows by summing the two root-gap estimates.
+For M3b, the endpoints in units of $10^{-3}$ are
+$0,5,12,18,24,30,35,40,45$. For a geometric partition $[l,u]$ with
+multiplier $\gamma$, take $v_0=l$ and
+$v_{i+1}=\min(u,2^{-20}\lceil2^{20}\gamma v_i\rceil)$ until reaching $u$.
+The high-ratio M2 and M3a cells use $\gamma=1.10$. M4b uses $1.06$ and
+splits the decreasing side at $\kappa_y=3/4$ and $7/8$.
+For M5 the global span tests for $A\ge6,5,4,3$ begin at $k/m=0.012$,
+$0.015$, $0.024$, $0.045$, respectively, and use $1.10$. The remaining
+short-pattern tests begin at $0.012$ and use $1.05$ up to the
+corresponding span cutoff.
+The bounds in the table are rounded outwards. The rational tests
+compare the bounds before rounding.
+
+To finish the proof of Lemma~\ref{thm:exceptions}, fix a configuration
+from Step~2.6, retaining its actual indices and drop. The finite scan
+either establishes the required comparison or excludes its strict
+rounding premise. At $m>5000$, L1.1 gives $0<k/m\le1/7$.
+The indicated partition then either contradicts a necessary step pattern
+or proves \eqref{eq:6.1a} or \eqref{eq:6.1b} for those indices.
+This completes the two comparisons. \hfill$\square$
+
+\subsubsection{A discrete proof for the M4b decreasing side}\label{sec:dec-discrete}
+Fix a triggered Configuration II with $1/2000\le k/m\le3/250$,
+$m\ge5000$ and $p=p_y\ge n-1$, where $n=D_2$. Write $P=d_k^*$ for the
+smooth peak of $h=h_k$, $B=h_{k+1}$, $s=D-p$, $A=P-p$, $Y=\operatorname{keep}_j(y)$
+and $Z=\operatorname{keep}_j(z)$. T9 gives $s\ge2$ and T3.1 gives $A>s-1/2$.
+The gap bound $D-n\le G$ gives $s\le G+1$. The calculation below uses the
+integer peak height $B(n)$ throughout.
+
+\paragraph{Comparing the two actual keeps.}
+On the rising branch $G_k'>0$. Wherever $h''<0$ and $t>0$, the L1
+zero test gives $G_k'''\le0$ (the left-pole bound in the proof of L1).
+Put $S=(G_k')^2+G_k''$. Then $S=h''/h<0$ and
+$S'=2G_k'G_k''+G_k'''<0$, so $h'''=(hS)'<0$.
+Consequently $N(t)=h'(t)+(P-t)h''(t)$ is positive on $(0,P)$.
+It is positive directly where $h''\ge0$. After the unique left inflection
+it decreases strictly to $N(P)=0$, since $N'(t)=(P-t)h'''(t)<0$ there.
+It follows that $h'(t)/(P-t)$ increases strictly on $(0,P)$ in every eligible row.
+
+For the actual errors $u=\kappa_y$, $v=\kappa_z$, the two keep increments
+start at $p-1$ and $p-2$ and have lengths $u$ and $v$. They are disjoint
+and ordered, with $0<v<u-1/2$. Compare each increment to that of
+$Pt-t^2/2$ by Cauchy's mean value theorem. The preceding monotonicity gives
+\[
+  Y/Z>\frac{u(A+1)-u^2/2}{v(A+2)-v^2/2}.
+\]
+This is the zero-exponent case of the endpoint comparison in C5.1.
+On $u\in[u_1,u_2]$ the right side is bounded below by taking
+$A=s_{\rm lo}-1/2$, $u=u_2$ and $v=u_2-1/2$. In particular the lower
+bound uses only the integer offset group and the rounding interval.
+
+\paragraph{Bounding the height available after the crossing.}
+Use two groups $[s_{\rm lo},s_{\rm hi}]=[2,2],[3,G+1]$.
+At $p=n-1$, $B(n)/B(p)\le b_1$. At $p\ge n$ R11 bounds this ratio by
+the product of the reciprocal lower iterates indexed by
+$s_{\rm lo},\ldots,G-1$. Let $b$ be the maximum of the two bounds.
+Starting at $D$, at most $s_{\rm hi}+1$ upper backward updates bound
+$h(p)/h(p-1)$ by $R$. Log-concavity on the unit interval at $p$ and the
+secant comparison for the concave power function give
+\[
+    B(n)/B(q)\le B(n)/Y\le b\,(R-1)/(R^{u_1}-1)=:E .
+\]
+Here $q$ is the first crossing. It exists by $Y\le B(p)\le B(n)$.
+This calculation uses no estimate for the height at the smooth peak.
+
+\paragraph{Locating the crossing before using $q-2$.}
+Write $K=k+1$, $r_t=B(t+1)/B(t)$, and let
+$\rho_1\le K/m\le\rho_2$, $\varepsilon_0=1/5000$.
+For $1<w\le m-K$ put
+\[
+   \tau=\frac{(1-\rho_2)w-(1+\rho_2+2\varepsilon_0)}{w^2-1}.
+\]
+The recurrence gives $r_t\ge w$ through every $t\le n$ with
+$t+1\le m\tau$. Indeed $r_0=m-K$ and the required induction inequality is
+$(t+1)(w^2-1)\le(m-K)w-(m+K+2)$. If $w^h>E$,
+$q+h\le m\tau$ would force $h$ such ratios starting at $q$.
+They cannot pass the integer peak, since $r_n\le1$, and their product
+would exceed $B(n)/B(q)$. Hence $q+h>m\tau$.
+The largest tested lower bound $\tau-(h+3)\varepsilon_0$ exceeds $1/5$
+on every cell. In particular $q>2$, and T2.1 applies at $q-2$.
+
+\paragraph{Testing a proposed upper ratio.}
+For a trial $w\le r_{q-2}$, $w>1$, advance a lower bound on the ratios.
+At the update producing $r_t$ write $a=1+\rho_1$, $b'=2(\rho_2+\varepsilon_0)$,
+$c=\tau_{D,\rm ub}+\varepsilon_0$. If $a(1-1/w)-b'\ge0$, a valid next lower bound is
+\[
+  w'=\frac1w+\frac{a(1-1/w)-b'}{c}.
+\]
+Indeed the exact update is increasing in its preceding ratio and, at $w$,
+equals $1/w+[(m+K+2)(1-1/w)-2(K+1)]/(t+1)$.
+The sign test permits using $(t+1)/m\le c$ up to the integer peak.
+Round down and continue while $w'>1$.
+The first updated ratio is at $q-1$. Multiply only from the second
+update, which is at $q$. Once the product exceeds $E$, the trial
+contradicts the peak height and is a strict upper bound on $r_{q-2}$.
+Stopping without this contradiction leaves the previous upper bound in force.
+
+\paragraph{Completing the rank comparison.}
+Let $V$ bound $r_{q-2}$ by T2.1 and the trial test. Let $W$ bound
+$r_{D_4-1}$ by T2.1 at $D_4-1\ge n-2G-1$, or by the backward
+iteration when its denominators are positive. For $q-2<D_4$, the
+correction in T10 is at most $(1+1/V)(V-1)^2$. Otherwise the two
+lower-row heights in its numerator are each at most their peak at $D_4$,
+and the main height in its denominator is at least $B(D_4)$.
+Retaining $B(D_4)=r_{D_4-1} B(D_4-1)$ in the second-difference bound in
+the proof of T10 gives a correction at most $2(1-1/W)^2$.
+Thus a ceiling for all the block ratios is
+\[
+   U=V+\max\{(1+1/V)(V-1)^2,\,2(1-1/W)^2\}.
+\]
+The exact rational verifier checks the 55 parameter intervals, both
+offset groups and the five rounding intervals with endpoints
+$1/2,3/4,7/8,15/16,31/32,1$. In all 550 cells the lower bound for
+$Y/Z$ divided by $U$ exceeds $1006/1000$. This supplies \eqref{eq:6.1b} on this
+branch via the discrete recurrence, the L1 zero test and log-concavity.
+
+\subsubsection{A uniform rank bound on the increasing side}\label{sec:inc-discrete}
+In Configuration II let $v=p_y$, $N=D_2$, $K=k+1$, $h=h_k$ and
+$B=h_K$. Let $e$ be the absolute degree at the first keep (degree $D+y$
+in offset notation). Suppose $m\ge5000$, $250k\le3m$, and $v+2\le N$.
+The actual rounding gap $\kappa_y-\kappa_z>1/2$ then gives \eqref{eq:6.1b}
+throughout both M4a and M4b.
+
+\paragraph{An integer peak-height bound.}
+Write $P$ for the smooth peak of $h$ and $c$ for its mirror displacement.
+For $0\le x<x+1<P$, the slope of $c$ on $[x,x+1]$ is at most
+$c'(P)=2$ by L1. The two equal-height points on the falling branch
+therefore enclose an interval of length at most one. If $e\ge P$ and
+$h(e)\le h(x)$, the right endpoint of this reflected interval is at most
+$e$. Concavity of $h$ on the falling branch gives
+\[
+     h(x+1)-h(x)\le h(e)-h(e+1).
+\]
+Indeed the mean value slope on the reflected interval is at least
+the slope on $[e,e+1]$, and both are nonpositive.
+
+The cutoff bound $2m<5N+10(K+1)+13$ gives $N>2K+1$, hence $N+1\le D$.
+For the latter implication, write $N=t+1$ and let $A,B_0,C$ be the
+three successive signed coefficients of order $K$ at $t,t+1,t+2$.
+At the integer peak $B_0\ge A>0$. The recurrence gives
+$(t+2)C=(t-2K)B_0+(m+K-t)(B_0-A)>0$, whereas the first empty
+coefficient is nonpositive. Thus $N<P$ by the integer peak bound for $h$.
+Apply the reflected-interval inequality at $x=N-1$.
+The two-unit threshold step means the next mirror index is $v-1$.
+The defining minimality of the mirror index gives
+$h(e)\le h(v)$ and $h(e+1)>h(v-2)$. Since $v\le N-2$, it follows that
+\[
+       B(N)\le h(e)-h(e+1)\le B(v)+B(v-1)\le 2B(v).
+\]
+
+\paragraph{The two keeps.}
+We have $B(v+2)\ge B(v+1)$. If the unique left inflection of $h$ were
+at or before $v$, the two unit increments on $[v,v+2]$ would strictly
+decrease. Thus $h'$ increases up to $v$. The keep intervals start at
+$v-1$ and $v-2$ and have lengths $\kappa_y$ and $\kappa_z$, respectively.
+The later interval has at least the mean slope of the earlier one, and
+$\kappa_y>2\kappa_z$ follows from the rounding gap and $\kappa_y\le1$.
+Consequently $Y/Z>2$.
+
+\paragraph{Crossing and rank.}
+Use the ratio barrier from Section~\ref{sec:dec-discrete} at $w=5/4$ with
+$T=(4m-36K-32)/9$. It satisfies $T(w^2-1)=(m-K)w-(m+K+2)$.
+The bound $B(N)\le2B(v)$ and $w^4>2$ give $v+4>T$.
+T2.1 at $v-1$ now gives $h(v)/h(v-1)\le4$.
+The unit log-height chord at $v$ and $\kappa_y\ge1/2$ give
+$B(v)/Y\le(4-1)/(\sqrt4-1)=3$. Thus $B(N)\le6Y$.
+For the first crossing $q$ of $Y$, use $w^9>6$ to obtain $q+9>T$
+and $q\ge2$. T2.1 at $q-2$ yields $\rho_K(q-2)\le61/40$.
+At $D_4-1$ use $2m<5D_4+10(k+4)+13$ to obtain
+$\rho_K(D_4-1)\le17/10$ by T2.1. Both substitutions are linear
+inequalities using $250k\le3m$ and $m\ge5000$.
+The two alternatives of the discrete T10 ceiling now give the common bound
+\[
+ \frac{61}{40}+\max\left\{
+   \left(1+\frac{40}{61}\right)\left(\frac{21}{40}\right)^2,
+   2\left(1-\frac{10}{17}\right)^2\right\}
+   =\frac{193381}{97600}<2<Y/Z .
+\]
+
+\subsubsection{Discrete verification of the large-dimensional rank bounds}
+\label{sec:large-discrete}
+
+\paragraph{Small orders in Configuration II.}
+On the decreasing side let $N=D_2$, $B=h_{k+1}$ and $v=p_y$.
+When $N<v<D$, concavity of $B$ from its smooth peak to $D$ gives
+$(D-v)B(N)\le(D-N)B(v)$ by taking the chord from the later of $N$
+and the smooth peak. At $v=N-1$ the forward coefficient bound applies
+directly. For $2000k\le m$ the peak budget is $B(N)\le(m/10)Y$.
+For $m\le2000k$ and $900k\le m$, iteration from the integer peak
+bounds $D-N$ by 35, giving $B(N)\le54Y$. A forward growth test in
+either case gives $\rho_{k+1}(q-2)\le117/100$ at the first crossing.
+The fourth ratio is at most $6/5$. Substitution in the discrete T10
+ceiling gives a value below $16/13$, the common quadratic lower bound
+for $Y/Z$. The increasing side is covered in Section~\ref{sec:inc-discrete}.
+
+\paragraph{The M4b row inputs.}
+Write $K=k+1$, $L=m+K$ and $H_l(d)=[z^d](1+z)^{L-l}(1-z)^l$.
+If $d$ is in the initial positive segment at order $K$, it is in that
+segment at each smaller order. Indeed, decreasing the order multiplies
+the generating polynomial by $(1+z)/(1-z)$, whose coefficients are
+nonnegative with constant term one. The fixed-$L$ recurrence is
+\[
+ (L-2d)H_l=(L-l)H_{l+1}+lH_{l-1}.
+\]
+The last term vanishes at $l=0$. To test the proposed ceiling $cm$,
+assume $d>cm$ and bound $H_{l+1}/H_l$ on a final block of orders.
+If $r\le k/m$, $K/m\le R$ and $\epsilon=1/5000$, start at
+$C=1+R-2c$. With $n$ orders remaining after the next ratio, an upper
+bound $w>0$ updates to $C-(r-n\epsilon)/w$ when $r-n\epsilon\ge0$.
+Every certified block reaches a nonpositive upper bound, contradicting
+positivity. This gives the required degree ceiling directly at the
+integer cutoff. Forward iteration in degree bounds the successive cutoff
+gaps. Backward iteration starting at the peak bounds the local and fourth
+ratios. Starting one ratio before the cutoff at zero instead gives the
+R11 lower bounds, whose product controls $B(N)/B(v)$.
+The fourth ratio also admits a forward barrier on its own row. Two of
+the 55 bands use a slightly larger fourth-ratio ceiling in the formal
+certificate. Every one of the 550 resulting comparisons retains a
+factor greater than $1.006$.
+
+\paragraph{High orders in Configuration II.}
+At $k/m\ge 3/250,3/200,3/125,9/200$ the spans are at most
+$5,4,3,2$, respectively. Each test bounds consecutive forward ratios
+before the integer peak and then starts at ratio one at the peak.
+For the remaining offsets write $s=y-D$ using the absolute degree $y$,
+and $j=D-p_y$. Convexity of the unit chords bounds every preceding
+threshold increment by three. The trigger gives $2\le j\le 2s$ with
+$1\le s\le3$. Let $F_t=h(D+t)$ and $B_t=h(D-t)$. The mirror indices
+give $F_s\le B_j$ and $B_{j+4}<F_{s+2}$. These conditions contradict
+the two-sided linear bounds on the degree recurrence over each closed
+parameter rectangle. The compared windows use at most five steps to
+the right and ten to the left.

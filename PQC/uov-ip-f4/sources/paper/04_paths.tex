@@ -1,0 +1,141 @@
+\subsection{Reachable columns on the almost-revlex staircase}\label{sec:statement}
+
+A grevlex ideal is almost-revlex if every monomial larger than a
+minimal generator in the same degree also belongs to the ideal.
+Throughout this subsection we assume this property and the square
+Hilbert series $(1+z)^m$. Together they determine the standard monomials
+degree by degree. The Moreno--Soc\'ias conjecture predicts this
+staircase for generic square quadrics in characteristic zero~\cite{MS2003,Pardue}.
+
+For $M=x_1^{e_1}\cdots x_m^{e_m}$ of degree $d$, let $U$ denote a unit
+upward step and $R$ a unit rightward step. Reading the factors in variable order gives the path
+\[
+ U^{e_1}R\,U^{e_2}R\cdots U^{e_{m-1}}R\,U^{e_m}.
+\]
+The path ends at $(m-1,d)$. Its $j$th horizontal step has height
+$d_j(M)=e_1+\cdots+e_j$. Conversely the vertical runs recover the
+exponents, so paths with this endpoint are in bijection with degree-$d$
+monomials. In fixed degree, grevlex first compares the last differing
+run, with the longer run giving the smaller monomial.
+
+Let $D_j$ be the last degree of a standard monomial in the first $j$
+variables. A standard monomial has $d_j(M)\le D_j$ at each prefix.
+Write $\PathSet_2(d)$ for the degree-$d$ paths satisfying
+$d_j(M)\le D_j+2$ at every proper prefix $j<m$. Each allowed seed
+has a standard divisor obtained by deleting at most two factors, so
+its path satisfies these inequalities. Let $\Rset_d$ be the closure
+of the seeds under the admissible reducer steps $qg\mapsto qt$ of
+Appendix~\ref{sec:count}, where $g$ is the leading monomial of a row
+and $t$ is an allowed tail term.
+
+\begin{theorem}[Square MQ reachability]\label{thm:width}
+Suppose that the square homogeneous system has Hilbert series $(1+z)^m$
+and an almost-revlex grevlex initial ideal. For the degree-ordered model,
+put $\Cset_d=\varnothing$ at an absent round. For every $m\ge2$ and
+$d\ge2$, and every permitted reducer policy with
+ordinary echelon or reduced row echelon basis maintenance,
+\[
+       \Cset_d\subseteq\Rset_d\subseteq\PathSet_2(d),
+       \qquad |\Rset_d|<\binom{m+1}{2}\,2^m.
+\]
+The refined count of Theorem~\ref{thm:count} gives
+$\max_{3\le d\le m+2}|\Rset_d|=O(m2^m)$. Its peak $P_m=\max_{2\le d\le m+2}|\Rset_d|$ satisfies $m^{-1}\log_2 P_m\to1$.
+The actual peak $W_m=\max_{2\le d\le m+2}|\Cset_d|$ also satisfies
+$W_m=2^{m+o(m)}$.
+\end{theorem}
+
+\paragraph{Outline of proof.}
+The selected pairs determine the seeds (Theorem~\ref{thm:pairs}), and
+the row with pivot $g$ has support in the prescribed tail set.
+Induction over symbolic preprocessing therefore puts every actual
+column in $\Rset_d$ (Proposition~\ref{prop:reachability}).
+
+To keep $\Rset_d$ inside the path envelope, one must control the
+prefix ranks as well as their heights. A grevlex decrease can raise
+an earlier prefix: $x_1x_3\prec x_2^2$, yet its first prefix is higher.
+At the largest variable $x_j$ of $g$, let $\tc_j(u)$ be the shortest
+standard last run at degree $D_{j-1}+u$ on the decreasing side of the
+prefix Hilbert row, with threshold zero for $u\le0$. Put
+$A=d_j(qg)-D_{j-1}-2$. The deficit $\eta=\tc_j(A)-e_j(qg)$ may
+reach one only if an earlier prefix rank satisfies a boundary cut
+with the required rounding order. This witness allows at most one
+extra factor $x_1$.
+
+For $3\le j<m$, write $y=\deg g-D_{j-1}$ and let $b$ be the drop in
+prefix height under $qg\mapsto qt$. In the critical case $1\le b\le y<A$,
+the unchanged cofactor gives
+\[
+ \eta'=\eta+\Delta-\epsilon_g-\epsilon_t,\qquad
+ \Delta=[\tc_j(y)-\tc_j(y-b)]-[\tc_j(A)-\tc_j(A-b)] .
+\]
+The generator and tail rank cuts give $\epsilon_g=\tc_j(y)-e_j(g)\ge0$
+and $\epsilon_t=e_j(t)-\tc_j(y-b)\ge0$. Mirror convexity bounds
+$\Delta\le1$ (Lemma~\ref{thm:mirror}). A deficit of two, or a deficit
+of one without the required rounding order, forces terminal threshold
+increments $(3,2)$ or $(2,3)$. In both cases the rank comparison rules
+out divisibility by $g$ (Lemma~\ref{thm:exceptions}).
+Theorem~\ref{thm:closure} establishes the invariant for every admissible
+step, giving $\Rset_d\subseteq\widehat{\mathcal B}(d)\subseteq\PathSet_2(d)$
+for $d\ge3$. At degree two the prefix bounds hold for every seed.
+
+Deleting the first two upward steps leaves a zero-excess path. The
+prefix Hilbert rows bound the number of such paths, and recording the
+deleted factors gives the cardinality bound (Theorem~\ref{thm:count}).
+For the lower bound on $W_m$, the Hilbert-function drop forces
+$\Omega(2^m/m)$ distinct pivots into one actual matrix
+(Proposition~\ref{prop:actual-width-lower}). Together with the upper
+bound this gives the peak exponent. Appendix~\ref{app:width-proof}
+gives the complete proof, including the lower bound for $P_m$.
+
+\subsection{Columns forced into a single round}
+A large closure permits many columns over different choices of
+reducers. A lower bound on $W_m$ requires columns that every run
+puts into the same matrix. A decrease in the Hilbert function gives
+such a set.
+
+\begin{proposition}[Pivot columns forced by a Hilbert-function drop]
+\label{prop:actual-width-lower}
+In the homogeneous degree-ordered model, suppose that $J$ is Artinian and
+strongly stable. Let $W=\max_d|\Cset_d|$, including input elimination.
+For every $d\ge2$,
+\[
+ W\ge |G_d|\ge H_{d-1}-H_d.
+\]
+For $m$ regular quadrics in $m$ variables this gives $W=\Omega(2^m/m)$.
+In particular the lower bound holds for generic square quadrics in
+characteristic zero.
+\end{proposition}
+\begin{proof}
+Multiplication by $x_m$ sends the $H_{d-1}$ standard monomials of
+degree $d-1$ to distinct monomials. At most $H_d$ images are standard.
+For each remaining image $g=x_m u$, the divisor $g/x_m=u$ is standard.
+If $x_i\mid u$ with $i<m$ and $g/x_i$ belonged to $J$, strong stability
+would give $u=x_i(g/x_i)/x_m\in J$. Thus every immediate divisor of $g$
+is standard, so $g\in G_d$. By degree completion
+(Lemma~\ref{lem:completion}), the degree-$d$ minimal generators are
+distinct pivot columns of the same matrix.
+
+For regular quadrics $H_d=\binom md$. Take
+$d=\lfloor(m+\sqrt m)/2\rfloor+1$. Then
+\[
+ H_{d-1}-H_d=\binom m{d-1}\frac{2d-m-1}{d}.
+\]
+Stirling's formula gives $\binom m{d-1}=\Theta(2^m/\sqrt m)$ at this
+distance from the centre, and the last factor is $\Theta(m^{-1/2})$.
+Regularity and strong stability of the grevlex initial ideal hold for
+generic square quadrics in characteristic zero~\cite{Galligo}.
+\end{proof}
+
+Counting the selected pair heads and the supports of their rows gives
+stronger generic bounds. Proposition~\ref{prop:generic-square-widths}
+gives $\Omega(2^m/\sqrt m)$ homogeneous columns without the almost-revlex hypothesis in
+characteristic zero, and $\Omega(2^m)$ under the square almost-revlex
+hypothesis.
+
+For ten variables the drop from $\binom{10}{6}=210$ to $\binom{10}{7}=120$
+forces at least $90$ columns in the degree-seven matrix.
+
+For the square almost-revlex staircase the asymptotic pivot bound and
+$W_m\le\max_d|\Rset_d|=O(m2^m)$ give $W_m=2^{m+o(m)}$.
+Appendix~\ref{app:peak-bounds} refines the polynomial factors for
+generic homogeneous and affine systems on this locus.

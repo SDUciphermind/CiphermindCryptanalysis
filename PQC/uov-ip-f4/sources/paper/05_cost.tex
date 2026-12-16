@@ -1,0 +1,283 @@
+\section{Arithmetic complexity of homogeneous F4 matrix phases}\label{sec:arithmetic}
+
+An F4 matrix consists of a triangular reducer block and the pair rows
+to be reduced against it. We bound their processing cost, including
+zero reductions, and sum over all degrees. For homogeneous square
+systems the row estimate is common to both bounds. Substituting the
+generic or almost-revlex width from Section~\ref{sec:support}
+gives the two exponents in Table~\ref{tab:asymptotic-exponents}.
+For homogeneous overdetermined input the same sum uses the residual
+Hilbert function.
+
+\subsection{Reducer rows and triangular block elimination}\label{sec:rows}\label{sec:cost}
+
+\paragraph{Counting rows.}
+For any monomial ideal,
+\begin{equation}\label{eq:gamma}
+ \gamma_d\le
+ \min\{mH_{d-1},\,\Nm(m,d)-H_d\}.
+\end{equation}
+Let a degree-$d$ set $\mathcal U_d$ contain both $\Cset_d$ and $S_d$,
+and let $c_d^+=|\mathcal U_d|$. Under Model~\ref{model:pre},
+\begin{equation}\label{eq:rows}
+ r_d^{\red}\le c_d^+-H_d,\qquad
+ r_d^{\rm all}\le2p_d+c_d^+-H_d.
+\end{equation}
+Here $r_d^{\red}$ counts appended reducer rows and $r_d^{\rm all}$ counts all rows.
+
+For $v\in G_d$, removing a variable of largest index gives a standard
+monomial of degree $d-1$. The map recording that divisor and the
+removed variable is injective. This gives $mH_{d-1}$; the other bound
+counts all degree-$d$ monomials in $J$.
+
+Every appended reducer is associated with a nonstandard column, and
+each such column is processed at most once. There are
+$c_d^+-H_d$ nonstandard monomials in $\mathcal U_d$.
+The initial rows number at most $2p_d$.
+
+One may take $\mathcal U_d=\Aset_d$, or $\mathcal U_d=\Bset_d$ from
+Corollary~\ref{thm:uniform}. Both choices contain
+$S_d$: this inclusion makes subtraction of $H_d$
+valid. The set $\Cset_d$ alone may omit some standard monomials.
+
+Let $2<\omega\le3$ be an admissible matrix-multiplication exponent.
+Statements at an infimal exponent are understood with arbitrarily small
+positive slack. Order the $r$ reducer rows before the $\nu$ initial
+pair rows and put the reducer pivot columns first among the $c$ columns.
+The resulting matrix and the reduction of its lower block are
+\[
+ M=\begin{pmatrix}U&V\\ A&B\end{pmatrix},
+ \qquad XU=A,\qquad Z=B-XV,
+\]
+where $U$ is an invertible triangular $r\times r$ block and $Z$ has
+$\nu$ rows and $c-r$ columns. The triangular solve and update give
+the first term below. Echelonising $Z$ gives the second. Define
+\begin{equation}\label{eq:Phi}
+ \Phi_\omega(c,r,\nu)
+ =c\left(\frac{r\nu}{\min(r,\nu)^{3-\omega}}+\nu^{\omega-1}\right),
+\end{equation}
+where the mixed term is zero if $r=0$ or $\nu=0$.
+For $2\le\omega\le3$ this expression is nondecreasing in all three
+arguments. Its mixed term is $cr\nu^{\omega-2}$ when $r\ge \nu$ and
+$c\nu r^{\omega-2}$ when $r\le \nu$.
+\begin{proposition}[Matrix dimensions and elimination]\label{lem:block}\label{lem:rows}
+Consider a nonempty round of Model~\ref{model:pre}, with $c$ columns,
+$r$ appended reducer rows and $\nu\ge1$ initial pair rows. Its matrix phase,
+including row assembly and extraction of the new leading monomials, can
+be performed in $O(\Phi_\omega(c,r,\nu))$ field operations. All $\nu$ rows
+are processed, including those whose reductions are zero. If a set of
+$c_d^+$ monomials contains both $\Cset_d$ and $S_d$, then
+$r\le c_d^+-H_d$ and $\nu\le2p_d$, with $\gamma_d$ bounded
+by~\eqref{eq:gamma}.
+\end{proposition}
+Appendix~\ref{app:block-proof} gives the rectangular operation counts.
+
+For the generator-dependent segment of Corollary~\ref{cor:seed-support},
+put $h_d^{\rm seed}=|S_d\cap\mathcal B_d^{\rm seed}|$. Counting
+nonstandard columns within this segment gives the sharper bounds
+\begin{equation}\label{eq:seed-rows}
+ c_d\le V_d,\qquad r_d^{\rm red}\le V_d-h_d^{\rm seed}.
+\end{equation}
+Thus a round with $p_d$ selected pairs costs at most
+$O(\Phi_\omega(V_d,V_d-h_d^{\rm seed},2p_d))$.
+The column and reducer bounds both decrease relative to a region $\mathcal U_d$
+that contains $S_d$ and $\mathcal B_d^{\rm seed}$: the reducer bound
+counts a subset of $\mathcal U_d\setminus S_d$.
+
+\subsection{The homogeneous degree sum}\label{sec:general}
+
+At each degree we substitute bounds on the column count, reducer rows
+and initial pair rows in $\Phi_\omega$, then sum the costs over the selected degrees.
+
+\begin{proposition}[General elimination bound]\label{thm:general}
+Let $s\ge m\ge2$, and suppose $R/I$ is Artinian. Write
+$D=D_m$, $E=D_{m-1}$ and $H_d=\dim(R/I)_d$.
+Consider the degree-ordered model satisfying the seed condition and
+$p_d\le(m-1)\gamma_{d-1}$. Put
+\begin{align}
+ B_d&=\Nm(m,\min\{d,E+2\}),\label{eq:generalB}\\
+ \widehat\gamma_d&=\min\{mH_{d-1},\Nm(m,d)-H_d\},\label{eq:generalgamma}\\
+ \widehat q_d&=2(m-1)\widehat\gamma_{d-1},\label{eq:pairrows}\\
+ A_2&=s\Nm(m,2)\min\{s,\Nm(m,2)\}^{\omega-2}.\label{eq:inputcost}
+\end{align}
+Set $\widehat\gamma_d=0$ for $d<2$ and $H_d=0$ for $d>D$.
+Using the elimination of Proposition~\ref{lem:block}, all matrix phases cost
+\begin{equation}\label{eq:generalblock}
+ O\!\left(A_2+\sum_{d=3}^{D+2}
+ \Phi_\omega(B_d,B_d-H_d,\widehat q_d)\right).
+\end{equation}
+More generally, $B_d$ can be replaced throughout by the cardinality $U_d$
+of any degree-$d$ set containing both $\Cset_d$ and $S_d$.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{thm:uniform} gives a containing set of size $B_d$, so
+$B_d\ge H_d$ and the reducer count is at most $B_d-H_d$ by
+Proposition~\ref{lem:rows}. The counting argument also bounds $\gamma_{d-1}$ by
+$\widehat\gamma_{d-1}$, and the pair-count hypothesis bounds the initial
+row count by $\widehat q_d$.
+
+A nonempty selected round has a seed with a standard divisor of degree
+$d-2$, forcing $d\le D+2$. Every minimal generator of $J$ has degree at
+most $D+1$, since each proper divisor is standard. The degree-ordered
+model processes each degree once: inserting a new degree-$d$ minimal
+leading monomial creates only pairs of degree strictly larger than $d$.
+Thus the sum includes all rounds, including those producing only zero
+reductions. Apply Proposition~\ref{lem:block} and monotonicity of $\Phi_\omega$.
+The input matrix has $s$ rows and $\Nm(m,2)$ columns, and rectangular
+elimination costs $O(A_2)$~\cite{BunchHopcroft,JPS}.
+The same reasoning applies to any containing
+set of cardinality $U_d$.
+\end{proof}
+
+The exact region $\Aset_d$ is one such containing set.
+For square systems with the Lefschetz property,
+Corollary~\ref{cor:lefschetz} also permits $U_d=L_d$.
+Proposition~\ref{thm:general} uses the actual Hilbert function and applies
+to any number of equations, provided the stated conditions hold.
+
+\subsection{Two bounds for homogeneous square systems}
+In both square cases the initial pair rows have a common budget
+$G=\Ostar(2^m)$. Suppose the columns and reducer rows have a budget
+$C=\Ostar(2^{\alpha m})$, with $\alpha\ge1$. Enlarging $C$ to
+$\max(C,G)$ preserves its exponential bound. Monotonicity of
+$\Phi_\omega$ then gives the per-round bound
+\[
+ O(C^2G^{\omega-2}+CG^{\omega-1})
+ =\Ostar\!\left(2^{(2\alpha+\omega-2)m}\right),
+\]
+since $2\alpha+\omega-2\ge\alpha+\omega-1$. The $O(m)$ selected
+degrees and polynomial input cost preserve this exponent for the matrix phases.
+
+\begin{theorem}[Square elimination complexity]\label{thm:time}\label{cor:generic}
+Consider a homogeneous square quadratic system with
+$H_d=\binom md$ and $D_{m-1}=\lfloor m/2\rfloor$.
+Suppose the degree-ordered run satisfies the seed condition and
+$p_d\le(m-1)\gamma_{d-1}$. With the triangular block elimination of
+Proposition~\ref{lem:block}, its matrix phases have arithmetic cost
+\begin{equation}\label{eq:squarecost}
+ \Ostar\!\left(2^{(\omega+2a-2)m}\right),
+ \qquad a=\log_2(3\sqrt3/2).
+\end{equation}
+The bound includes every selected pair and every zero reduction.
+For generic square quadratic input in characteristic zero, the
+degree-ordered algorithm with triangular block elimination satisfies this
+bound. If $x_m$ is also strong Lefschetz on $R/I$, the degree-by-degree sum
+in Proposition~\ref{thm:general} may use $L_d$ from
+Corollary~\ref{cor:lefschetz}. This additional condition holds for the
+generic square systems above.
+\end{theorem}
+\begin{proof}
+Set $C=\Nm(m,\lfloor m/2\rfloor+2)=\Ostar(2^{am})$.
+The column and reducer bounds give $c,r\le C$ in each round.
+Moreover $\gamma_{d-1}\le mH_{d-2}=m\binom m{d-2}$, so all initial
+pair rows are bounded by $G=\Ostar(2^m)$ uniformly in $d$.
+Taking $\alpha=a$ in the per-round bound gives~\eqref{eq:squarecost},
+with $2a-2=\log_2(27/16)$. The square Hilbert and Lefschetz properties hold on a nonempty open set
+by Lemma~\ref{lem:generic-square}. Generic initial ideals are strongly stable
+in characteristic zero~\cite{Galligo}. Intersecting these open conditions,
+Theorem~\ref{thm:pairs} supplies the seed and pair-count conditions.
+The decreasing envelope follows from Corollary~\ref{cor:lefschetz}.
+\end{proof}
+
+
+
+\begin{corollary}[Matrix cost under square reachability hypotheses]\label{cor:pathcost}
+Under the hypotheses of Theorem~\ref{thm:width}, the homogeneous
+matrix phases use $O^*(2^{\omega m})$ field operations.
+\end{corollary}
+\begin{proof}
+Each reducer has its own pivot, so $r\le c\le|\Rset_d|=O^*(2^m)$.
+Equation~\eqref{eq:gamma} and Theorem~\ref{thm:pairs} bound the
+initial pair rows by $2(m-1)\gamma_{d-1}=O^*(2^m)$.
+Taking $\alpha=1$ in the same bound gives the exponent $\omega$.
+\end{proof}
+
+The same bounds give $\Ostar(4^m)$ coefficient slots for a homogeneous
+square matrix under Corollary~\ref{cor:pathcost}, since even dense storage
+uses at most $c(r+\nu)$ slots.
+
+\subsection{Comparison with F4-Tracer}\label{sec:comparison}\label{app:knsprotocol}
+The KNS analysis supplies a compatible trace and pays for its retained
+rows. At $\omega=2.81$ its published square exponent tends to $3.7829$
+as the exponential slack tends to zero. Write $\mathcal K(C^{\rm amb})$
+for the KNS finite cost sum evaluated with its original ambient
+column counts. Its limiting exponent follows by comparing the
+contributions at different degrees (Appendix~\ref{app:kns-rate-proof}).
+
+\begin{proposition}[Rate of the KNS finite expression]\label{prop:kns-rate}
+Under the KNS square-quadratic profile and staircase assumptions, for
+fixed $2<\omega\le3$, the finite expression~\eqref{eq:knssum} satisfies
+\[
+ \mathcal K(C^{\rm amb})
+ =2^{(\omega+\log_2(27/16))m+O(\log m)}.
+\]
+The same rate holds with the column substitution $L_d$ for homogeneous
+input, or $L_d+\binom{m+d-1}{d-1}$ for affine input.
+\end{proposition}
+
+At $\omega=2.81$ this exponent is $3.5649$. Theorem~\ref{thm:time} attains this
+rate for generic square quadrics in characteristic zero while processing
+all selected pairs. Proposition~\ref{prop:ambient-rate} isolates the
+effect of the column bound with these all-pair row counts held fixed.
+
+At finite dimensions, one can also hold the KNS trace, row counts and
+elimination model fixed and substitute just the support bound. At
+$m=s=128$ and $\omega=2.81$ this reduces the base-two logarithm of
+the homogeneous field-operation estimate by $2.16$ and the affine
+estimate by $1.01$. The affine calculation retains all lower-degree
+columns. Appendix~\ref{app:kns-substitution} gives the substitutions
+and Appendix~\ref{app:cost-models} the matched estimates.
+
+\subsection{Homogeneous overdetermined systems}\label{sec:over}
+
+\begin{corollary}[Generic overdetermined input]\label{cor:allgeneric}
+For generic homogeneous quadrics with any $s\ge m$ in characteristic
+zero, the degree-ordered model satisfies the algebraic conditions of
+Proposition~\ref{thm:general}, with $D\le m$ and $E\le\lfloor m/2\rfloor$.
+Sharper values of $D,E,H_d$ may be substituted whenever established.
+\end{corollary}
+
+For a residual system with $s>m$, adding equations to a square complete
+intersection can only decrease its Hilbert function and the specialised
+cutoff. When the almost-revlex staircase and the truncated Hilbert
+profile of Corollary~\ref{res:over} hold, its prefix bounds give an
+additional choice for the column budget. Appendix~\ref{app:overdetails}
+derives the degree-wise counts and peak estimates.
+
+Under the hypotheses of Corollary~\ref{res:over}, set
+$U_d=\min\{B_d,|\PathSet_2(d)|\}$. Both regions contain every column
+and every degree-$d$ standard monomial. The homogeneous matrix phases
+therefore cost
+\[
+ O\!\left(A_2+\sum_{d=3}^{D_m+2}
+ \Phi_\omega(U_d,U_d-H_d,\widehat q_d)\right)
+\]
+by Proposition~\ref{thm:general}. This gives a finite arithmetic
+estimate for all $s$ equations directly from the prefix rows.
+
+\begin{corollary}[Explicit overdetermined peak bounds]
+\label{cor:explicit-over-peaks}
+Under the almost-revlex and F4 policy hypotheses of Corollary~\ref{res:over},
+for $s>m\ge2$ put
+\[
+ h_j(t)=[z^t]\big[(1-z)^{s-j}(1+z)^s\big]_+,\qquad
+ D_j=\max\{t:h_j(t)>0\},\qquad P=\max_t h_m(t).
+\]
+Assume that the Hilbert function is $H_t=h_m(t)$. Let
+$W_{m,s}^{\rm h}=\max_d|\Cset_d|$ include input elimination and put
+$D=D_m$. Then
+\[
+ \frac{P}{D+1}\le W_{m,s}^{\rm h}
+ \le\binom{m+1}{2}(D_{m-1}+1)P.
+\]
+In particular, for $s>m\ge2$,
+\[
+ \frac{P}{m}\le W_{m,s}^{\rm h}\le m^3P.
+\]
+If $R_{m,s}^{\rm h}$ is the peak total number of pair-half and appended
+reducer rows, including the $s$ input rows, then
+\[
+ \max\{s,P/m\}\le R_{m,s}^{\rm h}\le\max\{s,2m^3P\}.
+\]
+\end{corollary}
+The proof is in Appendix~\ref{app:explicit-over-proof}.

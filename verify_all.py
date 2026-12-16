@@ -66,13 +66,13 @@ def verify_package(directory: str) -> bool:
 
 def main() -> int:
     checks = [
-        verify_package("sha2/sha256-40r-sfs"),
-        run_step("SHA-3 collision verifier", [sys.executable, "-B", "sha3/verify_results.py"]),
-        run_step("ASCON collision verifiers", [sys.executable, "-B", "ascon/verify_results.py"]),
-        run_step("RIPEMD collision verifier", [sys.executable, "-B", "ripemd/verify_results.py"]),
-        verify_package("monolith/monolith64-3r-comp"),
-        verify_package("monolith/monolith64-3r-sponge-sfs"),
-        verify_package("tip4/tip4-3r-official-modes"),
+        verify_package("HashCollision/sha2/sha256-40r-sfs"),
+        run_step("SHA-3 collision verifier", [sys.executable, "-B", "HashCollision/sha3/verify_results.py"]),
+        run_step("ASCON collision verifiers", [sys.executable, "-B", "HashCollision/ascon/verify_results.py"]),
+        run_step("RIPEMD collision verifier", [sys.executable, "-B", "HashCollision/ripemd/verify_results.py"]),
+        verify_package("HashCollision/monolith/monolith64-3r-comp"),
+        verify_package("HashCollision/monolith/monolith64-3r-sponge-sfs"),
+        verify_package("HashCollision/tip4/tip4-3r-official-modes"),
         check_website_paths(),
     ]
 

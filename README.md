@@ -4,13 +4,32 @@
 
 **AI for Crypto**
 
-This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-256, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. It also includes a mathematical research draft on algebraic approximation under tilting and the accompanying Lean 4 project.
+## Repository Structure
 
-[Target Algorithms & Results](#target-algorithms--results) · [Theoretical Mathematics](#theoretical-mathematics) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
+| Directory | Research materials |
+| :--- | :--- |
+| [HashCollision](HashCollision/) | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
+| [BlockCipher](BlockCipher/) | [Full-round PRESENT-128 and PRESENT-80](BlockCipher/2026-3128.pdf) |
+| [PQC](PQC/) | [UOV](PQC/uov-ip-f4/) · [Exact Euclidean CVP](PQC/exact-euclidean-cvp/) (reserved) |
+| [MathTheory](MathTheory/) | [Algebraic approximation under tilting](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 project](MathTheory/Tilting-Obstruction-Lean.zip) |
+
+[Website source](docs/) · [Verify the results](#verify-the-results)
 
 ---
 
-## Target Algorithms & Results
+## Post-Quantum Cryptography
+
+| Target | Specification estimate | Improvement |
+| :--- | :--- | :--- |
+| [Estimated F4 matrix cost for UOV (uov-Ip)](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=uov-ip-f4) | [Direct PWXL at 2<sup>146</sup> gates](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) | 9.95 bits lower |
+
+Under the paper's structural assumptions, the estimated F4 matrix cost is 2<sup>136.05</sup> gate equivalents in the RAM model. [Paper (PDF)](PQC/uov-ip-f4/sources/paper/main.pdf) · [Original release (ZIP)](PQC/uov-Ip_f4mq_release.zip)
+
+---
+
+<a id="target-algorithms--results"></a>
+
+## Hash Function Security Analysis
 
 ### Full-Round Collisions
 
@@ -40,78 +59,30 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-256, 
 
 ---
 
+## Block Cipher Security Analysis
+
+[Spectral Puncturing: Statistical Theory and Key Recovery for Full-Round PRESENT](BlockCipher/2026-3128.pdf) · [IACR ePrint 2026/3128](https://eprint.iacr.org/2026/3128)
+
+| Target | Previous best (SOTA) | Improvement |
+| :--- | :--- | :--- |
+| [Full-round (31-round) PRESENT-128 key recovery](BlockCipher/) | [30 rounds](https://doi.org/10.46586/tosc.v2026.i1.318-344) | 1 more round |
+| [Full-round (31-round) PRESENT-80 key recovery](BlockCipher/) | [29 rounds](https://doi.org/10.1109/TIT.2024.3474701) | 2 more rounds |
+
+---
+
 ## Theoretical Mathematics
 
 | Research question | Known results | This work |
 | :--- | :--- | :--- |
-| [Same-dimensional algebraic approximation under tilting](docs/mathematics/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](docs/mathematics/Tilting-Obstruction-Lean.zip) |
+| [Same-dimensional algebraic approximation under tilting](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](MathTheory/Tilting-Obstruction-Lean.zip) |
 
 The draft addresses Conjecture 2.15 in Scholze’s survey and has not been peer-reviewed. The Lean 4 proof depends on geometric hypotheses that remain to be verified together for the proposed example.
 
 ---
 
-## Repository Structure
-
-```text
-CiphermindCryptanalysis/
-├── docs/                                         # Project website and current reports in reports/
-│   └── mathematics/                              # Research draft (PDF) and Lean 4 project (ZIP)
-├── monolith/                                     # Monolith-64 compression function and sponge
-│   ├── monolith64-3r-comp/
-│   └── monolith64-3r-sponge-sfs/
-├── tip4/                                         # Fixed- and variable-length Tip4
-│   └── tip4-3r-official-modes/
-├── sha2/
-│   └── sha256-40r-sfs/                           # 40-round SHA-256 semi-free-start collision, report and verifier
-├── sha3/                                         # SHA-3 practical cryptanalysis results & verifier
-│   ├── README.md
-│   ├── verify_results.py
-│   ├── sha3-384-4r/                              # First practical collisions on 4-round SHA3-384
-│   │   ├── abstract_4r_sha3_384_practical_collision.md
-│   │   ├── figures/                              # technical_route.{png,pdf,tex}, trail_comparison.*
-│   │   ├── tables/                               # Comparison, complexity, total time, experiments & trail
-│   │   ├── references/                           # Baseline reference data
-│   │   └── verification/                         # verify_collisions.py & collisions.json
-│   ├── sha3-224-6r/                              # Earlier SHA3-224 experiment. See the current report above.
-│   │   ├── abstract_sha3_224_6r_full_collision.md
-│   │   ├── figures/                              # Attack overview & connector geometry {png,pdf,svg,tex}
-│   │   ├── tables/                               # Comparison, complexity breakdown & experimental validation
-│   │   ├── data/ · oracle/ · src/                # Witness data, reference oracle & attack source
-│   │   └── verify/                               # verify_witness.py & verify_all.py (8 gates, needs numpy)
-│   └── shake128-6r/                              # 6-round SHAKE128 theoretical collision attack
-│       ├── abstract_6r_shake128_d256_collision_cost.md
-│       ├── figures/                              # technical_route.{svg,tex}
-│       ├── tables/                               # Comparison, complexity breakdown & experimental validation
-│       └── verification/                         # verify_survivor_pair.py & survivor_pair.json (early-abort survivor, not a collision)
-├── ascon/                                        # ASCON practical cryptanalysis results & verifier
-│   ├── README.md
-│   ├── verify_results.py
-│   ├── 6r-ascon-hash256-sfs/                     # First practical 6-round SFS collisions for Ascon-Hash256
-│   │   ├── abstract_6r_ascon_hash256_sfs_practical_collision.md
-│   │   ├── figures/                              # technical_route.{png,pdf,tex}
-│   │   ├── tables/                               # Comparison, complexity, experiments, trails, cluster & 7-round analysis
-│   │   └── verification/                         # verify_collisions.py & 6 witness JSONs (8 message forms)
-│   └── 5r-ascon-hash256-sfs/                     # First practical 5-round SFS collisions for Ascon-Hash256
-│       ├── abstract_5r_ascon_hash256_sfs_practical_collision.md
-│       ├── figures/                              # technical_route.{png,pdf,tex}
-│       ├── tables/                               # Comparison, complexity, experiments & trail
-│       └── verification/                         # verify_collisions.py & collisions.json (7 pairs)
-├── ripemd/                                       # RIPEMD results and verification scripts
-│   ├── README.md
-│   ├── verify_results.py
-│   ├── ripemd128-64s-std-iv/                     # Theoretical attack on full RIPEMD-128 with the standard IV
-│   ├── ripemd160-58s-fs/                         # Practical 58-step RIPEMD-160 free-start collision and verifier
-│   └── ripemd128-64s-sfs/                        # First practical SFS collision on all 64 steps of RIPEMD-128
-│       ├── abstract_64step_ripemd128_sfs_practical_collision.md
-│       ├── figures/                              # ripemd128_64step_sfs_geometry.{png,pdf,tex}
-│       ├── tables/                               # Comparison & complexity breakdown
-│       └── verification/                         # verify_collisions.py, collisions.json (64- & 60-step pairs) & C cross-check
-└── verify_all.py                                 # Unified top-level verification entrypoint
-```
-
----
-
 ## Verify the Results
+
+The UOV package has a separate verifier. Run `python3 -X utf8 -B PQC/uov-ip-f4/verify/verify_all.py` with Python 3.10+ to check manuscript data, arithmetic and file integrity.
 
 - [Full 64-step RIPEMD-128 with the standard IV (ZIP)](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · The package checks the reference implementation and compares six reported estimates with the birthday bound. It contains no standard-IV collision pair.
 - [Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
@@ -120,35 +91,35 @@ CiphermindCryptanalysis/
 - [First practical 3-round Monolith-64 sponge SFS collision (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
 - [First practical 3-round Tip4 collisions in both fixed- and variable-length modes (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
 
-Run the unified verifier from the repository root with Python 3.8+ (standard library only):
+From the repository root, run the hash verifiers and website path checks with Python 3.8+ and the standard library.
 
 ```bash
 python3 -B verify_all.py
 ```
 
-Or verify each algorithm or result independently:
+To check a single family or result, use the matching command below.
 
 ```bash
 # SHA-2 (40-round SHA-256 semi-free-start collision)
-python3 -B sha2/sha256-40r-sfs/verification/verify_collisions.py
+python3 -B HashCollision/sha2/sha256-40r-sfs/verification/verify_collisions.py
 
 # SHA-3 (4-round SHA3-384; 6-round SHAKE128 theoretical collision attack survivor pair; archived SHA3-224 witness)
-python3 -B sha3/verify_results.py
+python3 -B HashCollision/sha3/verify_results.py
 
 # ASCON (5- and 6-round Ascon-Hash256 SFS)
-python3 -B ascon/verify_results.py
+python3 -B HashCollision/ascon/verify_results.py
 
 # RIPEMD (RIPEMD-128 SFS pairs, standard-IV reference checks and the RIPEMD-160 FS pair)
-python3 -B ripemd/verify_results.py
+python3 -B HashCollision/ripemd/verify_results.py
 
 # Monolith-64 & Tip4
-python3 -B monolith/monolith64-3r-comp/verification/verify_collisions.py --markdown monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md
-python3 -B monolith/monolith64-3r-sponge-sfs/verification/verify_collisions.py --markdown monolith/monolith64-3r-sponge-sfs/abstract_3r_monolith64_sponge_sfs_practical_collision.md
-python3 -B tip4/tip4-3r-official-modes/verification/verify_collisions.py --markdown tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md
+python3 -B HashCollision/monolith/monolith64-3r-comp/verification/verify_collisions.py --markdown HashCollision/monolith/monolith64-3r-comp/abstract_3r_monolith64_compression_practical_collision.md
+python3 -B HashCollision/monolith/monolith64-3r-sponge-sfs/verification/verify_collisions.py --markdown HashCollision/monolith/monolith64-3r-sponge-sfs/abstract_3r_monolith64_sponge_sfs_practical_collision.md
+python3 -B HashCollision/tip4/tip4-3r-official-modes/verification/verify_collisions.py --markdown HashCollision/tip4/tip4-3r-official-modes/abstract_3r_tip4_official_modes_practical_collision.md
 ```
 
-The full 8-gate suite of the archived SHA3-224 experiment (complexity models, connector and table checks) also needs `numpy`:
+The full 8-gate suite of the archived SHA3-224 experiment (complexity models, connector and table checks) also needs `numpy`.
 
 ```bash
-python3 -B sha3/sha3-224-6r/verify/verify_all.py
+python3 -B HashCollision/sha3/sha3-224-6r/verify/verify_all.py
 ```

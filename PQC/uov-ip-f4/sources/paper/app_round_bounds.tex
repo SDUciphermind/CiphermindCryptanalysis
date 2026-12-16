@@ -1,0 +1,792 @@
+\section{Row and column bounds for a single round}\label{app:round-bounds}
+
+\subsection{Selected pairs and support containment}
+
+\subsubsection{Monomial notation and counts}
+
+For a nonzero polynomial $f$, let $\LM(f)$ and $\operatorname{lc}(f)$
+be its leading monomial and coefficient. For nonzero $f,g$, put
+$L=\lcmop(\LM(f),\LM(g))$ and define their S-polynomial by
+\[
+ \operatorname{Spol}(f,g)=
+ \frac{L}{\LM(f)}\frac{f}{\operatorname{lc}(f)}
+ -\frac{L}{\LM(g)}\frac{g}{\operatorname{lc}(g)}.
+\]
+Let
+$\ini_\prec(I)=\langle\LM(f):0\ne f\in I\rangle$ be the initial ideal.
+Write $\Mon_d(R)$ for the degree-$d$ monomials and $I_d$
+for the degree-$d$ homogeneous component of $I$.
+For a graded quotient $A$, write $\HS_A(z)=\sum_{d\ge0}\dim_\kk(A_d)z^d$
+for its Hilbert series, and $[z^d]P(z)$ for the coefficient of $z^d$ in
+$P(z)$. We set $\binom nd=0$ for $d<0$ or $d>n$,
+where $n$ is a nonnegative integer, and write $\Fq$ for the finite
+field with $q$ elements.
+The support of a polynomial is the set of monomials with nonzero
+coefficients. For a monomial $M$, define
+\[
+ e_i(M)=\text{the exponent of }x_i\text{ in }M,
+ \qquad \vars(M)=\{i:e_i(M)>0\}.
+\]
+Thus $\vars(M)$ records variable indices, whereas polynomial support
+records monomials.
+
+For distinct monomials $M,M'$ of the same degree, $M\prec M'$ precisely
+when the exponent of $M$ is larger at the largest variable index where their
+exponents differ. Write
+\[
+ \Nm(j,d)=\binom{j+d-1}{d}\quad(d\ge0),\qquad \Nm(j,d)=0\quad(d<0)
+\]
+for the number of degree-$d$ monomials in $j\ge1$ variables. We set
+$\Nm(0,0)=1$ and $\Nm(0,d)=0$ for $d\ne0$. The standard monomials are those outside $J$; their residue classes
+form a basis of $R/I$. The standard set, Hilbert function and largest
+standard monomial are
+\[
+ S_d=\Mon_d(R)\setminus J,\qquad H_d=|S_d|,\qquad
+ \tau_d=\max\nolimits_\prec S_d,
+\]
+where $\tau_d$ is defined only when $S_d$ is nonempty.
+The set $S=\bigcup_d S_d$ is closed under taking divisors.
+When $R/I$ is finite-dimensional over $\kk$ (equivalently, Artinian
+in this homogeneous setting), let $D=\max\{d:H_d>0\}$. Thus $D$ is the last
+nonzero Hilbert degree, and the first zero degree is $D+1$.
+
+For $M\in\Mon_d(\kk[x_1,\ldots,x_j])$, let $\rk_{j,d}(M)$ be its
+one-based rank in ascending grevlex order, and put
+$\rho(d)=\rk_{m,d}(\tau_d)$. The Hilbert function counts the standard
+monomials, whereas $\rho(d)$ locates their maximum among all monomials.
+The bounds on monomial sets below use this extremal rank.
+For a nonconstant monomial $M$, let $\minv(M)$ and $\maxv(M)$ denote its
+smallest and largest variable indices.
+
+\subsubsection{Degree-ordered pair selection}\label{sec:selection}\label{sec:pairs}
+
+The maintained basis $\mathcal G$ is an ordered list of homogeneous
+polynomials with pairwise nondividing leading monomials, and $\mathcal P$
+is its set of pending pairs. Write
+$\lambda(f,g)=\lcmop(\LM(f),\LM(g))$ and write $a\mathrel{\vert_{\ne}} b$ for proper
+monomial divisibility. New elements are inserted in increasing degree
+and, within each degree, in descending grevlex order of their leading
+monomials. Each insertion uses the following Gebauer--M\"oller
+update~\cite{GM}.
+
+\begin{definition}[Insertion update]\label{def:update}
+Given $(\mathcal G,\mathcal P)$ and a new polynomial $g$, form the updated
+state as follows.
+\begin{enumerate}
+\item Form the candidate set $\mathcal D=\{(f,g):f\in\mathcal G\}$ and
+compute its lcms. Set
+\[
+ \mathcal D_{\min}=\{(f,g)\in\mathcal D:
+   \nexists h\in\mathcal G\text{ with }
+   \lambda(h,g)\mathrel{\vert_{\ne}}\lambda(f,g)\}.
+\]
+\item Partition $\mathcal D_{\min}$ by equality of lcms. In each class
+retain the pair whose first endpoint was inserted earliest, obtaining
+$\mathcal D_{\rm eq}$.
+\item Delete from the old pending set every pair whose two mixed lcms
+are proper divisors of its lcm:
+\[
+ \mathcal P'=\mathcal P\setminus
+ \{(f,h)\in\mathcal P:
+   \lambda(f,g)\mathrel{\vert_{\ne}}\lambda(f,h),\quad
+   \lambda(h,g)\mathrel{\vert_{\ne}}\lambda(f,h)\}.
+\]
+\item Return $(\mathcal G\mathbin{\|}(g),\,
+\mathcal P'\cup\mathcal D_{\rm eq})$, where $\|$ denotes list append.
+\end{enumerate}
+\end{definition}
+
+Thus candidate divisibility is tested against the complete candidate
+set, equal-lcm filtering is local to one insertion, and chain deletion
+acts on the old pending set. Start with empty lists and insert the
+nonzero echelon rows of the quadratic input matrix. At each round, remove
+all pairs of the smallest pending lcm degree $d$ from $\mathcal P$,
+perform the preprocessing of Model~\ref{model:pre}, and compute an
+echelon basis in descending monomial order. Insert the rows whose leading
+monomials are outside the maintained leading ideal, in the stated order.
+We call this the \emph{degree-ordered model}. Lemma~\ref{lem:completion}
+establishes its completion invariant: before degree $d$ is selected,
+all minimal generators of $J$ of degree below $d$ have been obtained.
+
+\begin{lemma}[Surviving pairs]\label{lem:discard}
+Suppose a pair with leading monomials $u,v$ is selected at degree $d$.
+For any third maintained leading monomial $h$ inserted before this
+selection, the two monomials $\lcmop(u,h)$ and $\lcmop(v,h)$ cannot
+both properly divide $L=\lcmop(u,v)$.
+\end{lemma}
+\begin{proof}
+If $h$ precedes the later endpoint of the pair, its candidate lcm
+properly divides $L$, so step~1 of Definition~\ref{def:update} removes
+the candidate with lcm $L$. This test uses the complete candidate
+set. If $h$ follows both endpoints, step~3 deletes the pending pair.
+Each pair is created only when its later endpoint is inserted, so a
+deleted pair is never reinserted.
+\end{proof}
+
+\begin{lemma}[Degree completion]\label{lem:completion}
+The degree-ordered model computes a minimal homogeneous Gr\"obner basis.
+Before degree $d$ is selected, its maintained leading monomials include
+every minimal generator of $J$ of degree below $d$.
+\end{lemma}
+The insertion order resolves ties among pairs with the same lcm. Induction on degree and then on insertion indices reduces each discarded pair to retained pairs. The full argument is in Appendix~\ref{app:completion-proof}.
+
+\paragraph{Strong stability and selected pairs.}
+\begin{definition}[Strong stability~{\cite{EK,Pardue}}]\label{def:stable}
+A monomial ideal $J$ is \emph{strongly stable} if $M\in J$, $x_j\mid M$
+and $i<j$ imply $x_iM/x_j\in J$.
+\end{definition}
+
+Let $G_d$ denote the degree-$d$ minimal generators of $J$ and put
+$\gamma_d=|G_d|$. We now work in the degree-ordered model of
+Section~\ref{sec:selection}.
+The exchange moves used below are the standard strong-stability
+moves; the associated first-syzygy structure is classical for stable
+monomial ideals~\cite{EK}. We give the pair-deletion argument explicitly
+because it must respect the incremental Gebauer--M\"oller
+update~\cite{GM}.
+
+\begin{lemma}[Elimination of long-cofactor pairs]\label{lem:killer}
+Let $J$ be strongly stable and let $u,v$ be distinct minimal generators.
+Put $L=\lcmop(u,v)$, $d=\deg L$, $p=L/u$ and $q=L/v$.
+If $\deg q\ge2$ and there are indices
+$c\in\vars(q)$ and $t\in\vars(p)$ with $c<t$, the pair cannot survive
+until selection at degree $d$. The symmetric statement also holds.
+\end{lemma}
+
+\begin{proof}
+The variable-index sets $\vars(p)$ and $\vars(q)$ are disjoint. Since $t\in\vars(p)$,
+$x_t\mid v$, and strong stability gives $h=x_cv/x_t\in J$.
+Moreover
+\[
+ \deg h=\deg v\le d-2,\qquad
+ \lcmop(v,h)=x_cv,\qquad \lcmop(u,h)=L/x_t.
+\]
+Both mixed lcms properly divide $L$: the first because $\deg q\ge2$,
+and the second by construction.
+
+Choose a minimal generator $h_0\mid h$. It is distinct from $v$ because
+$v\nmid h$, and from $u$ because $u\mid h$ would imply $L\mid x_cv$.
+Its degree is at most $d-2$, so the completion invariant places its
+insertion before selection at degree $d$. Since $h_0\mid h$, both
+$\lcmop(u,h_0)$ and $\lcmop(v,h_0)$ properly divide $L$.
+Lemma~\ref{lem:discard} excludes the pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+
+Write $p=L/u$ and $q=L/v$. Both are nonconstant by minimality.
+Since $u$ was inserted earlier, $\deg u\le\deg v$, so
+$\deg p\ge\deg q$. If $\deg q\ge2$, both cofactors have degree
+at least two. Their disjoint nonempty variable-index sets contain a pair of
+indices in one order or the other, and one version of
+Lemma~\ref{lem:killer} removes the pair. Thus $q=x_k$ and
+$v\in G_{d-1}$.
+
+Suppose $k\ge\maxv(v)$. Every index in $\vars(p)$ is then smaller
+than $k$. If $\deg p\ge2$, the symmetric version of
+Lemma~\ref{lem:killer} removes the pair. Otherwise $p=x_b$ for
+$b<k$, and $u=x_kv/x_b\prec v$. The two generators have the same
+degree, so descending grevlex insertion would place $v$ before $u$,
+contrary to the orientation. Hence $k<\maxv(v)$.
+
+Every proper divisor of $v$ is standard. Removing one factor from $v$
+provides a standard degree-$(d-2)$ divisor of $L$, proving the seed
+condition. Finally, for a fixed later endpoint $v$, the insertion update
+retains at most one pair for each lcm $x_kv$. Charging a selected pair
+to $(v,k)$ is therefore injective, and summing over $v$ proves
+\eqref{eq:paircount}.
+\end{proof}
+
+\begin{example}
+If a selected pair at degree four has later leading monomial
+$v=x_2x_3^2$, Theorem~\ref{thm:pairs} restricts its seed to
+$x_1v$ or $x_2v$, since $\maxv(v)=3$. The proper divisor $x_3^2$
+of $v$ is standard and divides either seed. Thus the pair shape controls both the seed count and the standard divisors.
+\end{example}
+
+Each minimal generator accounts for at most $m-1$ selected pairs,
+each supplying a standard divisor for the column bound. Direct seed
+tests also permit the support theorem to be used over finite fields.
+
+The generator positions give a sharper segment than the standard-divisor
+condition alone. This refinement uses the same degree-ordered model.
+
+\begin{corollary}[Support bound from minimal generators]\label{cor:seed-support}
+Suppose $J$ is strongly stable. Define
+\[
+ \mathcal E_d=\{x_kv:v\in G_{d-1},\ 1\le k<\maxv(v)\}.
+\]
+If $\mathcal E_d=\varnothing$, there is no selected round of degree $d$.
+Otherwise set $M_d=\max_\prec\mathcal E_d$ and
+\[
+ \mathcal B_d^{\rm seed}=\{M\in\Mon_d(R):M\preceq M_d\},\qquad
+ V_d=\rk_{m,d}(M_d).
+\]
+Then
+\begin{equation}\label{eq:seed-support}
+ \Cset_d\subseteq\mathcal B_d^{\rm seed}\subseteq\Aset_d,
+ \qquad |\Cset_d|\le V_d\le|\Aset_d|.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:pairs} places every selected seed in $\mathcal E_d$.
+Every initial row has all terms at most its seed, and each appended
+reducer has all terms at most the monomial it reduces. Induction over
+preprocessing therefore bounds every monomial in $\Cset_d$ by $M_d$.
+For $x_kv\in\mathcal E_d$, any degree-$(d-2)$ divisor of the minimal
+ generator $v$ is standard. The tail comparison in
+Proposition~\ref{thm:support} puts the segment ending at $x_kv$ inside
+$\Aset_d$, proving the second inclusion.
+\end{proof}
+
+The counts $V_d$ depend on the minimal generators of the initial ideal.
+They can be evaluated from the generators already obtained before a
+round, by degree completion, or from a measured initial ideal.
+The rank formula in Appendix~\ref{app:rank} evaluates each segment
+without enumerating its monomials.
+
+\subsubsection{Counting the support region}\label{app:support-count}
+
+\paragraph{The smallest-divisor map.}
+
+Initial monomial segments and their shadows are classical combinatorial
+objects~\cite{CL}. We use the grevlex shadow viewpoint of
+\cite[Section~3.1]{Smoothing}, expressing it through a smallest-divisor
+map so that it can be followed through F4 preprocessing.
+
+\begin{definition}\label{def:tail}
+For a degree-$d$ monomial $M$ and $0\le\ell\le d$, let $P_\ell(M)$ be the
+degree-$\ell$ divisor obtained by taking factors from the variables with
+largest indices first. For instance,
+$P_3(x_1^2x_3x_5^2)=x_3x_5^2$.
+\end{definition}
+
+On the path, $P_{d-C}$ deletes the first $C$ upward steps. At every
+horizontal step the new height is therefore
+\[
+ d_j(P_{d-C}(M))=\max\{0,d_j(M)-C\}.
+\]
+For $C=2$ we will use the same operation to count the paths in
+Appendix~\ref{sec:count}.
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=8mm,y=4.5mm]
+\foreach \x/\lab in {0/{$M=x_1^2x_2x_4^2$},6/{$P_3(M)=x_2x_4^2$}}{
+ \begin{scope}[xshift=\x cm]
+ \draw[step=1,gray!22] (0,0) grid (3,5);
+ \node at (1.5,-1){\lab};
+ \end{scope}}
+\draw[very thick,blue!65!black] (0,0)--(0,2);
+\draw[very thick] (0,2)--(1,2)--(1,3)--(3,3)--(3,5);
+\begin{scope}[xshift=6cm]
+\draw[very thick] (0,0)--(1,0)--(1,1)--(3,1)--(3,3);
+\end{scope}
+\end{tikzpicture}
+\caption{Deleting the first two up-steps changes the horizontal heights
+from $(2,3,3)$ to $(0,1,1)$. The last run records the exponent of $x_4$.}
+\end{figure}
+
+For $M=x_1^{e_1}\cdots x_m^{e_m}$, define the suffix sums
+$F_M(k)=\sum_{i=k}^m e_i$. Then
+\begin{equation}\label{eq:suffix}
+ F_{P_\ell(M)}(k)=\min\{F_M(k),\ell\}.
+\end{equation}
+These suffix sums describe a monomial of degree $\ell$ dividing $M$.
+
+\begin{lemma}[Smallest-divisor properties]\label{lem:tail}
+For degree-$d$ monomials $M,M'$ and $0\le\ell\le d$:
+\begin{enumerate}
+\item if $M\preceq M'$, then $P_\ell(M)\preceq P_\ell(M')$;
+\item if $t\mid M$ has degree $\ell$, then $P_\ell(M)\preceq t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For equal-degree monomials, the largest index where suffix sums differ
+is also the largest index where exponents differ, with the same sign.
+This gives the grevlex comparison directly from suffix sums.
+
+For the first assertion, take the largest index $k$ where the suffix
+sums of $M$ and $M'$ differ. If the two minima in~\eqref{eq:suffix}
+differ there, their comparison has the required direction and all later
+ones agree. Otherwise both suffix sums at $k$ are at least $\ell$.
+Their minima, and those at every smaller index, are then both $\ell$.
+In this case the two tails agree. This proves monotonicity.
+
+For the second assertion, divisibility and degree give
+$F_t(k)\le F_M(k)$ and $F_t(k)\le\ell$. Hence
+$F_t(k)\le F_{P_\ell(M)}(k)$ for every $k$.
+If the tails differ, their largest differing suffix sum makes
+$P_\ell(M)$ the smaller monomial.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{thm:support}]
+
+We first propagate the seed bound through preprocessing, then use
+smallest divisors to locate the monomials and count the region by its tails.
+Every monomial in a pair row $ug$ is at most its leading monomial $L$.
+Every monomial in a preprocessing row $(M'/\LM(g))g$ is at most $M'$
+by multiplicativity. Induction over row insertion therefore places every
+monomial in $\Cset_d$ at or below a selected seed.
+
+Choose $L\in\Lset_d$ with $M\preceq L$, and a standard divisor
+$t\mid L$ of degree $d-2$. Lemma~\ref{lem:tail} gives
+\[
+ P_{d-2}(M)\preceq P_{d-2}(L)\preceq t\preceq\tau_{d-2}.
+\]
+If $M\in S_d$, then its divisor $P_{d-2}(M)$
+is standard. The same upper comparison with $\tau_{d-2}$ applies.
+
+For fixed $w=P_{d-2}(M)$, the quotient $Q=M/w$ ranges exactly over
+the quadratic monomials in $x_1,\ldots,x_{\minv(w)}$: each such $Q$
+satisfies $P_{d-2}(wQ)=w$. Summing the disjoint fibres of size
+$\binom{\minv(w)+1}{2}$ proves the identity; bounding each size by
+$\binom{m+1}{2}$ proves the inequality.
+\end{proof}
+
+This fibre count for the shadow of an initial
+segment~\cite[Proposition~4.11]{Smoothing} can be evaluated from a measured
+staircase and is at most $\Nm(m,d)$.
+By the shadow identity of~\cite[Lemma~3.5]{Smoothing},
+$\Aset_d$ is the grevlex segment ending at $x_1^2\tau_{d-2}$:
+if $w=P_{d-2}(M)\preceq\tau_{d-2}$, then
+$M=wQ\preceq wx_1^2\preceq\tau_{d-2}x_1^2$; the reverse inclusion
+follows from tail monotonicity. Thus
+\begin{equation}\label{eq:rankcount}
+ |\Aset_d|=\rk_{m,d}(x_1^2\tau_{d-2}).
+\end{equation}
+The containing region is therefore determined by one extremal monomial.
+
+\begin{example}\label{ex:four}
+Suppose $m=4$, $d=5$, and $\tau_3=x_1x_4^2$. The admissible tails are
+$x_4^3,x_3x_4^2,x_2x_4^2,x_1x_4^2$, with respective weights
+$10,6,3,1$. Therefore $|\Aset_5|=20$, whereas $\Nm(4,5)=56$.
+\end{example}
+
+\subsubsection{Completion of a selected degree}\label{app:completion-proof}
+\begin{proof}[Proof of Lemma~\ref{lem:completion}]
+We show that pair deletion preserves the degree-wise Buchberger criterion,
+then that one matrix round completes each selected degree.
+Input elimination identifies all minimal leading monomials of degree two.
+The insertion update is the incremental Gebauer--M\"oller
+update~\cite{GM}, with equal-lcm representatives chosen by insertion
+order. Its criteria preserve the critical-pair criterion degree by degree.
+For $L=\lambda(f,g)$ and any $h$ with $\LM(h)\mid L$, the defining
+S-polynomials satisfy
+\begin{equation}\label{eq:spol-replacement}
+ \operatorname{Spol}(f,g)=
+ \frac{L}{\lambda(f,h)}\operatorname{Spol}(f,h)
+ +\frac{L}{\lambda(h,g)}\operatorname{Spol}(h,g).
+\end{equation}
+Cancellation of the $h/\operatorname{lc}(h)$ terms proves the identity.
+In step~1, a removed candidate $(f,g)$ has a witness $h$ with
+$\lambda(h,g)$ properly dividing $L$. Both replacement lcms divide $L$:
+the pair $(h,g)$ has smaller degree, and $(f,h)$ has earlier endpoints.
+Step~2 uses the same identity with the earliest equal-lcm representative
+$(h,g)$. Step~3 replaces an old pair by two mixed pairs of strictly
+smaller lcm degree.
+
+Assign each pair the lexicographic key $(\deg L,j,i)$, where $i<j$
+are its endpoints' insertion indices. Step~1 decreases either the degree
+or the later index; step~2 decreases the later index for $(f,h)$ and the
+earlier index for $(h,g)$; step~3 decreases the degree. Induction on
+this key resolves each discarded pair into retained or already processed
+pairs of at most its degree. Equal-lcm filtering thus introduces no cycle
+of unresolved pairs.
+
+Suppose the smaller degrees are complete. The retained pairs of degree
+$d$ therefore suffice for the degree-$d$ Buchberger criterion. Their
+S-polynomials lie in the span of the pair rows. Preprocessing appends
+multiples of maintained basis elements and supplies a reducer for every
+reducible column present in the matrix. Eliminate in descending monomial order and retain the pivots outside
+the old leading ideal. For each old reducible pivot one may use the
+preprocessing row with that leading monomial. Together with the retained
+rows these rows have distinct pivots and span the matrix row space.
+Expanding a selected S-polynomial in this echelon basis uses only rows
+with pivots at most its leading monomial, strictly below the pair lcm.
+Thus each selected S-polynomial has a standard representation after the
+insertion. The pair-replacement induction above gives such representations
+below the lcm for discarded pairs as well. The homogeneous Buchberger
+criterion truncated at degree $d$ now identifies all degree-$d$ leading
+monomials. The pivots outside the old leading ideal are exactly the
+degree-$d$ minimal generators of $J$.
+
+The distinct degree-$d$ pivots preserve pairwise nondivisibility and
+create only pairs of higher lcm degree. Thus one round completes
+degree $d$; the same criterion completes skipped degrees. Strict growth
+of the leading ideal gives termination by the ascending chain condition.
+Buchberger's criterion then gives a Gr\"obner basis with leading
+monomials the minimal generators of $J$.
+\end{proof}
+
+\subsection{Column bounds from specialisation and generator positions}
+
+\label{app:rank}
+
+\subsubsection{Specialisation and Lefschetz bounds}\label{sec:descent}\label{sec:projection}\label{sec:uniform}
+
+The last nonzero degree after specialisation controls the last-variable
+exponent of standard monomials, and hence the entire containing region.
+
+Put $R_j=\kk[x_1,\ldots,x_j]$ and let $\pi_j:R\to R_j$ set
+$x_{j+1},\ldots,x_m$ to zero. Define
+\[
+ I^{(j)}=\langle\pi_j(F)\rangle,\qquad
+ S^{(j)}_d=\Mon_d(R_j)\setminus\ini_\prec(I^{(j)}).
+\]
+When $R_j/I^{(j)}$ is Artinian, put
+$D_j=\max\{d:S^{(j)}_d\ne\varnothing\}$. In particular $D_m=D$.
+The specialisation retains all $s$ equations.
+
+\begin{lemma}[Restriction of standard monomials]\label{lem:restriction}
+For a homogeneous ideal and $1\le j'<j\le m$,
+\[
+ S^{(j)}_d\cap R_{j'}=S^{(j')}_d .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to remove the last variable once. Among monomials of a fixed
+degree, every monomial not divisible by $x_j$ precedes, in descending
+grevlex order, every monomial divisible by $x_j$. Consequently, if a
+homogeneous polynomial $f$ has nonzero specialisation at $x_j=0$, its
+leading monomial is unchanged by this specialisation. Each homogeneous
+element of $I^{(j-1)}$ has a homogeneous lift in $I^{(j)}$, by lifting its
+expression in the specialised generators. Conversely, any element of
+$I^{(j)}$ whose leading monomial belongs to $R_{j-1}$ specialises with
+that leading monomial unchanged. Thus
+$\ini(I^{(j)})\cap R_{j-1}=\ini(I^{(j-1)})$ as sets of monomials.
+Taking complements and iterating proves the claim.
+\end{proof}
+
+This truncation property, also used by
+Kouba--Neiger--Safey El Din~\cite{KNS}, holds for every homogeneous ideal
+in the stated grevlex order.
+If $R_m/I^{(m)}$ is Artinian, all the specialised quotients are Artinian and
+$D_{j-1}\le D_j$. Their nonzero Hilbert degrees form an interval starting
+at zero, because the standard sets are closed under divisors.
+
+\begin{corollary}[Uniform column bound]\label{thm:uniform}
+Assume the hypotheses of Proposition~\ref{thm:support}, and suppose
+$R_{m-1}/I^{(m-1)}$ is Artinian with last nonzero degree $E=D_{m-1}$.
+Then
+\begin{equation}\label{eq:uniform}
+ \Aset_d\subseteq\Bset_d:=
+ \{M\in\Mon_d(R):\deg(M/x_m^{e_m(M)})\le E+2\},
+\end{equation}
+and hence
+\begin{equation}\label{eq:B}
+ |\Cset_d|\le|\Aset_d|\le B_d,\qquad
+ B_d:=\Nm\bigl(m,\min\{d,E+2\}\bigr).
+\end{equation}
+The same value $B_2=\Nm(m,2)$ bounds the input round.
+\end{corollary}
+\begin{proof}
+Write $\tau_{d-2}=x_m^a u$ with $x_m\nmid u$.
+Its divisor $u$ is standard in the truncated ring, by
+Lemma~\ref{lem:restriction}; thus $\deg u\le E$.
+If $M\in\Aset_d$, comparison of the $x_m$ exponents of its tail and
+$\tau_{d-2}$ gives
+$e_m(P_{d-2}(M))\ge a$. Consequently $e_m(M)\ge a$, and
+\[
+ \deg(M/x_m^{e_m(M)})\le d-a=\deg u+2\le E+2.
+\]
+For each degree $b$ in the variables other than $x_m$, there are
+$\Nm(m-1,b)$ monomials in those variables. The exponent of $x_m$ is
+then determined by $d$. With $t=\min\{d,E+2\}$, the total is
+$\sum_{b=0}^t\Nm(m-1,b)=\Nm(m,t)$.
+\end{proof}
+
+Thus both $\Aset_d$ and $\Bset_d$ contain $S_d$ as well as $\Cset_d$.
+The exact count uses the extremal standard monomial, while $B_d$
+requires only the specialised cutoff $E$. This makes $B_d$ convenient
+for complexity estimates from Hilbert data.
+
+Here a generic property holds on a nonempty Zariski-open set of
+coefficient tuples. A strong Lefschetz element is a linear form whose
+powers induce multiplication maps of maximal rank between every pair
+of graded components. These rank conditions connect the Hilbert profile
+to the specialised cutoff and, below, to the upper-degree standard sets.
+
+\begin{lemma}[Generic square quadratic systems]\label{sec:square}\label{lem:generic-square}
+For a generic sequence of $m$ quadrics in $m$ variables over a
+characteristic-zero field, $x_m$ is a strong Lefschetz element of $R/I$: all
+maps $\times x_m^b:(R/I)_t\to(R/I)_{t+b}$ have maximal rank. Moreover,
+\[
+ H_d=\binom md,\quad D_m=m,\qquad
+ \HS_{R_{m-1}/I^{(m-1)}}(z)=[(1-z)(1+z)^m]_+.
+\]
+In particular $D_{m-1}=\lfloor m/2\rfloor$.
+Here $[\ ]_+$ truncates a series immediately before its first
+nonpositive coefficient.
+\end{lemma}
+
+\begin{proof}
+A generic sequence of $m$ quadrics is regular and its quotient has
+Hilbert series $(1+z)^m$~\cite{UsingAG,Pardue}. A generic complete intersection of quadrics
+in characteristic zero has a linear form whose multiplication maps
+between any two degrees have maximal rank. One way to establish the
+required generic statement is to start with the monomial complete
+intersection, use its strong Lefschetz property~\cite{Stanley}, and
+use openness of the relevant ranks. A generic change of coordinates
+makes this linear form $x_m$.
+
+Quotienting by $x_m$ therefore gives
+$\dim(R/(I,x_m))_d=\max\{\binom md-\binom m{d-1},0\}$.
+This difference is positive exactly through degree $\lfloor m/2\rfloor$.
+The quotient is $R_{m-1}/I^{(m-1)}$.
+\end{proof}
+
+\begin{lemma}[Lefschetz reflection]\label{lem:reflection}
+Suppose $H_t=\binom mt$ for every $t$ and $x_m$ is a strong Lefschetz
+element of $R/I$.
+For $\lceil m/2\rceil\le t\le m$,
+\begin{equation}\label{eq:reflection}
+ S_t=x_m^{2t-m}S_{m-t},\qquad
+ \tau_t=x_m^{2t-m}\tau_{m-t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $b=2t-m$. The multiplication map
+$\times x_m^b:(R/I)_{m-t}\to(R/I)_t$ is an isomorphism: it has maximal
+rank and its source and target have the same dimension.
+Let $u\in S_{m-t}$. If $x_m^bu\in J$, there is a homogeneous
+$f\in I_t$ with leading monomial $x_m^bu$. Such an $f$ can be obtained
+by multiplying a homogeneous element of $I$ whose leading monomial
+divides $x_m^bu$. Every term of $f$ is divisible by $x_m^b$, since
+its $x_m$-exponent is at least that of the leading monomial in grevlex.
+Write $f=x_m^bh$. Injectivity gives $h\in I_{m-t}$, contradicting
+$\LM(h)=u\in S_{m-t}$. Thus $x_m^bS_{m-t}\subseteq S_t$.
+The two sets have equal cardinality, proving equality. Multiplicativity
+of the monomial order gives the equality of their maxima.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:square}]
+
+Lefschetz reflection supplies a common power of $x_m$ in the upper
+degrees; removing it gives the decreasing column envelope.
+The seed condition forces $S_{d-2}\ne\varnothing$, so $d\le m+2$.
+Put $t=d-2$. For $t\le m/2$ use the full degree-$d$ monomial count.
+For $t\ge m/2$, Lemma~\ref{lem:reflection} gives
+$e_m(\tau_t)\ge 2t-m$. Every monomial in $\Aset_d$ therefore contains
+$x_m^{2t-m}$, by the same grevlex comparison as in
+Corollary~\ref{thm:uniform}. After removing this fixed factor there are
+at most $\Nm(m,d-(2t-m))=\Nm(m,m-d+4)$ possibilities.
+
+Since the ideal is generated by quadrics, $\tau_1=x_1$.
+Reflection gives $\tau_{m-1}=x_1x_m^{m-2}$.
+The admissible degree-$(m-1)$ tails are exactly $x_kx_m^{m-2}$ for
+$1\le k\le m$. Proposition~\ref{lem:count} gives
+$|\Aset_{m+1}|=\sum_{k=1}^m\binom{k+1}{2}=\binom{m+2}{3}$.
+
+For the uniform bound, apply Corollary~\ref{thm:uniform} with
+$E=\lfloor m/2\rfloor$. By Stirling's formula, its peak
+$\binom{m+\lfloor m/2\rfloor+1}{\lfloor m/2\rfloor+2}$ is
+$\Ostar((3\sqrt3/2)^m)$, whereas the ambient count
+$\binom{2m}{m+1}$ is $\Ostar(4^m)$.
+The generic assertion follows from the square Hilbert profiles above
+and strong stability in general coordinates, using Theorem~\ref{thm:pairs}.
+\end{proof}
+
+\subsubsection{Recursive descent of the extremal rank}
+
+Let $\tau^{(j)}_d=\max_\prec S^{(j)}_d$ and
+$\rho(j,d)=\rk_{j,d}(\tau^{(j)}_d)$ whenever the standard set is nonempty.
+
+\begin{lemma}[One-variable descent]\label{thm:descent}
+Assume $R_j/I^{(j)}$ is Artinian, $j\ge2$, and $S^{(j)}_d\ne\varnothing$.
+Let $a$ be the smallest exponent of $x_j$ occurring in $S^{(j)}_d$,
+and put $e=d-a$. Then
+$\tau^{(j)}_d=x_j^a\mu$ for some $\mu\in S^{(j-1)}_e$, and
+\begin{equation}\label{eq:descent}
+ \rho(j,d)=\Nm(j,e-1)+\rk_{j-1,e}(\mu),\qquad e\le D_{j-1}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:recursive}
+ \rho(j,d)\le
+ \Nm(j,D_{j-1}-1)+\max_{0\le t\le D_{j-1}}\rho(j-1,t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All monomials with a larger exponent of $x_j$ are smaller in grevlex.
+The largest standard monomial therefore belongs to the layer with
+smallest occurring exponent $a$. Write it as $x_j^a\mu$.
+Divisor closure makes $\mu$ standard in $R_j$, and
+the restriction identity in Appendix~\ref{sec:projection} makes it standard in $R_{j-1}$.
+In particular $e\le D_{j-1}$.
+
+The monomials preceding $x_j^a\mu$ consist of all layers with
+$x_j$-exponent greater than $a$, together with the monomials in its
+own layer whose $R_{j-1}$ part precedes $\mu$. The first group has
+\[
+ \sum_{b=a+1}^{d}\Nm(j-1,d-b)=\Nm(j,d-a-1)
+\]
+elements. Adding the one-based rank in the second layer proves
+\eqref{eq:descent}, including $e=0$ by the convention for negative
+degrees. Finally $\mu\preceq\tau^{(j-1)}_e$ and $e\le D_{j-1}$
+give~\eqref{eq:recursive}.
+\end{proof}
+
+The occupied layer embeds in the specialised standard set. This inclusion
+allows the rank estimate to be iterated. Iteration yields
+\begin{equation}\label{eq:tower}
+ \rho(m,d)\le1+\sum_{j=2}^m\Nm(j,D_{j-1}-1)
+ \le 1+(m-1)\Nm(m,D_{m-1}-1).
+\end{equation}
+This follows by induction, since the rank at level one is one and
+$D_{j-1}\le D_{m-1}$.
+
+\subsubsection{Computing a monomial rank}
+
+The one-based rank can be computed without enumerating all monomials.
+This is the exponent-vector form of the initial-segment count
+in~\cite[Lemma~4.8]{Smoothing}; we include its counting proof.
+For $M=x_1^{e_1}\cdots x_m^{e_m}$ of degree $d$,
+\begin{equation}\label{eq:rank}
+ \rk_{m,d}(M)=1+\sum_{k=2}^m
+     \Nm\left(k,\sum_{i=1}^{k-1}e_i-1\right).
+\end{equation}
+\begin{proof}
+Group monomials smaller than $M$ by the largest
+differing variable index $k$. All later exponents are fixed.
+At $k$, the smaller monomial has a larger exponent, which consumes
+between one and all of the $\sum_{i<k}e_i$ factors available on
+earlier variables. The number of completions is
+\[
+ \sum_{t=0}^{\sum_{i<k}e_i-1}\Nm(k-1,t)
+ =\Nm\left(k,\sum_{i<k}e_i-1\right).
+\]
+These cases are disjoint and cover every preceding monomial.
+\end{proof}
+The formula uses $O(m)$ binomial evaluations.
+
+For a measured $\tau_{d-2}$, apply~\eqref{eq:rank} directly to
+$x_1^2\tau_{d-2}$. By~\eqref{eq:rankcount}, this evaluates the exact
+cardinality of $\Aset_d$ in $O(m)$ binomial evaluations.
+An evaluation based only on the Hilbert function should instead
+use the degree envelope~\eqref{eq:B}, since cardinalities do not
+determine the extremal ranks.
+
+\subsubsection{A reachability refinement}\label{app:reachability}
+
+The generator segment bounds every monomial in $\Cset_d$ by the largest possible seed.
+A smaller containing set follows by retaining the possible tails of
+the maintained polynomials. We use the degree-ordered algorithm with
+the Schur extraction of Proposition~\ref{lem:block}.
+
+Let $J$ be the homogeneous grevlex initial ideal, $G_e$ its degree-$e$
+minimal generators, and $S_e=\Mon_e\setminus J$. Write
+$G_{<d}=\bigcup_{e<d}G_e$ and $J_{<d}=\langle G_{<d}\rangle$.
+The variables are ordered $x_1\succ\cdots\succ x_m$.
+For a maintained polynomial with leading monomial $v\in G_e$, define
+the following containing set for its support, independently of its coefficients:
+\[
+ T(v)=\{v\}\cup\{t\in S_e\cup G_e:t\prec v\}.
+\]
+The additional $G_e$ terms allow ordinary echelon rows; complete
+interreduction within a newly completed degree is not required.
+
+\begin{lemma}[Tail envelope]\label{lem:reachability-tail}
+In the Schur-based degree-ordered algorithm, the maintained polynomial
+with leading monomial $v\in G_e$ has support contained in $T(v)$.
+\end{lemma}
+\begin{proof}
+At degree two, input echelon rows have no terms larger than their pivots,
+and every quadratic monomial is either standard or a member of $G_2$.
+At a later degree $e$, degree completion identifies the old leading
+ideal with $J_{<e}$. Symbolic preprocessing supplies a reducer for every
+present column in $J_{<e}$. The embedded Schur rows are zero in all these
+columns, and taking their echelon form preserves these zeros.
+Consequently every term of a new row lies outside $J_{<e}$ and is at
+most its leading monomial. The degree-$e$ monomials outside $J_{<e}$
+are exactly $S_e\cup G_e$. This proves the assertion. Subsequent
+insertions retain these rows.
+\end{proof}
+
+Assume $J$ is strongly stable, so Theorem~\ref{thm:pairs} applies. Set
+\[
+ \mathcal E_d=\{x_kv:v\in G_{d-1},\ 1\le k<\maxv(v)\}.
+\]
+Define $\mathcal R_d$ as the least degree-$d$ monomial set containing
+$\mathcal E_d$ and satisfying, for every $g\in G_{<d}$,
+\[
+ M\in\mathcal R_d,\quad g\mid M,\quad t\in T(g)
+ \quad\Longrightarrow\quad (M/g)t\in\mathcal R_d.
+\]
+This is a closure under every available reducer choice. It is finite:
+each replacement is at most $M$ in grevlex, so all its elements lie in
+the segment ending at $\max \mathcal E_d$. If $\mathcal E_d$ is empty, the closure is empty.
+
+\begin{proposition}[Reachable columns and reducers]\label{prop:reachability}
+Let $\mathcal C_d$ be the set of monomials appearing in the rows of a
+degree-$d$ round of the algorithm above. If $\mathcal E_d\ne\varnothing$, then
+\[
+ \mathcal C_d\subseteq\mathcal R_d
+ \subseteq\{M\in\Mon_d:M\preceq\max \mathcal E_d\}
+ \subseteq\mathcal A_d.
+\]
+Moreover, with $W_d=|\mathcal R_d|$ and
+$R_d^*=|\mathcal R_d\cap J_{<d}|$, the reducer count satisfies
+\[
+ r_d^{\mathrm{red}}\le R_d^*
+ =W_d-|\mathcal R_d\cap S_d|-|\mathcal R_d\cap G_d|.
+\]
+If $\mathcal E_d=\varnothing$, the specified algorithm has no selected round
+of degree $d$.
+\end{proposition}
+\begin{proof}
+Every selected lcm belongs to $\mathcal E_d$. Each endpoint $g$ is a maintained
+minimal generator, and the associated initial row is supported in
+$(M/g)T(g)$. Thus every monomial in an initial row belongs to the closure.
+The tail-envelope lemma and the defining closure rule then prove
+containment for every appended reducer row, by induction on preprocessing.
+The segment inclusion follows from multiplicativity of grevlex;
+the last inclusion is Corollary~\ref{cor:seed-support}.
+A reducer leading monomial must belong to $J_{<d}$, and each such
+column is processed at most once. Finally the degree-$d$ monomials
+partition into $S_d$, $G_d$, and $J_{<d}\cap\Mon_d$, giving the identity.
+The empty case follows directly from the selected-pair shape.
+\end{proof}
+
+Put $\sigma_d=\sum_{v\in G_{d-1}}(\maxv(v)-1)$. The matrix-phase
+bound therefore sharpens to
+\[
+ O\!\left(A_2+\sum_{d\ge3}
+ \Phi_\omega(W_d,R_d^*,2\sigma_d)\right),\qquad
+ \Phi_\omega(c,r,\nu)=c\left(
+ \frac{r\nu}{\min(r,\nu)^{3-\omega}}+\nu^{\omega-1}\right),
+\]
+with the mixed term zero when $r\nu=0$ and empty rounds omitted.
+Replacing the pair envelope by $2\sigma_d$ is independent of the
+column refinement; changing both counts combines two sources of savings.
+
+The closure can be computed from the generators obtained before the
+round: the sets $S_e\cup G_e$ for $e<d$ are the monomials not generated
+by generators of degree below $e$. Counting its reducers uses membership
+in $J_{<d}$ and requires no advance knowledge of $G_d$. The matrix bound
+does not require the algorithm to enumerate this auxiliary closure.
+
+\paragraph{Reducers divisible by the last variable.}
+Under the square Lefschetz hypotheses of Corollary~\ref{cor:square},
+consider $qg\in\mathcal R_d$ with $g\in G_e$, $e<d$, and $x_m\mid g$.
+Write $g=wx_m^b$ with $x_m\nmid w$ and $p=\deg w$. The proper divisor
+$w$ is standard, so reflection~\eqref{eq:reflection} forces $p\le m/2$
+and gives $wx_m^{m-2p}\in S_{m-p}$. Its next multiple by $x_m$ lies
+outside $S_{m-p+1}$: reflection requires at least $m-2p+2$ copies of
+$x_m$ there if $p>0$, and $S_{m+1}$ is empty if $p=0$.
+Minimality of $g$ now gives $b=m-2p+1=2e-m-1$.
+Since $qg\in\Aset_d$, the proof of Corollary~\ref{cor:square} gives
+$e_m(q)+b\ge 2d-m-4$. Hence $2\deg q-e_m(q)\le3$, so $\deg q\le3$.
+All such steps together produce at most
+$\sum_{j=1}^{\min(3,d)}\Nm(m,j)(H_{d-j}+\gamma_{d-j})=O^*(2^m)$
+distinct columns in degree $d$, since each output belongs to $qT(g)$.
+
+\input{app_staircase}
+
+\input{app_closure}
+
+\input{app_mirror}
+
+\input{app_exceptions}

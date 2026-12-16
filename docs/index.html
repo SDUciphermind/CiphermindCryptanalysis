@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CipherMind Lab — AI for Crypto. Practical and theoretical collision results on full RIPEMD-128, plus results on RIPEMD-160, SHA-256, SHA-3, Ascon, Monolith-64 and Tip4.">
+  <meta name="description" content="CipherMind Lab — AI for Crypto. Research on hash functions, block ciphers, post-quantum cryptography and theoretical mathematics.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#060b18">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CipherMind Lab · AI for Crypto">
-  <meta property="og:description" content="Practical and theoretical collision results on full RIPEMD-128, plus results on RIPEMD-160, SHA-256, SHA-3, Ascon, Monolith-64 and Tip4.">
+  <meta property="og:description" content="Research on hash functions, block ciphers, post-quantum cryptography and theoretical mathematics.">
   <title>CipherMind Lab · AI for Crypto</title>
   <link rel="icon" href="favicon.svg?v=70aac81f" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="styles.css?v=41">
-  <link rel="stylesheet" href="results-overview.css?v=7">
-  <script src="results-data.js?v=58" defer></script>
-  <script src="i18n.js?v=44" defer></script>
+  <link rel="stylesheet" href="results-overview.css?v=10">
+  <script src="results-data.js?v=60" defer></script>
+  <script src="i18n.js?v=45" defer></script>
   <script src="site.js?v=34" defer></script>
-  <script src="app.js?v=44" defer></script>
+  <script src="app.js?v=45" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -96,9 +96,21 @@
         <div class="section-header">
           <h2 id="results-title" data-i18n="resultsTitle">Results</h2>
         </div>
+        <div class="category-filters" role="group" aria-label="Filter by research area" data-i18n="filterByArea" data-i18n-attr="aria-label">
+          <button type="button" data-filter-category="all" aria-pressed="true" data-i18n="filterAll">All</button>
+          <button type="button" data-filter-category="pqc" aria-pressed="false" data-i18n="postQuantum">Post-Quantum Cryptography</button>
+          <button type="button" data-filter-category="hash" aria-pressed="false" data-i18n="hashSecurity">Hash Function Security Analysis</button>
+          <button type="button" data-filter-category="block" aria-pressed="false" data-i18n="blockSecurity">Block Cipher Security Analysis</button>
+          <button type="button" data-filter-category="math" aria-pressed="false" data-i18n="theoreticalMath">Theoretical Mathematics</button>
+        </div>
       </div>
 
-      <section class="container analysis-category" aria-labelledby="results-hash">
+      <section class="container analysis-category" data-category="pqc" aria-labelledby="results-pqc">
+        <h3 class="result-group-title" id="results-pqc" data-i18n="postQuantum">Post-Quantum Cryptography</h3>
+        <div class="analysis-overview" data-result-group="pqc" aria-labelledby="results-pqc"></div>
+      </section>
+
+      <section class="container analysis-category" data-category="hash" aria-labelledby="results-hash">
         <h3 class="result-group-title" id="results-hash" data-i18n="hashSecurity">Hash Function Security Analysis</h3>
         <div class="analysis-overview">
           <div class="analysis-toolbar">
@@ -118,12 +130,12 @@
         </div>
       </section>
 
-      <section class="container analysis-category" aria-labelledby="results-block">
+      <section class="container analysis-category" data-category="block" aria-labelledby="results-block">
         <h3 class="result-group-title" id="results-block" data-i18n="blockSecurity">Block Cipher Security Analysis</h3>
         <div class="analysis-overview" data-result-group="block" aria-labelledby="results-block"></div>
       </section>
 
-      <section class="container analysis-category" aria-labelledby="results-math">
+      <section class="container analysis-category" data-category="math" aria-labelledby="results-math">
         <h3 class="result-group-title" id="results-math" data-i18n="theoreticalMath">Theoretical Mathematics</h3>
         <div class="analysis-overview" data-result-group="math" aria-labelledby="results-math"></div>
       </section>

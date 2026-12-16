@@ -1,0 +1,339 @@
+\subsection{Column inclusion from the square staircase}\label{sec:staircase}
+For $0\le j\le m$ put $R_j=\mathbb K[x_1,\ldots,x_j]$, with $R_0=\mathbb K$.
+Write $J_s=J\cap\Mon_s(R)$, $S_s^{(j)}=S_s\cap R_j$, $H_s^{(j)}=|S_s^{(j)}|$, and
+$G_s^{(j)}=\{g\in G_s:\maxvar(g)=j\}$.
+Thus the superscript bounds the largest index for a standard monomial
+and specifies it exactly for a generator. Put $S=\bigcup_s S_s$ and
+$S^{(j)}=S\cap R_j$. The candidates in degree $s$ form the disjoint union
+$U_s^{(j)}=S_s^{(j)}\sqcup(G_s\cap R_j)$.
+For a monomial $u$ let $e_i(u)$ be its $i$th exponent,
+$u_{\le j}=\prod_{i\le j}x_i^{e_i(u)}$ and $d_j(u)=\sum_{i\le j}e_i(u)$.
+Write $N_u(<j)=d_{j-1}(u)$ and $d_0(u)=0$.
+
+\subsubsection{Counting standard monomials in each prefix}
+The truncated Hilbert rows in the F4 analysis of Kouba, Neiger and
+Safey El Din \cite{KNS} have a direct interpretation here.
+For a series with constant term one, $[\,\cdot\,]_+$ stops immediately
+before its first nonpositive coefficient. We distinguish the signed
+coefficient $a_t^{(k)}=[z^t](1-z)^k(1+z)^m$ from a slice size,
+which is always nonnegative. Both have value zero at the sentinel
+$t=-1$. At the first empty degree the signed value must be retained
+when applying a recurrence.
+\begin{proposition}[Prefix rows and splitting]\label{thm:rows}
+Define $h_{d, j} := [z^d]\big[(1 - z)^{m - j}(1 + z)^m\big]_+$ and $D_j := \max\{d \ge 0 : h_{d,
+j} > 0\}$ ($D_0 := 0$). Then for every $0 \le j \le m$ and every $d \ge 0$:
+\begin{enumerate}
+\item $H_d^{(j)} = h_{d, j}$ and $\max\{d : S_d^{(j)} \ne \emptyset\} = D_j$.
+\item For every $1 \le j \le m$ and $0 \le d \le D_{j-1}$:
+\[
+S_d^{(j)} \;=\; S_d^{(j-1)} \sqcup x_j S_{d-1}^{(j)}, \qquad H_d^{(j-1)} \;=\; H_d^{(j)} - H_{d-1}^{(j)}, \qquad G_d \cap R_j \;\subset\; R_{j-1}
+\]
+(with $S_{-1}^{(j)} := \emptyset$, $H_{-1}^{(j)} := 0$).
+\item For every $1 \le j \le m$, $H_d^{(j)}$ is strictly increasing on $[0, D_{j-1}]$ and strictly
+decreasing on $[D_{j-1} + 1, D_j]$, with $H_{D_{j-1}}^{(j)} \ge H_{D_{j-1} + 1}^{(j)}$ (equality
+iff $D_{j-1} + 1$ is a zero of the signed coefficient of order $m-j+1$).
+\item In particular, $D_m = m$, $D_{m-1} = \lfloor m/2 \rfloor$, $D_1 = 1$, and for $m \ge 3$, $D_2 =
+1$ (since $[z^2](1-z)^{m-2}(1+z)^m = 3 - m \le 0$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Fix $k=m-j$. We first locate the positive segment of the signed coefficients and then identify
+it with standard monomials.
+\begin{enumerate}
+\item \textbf{Coefficient recurrence.} Put $F(z)=(1-z)^k(1+z)^m$, $a_{-1}^{(k)}=0$ and $a_0^{(k)}=1$.
+Differentiate $F$ and multiply by $1-z^2$. Comparing coefficients of $z^t$ in
+$(1-z^2)F'=((m-k)-(m+k)z)F$ gives
+\begin{equation}\label{eq:2.1}
+(t+1)a_{t+1}^{(k)}+(m+k+1-t)a_{t-1}^{(k)}=(m-k)a_t^{(k)}.
+\end{equation}
+Multiplication of $F$ by $1-z$ also gives $a_t^{(k+1)}=a_t^{(k)}-a_{t-1}^{(k)}$.
+\item \textbf{Polynomial factor and its roots.} Set $n=m+k$ and $K_i(t)=[w^i](1-w)^t(1+w)^{n-t}$ for
+integer $0\le t\le n$. Binomial symmetry gives $a_t^{(k)}=\binom nt K_k(t)/\binom nk$.
+Differentiation in $w$ gives
+\[
+(i+1)K_{i+1}=(n-2t)K_i-(n-i+1)K_{i-1}.
+\]
+With $K_0=1$ and $K_1=n-2t$, the recurrence identifies $i!K_i/2^i$ with the characteristic
+determinant of the leading Jacobi block at $n/2-t$. Denote this symmetric tridiagonal block by $T_k$. The diagonal is zero and the off-diagonal at $i$ is
+$\sqrt{i(n+1-i)}/2$. Thus
+\[
+a_t^{(k)}=\frac{m!\,2^k}{t!(n-t)!}P_k(t),\qquad P_k(t)=\prod_{i=1}^k(r_{k,i}-t),\qquad r_{k,i}=n/2-\alpha_{k,i},
+\]
+where $\alpha_{k,1}$ is the largest eigenvalue and the roots are listed in increasing order. For
+real arguments write the factorial denominators using reciprocal Gamma. Clearing the common
+Gamma factors in the order-difference identity leaves $2P_{k+1}(t)=(m+k+1-t)P_k(t)-tP_k(t-1)$,
+of degree at most $k+1$. Its values agree at the integers $0,\ldots,k+1$ by Step 1, including
+the zero predecessor at degree zero. This supplies the real identity used in C1 and L1.3.
+\item \textbf{First nonpositive index.} For $k=0$ use the binomial sequence directly. For $k=1$ the
+root is $(m+1)/2$. To pass from positive order $k$ to $k+1$, use the order-difference identity
+and the induction hypothesis that the old roots are separated by more than one. Between
+successive old roots the old polynomial has constant sign. At $r_{k,i}+1$ the new interpolant
+has the sign of the old one there, and at $r_{k,i+1}$ it has the opposite sign of the old one at
+$r_{k,i+1}-1$. This gives one new root in each intervening interval $(r_{k,i}+1,r_{k,i+1})$. The
+endpoint values at $0$ and $m+k+1$ have signs $+$ and $(-1)^{k+1}$, while the values at
+$r_{k,1}$ and $r_{k,k}+1$ have signs $-$ and $(-1)^k$, respectively. The intermediate value
+theorem gives the two outer roots in $(0,r_{k,1})$ and $(r_{k,k}+1,m+k+1)$. These exhaust the
+degree $k+1$. In particular consecutive new roots are more than one apart. Hence $\lceil
+r_{k,1}\rceil$ is the first nonpositive integer index, including when the root is integral. The
+first difference of the order-$k$ row is positive through the lower cutoff, nonpositive at the
+next index, and negative thereafter through the order-$k$ cutoff. For the last assertion use
+$r_{k+1,2}>r_{k,1}$ when $k\ge1$. This gives the monotonicity in part 3, with equality at the
+first step after the lower cutoff precisely for an integral first root of the signed difference
+row. At $k=0$ use binomial symmetry for the same conclusion.
+\item \textbf{Descending prefix induction.} The top row is the assumed binomial profile. Suppose
+$H_d^{(j)}=h_{d,j}$ for all $d$ and let $d^*=D_{j-1}$ be the cutoff computed from the signed
+difference row. At $d=0$, the unit is standard. For $1\le d\le d^*$, assume that all generators
+of degree $<d$ in $R_j$ lie in $R_{j-1}$. A candidate divisible by $x_j$ is then exactly $x_jv$
+with $v\in S_{d-1}^{(j)}$. Indeed a lower-degree generator dividing $x_jv$ must already divide
+$v$. These candidates precede every $x_j$-free candidate in ascending grevlex. Since
+$H_d^{(j)}>H_{d-1}^{(j)}$, all of them are retained. There remain exactly
+$H_d^{(j)}-H_{d-1}^{(j)}$ retained $x_j$-free candidates. This proves the splitting, the count
+in $R_{j-1}$, and the generator assertion needed at degree $d+1$.
+\item \textbf{Stopping degree.} At $d^*+1$ the same description of the candidates applies, but now
+$H_{d^*+1}^{(j)}\le H_{d^*}^{(j)}$. All retained candidates are divisible by $x_j$. Hence
+$S_{d^*+1}^{(j-1)}$ is empty. A higher standard monomial in $R_{j-1}$ would have a standard
+divisor of degree $d^*+1$, so every higher slice is empty as well. This closes the outer
+induction.
+\item \textbf{Endpoint cutoffs.} The top row ends at $m$, its positive first difference ends at
+$\lfloor m/2\rfloor$, and the row in one variable has positive coefficients in degrees zero and
+one and a nonpositive signed coefficient in degree two. For two variables the signed coefficient
+in degree two is $3-m$. These give part 4.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Strong stability]\label{res:stable}
+For every $M \in J_d$, every $x_j \mid M$, and every $1 \le i < j$, we have $x_i M / x_j \in
+J_d$.
+\end{proposition}
+\begin{proof}
+Write $M = q v$ with $v \in G_e$ ($e \le d$). If $x_j \mid q$, then $x_i M / x_j = (x_i q / x_j)
+v \in J_d$. Otherwise $x_j \mid v$ and $x_i v / x_j \succ_{\text{grevlex}} v$ (the largest
+differing index is $j$, where the exponent strictly decreases), so almost-revlex gives $x_i v /
+x_j \in J_e$, whence $x_i M / x_j = q (x_i v / x_j) \in J_d$.
+\end{proof}
+
+\subsubsection{Recovering a monomial from its rank}
+Ascending grevlex groups standard monomials by their exponent of the last
+variable. Multiplication by this variable identifies the predecessors of
+a monomial with the predecessors of its quotient.
+\begin{lemma}[Multiplication by the last variable]\label{res:rankshift}
+Fix $1 \le k \le m$ and $d \ge 1$.
+\begin{enumerate}
+\item For every $w \in S_{d-1}^{(k)}$, if $x_k w \in J_d$ then $x_k w \in G_d^{(k)}$ (equivalently,
+$x_k S_{d-1}^{(k)} \subseteq U_d^{(k)}$).
+\item For every $v \in S_{d-1}^{(k)}$ such that $x_k v \in S_d^{(k)}$, multiplication by $x_k$ is an
+order-preserving bijection:
+\[
+\{w \in S_{d-1}^{(k)} : w \prec v\} \;\xrightarrow{\;\sim\;}\; \{w' \in S_d^{(k)} : w' \prec x_k v\}.
+\]
+Consequently, for every $u \in S_d^{(k)}$ with $e_k(u) \ge 1$,
+$\operatorname{rank}_{S_d^{(k)}}(u) = \operatorname{rank}_{S_{d-1}^{(k)}}(u / x_k)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item Suppose for contradiction $x_k w \in J_d \setminus G_d$. Then $\exists\, 1 \le i \le k$ with
+$x_i \mid (x_k w)$ and $M := (x_k w)/x_i \in J_{d-1}$. Since $w \in S_{d-1}$, $i \ne k$, so $i <
+k$ and $x_k \mid M$. By Proposition~\ref{res:stable} (strong stability), $w = x_i M / x_k \in J_{d-1}$,
+contradicting $w \in S_{d-1}$.
+\item Multiplication by $x_k$ is strictly order-preserving and injective. If $w \in S_{d-1}^{(k)}$
+satisfies $w \prec v$, then $x_k w \prec x_k v$. If $x_k w \in J_d$, Part 1 forces $x_k w \in
+G_d$, whence almost-revlex on $x_k v \succ x_k w$ gives $x_k v \in J_d$, a contradiction. Thus
+$x_k w \in S_d^{(k)}$. For surjectivity, take any $w' \in S_d^{(k)}$ with $w' \prec x_k v$ satisfies
+$e_k(w') \ge e_k(x_k v) \ge 1$ by definition of grevlex on $R_k$, so $x_k \mid w'$ and by divisor
+closure of $S$, $w := w'/x_k \in S_{d-1}^{(k)}$ and $w \prec v$.
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Prefix rank and membership]\label{thm:rank}
+For any monomial $u \in \operatorname{Mon}(R)$ and $1 \le k \le m$, define
+\[
+\Phi_k(u) \;:=\; \sum_{i=2}^{k} H_{d_{i-1}(u) - 1}^{(i)} \qquad (\Phi_1(u) := 0,\;\; H_{-1}^{(i)} := 0).
+\]
+Then for every $1 \le k \le m$:
+\begin{enumerate}
+\item For every $u\in S_d^{(k)}$, its zero-based ascending-grevlex rank in $S_d^{(k)}$ equals
+$\Phi_k(u)$. For $k=1$ this rank is zero. For $k\ge2$ it satisfies
+\[
+\operatorname{rank}_{S_d^{(k)}}(u)=\Phi_k(u)=H_{d_{k-1}(u)-1}^{(k)}+\Phi_{k-1}(u).
+\]
+\item For every $u \in \operatorname{Mon}(R)$:
+\[
+u \in S \;\Longleftrightarrow\; \forall\, 1 \le k \le m:\;\; d_k(u) \le D_k \;\;\text{and}\;\; \Phi_k(u) < H_{d_k(u)}^{(k)}.
+\]
+\item For every $g \in G_e^{(j)}$ ($\operatorname{maxvar}(g) = j$, $e = d_j(g)$, with $H_{D_j +
+1}^{(j)} := 0$):
+\[
+g_{\le j-1} \in S^{(j-1)} \qquad\text{and}\qquad H_e^{(j)} \;\le\; \Phi_j(g) \;<\; H_{e-1}^{(j)}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item \textbf{Rank of a standard monomial.} Induct on $k$. For $k=1$ each nonempty slice is a
+singleton. For $k\ge2$, write $e=e_k(u)$, $u'=u_{\le k-1}$ and $p=d_{k-1}(u)$. Dividing by $x_k$
+successively stays inside the standard set, so Lemma~\ref{res:rankshift} identifies the rank of $u$ with the
+rank of $u'$ at degree $p$ in $R_k$. Since $u'$ is standard, $p\le D_{k-1}$. By Proposition~\ref{thm:rows}(2) the
+first block of that slice consists of $x_k S_{p-1}^{(k)}$ and has size $H_{p-1}^{(k)}$. The
+second is $S_p^{(k-1)}$ in its original order. The induction hypothesis counts $\Phi_{k-1}(u')$
+predecessors there. Adding the two counts proves part 1, also at $p=0$ by the sentinel
+convention.
+\item \textbf{Membership from all prefix windows.} In the forward direction each prefix is standard by
+divisibility, so its rank is less than its slice size by part 1. Conversely assume all the
+windows. Induct on $k$ to prove $u_{\le k}$ standard. At $k=1$ use $d_1(u)\le1$. At $k\ge2$, the
+outer induction supplies the standard monomial $u'=u_{\le k-1}$. Induct on $t$ from $0$ to
+$e_k(u)$ to prove $x_k^t u'$ standard.
+\begin{itemize}
+\item At $t=0$ use $u'$. For the successor let $v=x_k^{t-1}u'$ and $s=\deg v+1$. If $s\le D_{k-1}$,
+multiply using the splitting in Proposition~\ref{thm:rows}(2).
+\item If $s>D_{k-1}$ and $x_kv$ lies in the ideal, Lemma~\ref{res:rankshift} makes it a minimal generator. Every
+standard monomial of degree $s$ precedes $x_kv$, contains $x_k$, and on division by $x_k$
+precedes $v$. Hence $H_s^{(k)}\le\operatorname{rank}(v)=\Phi_k(u)$. For each $s<r\le d_k(u)$,
+division by $x_k$ injects $S_r^{(k)}$ into $S_{r-1}^{(k)}$ because $S_r^{(k-1)}$ is empty. Thus
+$H_{d_k(u)}^{(k)}\le H_s^{(k)}$, contradicting the window at $k$.
+\item At $t=e_k(u)$ this proves the next prefix standard. At $k=m$ it proves the assertion for $u$.
+\end{itemize}
+\item \textbf{Window of a minimal generator.} Put $v=g/x_j$. Minimality makes $v$ and its divisor
+$g_{\le j-1}$ standard. Thus $e-1\le D_j$ and part 1 gives
+$\Phi_j(g)=\Phi_j(v)=\operatorname{rank}(v)<H_{e-1}^{(j)}$. At $e=D_j+1$ the lower bound is
+zero. At $e\le D_j$, the splitting and $x_j\mid g$ force $e>D_{j-1}$. Hence each standard
+monomial of degree $e$ contains $x_j$. Dividing these monomials by $x_j$ injects the slice into
+the strict predecessors of $v$. This gives $H_e^{(j)}\le\Phi_j(g)$ and completes the proof.
+\end{enumerate}
+\end{proof}
+
+\subsubsection{The last retained rank}
+Fix a proper prefix $2\le j\le m-1$. Write $k=m-j$, $K=k+1$,
+$D=D_{j-1}$, $h(t)=H_t^{(j)}$, $h_-(t)=H_t^{(j-1)}$ and
+$\spn_j=D_j-D$. For $1\le w\le\spn_j$, find the first index $p_w$
+on the increasing part of $h$ for which $h(p_w)\ge h(D+w)$. Define
+\[
+ \tc_j(w)=D+w-p_w,\qquad \keep_j(w)=h(D+w)-h(p_w-1).
+\]
+The rank block starting at $h(p_w-1)$ retains exactly $\keep_j(w)$
+elements. In particular $1\le\keep_j(w)\le h_-(p_w)$.
+Set $p_0=D$, $\keep_j(0)=h_-(D)$ and $\tc_j(w)=0$ for $w\le0$.
+The same first-crossing definition of $p_w,\tc_j(w)$ applies at $j=m$.
+
+For $0\le z\le\spn_j$ let $t_1^*(z)$ be the unique standard monomial
+of degree $p_z$ in $R_{j-1}$ satisfying
+\begin{equation}\label{eq:2.2}
+  \Phi_{j-1}(t_1^*(z))=\keep_j(z)-1 .
+\end{equation}
+This is a valid zero-based rank by the block size bound.
+Let $r_j^*(z)\in[0,D_{j-2}]$ be the unique rising-branch crossing
+\begin{equation}\label{eq:2.3}
+ h_-(r_j^*(z)-1)<\keep_j(z)\le h_-(r_j^*(z)).
+\end{equation}
+The rank formula shows that $d_{j-2}(t_1^*(z))=r_j^*(z)$:
+a lower prefix of degree $r$ occupies ranks in $[h_-(r-1),h_-(r))$.
+\begin{corollary}[Standard and generator boundaries]\label{res:boundary}
+At a fixed entering height, the rank cut separates the following two cases.
+\begin{enumerate}
+\item For every $z \in [0, \operatorname{span}_j]$ and every $t_{\le j} \in S_{D+z}^{(j)}$:
+$e_j(t_{\le j}) \ge \tc_j(z)$, and if $e_j(t_{\le j}) = \tc_j(z)$ then $t_{\le j-1} \in
+S_{p_z}^{(j-1)}$, $\Phi_{j-1}(t_{\le j-1}) < \operatorname{keep}_j(z)$, and equivalently
+\textbf{$t_{\le j-1} \preceq t_1^*(z)$}.
+\item For every $y \in [1, \operatorname{span}_j]$ and every $g \in G_{D+y}^{(j)}$: $e_j(g) \le
+\tc_j(y)$, and if $e_j(g) = \tc_j(y)$ then $g_{\le j-1} \in S_{p_y}^{(j-1)}$ and
+\textbf{$\Phi_{j-1}(g_{\le j-1}) \ge \operatorname{keep}_j(y)$}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Fix an admissible offset. Let $p=d_{j-1}(t)$ on the standard side, or $p=d_{j-1}(g)$ on the
+generator side. The lower prefix is standard in either case. Lemma~\ref{thm:rank} and prefix splitting give
+the rank block
+\[
+h(p-1)\le \Phi_j < h(p-1)+h_-(p)=h(p).
+\]
+\begin{enumerate}
+\item For a standard monomial at offset $z\ge1$, $\Phi_j<h(D+z)$. If $p>p_z$ the lower endpoint of its
+rank block is already at least $h(p_z)\ge h(D+z)$, a contradiction. Thus $p\le p_z$, giving the
+claimed exponent bound. At equality subtract $h(p_z-1)$ and apply \eqref{eq:2.2} in the degree-$p_z$
+slice.
+\item At $z=0$ the exponent bound is zero. Equality means the entire monomial lies in the lower slice
+of degree $D$. The chosen witness has the last rank in that slice.
+\item For a generator at offset $y$, Lemma~\ref{thm:rank}(3) gives $h(D+y)\le\Phi_j<h(p)$. If $p<p_y$ then
+$h(p)\le h(p_y-1)<h(D+y)$. Thus $p\ge p_y$. At equality subtract $h(p_y-1)$ to obtain the
+generator-side lower rank.
+\end{enumerate}
+\end{proof}
+
+\paragraph{Example.}
+For $m=14$ and $j=13$, the row $h$ is
+$(1,13,77,273,637,1001,1001,429)$ and $D_{12}=5$.
+At offset $z=2$ the target height is $429$. It first occurs as a
+crossing at $p_2=4$ since $273<429\le637$. The threshold exponent is
+$7-4=3$ and the keep count is $429-273=156$. Thus a standard boundary
+prefix has rank at most $155$ in $S_4^{(12)}$, whereas a minimal
+generator at the same boundary must have lower-prefix rank at least $156$ (Figure~\ref{fig:prefix-rank-cut}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=7.1mm,y=3.8mm,>=Stealth]
+\draw[->] (0,0)--(5,0) node[right]{prefix};
+\draw[->] (0,0)--(0,8) node[above]{degree};
+\draw[thick] (1,4)--(3,4)--(3,7)--(4.4,7);
+\node[left] at (0,4){$4$};\node[left] at (0,7){$7$};
+\draw[dotted] (0,4)--(1,4);\draw[dotted] (0,7)--(3,7);
+\node[right] at (3,5.5){$3$};
+\begin{scope}[shift={(8,3)}]
+\draw[fill=gray!15] (0,0) rectangle (3,2);
+\draw (3,0) rectangle (7,2);
+\node at (1.5,1){$0,\ldots,155$};\node at (5,1){$156,\ldots$};
+\node at (3.5,3.6){prefix ranks at entering height $4$};
+\end{scope}
+\end{tikzpicture}
+\caption{The last run into degree seven and the cut in its rank group
+for $m=14$ and $j=13$. The shaded prefixes give standard paths.}\label{fig:prefix-rank-cut}
+\end{figure}
+
+\begin{lemma}[Comparison under divisibility]\label{res:divrank}
+Let $g_1\in S_{p_y}^{(k)}$, $t_1\in S_{p_z}^{(k)}$ and
+$q\in\Mon_{p_z-p_y}(R_k)$, where $1\le k\le m$ and $0\le p_y\le p_z\le D_k$.
+Then $qg_1\preceq t_1$ implies $\Phi_k(g_1)\le\Phi_k(t_1)$.
+\end{lemma}
+\begin{proof}
+At $k=1$ both ranks vanish. Otherwise the grevlex comparison gives
+$d_{k-1}(g_1)\le d_{k-1}(qg_1)\le d_{k-1}(t_1)$.
+If the outer degrees differ, the two rank blocks in Lemma~\ref{thm:rank}
+are strictly ordered. If they coincide, $q_{\le k-1}=1$ and the exponents
+of $x_k$ in $qg_1$ and $t_1$ agree. Cancelling these powers gives the
+grevlex comparison in a single standard slice of $R_{k-1}$.
+Add the common block offset to the two ranks there.
+\end{proof}
+
+\subsubsection{Reflection and the column inclusion}
+\begin{proposition}\label{res:reflect}
+For $\lceil m/2\rceil\le t\le m$ and $\lceil m/2\rceil+1\le e\le m+1$,
+respectively,
+\[
+ S_t=x_m^{2t-m} S_{m-t},\qquad
+ G_e^{(m)}=x_m^{2e-1-m} S_{m+1-e}^{(m-1)} .
+\]
+For the degree-ordered F4 algorithm of Section~\ref{sec:setup} on the staircase of Section~\ref{sec:statement},
+$\Cset_d\subseteq\Rset_d$ for every $d\ge2$.
+\end{proposition}
+\begin{proof}
+To see the first identity, take $u\in S_t$ and write $p=d_{m-1}(u)\le D_{m-1}$. Its rank block
+starts at $H_{p-1}^{(m)}<H_t^{(m)}=H_{m-t}^{(m)}$. Strict increase through $D_{m-1}$ gives $p\le
+m-t$, so $x_m^{2t-m}\mid u$ and the quotient is standard. This is an injection from $S_t$ to
+$S_{m-t}$ between finite sets of equal size. It is a bijection.
+
+For the generator identity, put $s=m+1-e$. Lemma~\ref{res:rankshift} gives $G_e^{(m)}=x_m S_{e-1}\setminus S_e$
+in the stated range, since every standard monomial of degree $e>D_{m-1}$ contains $x_m$. The
+first identity gives $x_m S_{e-1}=x_m^{2e-1-m}S_s$. For $s\ge1$ it also gives
+$S_e=x_m^{2e-1-m}(x_m S_{s-1})$. Subtract these sets and use the splitting at $s\le D_{m-1}$. At
+$s=0$ use $S_e=\varnothing$ and $S_0=\{1\}$.
+
+At degree two every column is a seed. In higher degrees strong stability
+and the selected-pair theorem (Theorem~\ref{thm:pairs}) put each selected
+lcm in $\Eset_d$. A maintained row of earlier degree $e$ has support
+in $T(g)$ for its pivot $g$. Indeed Schur extraction eliminates all
+present columns divisible by a generator of lower degree, and echelon
+operations among the extracted rows preserve these zeros. The columns
+left are standard or degree-$e$ minimal generators, and each tail is
+smaller than its pivot (Lemma~\ref{lem:reachability-tail}). A row multiple with
+reachable head $qg$ therefore introduces only reachable columns $qt$.
+Apply this first at each pair lcm, then induct on the appended reducer
+rows. If there is no selected pair, the column set is empty.
+\end{proof}
