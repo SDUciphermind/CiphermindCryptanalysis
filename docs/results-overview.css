@@ -278,6 +278,16 @@
   letter-spacing: 0;
 }
 
+@media (min-width: 761px) and (max-width: 1100px) {
+  [data-result-group="theoretical"] .analysis-name:lang(zh) {
+    padding-inline-end: 0;
+  }
+  [data-result-group="theoretical"] .analysis-link:lang(zh) > span {
+    letter-spacing: -0.015em;
+    word-break: keep-all;
+  }
+}
+
 @media (max-width: 760px) {
   .analysis-table th,
   .analysis-table td {

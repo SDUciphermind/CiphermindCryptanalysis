@@ -33,6 +33,7 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-256, 
 
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
+| [Full 64-step RIPEMD-128 standard-IV theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-std-iv) | [54 steps, practical collision](https://doi.org/10.46586/tosc.v2025.i2.16-33) | +10 steps (theoretical) |
 | [6-round SHAKE128 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=shake128-6r) | [6 rounds, theoretical complexity 2<sup>121</sup>](https://eprint.iacr.org/2026/2107) | 41.3 bits lower |
 | [6-round SHA3-224 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-224-6r) | [5 rounds, practical collision](https://doi.org/10.1007/s00145-019-09313-3) | +1 round (theoretical) |
 | [6-round SHA3-256 theoretical collision attack](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-256-6r) | [5 rounds, practical collision](https://doi.org/10.1007/s00145-019-09313-3) | +1 round (theoretical) |
@@ -95,9 +96,10 @@ CiphermindCryptanalysis/
 │       ├── figures/                              # technical_route.{png,pdf,tex}
 │       ├── tables/                               # Comparison, complexity, experiments & trail
 │       └── verification/                         # verify_collisions.py & collisions.json (7 pairs)
-├── ripemd/                                       # RIPEMD practical cryptanalysis results & verifier
+├── ripemd/                                       # RIPEMD results and verification scripts
 │   ├── README.md
 │   ├── verify_results.py
+│   ├── ripemd128-64s-std-iv/                     # Theoretical attack on full RIPEMD-128 with the standard IV
 │   ├── ripemd160-58s-fs/                         # Practical 58-step RIPEMD-160 free-start collision and verifier
 │   └── ripemd128-64s-sfs/                        # First practical SFS collision on all 64 steps of RIPEMD-128
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
@@ -111,6 +113,7 @@ CiphermindCryptanalysis/
 
 ## Verify the Results
 
+- [Full 64-step RIPEMD-128 with the standard IV (ZIP)](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · The package checks the reference implementation and compares six reported estimates with the birthday bound. It contains no standard-IV collision pair.
 - [Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 - [40-round SHA-256 report (PDF)](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf) · [Result package (ZIP)](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip)
 - [First practical 3-round Monolith-64 compression function collision (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
@@ -135,7 +138,7 @@ python3 -B sha3/verify_results.py
 # ASCON (5- and 6-round Ascon-Hash256 SFS)
 python3 -B ascon/verify_results.py
 
-# RIPEMD (64- and 60-step RIPEMD-128 SFS pairs and a 58-step RIPEMD-160 FS pair)
+# RIPEMD (RIPEMD-128 SFS pairs, standard-IV reference checks and the RIPEMD-160 FS pair)
 python3 -B ripemd/verify_results.py
 
 # Monolith-64 & Tip4

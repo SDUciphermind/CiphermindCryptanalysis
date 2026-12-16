@@ -33,6 +33,7 @@
 
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
+| [全 64 步 RIPEMD-128 标准 IV 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd128-64s-std-iv&lang=zh) | [54 步实际碰撞](https://doi.org/10.46586/tosc.v2025.i2.16-33) | 增加 10 步（理论） |
 | [6 轮 SHAKE128 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=shake128-6r&lang=zh) | [6 轮理论复杂度 2<sup>121</sup>](https://eprint.iacr.org/2026/2107) | 降低 41.3 比特 |
 | [6 轮 SHA3-224 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-224-6r&lang=zh) | [5 轮实际碰撞](https://doi.org/10.1007/s00145-019-09313-3) | 增加 1 轮（理论） |
 | [6 轮 SHA3-256 理论碰撞攻击](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-256-6r&lang=zh) | [5 轮实际碰撞](https://doi.org/10.1007/s00145-019-09313-3) | 增加 1 轮（理论） |
@@ -98,6 +99,7 @@ CiphermindCryptanalysis/
 ├── ripemd/                                       # RIPEMD 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
+│   ├── ripemd128-64s-std-iv/                     # 标准初始值下的全 64 步 RIPEMD-128 理论碰撞攻击
 │   ├── ripemd160-58s-fs/                         # RIPEMD-160 前 58 步的实际自由起始碰撞与验证程序
 │   └── ripemd128-64s-sfs/                        # RIPEMD-128 完整 64 步的首个实际半自由起始碰撞资料包
 │       ├── abstract_64step_ripemd128_sfs_practical_collision.md
@@ -111,6 +113,7 @@ CiphermindCryptanalysis/
 
 ## 验证结果
 
+- [全 64 步 RIPEMD-128 标准初始值理论碰撞攻击（ZIP）](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · 脚本核对参考实现，并将 6 个复杂度估计值与生日界比较。包内未提供标准初始值下的实际碰撞对。
 - [下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 - [40 轮 SHA-256 报告（PDF）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf) · [结果包（ZIP）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip)
 - [首次 3 轮 Monolith-64 压缩函数实际碰撞 (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
@@ -135,7 +138,7 @@ python3 -B sha3/verify_results.py
 # ASCON（5 轮和 6 轮 Ascon-Hash256 半自由起始碰撞）
 python3 -B ascon/verify_results.py
 
-# RIPEMD（RIPEMD-128 的 64 步和 60 步半自由起始碰撞，以及 RIPEMD-160 的 58 步自由起始碰撞）
+# RIPEMD（RIPEMD-128 半自由起始碰撞对、标准初始值参考检查和 RIPEMD-160 自由起始碰撞对）
 python3 -B ripemd/verify_results.py
 
 # Monolith-64 & Tip4

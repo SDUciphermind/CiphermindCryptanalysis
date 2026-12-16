@@ -104,8 +104,8 @@ window.YISHAN_ALGORITHMS = [
     tone: "blue",
     variants: "RIPEMD-128, RIPEMD-160",
     description: {
-      en: "Practical semi-free-start collision on all 64 steps of RIPEMD-128 and practical free-start collision on the first 58 steps of RIPEMD-160.",
-      zh: "RIPEMD-128 完整 64 步实际半自由起始碰撞，以及 RIPEMD-160 前 58 步实际自由起始碰撞。",
+      en: "Full 64-step RIPEMD-128 results include a practical semi-free-start collision and a theoretical collision attack with the standard IV. RIPEMD-160 has a practical free-start collision on the first 58 steps.",
+      zh: "RIPEMD-128 全 64 步实际半自由起始碰撞和标准初始值下的理论碰撞攻击，以及 RIPEMD-160 前 58 步实际自由起始碰撞。",
     },
   },
   {
@@ -343,6 +343,31 @@ window.YISHAN_RESULTS = [
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "sha3/sha3-384-4r/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "sha3/sha3-384-4r/verification", isDir: true },
     ],
+  },
+  {
+    id: "ripemd128-64s-std-iv",
+    algorithm: "ripemd",
+    primitive: "RIPEMD-128",
+    fullRound: true,
+    theoretical: true,
+    witnessCount: 0,
+    title: {
+      en: "Theoretical Collision Attack on Full RIPEMD-128 with the Standard IV",
+      zh: "全 64 步 RIPEMD-128 理论碰撞攻击（标准 IV）",
+    },
+    shortTitle: { en: "64-step RIPEMD-128 · standard IV", zh: "全 64 步 RIPEMD-128 · 标准初始值" },
+    parameters: {
+      en: "RIPEMD-128 · all 64 steps · standard Merkle–Damgård padding · 128-bit digest",
+      zh: "RIPEMD-128 · 全 64 步 · 标准 Merkle–Damgård 填充 · 128 比特摘要",
+    },
+    model: { en: "Standard IV · Theoretical collision", zh: "标准初始值 · 理论碰撞" },
+    overview: {
+      name: { en: "Full 64-step RIPEMD-128 standard-IV theoretical collision attack", zh: "全 64 步 RIPEMD-128 标准 IV 理论碰撞攻击" },
+      time: "2^{61.51}",
+      sota: { steps: 54, value: { en: "54 steps, practical collision", zh: "54 步实际碰撞" }, cite: "LYLY25" },
+      gain: { en: "+10 steps (theoretical)", zh: "增加 10 步（理论）" },
+    },
+    downloadPath: "reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip",
   },
   {
     id: "shake128-6r",

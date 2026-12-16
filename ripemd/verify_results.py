@@ -26,6 +26,11 @@ CASES = [
         ],
     ),
     (
+        "Full 64-step RIPEMD-128 with the standard IV (reference vectors and reported bounds only)",
+        "ripemd128-64s-std-iv",
+        [["verify/verify_all.py"]],
+    ),
+    (
         "58-step RIPEMD-160 practical free-start collision",
         "ripemd160-58s-fs",
         [["verification/verify_58step_collision.py"]],
