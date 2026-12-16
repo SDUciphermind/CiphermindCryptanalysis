@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-3、Ascon-Hash256、Monolith-64 与 Tip4 的碰撞研究结果，并收录倾斜映射下代数逼近问题的研究草稿和配套 Lean 4 工程。
+本仓库汇集 RIPEMD-128、RIPEMD-160、SHA-256、SHA-3、Ascon-Hash256、Monolith-64 与 Tip4 的碰撞研究结果，并收录倾斜映射下代数逼近问题的研究草稿和配套 Lean 4 工程。
 
 [目标算法与结果](#目标算法与结果) · [数学理论研究](#数学理论研究) · [网站源码](docs/) · [仓库结构](#仓库结构) · [验证结果](#验证结果)
 
@@ -23,6 +23,7 @@
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
 | [首次 58 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 16 步 |
+| [首次 40 轮 SHA-256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-40r-sfs&lang=zh) | [39 轮实际半自由起始碰撞](https://doi.org/10.1007/978-3-031-58716-0_6) | 增加 1 轮 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
 | [首次 3 轮 Monolith-64 压缩函数实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp&lang=zh) | [2 轮理论碰撞](https://doi.org/10.46586/tosc.v2025.i3.337-367) | 增加 1 轮 |
@@ -59,6 +60,8 @@ CiphermindCryptanalysis/
 │   └── monolith64-3r-sponge-sfs/
 ├── tip4/                                         # Tip4 定长与变长模式
 │   └── tip4-3r-official-modes/
+├── sha2/
+│   └── sha256-40r-sfs/                           # 40 轮 SHA-256 实际半自由起始碰撞、报告和验证程序
 ├── sha3/                                         # SHA-3 密码分析结果与独立验证脚本
 │   ├── README.md
 │   ├── verify_results.py
@@ -109,6 +112,7 @@ CiphermindCryptanalysis/
 ## 验证结果
 
 - [下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [40 轮 SHA-256 报告（PDF）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf) · [结果包（ZIP）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip)
 - [首次 3 轮 Monolith-64 压缩函数实际碰撞 (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
 - [首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞 (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
 - [首次 3 轮 Tip4 定长与变长模式实际碰撞 (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
@@ -122,6 +126,9 @@ python3 -B verify_all.py
 或按算法分别验证（英文说明见 [`README.md#verify-the-results`](README.md#verify-the-results)）：
 
 ```bash
+# SHA-2（40 轮 SHA-256 半自由起始碰撞）
+python3 -B sha2/sha256-40r-sfs/verification/verify_collisions.py
+
 # SHA-3（4 轮 SHA3-384；6 轮 SHAKE128 理论碰撞攻击早停幸存对；历史 SHA3-224 实验的见证消息）
 python3 -B sha3/verify_results.py
 

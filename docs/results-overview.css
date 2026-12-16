@@ -22,6 +22,7 @@
 }
 
 .analysis-overview [data-tone="indigo"] { --tone: #4f46e5; --tone-bg: #eef2ff; }
+.analysis-overview [data-tone="cyan"] { --tone: #087da3; --tone-bg: #ecfaff; }
 .analysis-overview [data-tone="teal"] { --tone: #0d9488; --tone-bg: #ecfbf8; }
 .analysis-overview [data-tone="blue"] { --tone: #2563eb; --tone-bg: #eff6ff; }
 .analysis-overview [data-tone="amber"] { --tone: #b45309; --tone-bg: #fffbeb; }

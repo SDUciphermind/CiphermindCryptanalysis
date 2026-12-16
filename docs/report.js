@@ -61,6 +61,13 @@
   const ghLink = document.getElementById("doc-github");
   if (item.reportPath) ghLink.href = githubPathUrl(item.reportPath, false);
   else ghLink.hidden = true;
+  if (item.pdfPath) {
+    const pdf = el("a", "btn btn-primary", t("readPdfReport"));
+    pdf.href = item.pdfPath;
+    pdf.target = "_blank";
+    pdf.rel = "noopener noreferrer";
+    ghLink.before(pdf);
+  }
   if (item.downloadPath) {
     const download = el("a", "btn btn-ghost-dark", t("downloadResultPackage"));
     download.href = item.downloadPath;

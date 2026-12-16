@@ -4,7 +4,7 @@
 
 **AI for Crypto**
 
-This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. It also includes a mathematical research draft on algebraic approximation under tilting and the accompanying Lean 4 project.
+This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-256, SHA-3, Ascon-Hash256, Monolith-64 and Tip4. It also includes a mathematical research draft on algebraic approximation under tilting and the accompanying Lean 4 project.
 
 [Target Algorithms & Results](#target-algorithms--results) · [Theoretical Mathematics](#theoretical-mathematics) · [Website Source](docs/) · [Repository Structure](#repository-structure) · [Verify the Results](#verify-the-results)
 
@@ -23,6 +23,7 @@ This repository collects collision results for RIPEMD-128, RIPEMD-160, SHA-3, As
 | Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
 | [First practical 58-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +16 steps |
+| [First practical 40-round SHA-256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-40r-sfs) | [39 rounds, practical semi-free-start collision](https://doi.org/10.1007/978-3-031-58716-0_6) | +1 round |
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical 6-round Ascon-Hash256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs) | [4 rounds, practical semi-free-start collision](https://doi.org/10.46586/tosc.v2025.i3.577-632) | +2 rounds |
 | [First practical 3-round Monolith-64 compression function collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp) | [2 rounds, theoretical collision](https://doi.org/10.46586/tosc.v2025.i3.337-367) | +1 round |
@@ -59,6 +60,8 @@ CiphermindCryptanalysis/
 │   └── monolith64-3r-sponge-sfs/
 ├── tip4/                                         # Fixed- and variable-length Tip4
 │   └── tip4-3r-official-modes/
+├── sha2/
+│   └── sha256-40r-sfs/                           # 40-round SHA-256 semi-free-start collision, report and verifier
 ├── sha3/                                         # SHA-3 practical cryptanalysis results & verifier
 │   ├── README.md
 │   ├── verify_results.py
@@ -109,6 +112,7 @@ CiphermindCryptanalysis/
 ## Verify the Results
 
 - [Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [40-round SHA-256 report (PDF)](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf) · [Result package (ZIP)](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip)
 - [First practical 3-round Monolith-64 compression function collision (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
 - [First practical 3-round Monolith-64 sponge SFS collision (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
 - [First practical 3-round Tip4 collisions in both fixed- and variable-length modes (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
@@ -122,6 +126,9 @@ python3 -B verify_all.py
 Or verify each algorithm or result independently:
 
 ```bash
+# SHA-2 (40-round SHA-256 semi-free-start collision)
+python3 -B sha2/sha256-40r-sfs/verification/verify_collisions.py
+
 # SHA-3 (4-round SHA3-384; 6-round SHAKE128 theoretical collision attack survivor pair; archived SHA3-224 witness)
 python3 -B sha3/verify_results.py
 

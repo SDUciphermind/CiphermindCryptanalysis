@@ -58,6 +58,20 @@ window.YISHAN_CONFIG = {
  */
 window.YISHAN_ALGORITHMS = [
   {
+    id: "sha2",
+    category: "hash",
+    name: "SHA-2",
+    shortName: "SHA-2",
+    tone: "cyan",
+    dir: "sha2",
+    verifyPath: "sha2/sha256-40r-sfs/verification/verify_collisions.py",
+    variants: "SHA-256",
+    description: {
+      en: "Practical semi-free-start collision on the first 40 rounds of the SHA-256 compression function.",
+      zh: "SHA-256 压缩函数前 40 轮的实际半自由起始碰撞。",
+    },
+  },
+  {
     id: "sha3",
     name: "SHA-3",
     shortName: "SHA-3",
@@ -137,6 +151,10 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
+  LLW24: {
+    url: "https://doi.org/10.1007/978-3-031-58716-0_6",
+    title: "Li, Liu and Wang. New Records in Collision Attacks on SHA-2. EUROCRYPT 2024",
+  },
   HWL26: {
     url: "https://doi.org/10.46586/tosc.v2026.i1.318-344",
     title: "Hou, Wang and Liu. Walsh Spectrum Puncturing Revisited. IACR ToSC 2026(1)",
@@ -209,6 +227,29 @@ window.YISHAN_REFERENCES = {
  * overview.sota.value is the visible label for the cited baseline. The step or round count is the fallback.
  */
 window.YISHAN_RESULTS = [
+  {
+    id: "sha256-40r-sfs",
+    algorithm: "sha2",
+    primitive: "SHA-256",
+    witnessCount: 1,
+    title: {
+      en: "First Practical Semi-Free-Start Collision on 40-Round SHA-256",
+      zh: "40 轮 SHA-256 首次实际半自由起始碰撞",
+    },
+    shortTitle: { en: "40-round SHA-256 · semi-free-start collision", zh: "40 轮 SHA-256 · 半自由起始碰撞" },
+    parameters: {
+      en: "SHA-256 · first 40 of 64 rounds · 512-bit message blocks · 256-bit output",
+      zh: "SHA-256 · 全部 64 轮中的前 40 轮 · 512 比特消息块 · 256 比特输出",
+    },
+    model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始（SFS）碰撞" },
+    overview: {
+      name: { en: "First practical 40-round SHA-256 SFS collision", zh: "首次 40 轮 SHA-256 实际半自由起始碰撞" },
+      sota: { rounds: 39, value: { en: "39 rounds, practical semi-free-start collision", zh: "39 轮实际半自由起始碰撞" }, cite: "LLW24" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
+    },
+    pdfPath: "reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf",
+    downloadPath: "reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip",
+  },
   {
     id: "sha3-384-4r",
     algorithm: "sha3",

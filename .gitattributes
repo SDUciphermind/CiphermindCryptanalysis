@@ -1,4 +1,5 @@
 # Keep released result packages byte-identical to their SHA256SUMS (no line-ending conversion).
+sha2/sha256-40r-sfs/** -text
 sha3/sha3-224-6r/** -text
 ripemd/ripemd160-58s-fs/** -text
 monolith/monolith64-3r-comp/** -text

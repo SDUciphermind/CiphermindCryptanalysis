@@ -591,6 +591,11 @@ sub {
   background: var(--tone-blue-bg);
   border-color: var(--tone-blue-bd);
 }
+.badge-tone-cyan {
+  color: #087da3;
+  background: #ecfaff;
+  border-color: #bae6fd;
+}
 .badge-tone-amber {
   color: #b45309;
   background: #fffbeb;

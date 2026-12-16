@@ -37,6 +37,8 @@ def check_website_paths() -> bool:
         r'\b(?:dir|reportPath|routePath|verifyPath|path)\s*:\s*"([^"]+)"'
     )
     paths = pattern.findall(text)
+    # Download links are relative to the GitHub Pages root.
+    paths.extend("docs/" + path for path in re.findall(r'\b(?:pdfPath|downloadPath)\s*:\s*"([^"]+)"', text))
     missing = [rel for rel in paths if not rel.startswith(("http://", "https://")) and not (ROOT / rel).exists()]
 
     if missing:
@@ -64,6 +66,7 @@ def verify_package(directory: str) -> bool:
 
 def main() -> int:
     checks = [
+        verify_package("sha2/sha256-40r-sfs"),
         run_step("SHA-3 collision verifier", [sys.executable, "-B", "sha3/verify_results.py"]),
         run_step("ASCON collision verifiers", [sys.executable, "-B", "ascon/verify_results.py"]),
         run_step("RIPEMD collision verifier", [sys.executable, "-B", "ripemd/verify_results.py"]),
