@@ -164,7 +164,8 @@
     }
 
     const gain = dataCell("analysis-gain", "colGain");
-    gain.append(pick(ov.gain) ? el("span", "analysis-gain-value", pick(ov.gain)) : "—");
+    const improvement = pick(ov.gain);
+    gain.append(improvement ? setFormattedText(el("span", "analysis-gain-value"), improvement) : "—");
 
     tr.append(name, sota, gain);
     if (!href) return tr;

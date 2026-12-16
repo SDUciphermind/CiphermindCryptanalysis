@@ -58,6 +58,20 @@ window.YISHAN_CONFIG = {
  */
 window.YISHAN_ALGORITHMS = [
   {
+    id: "cvp",
+    category: "pqc",
+    name: "Exact Euclidean CVP",
+    shortName: "CVP",
+    tone: "indigo",
+    dir: "PQC/exact-euclidean-cvp",
+    verifyPath: "PQC/exact-euclidean-cvp/Verify_CVP_0776.py",
+    variants: "Exact Euclidean CVP",
+    description: {
+      en: "Classical randomized search for an exact closest vector in the Euclidean norm.",
+      zh: "在欧氏范数下精确求解最近向量问题的经典随机算法。",
+    },
+  },
+  {
     id: "uov",
     category: "pqc",
     name: "UOV",
@@ -165,6 +179,10 @@ window.YISHAN_ALGORITHMS = [
  * (same references as the reports' References sections).
  */
 window.YISHAN_REFERENCES = {
+  ADS15: {
+    url: "https://arxiv.org/pdf/1504.01995v2#page=21",
+    title: "Aggarwal, Dadush and Stephens-Davidowitz. Solving the Closest Vector Problem in 2^n Time — The Discrete Gaussian Strikes Again! FOCS 2015, Corollary 6.5.",
+  },
   UOV: {
     url: "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf",
     title: "The UOV team. UOV: Unbalanced Oil and Vinegar. Specification Document, Round 3, version 3.0, 2026",
@@ -245,6 +263,30 @@ window.YISHAN_REFERENCES = {
  * overview.sota.value is the visible label for the cited baseline. The step or round count is the fallback.
  */
 window.YISHAN_RESULTS = [
+  {
+    id: "exact-euclidean-cvp",
+    algorithm: "cvp",
+    primitive: "Exact Euclidean CVP",
+    theoretical: true,
+    title: {
+      en: "Exact Euclidean Closest Vector Problem",
+      zh: "欧氏范数下的精确最近向量问题",
+    },
+    shortTitle: { en: "Exact Euclidean CVP", zh: "精确欧氏 CVP" },
+    parameters: {
+      en: "Guowei Liu, Kaijie Jiang and Guoxiao Liu · Arbitrary rational targets · Success probability at least 90%",
+      zh: "Guowei Liu、Kaijie Jiang、Guoxiao Liu · 任意有理目标向量 · 成功概率至少 90%",
+    },
+    model: { en: "Classical randomized algorithm", zh: "经典随机算法" },
+    overview: {
+      name: { en: "Exact Euclidean closest vector problem (CVP)", zh: "精确欧氏最近向量问题（CVP）" },
+      time: "2^{0.776n+o(n)}",
+      sota: { value: { en: "Time 2^{n+o(n)}", zh: "时间复杂度 2^{n+o(n)}" }, cite: "ADS15" },
+      gain: { en: "Reduced to 2^{0.776n+o(n)}", zh: "降至 2^{0.776n+o(n)}" },
+    },
+    pdfPath: "reports/exact-euclidean-cvp/Exact_CVP_0776.pdf",
+    downloadPath: "reports/exact-euclidean-cvp/Exact_CVP_0776_Verification.zip",
+  },
   {
     id: "uov-ip-f4",
     algorithm: "uov",
