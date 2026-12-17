@@ -1,0 +1,62 @@
+name: Merge approved AI for Crypto changes
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  merge:
+    # Only SDU-CipherMind or hukaisdu may trigger this job. Branch protection
+    # independently requires an approval from the current CODEOWNERS team.
+    if: >-
+      github.repository == 'SDUciphermind/CiphermindCryptanalysis' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft &&
+      github.event.review.state == 'approved' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      github.event.review.user.id != github.event.pull_request.user.id &&
+      (github.event.review.user.id == 239909910 || github.event.review.user.id == 19617279)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      pages: write
+    concurrency:
+      group: merge-approved-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      REVIEW_ID: ${{ github.event.review.id }}
+      APPROVED_SHA: ${{ github.event.review.commit_id }}
+    steps:
+      # Do not check out or execute any content from the pull request.
+      - name: Merge the reviewed revision and publish the site
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          pr="$api/pulls/$PR_NUMBER"
+          current=$(gh api "$pr")
+          if [[ $(jq -r '.merged' <<<"$current") == true ]]; then
+            echo "Already merged."
+            exit 0
+          fi
+          jq -e --arg sha "$APPROVED_SHA" --arg repo "$GITHUB_REPOSITORY" '
+            .state == "open" and .draft == false and .base.ref == "main" and
+            .head.repo.full_name == $repo and .head.sha == $sha
+          ' <<<"$current" >/dev/null
+          gh api "$pr/reviews/$REVIEW_ID" | jq -e --arg sha "$APPROVED_SHA" '
+            .state == "APPROVED" and .commit_id == $sha
+          ' >/dev/null
+
+          # A new push invalidates the review and fails the API's SHA check.
+          gh api --method PUT "$pr/merge" -f sha="$APPROVED_SHA" -f merge_method=squash |
+            jq -e '.merged == true' >/dev/null
+
+          # GITHUB_TOKEN pushes do not trigger branch-based Pages builds.
+          gh api --method POST "$api/pages/builds" --silent
