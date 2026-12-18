@@ -7,7 +7,5 @@ HashCollision/monolith/monolith64-3r-comp/** -text
 HashCollision/monolith/monolith64-3r-sponge-sfs/** -text
 HashCollision/tip4/tip4-3r-official-modes/** -text
 PQC/uov-ip-f4/** -text
-PQC/exact-euclidean-cvp/Exact_CVP_0776.tex -text
-PQC/exact-euclidean-cvp/Verify_CVP_0776.py -text
 *.zip binary
 *.pdf binary
