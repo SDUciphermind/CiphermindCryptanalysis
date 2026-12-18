@@ -10,7 +10,7 @@
 | :--- | :--- |
 | [HashCollision](HashCollision/) · 哈希函数 | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
 | [BlockCipher](BlockCipher/) · 分组密码 | [全轮 PRESENT-128 和 PRESENT-80 密钥恢复](BlockCipher/2026-3128.pdf) |
-| [PQC](PQC/) · 后量子密码 | [精确欧氏 CVP](PQC/exact-euclidean-cvp/) · [UOV](PQC/uov-ip-f4/) |
+| [PQC](PQC/) · 后量子密码 | [UOV](PQC/uov-ip-f4/) |
 | [MathTheory](MathTheory/) · 数学理论 | [倾斜映射下的同维代数逼近问题](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 工程](MathTheory/Tilting-Obstruction-Lean.zip) |
 
 [网站源码](docs/) · [验证结果](#验证结果)
@@ -19,12 +19,9 @@
 
 ## 后量子密码
 
-| 目标 | 此前最优（SOTA） | 改进内容 |
+| 目标 | 规范估计 | 改进内容 |
 | :--- | :--- | :--- |
-| [精确欧氏最近向量问题（CVP）](PQC/exact-euclidean-cvp/) | [时间复杂度 2<sup>n+o(n)</sup>](https://arxiv.org/pdf/1504.01995v2#page=21) | 降至 2<sup>0.776n+o(n)</sup> |
 | [UOV（uov-Ip）F4 矩阵复杂度估计](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=uov-ip-f4&lang=zh) | [直接 PWXL 约 2<sup>146</sup> 门等价](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) | 降低 9.95 比特 |
-
-CVP 的两项时间上界均省略输入比特长度的多项式因子，n 表示格的秩。[论文（PDF）](PQC/exact-euclidean-cvp/Exact_CVP_0776.pdf) · [数值验证](PQC/exact-euclidean-cvp/#numerical-verification)
 
 在论文的结构假设下，F4 矩阵计算预计需要 2<sup>136.05</sup> 门等价。该数值是 RAM 模型下的估计。 [论文（PDF）](PQC/uov-ip-f4/sources/paper/main.pdf) · [原始结果包（ZIP）](PQC/uov-Ip_f4mq_release.zip)
 
