@@ -1,0 +1,117 @@
+% Concise attack schematic for 2-block fixed-IV 8-round (and 7-round) AES-192-DM
+% closed-form multi-trail rebound collision attack.
+% Shows only state boundaries, closed-form inbound connectors, outbound differential
+% bands, round spans, and key probabilities.
+\documentclass[crop,tikz,border=8pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{conn}{RGB}{148,201,115}
+\definecolor{diff}{RGB}{226,228,133}
+\definecolor{fixed}{RGB}{219,222,222}
+\begin{document}
+\begin{tikzpicture}[
+ font=\small,
+ frame/.style={draw=black,line width=.65pt},
+ band/.style={draw=black,line width=.65pt},
+ arr/.style={-{Latex[length=1.8mm,width=1.3mm]},line width=.65pt},
+ measure/.style={{Latex[length=1.5mm,width=1.0mm]}-{Latex[length=1.5mm,width=1.0mm]},line width=.5pt},
+ guide/.style={densely dashed,black!55,line width=.45pt},
+ state/.style={font=\normalsize,inner sep=2pt},
+ txt/.style={align=center,inner sep=2pt}
+]
+
+% --- Block 1 (x = 0 to 6.80) ---
+% Green closed-form multi-trail inbound connector (R_0..R_2)
+\path[band,fill=conn]
+ (.28,3.80)--(1.35,3.80)--(2.85,2.65)--(2.85,1.15)
+ --(1.35,0)--(.28,0)--cycle;
+
+% Yellow outbound differential band (R_3..R_7 for 8r; R_3..R_6 for 7r)
+\path[band,fill=diff]
+ (2.85,2.65)--(3.95,2.08)--(5.75,2.08)--(6.66,2.85)
+ --(6.66,.95)--(5.75,1.72)--(3.95,1.72)--(2.85,1.15)--cycle;
+
+% --- Block 2 (x = 6.94 to 13.74) ---
+% Green closed-form multi-trail inbound connector absorbing Delta H_1 (R_0..R_2)
+\path[band,fill=conn]
+ (6.94,3.80)--(8.01,3.80)--(9.51,2.65)--(9.51,1.15)
+ --(8.01,0)--(6.94,0)--cycle;
+
+% Yellow outbound differential cancelling Delta H_1 via feed-forward
+\path[band,fill=diff]
+ (9.51,2.65)--(10.61,2.08)--(12.40,2.08)--(13.46,2.35)
+ --(13.46,1.45)--(12.40,1.72)--(10.61,1.72)--(9.51,1.15)--cycle;
+
+% Outer frame and vertical state cross-sections
+\draw[frame] (0,0) rectangle (13.74,3.80);
+
+% Input boundary H_0 = IV (fixed 128-bit state, Delta H_0 = 0^128) + key injection Delta M_1
+\path[frame,fill=fixed] (0,0) rectangle (.28,2.20);
+\path[frame,fill=conn!55] (0,2.20) rectangle (.28,3.80);
+
+% Block 1 inbound boundary Delta Y_2
+\draw[frame] (2.73,0)--(2.73,3.80);
+\draw[frame] (2.85,0)--(2.85,3.80);
+
+% Middle chaining boundary Delta H_1 between Block 1 and Block 2
+\path[frame,fill=diff!75] (6.66,.95) rectangle (6.94,2.85);
+\path[frame,fill=white] (6.66,2.85) rectangle (6.94,3.80);
+\path[frame,fill=white] (6.66,0) rectangle (6.94,.95);
+\draw[frame] (6.66,0)--(6.66,3.80);
+\draw[frame] (6.94,0)--(6.94,3.80);
+
+% Block 2 inbound boundary Delta Y'_2
+\draw[frame] (9.39,0)--(9.39,3.80);
+\draw[frame] (9.51,0)--(9.51,3.80);
+
+% Final digest boundary Delta H_2 = 0^128 after feed-forward XOR
+\path[frame,fill=white] (13.46,0) rectangle (13.74,3.80);
+\node at (13.60,1.90) {$0$};
+
+% Top state boundary labels
+\node[state,anchor=south] at (.18,3.84) {$\Delta H_0{=}0$};
+\node[state,anchor=south] at (2.79,3.84) {$\Delta Y_2$};
+\node[state,anchor=south] at (6.80,3.84) {$\Delta H_1$};
+\node[state,anchor=south] at (9.45,3.84) {$\Delta Y'_2$};
+\node[state,anchor=south] at (13.60,3.84) {$\Delta H_2$};
+
+% Key-schedule freed Delta w_0 annotations inside inbound connectors
+\node[txt] at (1.50,1.90) {$\Delta M_1$\\[-1pt]{\footnotesize $\Delta w_0$ free}};
+\node[txt] at (8.16,1.90) {$\Delta M_2$\\[-1pt]{\footnotesize $\Delta w_0$ free}};
+
+% Outbound probabilities and digest cancellation label
+\node[txt] at (4.82,2.52) {$p_{\mathrm{out},1}=2^{-30}$};
+\node[txt,font=\footnotesize] at (4.82,1.28) {($2^{-31}$ for 7-round)};
+\node[txt] at (11.48,2.52) {$p_{\mathrm{out},2}=2^{-30}$};
+\node[txt,font=\footnotesize] at (11.48,1.28) {($2^{-31}$ for 7-round)};
+\node[txt] at (12.15,3.34) {$\Delta E(H_1)=\Delta H_1$};
+
+% Top directional arcs for Block 1 and Block 2
+\draw[arr] (.55,4.45) .. controls (1.90,5.08) and (4.90,5.08)
+ .. (6.45,4.45) node[pos=.5,above=1pt,txt] {Block 1 ($D_1$, no prefix block)};
+\draw[arr] (7.20,4.45) .. controls (8.60,5.08) and (11.75,5.08)
+ .. (13.30,4.45) node[pos=.5,above=1pt,txt] {Block 2 ($D_2$, feed-forward $\oplus$)};
+
+% Left and right dimension markers
+\draw[measure] (-.36,2.20)--(-.36,3.80)
+ node[midway,left=3pt,txt] {$k$};
+\draw[measure] (-.36,0)--(-.36,2.20)
+ node[midway,left=3pt,txt] {$n$};
+\draw[measure] (14.08,0)--(14.08,3.80)
+ node[midway,right=3pt,txt] {$d=128$};
+
+% Bottom round-span guides and labels
+\foreach \x in {0,2.85,6.80,9.51,13.74}
+ \draw[guide] (\x,0)--(\x,-.85);
+\draw[measure] (0,-.24)--(2.85,-.24);
+\draw[measure] (2.85,-.24)--(6.80,-.24);
+\draw[measure] (6.80,-.24)--(9.51,-.24);
+\draw[measure] (9.51,-.24)--(13.74,-.24);
+
+\node[anchor=north,txt] at (1.425,-.36) {3-round\\[-1pt]inbound};
+\node[anchor=north,txt] at (4.825,-.36) {5-round outbound\\[-1pt]{\footnotesize (4-round for 7-round)}};
+\node[anchor=north,txt] at (8.155,-.36) {3-round\\[-1pt]inbound};
+\node[anchor=north,txt] at (11.625,-.36) {5-round outbound\\[-1pt]{\footnotesize (4-round for 7-round)}};
+\end{tikzpicture}
+\end{document}

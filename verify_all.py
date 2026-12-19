@@ -66,6 +66,7 @@ def verify_package(directory: str) -> bool:
 
 def main() -> int:
     checks = [
+        verify_package("HashCollision/aes-192-dm"),
         verify_package("HashCollision/sha2/sha256-40r-sfs"),
         run_step("SHA-3 collision verifier", [sys.executable, "-B", "HashCollision/sha3/verify_results.py"]),
         run_step("ASCON collision verifiers", [sys.executable, "-B", "HashCollision/ascon/verify_results.py"]),
