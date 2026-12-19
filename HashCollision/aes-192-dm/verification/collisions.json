@@ -1,0 +1,244 @@
+{
+  "algorithm": "AES-192-DM",
+  "normative_cipher": "NIST FIPS 197-upd1 (2023) AES-192, column-major 4x4 state, final-round MixColumns omitted",
+  "compression_function": "H_{t+1} = AES_r(key = M_t, pt = H_t) XOR H_t",
+  "digest_bits": 128,
+  "message_block_bytes": 24,
+  "representative_id": "8r_aes192_dm_2block_zeroiv",
+  "collisions": [
+    {
+      "id": "8r_aes192_dm_2block_zeroiv",
+      "rounds": 8,
+      "blocks": 2,
+      "iv_label": "zero_iv",
+      "iv_hex": "00000000000000000000000000000000",
+      "ascii_prefix": null,
+      "message_m_blocks": [
+        "7839d5d94048b0d068c24624842e5056488e34387e4d6891",
+        "c02737a8f6dcda39cea9ddfaea5f7d071a535c3f40cc9c91"
+      ],
+      "message_m_prime_blocks": [
+        "7878d5b3685ca4f86ac24624842e5056609a200456597cad",
+        "c22937ccdec8ce11cca9ddfaea5f7d073247480368d888ad"
+      ],
+      "chaining_m": [
+        "00000000000000000000000000000000",
+        "e1687a4fb89474a9155631ed3f152ac3",
+        "7fa8050bb6a6ec5010f8c28ac7c2d52b"
+      ],
+      "chaining_m_prime": [
+        "00000000000000000000000000000000",
+        "e3687a4fba9474a9175631ed3d152ac3",
+        "7fa8050bb6a6ec5010f8c28ac7c2d52b"
+      ],
+      "digest_hex": "7fa8050bb6a6ec5010f8c28ac7c2d52b",
+      "wall_seconds_64t": 11.519,
+      "total_trials": 519693312,
+      "runtime_table_bytes": 0
+    },
+    {
+      "id": "8r_aes192_dm_2block_sha256iv",
+      "rounds": 8,
+      "blocks": 2,
+      "iv_label": "sha256_iv",
+      "iv_hex": "6a09e667bb67ae853c6ef372a54ff53a",
+      "ascii_prefix": null,
+      "message_m_blocks": [
+        "31892b52483b84d88941fd2ad25bac207f6e577fdc4da391",
+        "dcc8eac27b65fea927006487477b08f3abc387a245cc1a91"
+      ],
+      "message_m_prime_blocks": [
+        "313e2b43602f90f08b41fd2ad25bac20577a4343f459b7ad",
+        "ded5eab85371ea8125006487477b08f383d7939e6dd80ead"
+      ],
+      "chaining_m": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "43492feb1a2dc839a3cc8ec116907d02",
+        "7130e6aaa8ed7449d18ed0e1111b337d"
+      ],
+      "chaining_m_prime": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "41492feb182dc839a1cc8ec114907d02",
+        "7130e6aaa8ed7449d18ed0e1111b337d"
+      ],
+      "digest_hex": "7130e6aaa8ed7449d18ed0e1111b337d",
+      "wall_seconds_64t": 19.2131,
+      "total_trials": 1004249088,
+      "runtime_table_bytes": 0
+    },
+    {
+      "id": "8r_aes192_dm_4block_zeroiv_ascii_prefix",
+      "rounds": 8,
+      "blocks": 4,
+      "iv_label": "zero_iv_ascii_prefix",
+      "iv_hex": "00000000000000000000000000000000",
+      "ascii_prefix": "CipherMind_2026_AES_DM_Verified!                ",
+      "message_m_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "15fc227876af53de5ba54eda55743c50300a17a1bf4df491",
+        "56cddea9905bb25bb9b64d2ecd4674da9203cc7509ccba91"
+      ],
+      "message_m_prime_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "15b622d05ebb47f659a54eda55743c50181e039d9759e0ad",
+        "54c9de7db84fa673bbb64d2ecd4674daba17d84921d8aead"
+      ],
+      "chaining_m": [
+        "00000000000000000000000000000000",
+        "67aee5a9badd327ab3da49751d5a9542",
+        "8bd5667e4de7b3090a286ac9ecb404e3",
+        "223f3309f713fdcbde4b7f59eeed13b4",
+        "6bb64c675f50c24ad2efcef3ca33085a"
+      ],
+      "chaining_m_prime": [
+        "00000000000000000000000000000000",
+        "67aee5a9badd327ab3da49751d5a9542",
+        "8bd5667e4de7b3090a286ac9ecb404e3",
+        "203f3309f513fdcbdc4b7f59eced13b4",
+        "6bb64c675f50c24ad2efcef3ca33085a"
+      ],
+      "digest_hex": "6bb64c675f50c24ad2efcef3ca33085a",
+      "wall_seconds_64t": 20.4746,
+      "total_trials": 828320768,
+      "runtime_table_bytes": 0
+    },
+    {
+      "id": "8r_aes192_dm_4block_sha256iv_ascii_prefix",
+      "rounds": 8,
+      "blocks": 4,
+      "iv_label": "sha256_iv_ascii_prefix",
+      "iv_hex": "6a09e667bb67ae853c6ef372a54ff53a",
+      "ascii_prefix": "CipherMind_2026_AES_DM_Verified!                ",
+      "message_m_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "3985f5d474d96dc37c2411bd40002e9263f9752e914d6c91",
+        "1e722f408d5de022fed1c7adb197133e9cc5b19820d8d491"
+      ],
+      "message_m_prime_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "397df52b5ccd79eb7e2411bd40002e924bed6112b95978ad",
+        "1c942fefa549f40afcd1c7adb197133eb4d1a5a408ccc0ad"
+      ],
+      "chaining_m": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "3592dc0585defaaa004427a294fc5d16",
+        "af217518b2917494116a1bc669258685",
+        "84167fcfad1531b2db743de31abda757",
+        "6098ddc1b3120c466eb2bc6c4a5b1bd9"
+      ],
+      "chaining_m_prime": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "3592dc0585defaaa004427a294fc5d16",
+        "af217518b2917494116a1bc669258685",
+        "86167fcfaf1531b2d9743de318bda757",
+        "6098ddc1b3120c466eb2bc6c4a5b1bd9"
+      ],
+      "digest_hex": "6098ddc1b3120c466eb2bc6c4a5b1bd9",
+      "wall_seconds_64t": 50.3599,
+      "total_trials": 2051351552,
+      "runtime_table_bytes": 0
+    },
+    {
+      "id": "7r_aes192_dm_2block_zeroiv",
+      "rounds": 7,
+      "blocks": 2,
+      "iv_label": "zero_iv",
+      "iv_hex": "00000000000000000000000000000000",
+      "ascii_prefix": null,
+      "message_m_blocks": [
+        "7fe3bb277b11f776da8d96a7052a8c1e297d8e28a02316a3",
+        "873f686fc20432e7550fa64ccda66541dc1b9ed1a2237cba"
+      ],
+      "message_m_prime_blocks": [
+        "7fc1bb809cef0991af8d96a7052a8c1ece83703147dde8ba",
+        "87c268dc25facc00200fa64ccda665413be560c845dd82a3"
+      ],
+      "chaining_m": [
+        "00000000000000000000000000000000",
+        "8a0b652fcfd8f45fa564581fb5e041bb",
+        "f526aa55755b70d0cc9c4be8e242f0c1"
+      ],
+      "chaining_m_prime": [
+        "00000000000000000000000000000000",
+        "8a0b652fcfd8f45fd09aa606b5e041bb",
+        "f526aa55755b70d0cc9c4be8e242f0c1"
+      ],
+      "digest_hex": "f526aa55755b70d0cc9c4be8e242f0c1",
+      "wall_seconds_64t": 164.4115,
+      "total_trials": 5806735248,
+      "runtime_table_bytes": 4587520
+    },
+    {
+      "id": "7r_aes192_dm_2block_sha256iv",
+      "rounds": 7,
+      "blocks": 2,
+      "iv_label": "sha256_iv",
+      "iv_hex": "6a09e667bb67ae853c6ef372a54ff53a",
+      "ascii_prefix": null,
+      "message_m_blocks": [
+        "3aeae805517689ba560a0622f3478269001e0bd1e92368a3",
+        "be36a74ffd5814aafbd9a33f6127e7678dc33de6732363a3"
+      ],
+      "message_m_prime_blocks": [
+        "3ac1e857b688775d230a0622f3478269e7e0f5c80edd96ba",
+        "be6da7051aa6ea4d8ed9a33f6127e7676a3dc3ff94dd9dba"
+      ],
+      "chaining_m": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "3b7be62fe68432f514d8a9e7eb70bcc2",
+        "79080ff19b1319edff960697d49daa94"
+      ],
+      "chaining_m_prime": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "3b7be62fe68432f5612657feeb70bcc2",
+        "79080ff19b1319edff960697d49daa94"
+      ],
+      "digest_hex": "79080ff19b1319edff960697d49daa94",
+      "wall_seconds_64t": 301.1209,
+      "total_trials": 2885408688,
+      "runtime_table_bytes": 4587520
+    },
+    {
+      "id": "7r_aes192_dm_4block_sha256iv_ascii_prefix",
+      "rounds": 7,
+      "blocks": 4,
+      "iv_label": "sha256_iv_ascii_prefix",
+      "iv_hex": "6a09e667bb67ae853c6ef372a54ff53a",
+      "ascii_prefix": "CipherMind_2026_AES_DM_Verified!                ",
+      "message_m_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "d6c33bb9ed0ee5c348faff9e0b4ee40094839d9a3a238eba",
+        "30eaf98350079dd02f4e124c5e536e2e2de04fb30dddf6ba"
+      ],
+      "message_m_prime_blocks": [
+        "4369706865724d696e645f323032365f4145535f444d5f56",
+        "657269666965642120202020202020202020202020202020",
+        "d6753b1f0af01b243dfaff9e0b4ee400737d6383dddd70a3",
+        "3066f934b7f963375a4e124c5e536e2eca1eb1aaea2308a3"
+      ],
+      "chaining_m": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "9ad15f0599091398122338ffe67634b8",
+        "88b766cecf1fb51c5b77669710880164",
+        "a068431284db178f93e4e68a4d84ccaa",
+        "d2468a172bbb42c1e3cfc069c69cb3c7"
+      ],
+      "chaining_m_prime": [
+        "6a09e667bb67ae853c6ef372a54ff53a",
+        "9ad15f0599091398122338ffe67634b8",
+        "88b766cecf1fb51c5b77669710880164",
+        "a068431284db178fe61a18934d84ccaa",
+        "d2468a172bbb42c1e3cfc069c69cb3c7"
+      ],
+      "digest_hex": "d2468a172bbb42c1e3cfc069c69cb3c7",
+      "wall_seconds_64t": 78.6534,
+      "total_trials": 1442000848,
+      "runtime_table_bytes": 4587520
+    }
+  ]
+}

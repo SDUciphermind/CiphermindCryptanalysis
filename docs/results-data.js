@@ -99,6 +99,20 @@ window.YISHAN_ALGORITHMS = [
     },
   },
   {
+    id: "aes192dm",
+    category: "hash",
+    name: "AES-192-DM",
+    shortName: "AES-192-DM",
+    tone: "blue",
+    dir: "HashCollision/aes-192-dm",
+    verifyPath: "HashCollision/aes-192-dm/verification/verify_collisions.py",
+    variants: "7-round and 8-round AES-192-DM",
+    description: {
+      en: "Practical fixed-IV collisions on 7- and 8-round AES-192 in Davies–Meyer mode.",
+      zh: "Davies–Meyer 模式下 7 轮与 8 轮 AES-192 的实际固定 IV 碰撞。",
+    },
+  },
+  {
     id: "ascon",
     name: "ASCON",
     shortName: "ASCON",
@@ -200,6 +214,30 @@ window.YISHAN_REFERENCES = {
   TSGWGX26: {
     url: "https://eprint.iacr.org/2026/2107",
     title: "Tu et al. Enhancing SAT Solving to Find (Near) Collisions in 6-Round SHA-3 Variants. IACR ePrint 2026/2107",
+  },
+  TQHD26: {
+    url: "https://eprint.iacr.org/2026/1050",
+    title: "Tang, Qin, Hou and Dong. Guess-and-Determine Rebound Revisited: Full Quantum Collision Attack on AES-256 in DM Hash Mode. CRYPTO 2026; IACR ePrint 2026/1050",
+  },
+  Kol26: {
+    url: "https://eprint.iacr.org/2026/3009",
+    title: "Kölbl. Practical Fixed-Plaintext Key Collisions on Reduced-Round AES. IACR ePrint 2026/3009",
+  },
+  "LLH+26": {
+    url: "https://eprint.iacr.org/2026/2965",
+    title: "Liu et al. Do Alice and Bob Dream of the Oracle? Wishful Cryptanalysis. IACR ePrint 2026/2965",
+  },
+  QBD25: {
+    url: "https://eprint.iacr.org/2025/486",
+    title: "Qin, Bi and Dong. Guess-and-Determine Rebound: Applications to Key Collisions on AES. CRYPTO 2025; IACR ePrint 2025/486",
+  },
+  "TIM+24": {
+    url: "https://eprint.iacr.org/2024/1508",
+    title: "Taiyama et al. Key Collisions on AES and Its Applications. ASIACRYPT 2024; IACR ePrint 2024/1508",
+  },
+  FIPS197: {
+    url: "https://doi.org/10.6028/NIST.FIPS.197-upd1",
+    title: "NIST. Advanced Encryption Standard (AES). FIPS PUB 197-upd1, 2023",
   },
   LLLQS25: {
     url: "https://doi.org/10.46586/tosc.v2025.i3.577-632",
@@ -385,6 +423,115 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/sha3/sha3-384-4r/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/sha3/sha3-384-4r/tables", isDir: true },
       { label: { en: "Verification", zh: "碰撞见证与验证" }, path: "HashCollision/sha3/sha3-384-4r/verification", isDir: true },
+    ],
+  },
+  {
+    id: "aes-192-dm-8r-fixed-iv",
+    algorithm: "aes192dm",
+    primitive: "AES-192-DM",
+    witnessCount: 4,
+    title: {
+      en: "First Practical Fixed-IV Collision on 8-Round AES-192-DM",
+      zh: "首次 8 轮 AES-192-DM 实际固定 IV 碰撞",
+    },
+    shortTitle: {
+      en: "8-round AES-192-DM · fixed-IV collision",
+      zh: "8 轮 AES-192-DM · 固定 IV 碰撞",
+    },
+    parameters: {
+      en: "AES-192-DM · 8 of 12 AES rounds · 2-block, 384-bit messages · 128-bit digest",
+      zh: "AES-192-DM · 12 轮中的 8 轮 · 两块、384 比特消息 · 128 比特摘要",
+    },
+    model: {
+      en: "Classical fixed-IV collision",
+      zh: "经典固定 IV 碰撞",
+    },
+    overview: {
+      name: {
+        en: "First practical fixed-IV collision on 8-round AES-192-DM",
+        zh: "首次 8 轮 AES-192-DM 实际固定 IV 碰撞",
+      },
+      sota: {
+        rounds: 7,
+        value: {
+          en: "7-round practical fixed-IV collision",
+          zh: "7 轮实际固定 IV 碰撞",
+        },
+        cite: "TQHD26",
+      },
+      gain: {
+        en: "+1 round",
+        zh: "增加 1 轮",
+      },
+    },
+    summary: {
+      en: "The first practical fixed-IV full 128-bit collisions for 8-round AES-192 in Davies–Meyer mode, with estimated work of 2^{30.64} 8-round evaluations and four verified pairs. Three additional verified pairs cover 7 rounds. The 8-round pairs were found in 11.52–50.36 seconds on a 64-thread dual Intel Xeon Platinum 8558P server, with 0 B of algorithmic table storage.",
+      zh: "首次给出 Davies–Meyer 模式下 8 轮 AES-192 的完整 128 比特实际固定 IV 碰撞，估计工作量为 2^{30.64} 次 8 轮计算，并提供 4 对已验证碰撞；另有 3 对 7 轮碰撞。8 轮碰撞在双路 Intel Xeon Platinum 8558P、64 线程服务器上的实测耗时为 11.52–50.36 秒，算法表存储为 0 B。",
+    },
+    comparisons: [
+      {
+        caption: {
+          en: "Practical fixed-IV AES-192-DM collision results",
+          zh: "AES-192-DM 实际固定 IV 碰撞结果",
+        },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds / message blocks", zh: "轮数 / 消息块数" },
+          { en: "Total work", zh: "总工作量" },
+          { en: "Complete pairs / runtime", zh: "完整碰撞对 / 实测耗时" },
+        ],
+        rows: [
+          { cells: [{ en: "Taiyama et al. [TIM+24]", zh: "Taiyama 等 [TIM+24]" }, "5 / 1", "2^{61}", { en: "Theoretical estimate", zh: "理论估计" }] },
+          { cells: [{ en: "Qin et al. [QBD25]", zh: "Qin 等 [QBD25]" }, "5 / 1", "2^{21}", { en: "1 pair reported", zh: "报告 1 对" }] },
+          { cells: [{ en: "Kölbl [Kol26] · zero IV", zh: "Kölbl [Kol26] · 零初始值" }, "6 / 1", "2^{48.4}", { en: "1 pair; 43.0 GB peak RAM", zh: "1 对；峰值内存 43.0 GB" }] },
+          { cells: [{ en: "Tang et al. [TQHD26]", zh: "Tang 等 [TQHD26]" }, "7 / 3", "2^{54}", { en: "1 pair; about one week", zh: "1 对；约 1 周" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "7 / 2", "2^{36.31}", { en: "3 pairs; 78.65–301.12 s", zh: "3 对；78.65–301.12 秒" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "8 / 2", "2^{30.64}", { en: "4 pairs; 11.52–50.36 s", zh: "4 对；11.52–50.36 秒" }] },
+        ],
+      },
+    ],
+    keyFigures: [
+      {
+        label: { en: "Estimated work · 8 rounds", zh: "估计工作量 · 8 轮" },
+        value: "2^{30.64}",
+        note: { en: "8-round AES-192 evaluations", zh: "以 8 轮 AES-192 计算为单位" },
+      },
+      {
+        label: { en: "Verified 8-round pairs", zh: "已验证的 8 轮碰撞对" },
+        value: { en: "4 pairs", zh: "4 对" },
+        note: { en: "11.52–50.36 s on 64 threads", zh: "64 线程下实测 11.52–50.36 秒" },
+      },
+      {
+        label: { en: "Verified 7-round pairs", zh: "已验证的 7 轮碰撞对" },
+        value: { en: "3 pairs", zh: "3 对" },
+        note: { en: "Two-block messages; 2^{36.31} estimated work", zh: "两块消息；估计工作量 2^{36.31}" },
+      },
+      {
+        label: { en: "Algorithmic table storage · 8 rounds", zh: "算法表存储 · 8 轮" },
+        value: "0 B",
+        note: { en: "7-round implementation uses 4.375 MiB of read-only LUTs", zh: "7 轮实现使用 4.375 MiB 只读查找表" },
+      },
+    ],
+    reportPath: "HashCollision/aes-192-dm/abstract_7r_8r_aes_192_dm_practical_collision.md",
+    routePath: "HashCollision/aes-192-dm/figures/technical_route.png",
+    verifyPath: "HashCollision/aes-192-dm/verification/verify_collisions.py",
+    verifyCommand: "python3 -B HashCollision/aes-192-dm/verification/verify_collisions.py --markdown HashCollision/aes-192-dm/abstract_7r_8r_aes_192_dm_practical_collision.md",
+    downloadPath: "reports/aes-192-dm-8r-fixed-iv/aes_192_dm_practical_collision.zip",
+    figure: {
+      src: "reports/aes-192-dm-8r-fixed-iv/figures/technical_route.png",
+      width: 1984,
+      height: 843,
+      alt: {
+        en: "Two-block closed-form multi-trail rebound structure for 8-round fixed-IV AES-192-DM, with the prefix connector block removed.",
+        zh: "8 轮 AES-192-DM 固定 IV 碰撞的两块消息闭式多路径反弹结构，去除了前缀连接块。",
+      },
+    },
+    materials: [
+      { label: { en: "Full Report", zh: "完整报告" }, path: "HashCollision/aes-192-dm/abstract_7r_8r_aes_192_dm_practical_collision.md", isDir: false },
+      { label: { en: "Technical Route", zh: "技术路线图" }, path: "HashCollision/aes-192-dm/figures/technical_route.png", isDir: false },
+      { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/aes-192-dm/figures", isDir: true },
+      { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/aes-192-dm/tables", isDir: true },
+      { label: { en: "Collision Witnesses & Verifier", zh: "碰撞见证与验证程序" }, path: "HashCollision/aes-192-dm/verification", isDir: true },
     ],
   },
   {

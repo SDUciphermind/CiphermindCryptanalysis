@@ -8,7 +8,7 @@
 
 | 目录 | 研究材料 |
 | :--- | :--- |
-| [HashCollision](HashCollision/) · 哈希函数 | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
+| [HashCollision](HashCollision/) · 哈希函数 | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [AES-192-DM](HashCollision/aes-192-dm/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
 | [BlockCipher](BlockCipher/) · 分组密码 | [全轮 PRESENT-128 和 PRESENT-80 密钥恢复](BlockCipher/2026-3128.pdf) |
 | [PQC](PQC/) · 后量子密码 | [UOV](PQC/uov-ip-f4/) |
 | [MathTheory](MathTheory/) · 数学理论 | [倾斜映射下的同维代数逼近问题](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 工程](MathTheory/Tilting-Obstruction-Lean.zip) |
@@ -44,6 +44,7 @@
 | [首次 58 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 16 步 |
 | [首次 40 轮 SHA-256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-40r-sfs&lang=zh) | [39 轮实际半自由起始碰撞](https://doi.org/10.1007/978-3-031-58716-0_6) | 增加 1 轮 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
+| [首次 8 轮 AES-192-DM 实际固定 IV 碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=aes-192-dm-8r-fixed-iv&lang=zh) | [7 轮实际固定 IV 碰撞](https://eprint.iacr.org/2026/1050) | 增加 1 轮 |
 | [首次 6 轮 Ascon-Hash256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ascon-hash256-6r-sfs&lang=zh) | [4 轮实际半自由起始碰撞](https://doi.org/10.46586/tosc.v2025.i3.577-632) | 增加 2 轮 |
 | [首次 3 轮 Monolith-64 压缩函数实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=monolith64-3r-comp&lang=zh) | [2 轮理论碰撞](https://doi.org/10.46586/tosc.v2025.i3.337-367) | 增加 1 轮 |
 | [首次 3 轮 Tip4 定长与变长模式实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=tip4-3r-official-modes&lang=zh) | [3 轮定长模式实际近碰撞](https://doi.org/10.46586/tosc.v2024.i4.97-137) | 首次3轮完整碰撞 |
@@ -87,6 +88,7 @@ UOV 结果包有单独的校验程序。使用 Python 3.10 或更高版本运行
 - [全 64 步 RIPEMD-128 标准初始值理论碰撞攻击（ZIP）](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · 脚本核对参考实现，并将 6 个复杂度估计值与生日界比较。包内未提供标准初始值下的实际碰撞对。
 - [下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 - [40 轮 SHA-256 报告（PDF）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.pdf) · [结果包（ZIP）](docs/reports/sha256-40r-sfs/aimind_40r_sha256_sfs.zip)
+- [8 轮 AES-192-DM 固定 IV 碰撞结果包（ZIP）](docs/reports/aes-192-dm-8r-fixed-iv/aes_192_dm_practical_collision.zip)
 - [首次 3 轮 Monolith-64 压缩函数实际碰撞 (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
 - [首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞 (ZIP)](docs/reports/monolith64-3r-sponge-sfs/monolith64-3r-sponge-sfs.zip)
 - [首次 3 轮 Tip4 定长与变长模式实际碰撞 (ZIP)](docs/reports/tip4-3r-official-modes/tip4-3r-official-modes.zip)
@@ -102,6 +104,9 @@ python3 -B verify_all.py
 ```bash
 # SHA-2（40 轮 SHA-256 半自由起始碰撞）
 python3 -B HashCollision/sha2/sha256-40r-sfs/verification/verify_collisions.py
+
+# AES-192-DM（7 组 7 轮和 8 轮实际固定 IV 碰撞）
+python3 -B HashCollision/aes-192-dm/verification/verify_collisions.py --markdown HashCollision/aes-192-dm/abstract_7r_8r_aes_192_dm_practical_collision.md
 
 # SHA-3（4 轮 SHA3-384；6 轮 SHAKE128 理论碰撞攻击早停幸存对；历史 SHA3-224 实验的见证消息）
 python3 -B HashCollision/sha3/verify_results.py
