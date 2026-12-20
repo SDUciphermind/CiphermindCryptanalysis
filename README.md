@@ -10,7 +10,7 @@
 | :--- | :--- |
 | [HashCollision](HashCollision/) | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [AES-192-DM](HashCollision/aes-192-dm/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
 | [BlockCipher](BlockCipher/) | [Full-round PRESENT-128 and PRESENT-80](BlockCipher/2026-3128.pdf) |
-| [PQC](PQC/) | [UOV](PQC/uov-ip-f4/) |
+| [PQC](PQC/) | [Exact Euclidean CVP](PQC/exact-euclidean-cvp/) · [UOV](PQC/uov-ip-f4/) |
 | [MathTheory](MathTheory/) | [Algebraic approximation under tilting](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 project](MathTheory/Tilting-Obstruction-Lean.zip) |
 
 [Website source](docs/) · [Verify the results](#verify-the-results)
@@ -19,9 +19,12 @@
 
 ## Post-Quantum Cryptography
 
-| Target | Specification estimate | Improvement |
+| Target | Previous best (SOTA) | Improvement |
 | :--- | :--- | :--- |
+| [Exact Euclidean closest vector problem (CVP)](PQC/exact-euclidean-cvp/) | [Time 2<sup>n+o(n)</sup>](https://arxiv.org/pdf/1504.01995v2#page=21) | Reduced to 2<sup>0.776n+o(n)</sup> |
 | [Estimated F4 matrix cost for UOV (uov-Ip)](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=uov-ip-f4) | [Direct PWXL at 2<sup>146</sup> gates](https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/UOV_Specification_R3.pdf) | 9.95 bits lower |
+
+For CVP, n is the lattice rank. Both time bounds omit polynomial factors in the input bit length. [Paper (PDF)](PQC/exact-euclidean-cvp/Exact_CVP_0776.pdf) · [Numerical verification](PQC/exact-euclidean-cvp/#numerical-verification)
 
 Under the paper's structural assumptions, the estimated F4 matrix cost is 2<sup>136.05</sup> gate equivalents in the RAM model. [Paper (PDF)](PQC/uov-ip-f4/sources/paper/main.pdf) · [Original release (ZIP)](PQC/uov-Ip_f4mq_release.zip)
 

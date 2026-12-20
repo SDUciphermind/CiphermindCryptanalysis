@@ -1,0 +1,2223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=14pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array}
+\usepackage{microtype,fancyhdr,xcolor}
+\usepackage[unicode,bookmarksnumbered=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{173D57}
+\definecolor{links}{HTML}{175B70}
+\hypersetup{pdftitle={Exact Euclidean CVP in 2\string^(0.776 n + o(n)) Time},
+  pdfauthor={Kaijie Jiang, Guowei Liu},
+  pdfsubject={A randomized algorithm for the closest vector problem},
+  linkcolor=links,citecolor=links,urlcolor=links}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\color{ink}\textsc{Exact Euclidean CVP}}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .3pt minus .2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 1pt}
+\setlength{\intextsep}{12pt plus 2pt minus 1pt}
+\setlist{leftmargin=1.7em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.15}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\raggedbottom
+\allowdisplaybreaks[1]
+\usepackage[capitalise,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\smalltitle}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\renewcommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -.6ex minus -.2ex}{1.4ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.5ex plus -.4ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gauss}{\mathcal D}
+\newcommand{\vmin}{v_{\min}}
+\newcommand{\func}{\Phi}
+\newcommand{\coset}{\mathcal Y}
+\newcommand{\vecx}{x_{\star}}
+\newcommand{\Latt}{\mathcal{L}}
+
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\prob}{\Pr}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\z}{\mathbf{z}}
+\newcommand{\tgt}{\mathbf{t}}
+
+\newcommand{\zero}{\mathbf{0}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus2pt minus2pt}
+\setlength{\belowdisplayskip}{7pt plus2pt minus2pt}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Exact Euclidean CVP in $2^{0.776n+o(n)}$ Time\par}
+  \vspace{10pt}
+  \begingroup
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cc@{}}
+  \large Kaijie Jiang & \large Guowei Liu \\[2pt]
+  \small Tsinghua University & \small Shandong University \\
+  \footnotesize\href{mailto:jkj@tsinghua.edu.cn}{\texttt{jkj@tsinghua.edu.cn}} &
+  \footnotesize\href{mailto:guoweiliu@mail.sdu.edu.cn}{\texttt{guoweiliu@mail.sdu.edu.cn}}
+  \end{tabular*}\par
+  \endgroup
+  \vspace{6pt}
+  {\small 17 December 2026}
+\end{center}
+
+\begin{abstract}
+We give a classical randomized algorithm for the exact Euclidean closest vector problem in time and bit space $2^{0.776n+o(n)}\poly(\ell)$, where $n$ is the lattice rank and $\ell$ is the input bit length.
+
+Projecting a closest vector onto a lattice quotient can destroy optimality. We vary a Gaussian weight along a flag of sublattices until the projected solution has probability $2^{-0.776r}$ in a quotient of rank $r$. For a proper quotient, an earlier value of the parameter places this projection among the first $2^{0.776r}$ points in order of decreasing weight. We recover the projection by pairing it with many other residuals and sampling their half-sums and half-differences in two lists. An upper bound on the excess squared length of the projection controls the cost of generating both lists. The excess does not increase the number of candidates we have to lift.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Given a lattice $\Latt=\B\Z^n$ and a target $\tgt$, the Euclidean closest vector problem (CVP) asks for a lattice point minimizing its distance to $\tgt$.
+Kannan's enumeration algorithm~\cite{Kan} solves exact CVP in $n^{O(n)}$ time.
+Micciancio and Voulgaris~\cite[Corollary~4.4]{MV} gave a deterministic $\widetilde O(4^n)$-time algorithm by computing the Voronoi cell.
+Aggarwal, Dadush, and Stephens-Davidowitz~\cite[Corollary~6.5]{ADS} reduced the running time to $2^{n+o(n)}$ by sampling discrete Gaussians on $\Latt-\tgt$ and grouping near-closest vectors into lower-dimensional clusters.
+
+The lower bounds based on the Strong Exponential Time Hypothesis for $\ell_q$-CVP with $q\notin 2\Z$~\cite{BGS,ABGS} leave the Euclidean case open.
+Abboud and Kumar~\cite[Open Problem~1.1]{AK} asked whether exact Euclidean CVP admits a $(2-\varepsilon)^n$-time algorithm for some constant $\varepsilon>0$. We answer this question affirmatively.
+
+\begin{theorem}[Exact Euclidean CVP]\label{thm:main}
+Let $\B\in\Q^{p\times n}$ have full column rank and let $\tgt\in\Q^p$. Write $\ell$ for their total bit length.
+There is a uniform classical randomized algorithm that, on every such input, returns $\z\in\Z^n$ and $\B\z$ satisfying
+\[
+              \|\B\z-\tgt\|=\min_{q\in\Z^n}\|\B q-\tgt\|
+\]
+with probability at least $0.9$. Its worst-case time and bit space, including preprocessing, are bounded by
+\[
+                         2^{0.776n+o(n)}\poly(\ell).
+\]
+\end{theorem}
+
+We use a word RAM with $O(n+\log(\ell+2))$-bit words and charge for multiword arithmetic. The $o(n)$ term is independent of $\ell$.
+
+\paragraph{Scope of the result.}
+Abboud and Kumar~\cite[Theorem~1.3]{AK} beat $2^n$ for the decision variant in which the coefficients lie in $\{0,1\}^n$, the ambient dimension is polynomial in $n$ and all input coordinates are integers of magnitude $2^{o(n)}$.
+Hhan~\cite[Theorem~5.1]{Hha} obtained time $2^{n/2+o(n)}$ when $\dist(\tgt,\Latt)\le\alpha\lambda_1(\Latt)$ for any fixed $0<\alpha<1.03925$.
+\Cref{thm:main} allows arbitrary rational targets and minimizes over $\Z^n$.
+It returns one closest point. For $\Latt=\Z^n$ and $\tgt=(1/2,\ldots,1/2)$ there are $2^n$ such points.
+
+\newpage
+\subsection{Technical overview}
+
+\paragraph{Which projections should we lift?}
+The nearest-colattice algorithm of Espitau and Kirchner~\cite[Section~3.2]{EK} solves approximate CVP by lifting through successive quotients of a given filtration.
+For exact CVP, a closest vector can project to a point that is not closest in the quotient.
+Consider the lattice generated by $(1,0)$ and $(1/2,2)$ and the target $(1/2,19/20)$.
+Projecting onto the vertical axis gives the lattice $2\Z$, where the closest point to $19/20$ is zero.
+The best squared distance in the row of height zero is $461/400$. The unique closest point is $(1/2,2)$, at squared distance $441/400$.
+Keeping only the closest projection would discard the answer.
+
+Write $c=0.776$. In an ordered basis, fixing the last $r$ coefficients leaves a CVP instance on the preceding $l$ columns.
+At a call of rank $r+l$, we want to find a quotient $H$ of rank $r$ and a list of at most $2^{cr+O(1)}$ choices for these coefficients that contains the correct choice.
+We may spend $2^{c(r+l)+o(n)}\poly(\ell)$ time producing the list once. For a proper quotient, each retained entry requires a separate recursive call in rank $l$.
+
+We perturb the target rationally to select a unique closest point among ties, preserving optimality for the original input.
+We then construct a flag of primitive sublattices by adapting the method of Jiang, Wang, Wang, and Zhang~\cite[Sections~3 and~4]{JWWZ}.
+In a basis adapted to the flag, each prefix of blocks generates a sublattice in the flag. Projecting orthogonally off this prefix leaves a quotient whose lattice points specify the remaining coefficients.
+
+\paragraph{Two choices of the Gaussian parameter.}
+Let $t_H$ be the projected target and $\coset=H-t_H$ the set of projected residuals. Write $x\in\coset$ for the projection of the difference between the closest point and the target.
+Each block of the flag has a scale $g_i$ and an orthogonal projector $P_i$. Put $q_i=g_i^2$ and $B_i(y)=\|P_i y\|^2/q_i$.
+For $\lambda>0$ we use the quadratic forms
+\[
+ Q(y)=\|y\|^2,\qquad
+ \|Sy\|^2=\sum_{i\in H}\min\{\lambda q_i,1.91\} B_i(y),\qquad
+ E_\lambda(y)=\|Sy\|^2+\lambda Q(y).
+\]
+Capping the coefficients in $\|Sy\|^2$ controls the cost of sampling when the scales differ greatly. We retain the uncapped term $\lambda Q(y)$ in the order used to search the lists.
+
+Measure the total Gaussian mass relative to the weight of $x$ by
+\[
+ Z_H(\lambda)=\sum_{y\in\coset}e^{(E_\lambda(x)-E_\lambda(y))/2}.
+\]
+Under the distribution $p_\lambda(y)\propto e^{-E_\lambda(y)/2}$, we have $p_\lambda(x)=1/Z_H(\lambda)$.
+Start with the entire current lattice as $H$. For large $\lambda$ the unique optimum has probability close to one. Decrease $\lambda$ until $Z_H(\lambda)=2^{cr}$, unless a prefix of the flag already supplies enough weight in every fiber.
+In the latter case, if the prefix has rank $k$, summing over each fiber gives
+\[
+                 Z_H(\lambda)\ge 2^{ck} Z_{H'}(\lambda),
+\]
+where $H'$ is the remaining quotient and $x$ is projected again.
+Hence $Z_{H'}(\lambda)<2^{c(r-k)}$. We continue on $H'$ at the same parameter. A lower bound uniform in the translation ensures that the procedure reaches equality on a nonempty quotient.
+
+The parameter $\lambda_{\rm in}$ at which we enter a proper quotient bounds how many points we need to lift. Every $y$ with $E_{\lambda_{\rm in}}(y)\le E_{\lambda_{\rm in}}(x)$ contributes at least one to $Z_H(\lambda_{\rm in})$.
+The later value $\lambda$ at equality, which we call the \emph{crossing}, determines the distribution used to construct the lists.
+The algorithm knows neither $x$ nor the relative mass. It tries the possible suffixes and discrete grids for both parameters. It first merges the candidates over all crossing parameters, then selects the first candidates in each entry order. Only the grid for $\lambda_{\rm in}$ affects the branching factor.
+
+\paragraph{Finding a representation of $x$.}
+At equality, we group partners $y\in\coset$ of comparable weight.
+We identify a set $\mathcal P$ with $p_\lambda(\mathcal P)\ge 1/\poly(r)$ on which $p_\lambda(y)=2^{-m+o(r)}$, where $m=\lceil\log_2|\mathcal P|\rceil$. Only the analysis uses this set.
+For each partner put
+\[
+                u_1=(x+y)/2,\qquad u_2=(x-y)/2 .
+\]
+The points $2(u_1+t_H)$ and $2u_2$ have the same label modulo $2H$. Conversely, entries with matching labels give two residuals $x'=u_1+u_2$ and $y'=u_1-u_2$.
+We enumerate pairs in order of
+\[
+         E_\lambda(x')+E_\lambda(y')
+               =2E_\lambda(u_1)+2E_\lambda(u_2).
+\]
+The right side lets us merge sorted rows with a heap. By the left side, every pair preceding a representation of $(x,y)$ for $y\in\mathcal P$ satisfies
+\[
+             p_\lambda(x')p_\lambda(y')\ge p_\lambda(x)p_\lambda(y)
+                      \ge 2^{-cr-m-o(r)} .
+\]
+These products sum to at most one over distinct ordered pairs. Thus there are at most $2^{cr+m+o(r)}$ such pairs, including ties, even when $x$ is far from first in the quotient order.
+
+\paragraph{Sampling the two lists.}
+We want to sample a fraction $2^{-m+o(r)}$ of these pairs. Let $h$ be the ceiling of the base-two logarithm of the largest number of partners in $\mathcal P$ sharing a label. We try all possible integer values of $m,h$.
+Choose a random affine subspace of $\F_2^r$ of dimension $\min\{r,r+h-m+\lceil r^{0.94}\rceil\}$. Each label is selected with probability $2^{h-m+o(r)}$. Since distinct labels have nonpositively correlated inclusion indicators, at least $2^{h-1}$ partners survive with high probability.
+The translates corresponding to the selected labels form a single translate of a superlattice on each side.
+
+For a fixed $x$, the two components of a desired pair may have very different lengths. To balance them we use
+\[
+       \|Su_1-\mu/2\|^2-\|Su_2+\mu/2\|^2
+               =\ip{Sx}{Sy-\mu}.
+\]
+In the analysis we group partners by $\ip{Sx}{Sy}$. With probability $2^{-o(r)}$, all $\lceil\sqrt r\rceil$ independent draws from $p_\lambda$ fall in the same suitable group. Their average in the image of $S$ gives an estimate $\mu$ that makes the right side $o(r)$ throughout $\mathcal P$, with high conditional probability. We repeat $2^{o(r)}$ times to obtain such an estimate.
+
+We generate each list by four levels of differences, adapting the method of Hhan et al.~\cite[Section~4]{HKKL}. At each merge we shift both child lists by the same random half-period. This shift cancels in every difference, and averaging over it lets us bound the second moments of the multiplicities.
+Given the common parameters, we generate the two lists independently. We choose the sizes so that each desired component has expected multiplicity $2^{-h/2+o(r)}$.
+Distinct partners give distinct entries on both sides. A second moment bound then shows that a representation survives with high probability for a favorable choice of parameters.
+Restricting each $Su_i$ to narrow intervals of squared length and inner product with $\mu$ bounds the expected multiplicity of every eligible pair with a selected label by $2^{-h+o(r)}$.
+After averaging over the affine space, the expected number of earlier pairs counted on successful lattice extensions is at most
+\[
+       2^{cr+m+o(r)}\,2^{h-m+o(r)}\,2^{-h+o(r)}=2^{cr+o(r)}.
+\]
+
+\paragraph{Why $c=0.776$ suffices.}
+The main remaining cost is generating the lists. Write $Q_*=\min_{y\in\coset}Q(y)$.
+The tests that allowed us to remove the preceding $l$ dimensions imply
+\[
+          \delta=\frac{\lambda(Q(x)-Q_*)}{2\ln 2}\le 0.382l .
+\]
+To see where this excess enters, put $T_y=\|Sy\|^2/(2\ln 2)$ and $D_y=\lambda(Q(y)-Q(x))/(2\ln 2)$. Comparing the probabilities in $\mathcal P$ gives $m=cr+T_y-T_x+D_y+o(r)$.
+A midpoint argument bounds the weight $2^{-2(D_y+\delta)}$ summed over any one parity class by $2^{J_H}$, where $J_H$ depends only on the scales and ranks of the blocks at the crossing. Hence $h\le J_H+2(D_y+\delta)+o(r)$.
+
+The logarithm of the list size parameter includes the dimension of the affine space, the cost of sampling the two components, and a volume term. The first two contributions are bounded by
+\[
+       (r+h-m)+T_x+T_y-h/2
+          \le (1-c)r+2T_x+J_H/2+\delta+o(r).
+\]
+The terms involving $T_y$ and $D_y$ cancel. We bound $T_x$ using the prefix tests at the crossing and Laarhoven's covering radius and Voronoi moment bounds~\cite[Theorems~2 and~18]{Laa}.
+Including the volume term and the cost of forming differences, \cref{sec:cost} gives an exponent at most $0.775851r+0.66l+o(r)$ for the two root lists. Estimating $\mu$ costs at most $2^{0.77(r+l)+o(r)}\poly(\ell)$ per attempt. Both steps fit the time bound at this call.
+For each quotient and entry parameter, the sum of the weights $2^{cl}$ of the children is at most $2^{cr+O(1)}2^{cl}$, within a constant factor of the parent weight.
+Direct enumeration below rank $\lceil n^{1/3}\rceil$ and a restriction on short quotients bound the depth by $O(n^{2/3})$. The polynomial number of branching choices per level thus costs $2^{o(n)}$ overall.
+
+\section{Lattice quotients and Gaussian mass}\label{sec:setup}
+
+We write $\log$ for the logarithm to base two, $\ln$ for the natural logarithm,
+and $b_2=\ln 2$. We work in the real span of each lattice, including when specifying shifts, determinants and duals.
+The determinant is the volume of a fundamental domain.
+Throughout the proof we use
+\[
+ c=0.776,\qquad A=0.25001,\qquad M_*=0.08533,\qquad
+ \omega=10^{-6},\qquad \xi_0=10^{-5}.
+\]
+
+\subsection{Fixing one closest vector}
+
+Rank zero is immediate. Assume $n\ge1$.
+
+Project $\tgt$ onto the span of $\B$ by $\B(\B^T\B)^{-1}\B^T$.
+The squared length removed is independent of the candidate. We use a
+rational perturbation to select a unique closest point. This lets us start
+the argument in \cref{sec:cut} with relative Gaussian mass tending to one.
+
+Choose a positive integer $D$ with all squared distances in $D^{-1}\Z$.
+Let $\B^\dagger=(\B^T\B)^{-1}\B^T$ and choose an integer $H_{\rm in}\ge1$
+above $\|\B^\dagger\|_F(2\|\tgt\|+1)$. Every $\z$ with
+$\|\B\z-\tgt\|^2\le\|\tgt\|^2+1$ satisfies $\|\z\|_\infty\le H_{\rm in}$.
+Set $b=4H_{\rm in}+4$, $w=(1,b^{-1},\ldots,b^{1-n})^T$ and replace
+$\tgt$ by $\tgt+\Delta$ where
+\[
+    \Delta=\varepsilon(\B^\dagger)^Tw,\qquad
+    0<\|\Delta\|\le\frac1{100D(1+\|\tgt\|)} .
+\]
+Clearing denominators and choosing a dyadic $\varepsilon>0$ require only
+polynomially many bits. Any minimizer after perturbation has original
+distance at most $\dist(\tgt,\Latt)+2\|\Delta\|$. Its squared distance
+increases over the minimum by less than $1/D$, so it was already optimal.
+On the original optima the changes in squared distance differ only by
+the term $-2\varepsilon\ip{w}{\z}$. The first differing digit dominates
+the sum of the later differences by the choice of $b$. Thus the new
+minimum is unique. We use this perturbed target throughout the search
+and compare complete answers in the original input.
+
+\subsection{One flag for all recursive calls}
+
+A primitive section of $\Latt$ is a sublattice $D=\Latt\cap\Span_{\R}D$.
+We identify $\Latt/D$ with the orthogonal projection of $\Latt$ onto the
+complement of $\Span_{\R}D$. Write
+\[
+  \tau(K)=\min_{0\ne D\subseteq K}(\det D)^{1/\rk D}.
+\]
+A lattice $K$ of determinant one is stable if $\tau(K)\ge1$.
+The canonical filtration~\cite{Gra,RSD} has stable quotients after rescaling.
+Dadush~\cite[Theorem~6.4]{Dad} gave a randomized single-exponential algorithm for an approximately stable filtration.
+Here we need explicit control of both a quotient and its dual at each scale.
+
+\begin{lemma}[Preprocessing]\label[lemma]{lem:flag}
+Let $\sigma=1+10^{-7}$. In worst-case time $2^{n/2+o(n)}\poly(\ell)$
+a randomized algorithm computes, with probability at least $0.995$,
+a flag of primitive sections and strictly increasing scales
+\[
+   0=\Latt_0\subsetneq\Latt_1\subsetneq\cdots\subsetneq\Latt_b=\Latt,
+   \qquad g_1<\cdots<g_b,\quad g_i\in\sigma^\Z,
+\]
+such that $K_i=g_i^{-1}(\Latt_i/\Latt_{i-1})$ satisfies
+$\tau(K_i),\tau(K_i^*)\ge e^{-\omega}$. The algorithm also gives
+an adapted basis, in which each $\Latt_i$ is generated by a prefix.
+All output data have polynomial bit length.
+\end{lemma}
+
+We give the construction in Appendix~\ref{sec:flag}. Fix a successful output.
+Write $P_i$ for the projector onto the $i$th orthogonal block
+$\Span_{\R}\Latt_i\cap(\Span_{\R}\Latt_{i-1})^\perp$, and $n_i$ for its rank.
+Once the coefficients above a block are fixed, its possible residuals
+form a translate of $g_iK_i$. Each choice in this translate leaves a
+full translated lattice on the lower blocks. This observation lets us
+sum or minimize along fibers without assuming an orthogonal direct sum.
+
+For the analysis only, we use the stable decomposition of~\cite[Proposition~2.5]{RSD}, allowing equal successive scales. Refine $K_i$ into successive orthogonal quotients
+$a_j J_j$ with $J_j$ stable and $e^{-\omega}\le a_j\le e^\omega$.
+Indeed, choose a sublattice of minimum determinant root and repeat in
+the quotient. The minimum exists by discreteness of exterior powers.
+A minimizer is primitive by saturation and becomes stable after division
+by its determinant root. Lifting the next minimizer shows that the roots
+cannot decrease. The first is at least $e^{-\omega}$, and the dual of
+the last quotient is a section of $K_i^*$, giving the upper bound.
+Duality reverses the order of the quotients and inverts their scales.
+In particular, for any interval of blocks of total rank $r$, the lattice
+$K$ obtained by dividing block $i$ by $g_i$ satisfies
+\begin{equation}\label{eq:det}
+             |\log\det K|\le \omega r/b_2\le \xi_0 r .
+\end{equation}
+
+Shapira and Weiss~\cite[Section~5]{SW} studied the covering radius of stable lattices.
+For every stable $J$ of rank $d\ge1$, Laarhoven~\cite[Theorems~2 and~18]{Laa} proves
+\begin{equation}\label{eq:geometry}
+       4\mu_{\rm cov}(J)^2<1.00000781d,\qquad
+       12M(J)\le1.02386798d ,
+\end{equation}
+where $M(J)$ is the mean squared norm of a uniform point in its Voronoi
+cell. Both estimates hold in every rank. The dimension restriction in the title
+of~\cite{Laa} concerns the sharper bound $4\mu_{\rm cov}(J)^2\le d$. In particular $M(J)\le M_*d$.
+Lifting a target through the refinement in reverse order and adding
+orthogonal squared errors gives
+$\mu_{\rm cov}(K_i)^2\le e^{2\omega}(1.00000781/4)n_i\le A n_i$.
+
+\subsection{Upper bounds for centered Gaussians}
+
+For a discrete set $D$ put
+$\rho_s(D)=\sum_{z\in D}e^{-\pi\|z\|^2/s^2}$ and
+$\Theta_a(D)=\rho_{\sqrt{\pi/a}}(D)$. We also use these symbols on
+single points. Normalizing the weights $\rho_s$ on $D$ gives the law
+$\gauss_{D,s}$. For $y$ in the span of a rank-$r$ lattice $K$,
+Poisson summation gives the identity used in~\cite[proof of Claim~2.2]{RSD},
+\begin{equation}\label{eq:poisson}
+ \frac{\det K}{s^r}\rho_s(K-y)=
+ \sum_{w\in K^*}\rho_{1/s}(w)\cos(2\pi\ip{w}{y}).
+\end{equation}
+Thus centering a translate maximizes its mass, and increasing a centered
+width by a factor $u\ge1$ increases mass by at most $u^r$.
+
+For $f(y)=\rho_s(K-y)/\rho_s(K)$ we will use the
+Regev--Stephens-Davidowitz inequality~\cite[Corollary~2.2]{RS}
+\begin{equation}\label{eq:rs}
+          f(y+z)f(y-z)\ge f(y)^2 f(z)^2 .
+\end{equation}
+We recall the proof of~\cite[Theorem~2.1]{RS}. Taking the half-sum and half-difference expresses
+$\rho_s(K-y)\rho_s(K-z)$ as the inner product of two vectors indexed by
+$\gamma\in(\tfrac12 K)/K$, with entries
+$\rho_{s/\sqrt2}(K+\gamma-(y\pm z)/2)$. Their squared norms are
+$\rho_s(K)\rho_s(K-(y\pm z))$. Apply Cauchy--Schwarz.
+
+Define the decreasing functions
+\begin{align}
+ F(z)&=\frac{\pi M_*}{2}\exp\left(-\frac{z-\pi}{2\pi^2 M_*}\right),\nonumber\\
+ U_*(z)&=\frac{\max(0,\tfrac12\ln(\pi/z))+F(\max(z,\pi^2/z))}{b_2},
+ & U(z)&=U_*(z e^{-2\omega}).\label{eq:U}
+\end{align}
+For $z<\pi$, the derivative of $F(\pi^2/z)$ with respect to $\ln z$
+is at most $1/4$, whereas the logarithmic term contributes $-1/2$.
+
+\begin{lemma}\label[lemma]{lem:mass}
+For a stable lattice $J$ of rank $d$ and $z>0$,
+$\log\Theta_z(J)\le dU_*(z)$. If we scale each block of a normalized
+interval $K$ by $\sqrt{a_i}$, the resulting lattice has log mass
+at most $\sum_i n_i U(a_i z)$ at parameter $z$. For the dual, replace
+$a_i$ by $1/a_i$.
+\end{lemma}
+\begin{proof}
+Fix a rank bound. Let $f_*(z)$ be the maximum of
+$d^{-1}\ln\Theta_z(J)$ over stable lattices up to this rank. The
+stable locus in each rank is compact modulo basis changes by Mahler's
+criterion and closedness of the determinant inequalities~\cite[Proposition~2.5(ii)]{RSD}. Packing gives
+local uniform convergence of the Gaussian sums and their derivatives,
+so $f_*$ is locally Lipschitz.
+
+Choose a maximizer of smallest rank. It has no nonzero proper section
+of determinant one. Otherwise that section and the quotient are both
+stable, by restriction and lifting. Centering the fibers would give
+a maximizer in smaller rank. Thus the maximizer is interior among
+unimodular lattices, since each exterior power has only finitely many
+nonzero vectors of length at most two.
+
+We use the isotropy condition at an interior maximum from~\cite[p.~8]{RSD}.
+For $X$ with weights $\Theta_z$ on this lattice, varying it by
+$e^{tB}$ for symmetric traceless $B$ gives $2z\E XX^T=mI$.
+Write $z'=\pi^2/z$ and take the dual draw $X'$ at parameter $z'$.
+Differentiating \eqref{eq:poisson} twice in the shift at zero gives
+$2z'\E X'(X')^T=(1-m)I$. Taking logarithms in \eqref{eq:rs} and
+differentiating twice in the second variable at zero gives
+\[
+  \nabla^2\ln f(y)\succeq\nabla^2\ln f(0)=-2z(1-m)I,
+             \qquad s=\sqrt{\pi/z}.
+\]
+Since $f$ is even, integration along segments yields
+$f(y)\ge e^{-z(1-m)\|y\|^2}$. On the dual the coefficient is $z'm$.
+Average each inequality over the respective Voronoi cell and use Jensen's
+inequality. The integral of the unnormalized shifted mass is $(\pi/z)^{d/2}$.
+The dual is stable by complementary determinants. Using \eqref{eq:geometry}
+and Poisson summation at zero gives
+\[
+ f_*(z)-\tfrac12\ln(\pi/z)\le z(1-m)M_*,
+                  \qquad f_*(z)\le z'm M_*.
+\]
+At $\pi$ we get $f_*(\pi)\le\pi M_*/2$. At a differentiability point
+the maximizing branch has the same derivative as $f_*$, namely
+$-m/(2z)$. Hence $f_*\le-2\pi^2M_* f_*'$ almost everywhere.
+Integration gives $f_*(z)\le F(z)$ for $z\ge\pi$.
+Poisson summation gives the claimed bound below $\pi$.
+For an interval use the refinement, center each successive fiber as in~\cite[Lemma~2.3]{RSD}
+and apply the bound at the smallest possible squared scale.
+\end{proof}
+
+\subsection{A lower bound uniform in the target}
+
+The preceding argument controls how many proposals we generate. To
+decide when we can pass to a quotient, we also need a lower bound
+valid in every fiber.
+
+\begin{lemma}[Half-period averaging]\label[lemma]{lem:shift}
+For a normalized interval $K$ of rank $r$, every shift $y$ in its span
+and $0<a\le3.705$, we have $\log\Theta_a(K-y)\ge r\func(a)$, where
+\begin{equation}\label{eq:L}
+ \func(a)=\tfrac12\log(\pi/a)-\xi_0
+   -\sum_{j=0}^4 2^j U(2^j\pi^2/a)-64U(32\pi^2/a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a half-period $\gamma\in(\tfrac12 K)/K$, use \eqref{eq:rs}
+at $y-\gamma,\gamma$ and periodicity to get $f(y-\gamma)f(\gamma)\le f(y)$.
+Taking half-sums and half-differences gives
+\[
+ \rho_{\sqrt2s}(K-y)^2
+  =\sum_\gamma\rho_s(K+\gamma-y)\rho_s(K+\gamma)
+  \le 2^r\rho_s(K-y)\rho_s(K).
+\]
+Put $R_s=\log(\det K\,\rho_s(K-y)/s^r)$ and $b_s=\log\rho_{1/s}(K^*)$.
+Then $R_s\ge 2R_{\sqrt2s}-b_s$. Iteration gives
+$R_s\ge-\sum_{j\ge0}2^j b_{2^{j/2}s}$, since the nonzero dual terms in
+\eqref{eq:poisson} decay exponentially in $2^j$ for fixed $K,s$.
+Take $s^2=\pi/a$ and apply \cref{lem:mass} to the dual. Starting at
+$j=5$, the ratio of successive upper bounds is at most
+$2\exp(-32e^{-2\omega}/(2M_*a))<1/2$.
+Bounding this tail by twice its first term and using \eqref{eq:det}
+proves the result.
+\end{proof}
+
+\section{Choosing a quotient and its Gaussian weight}\label{sec:cut}
+
+Suppose the higher coefficients fixed so far agree with a closest vector.
+In the remaining prefix of the flag, let $\vecx$ be the unique shortest
+residual for the perturbed target. We seek a suffix $H$ of rank $r$ on
+which we can recover the projection $x$ of $\vecx$ among at most $2^{cr+O(1)}$
+candidates. Each candidate leaves a closest vector problem on the
+complementary prefix $D$ of rank $l$. The difficulty is that $x$ need
+not be a shortest residual of the quotient.
+
+Write $\coset$ for the translate of the quotient lattice consisting of
+the projected residuals. Put
+\[
+ q_i=g_i^2,\qquad B_i(y)=\|P_i y\|^2/q_i,\qquad
+ B_0(y)=\sum_i B_i(y),\qquad Q(y)=\sum_i q_i B_i(y)=\|y\|^2.
+\]
+The sums run over the blocks supporting the problem at hand. We first
+bound the excess of $Q(x)$ over $Q_*=\min_{y\in\coset}Q(y)$.
+
+\begin{lemma}[Lifting through a prefix]\label[lemma]{lem:prefix}
+For every split into $D$ and $H$,
+\[
+  0\le Q(x)-Q_*\le F_D,\qquad
+  F_D=\sum_{i\in D}q_i(An_i-B_i(\vecx)).
+\]
+For every $y\in\coset$ and every prefix $I$ of $H$,
+\[
+  \sum_{i\in I}q_i(B_i(y)-An_i)\le Q(y)-Q_* .
+\]
+\end{lemma}
+\begin{proof}
+Any projected residual lifts through $D$ with added squared length at
+most $\sum_{i\in D} q_i A n_i$. Indeed, working backwards through the
+blocks, we can choose a closest point in a translate of each block
+lattice. The block errors are orthogonal. Applying this to a minimizer
+of $Q$ on $\coset$ and comparing with $\vecx$ gives the first bound.
+For the second, fix the blocks of $y$ above $I$ and repeat the lifting
+through $I$. The resulting residual has squared length at least $Q_*$.
+\end{proof}
+
+We will use summation by parts in the following form. If every prefix
+sum of $b_i$ is at most $B\ge0$ and $w_1\ge\cdots\ge w_k\ge0$, then
+\[
+ \sum_{i=1}^k w_i b_i
+   =\sum_{j=1}^k(w_j-w_{j+1})\sum_{i=1}^j b_i\le w_1 B,
+ \qquad w_{k+1}=0.
+\]
+For instance, the lifting bound on the whole call with weights $1/q_i$
+gives $B_0(\vecx)\le A(r+l)$.
+
+\subsection{Two quadratic forms}
+
+We generate lists in a metric that limits the weight of the large scales.
+To order the candidates we keep a multiple of the original squared
+distance as well. Fix
+\begin{equation}\label{eq:schedule}
+ \begin{gathered}
+ t_{\max}=1.91,\qquad V=5.5,\qquad v_{\min}=1.05,\qquad \kappa=t_{\max}/V,\\
+ s(v)=\min(t_{\max},v),\qquad a(v)=(s(v)+v)/2.
+ \end{gathered}
+\end{equation}
+For $\lambda>0$, set $v_i=\lambda q_i$ and $t_i=s(v_i)$. Choose a
+linear map $S$ on the quotient such that
+\begin{equation}\label{eq:twoenergies}
+ \|Sy\|^2=\sum_{i\in H}t_iB_i(y)=2b_2T_y,\qquad
+ E_\lambda(y)=\|Sy\|^2+\lambda Q(y).
+\end{equation}
+Both forms have rational matrices for rational $\lambda$. We measure
+the total Gaussian mass relative to the weight of $x$ by
+\begin{equation}\label{eq:partition}
+ \begin{aligned}
+ Z_H(\lambda)
+   &=\sum_{y\in\coset}\exp\big((E_\lambda(x)-E_\lambda(y))/2\big)
+     =\sum_{y\in\coset}2^{T_x-T_y-D_y},\\
+ D_y&=\lambda(Q(y)-Q(x))/(2b_2).
+ \end{aligned}
+\end{equation}
+The signed quantity $D_y$ may be negative. Dividing each summand by
+$Z_H$ gives the Gibbs distribution with weights $\exp(-E_\lambda(y)/2)$,
+which can be sampled without knowing $x$.
+
+\subsection{When to pass to a quotient}
+
+We choose the suffix and parameter in the analysis. The algorithm tries
+each suffix and a finite set of parameters. Start with the whole call
+as $H$ and $\lambda$ large enough that $Z_H<2^{cr}$. This is possible
+since the original minimum after perturbation is unique and
+$Z_H(\lambda)\to1$ as $\lambda\to\infty$. Decrease $\lambda$ until
+one of the following happens.
+\begin{enumerate}[label=(\roman*)]
+ \item\label{item:cross} The relative mass reaches $Z_H(\lambda)=2^{cr}$.
+ Stop at this \emph{crossing}.
+ \item\label{item:peel} Some nonempty prefix $I$ of $H$ satisfies
+ $v_i\le V$ for every $i\in I$ and
+ \begin{equation}\label{eq:remove}
+  \sum_{i\in I} f_i\ge0,\qquad
+  f_i=n_i\big(\func(a(v_i))-c\big)+a(v_i)B_i(x)/b_2.
+ \end{equation}
+ Move the shortest such prefix to $D$ and continue with the remaining
+ suffix at the same $\lambda$. Call this value $\lambda_{\rm in}$ for
+ the new suffix.
+\end{enumerate}
+A crossing takes precedence over a removal. We update $x,\coset,l,r$
+after each removal. The parameter at entry bounds how many candidates
+we will retain for recursion, whereas the crossing determines which
+distribution to sample.
+
+\begin{lemma}[Entry and crossing]\label[lemma]{lem:entry}
+The procedure reaches a crossing on a nonempty suffix with
+$v_i\ge\vmin$ throughout. At each removal all the removed blocks
+satisfy $\vmin\le v_i\le V$. On entry to a proper suffix,
+\[
+ \vmin\le\lambda_{\rm in}q_{\rm last}(D)\le V,\qquad
+ Z_H(\lambda_{\rm in})<2^{cr}.
+\]
+In particular, fewer than $2^{cr}$ residuals have entry energy at most
+$E_{\lambda_{\rm in}}(x)$, counting every tie.
+\end{lemma}
+\begin{proof}
+Consider a removable prefix $I$. Fix all coefficients above $I$.
+The exponent $E_\lambda(y)/2$ assigns coefficient $a(v_i)$ to
+$B_i(y)$. Sum first over the lowest block in $I$ and continue upwards.
+Each sum is over a translated block lattice with
+$a(v_i)\le a(V)=3.705$. By \cref{lem:shift}, uniformly over the fixed
+higher coefficients,
+\[
+ Z_H(\lambda)\ge Z_{H\setminus I}(\lambda)
+         2^{c\sum_{i\in I}n_i+\sum_{i\in I}f_i}.
+\]
+Thus a removal preserves the strict upper bound on the remaining
+relative mass. In particular it cannot remove all blocks, since the
+empty quotient has relative mass and threshold both equal to one.
+
+On a compact interval of positive parameters the sum defining $Z_H$
+is continuous by Gaussian domination. Both stopping conditions are
+closed. When the smallest $v_i$ reaches $\vmin$, the first block alone
+satisfies \eqref{eq:remove}, since $\func(1.05)>.7858>c$ by
+\cref{sec:cost}. Hence an event occurs before or at this boundary.
+The next suffix starts with a larger minimum $v_i$, and each removal
+strictly reduces the rank. This proves termination and the claimed
+scale bounds. At entry, each residual of energy at most that of $x$
+contributes at least one to $Z_H$.
+\end{proof}
+
+\subsection{How much the projection can cost}
+
+Two bounds are needed for the list sizes. The first limits the excess
+of the projected squared distance in terms of the rank $l$ left for
+recursion. The second exploits the fact that no eligible prefix was
+removed just before the crossing.
+
+For $\vmin\le v\le V$, put
+\begin{align}
+ A_{\rm req}(v)&=b_2(c-\func(a(v)))_+/a(v),&
+ X_0(v)&=A s(v)/(2b_2),\nonumber\\
+ X(v)&=\frac{\kappa v A+(s(v)-\kappa v)A_{\rm req}(v)}{2b_2},&
+ D_{\max}(v)&=\frac{vA}{2b_2}-\frac{c-\func(a(v))}{2}.
+ \label{eq:profile}
+\end{align}
+For $v>V$, set $X(v)=X_0(v)=X_0(V)$. For a single block, the test
+$f_i\ge0$ amounts to $B_i(x)\ge n_i A_{\rm req}(v_i)$.
+
+\begin{lemma}\label[lemma]{lem:debt}
+At a crossing write
+\[
+ \delta=\lambda(Q(x)-Q_*)/(2b_2),\qquad
+ \delta_D=\lambda F_D/(2b_2),\qquad
+ T_0=\sum_{i\in H} n_i X_0(v_i).
+\]
+Then
+\begin{align}
+ 0\le\delta&\le\delta_D\le .382l,\qquad
+ T_x+\delta\le cr+T_0<1.14r,\label{eq:debt}\\
+ T_x&\le \sum_{i\in H}n_i X(v_i)+\kappa\delta_D,\label{eq:profit}\\
+ T_y&\le T_0+D_y+\delta\qquad (y\in\coset).\label{eq:arby}
+\end{align}
+The bound $T_x+\delta<1.14r$ holds at entry as well.
+\end{lemma}
+\begin{proof}
+Consider a group $I$ removed at some $\lambda'\ge\lambda$.
+Since $a(v)\le v$, the removal test gives
+\[
+ \frac{\lambda'}{2b_2}\sum_{i\in I} q_i(An_i-B_i(\vecx))
+ \le \sum_{i\in I} n_i D_{\max}(\lambda' q_i)
+ \le .382\sum_{i\in I} n_i
+\]
+by \cref{sec:cost}. Multiply by $\lambda/\lambda'\le1$ and sum over
+the removed groups. This bounds $\delta_D$ even if the contribution
+of some groups is negative. The inequality $\delta\le\delta_D$ follows
+from \cref{lem:prefix}.
+
+For $y\in\coset$, apply summation by parts to the prefix bounds for
+$v_i(B_i(y)-An_i)$ with decreasing weights $t_i/v_i\le1$.
+Dividing by $2b_2$ gives \eqref{eq:arby}. In particular, a minimizer
+of $Q$ on $\coset$ has $T_y\le T_0$. Its summand in $Z_H$ is at
+least $2^{T_x-T_0+\delta}$. At entry and at the crossing,
+$Z_H\le2^{cr}$, and $c+A t_{\max}/(2b_2)<1.14$.
+
+To prove \eqref{eq:profit}, split the coefficient $t_i$ as
+\[
+ t_i=\min(\kappa v_i,t_{\max})+(t_i-\kappa v_i)_+ .
+\]
+For the first part, every prefix $I$ of $H$ satisfies
+$\sum_{i\in I}v_i(B_i(x)-An_i)\le\lambda F_D$ by lifting through
+$D\cup I$. Using the decreasing weights
+$\min(\kappa,t_{\max}/v_i)$ gives
+\[
+ \sum_{i\in H}\min(\kappa v_i,t_{\max})(B_i(x)-An_i)
+ \le\kappa\lambda F_D .
+\]
+For the second part, every prefix contained in $\{i:v_i<V\}$ has
+$\sum_{i\in I}f_i\le0$. Indeed, just before the crossing the same
+prefix was eligible by scale and failed the removal test. This
+one-sided limit is valid since entry is strictly below the threshold.
+Apply summation by parts with weights
+\[
+ w_i=\left(\frac{t_i-\kappa v_i}{t_i+v_i}\right)_+ .
+\]
+They decrease because $t_i/v_i$ decreases, and vanish at and above
+$V$. Since $2a(v_i)w_i=(t_i-\kappa v_i)_+$, we obtain
+\[
+ \sum_{v_i<V}(t_i-\kappa v_i)B_i(x)
+ \le\sum_{v_i<V}(t_i-\kappa v_i)n_i A_{\rm req}(v_i).
+\]
+Adding the last two inequalities and dividing by $2b_2$ gives
+\eqref{eq:profit}.
+\end{proof}
+
+\subsection{Discretizing the parameters}
+
+Let $D'$ be a common denominator of the squared distances after
+perturbation in the original problem. For fixed higher coefficients
+the differences of squared distances in the prefix have the same
+denominator bound. We may start the procedure at
+\[
+ \lambda_{\rm hi}=\max\{V/q_1,100D'(n+1)\}.
+\]
+Indeed $t_i=t_{\max}$ throughout the initial prefix. The gap from the
+unique minimum is at least $1/D'$, so by centering and \cref{lem:mass},
+\[
+ Z_H(\lambda_{\rm hi})-1
+ \le e^{-\lambda_{\rm hi}/(2D')}2^{T_x+rU(t_{\max}/2)}<2^{cr}-1 .
+\]
+Here $T_x\le rA t_{\max}/(2b_2)$ by the prefix bound.
+
+For each suffix, try a geometric grid of ratio $1+n^{-2}$ on
+$[\vmin/q_{\rm first}(H),\lambda_{\rm hi}]$, including both endpoints.
+There are $\poly(\ell)$ points of polynomial bit length. For the entry
+parameter of a proper suffix use the same ratio on
+$[\vmin,V]/q_{\rm last}(D)$, which gives only $O(n^2)$ choices.
+This smaller count will bound the number of recursive calls.
+
+Round each true parameter up. In the following bound set
+$\delta=\lambda(Q(x)-Q_*)/(2b_2)$ at the parameter being rounded. The increase in any exponent
+$T_x-T_y-D_y$ is at most $n^{-2}(T_x+\delta)$, since each $t_i$
+increases by a relative factor of at most $1+n^{-2}$ and
+$D_y\ge-\delta$. Thus the rounded entry order contains at most
+$2^{cr+2}$ residuals up to and including all ties with $x$.
+
+At a crossing, the total relative weight outside
+$T_y\le20r$, $|D_y|\le20r$ is exponentially small. Indeed,
+$\sum_y2^{-T_y/2}\le 2^{rU(\vmin/4)}<2^{3r}$.
+For $T_y>20r$ the contribution is at most $2^{(1.14+3-10)r}$,
+and for $D_y>20r$ it is at most $2^{(1.14+3-20)r}$.
+The negative tail is empty since $\delta<1.14r$. On the remaining
+set the change in either direction is $O(r/n^2)$. Hence at the
+rounded crossing
+\begin{equation}\label{eq:rounded}
+ \log Z_H=cr+O(1).
+\end{equation}
+The same tail bounds, up to constant factors, apply with the rounded
+$T_y,D_y$ and $Z_H$ by the same argument. In what follows we use the
+rounded parameter. The bounds
+\eqref{eq:debt}--\eqref{eq:arby} hold up to $O(1)$ in the upper
+bounds, with the functions in \eqref{eq:profile} evaluated at the
+true crossing. Indeed, $T_x,\delta,\delta_D,T_0$ each change by
+$O(1)$, and the argument for \eqref{eq:arby} applies directly at the
+rounded parameter for every $y$.
+
+\section{Representations of the projected optimum}\label{sec:partners}
+
+Fix the rounded crossing of \cref{sec:cut}. Write $H$ also for the quotient
+lattice and $\coset=H-t_H$ for its residuals. Every $y\in\coset$ gives a
+representation $x=u_1+u_2$ of the desired projection, where
+\[
+             u_1=(x+y)/2,\qquad u_2=(x-y)/2.
+\]
+We call $y$ a partner of $x$. In the projected basis of $H$, let
+$\operatorname{par}(y)\in\F_2^r$ be the coefficient vector of $y+t_H$
+modulo two. The two lattice points $2(u_1+t_H)$ and $2u_2$ have the same
+label $\operatorname{par}(x)+\operatorname{par}(y)$. Restricting the
+lists to a small common set of labels saves work provided enough partners
+survive.
+
+We prove two facts about these representations. First, the Gaussian weight
+of the partners in one parity class admits a bound in the original metric.
+Second, we can estimate a center that makes the two components nearly equal
+in length in the sampling metric for many partners. We use
+$X=Sx$, $Y=Sy$ and $Z_i=Su_i$. With a scalar argument, $X(v)$ denotes
+the function in \eqref{eq:profile}.
+
+\subsection{How many partners can have the same parity?}
+
+For $\vmin\le v\le V$ let
+\[
+ J(v)=\sum_{j=1}^5 2^{-j} U(2^j v)+2^{-5}U(64v),\qquad
+ J_H=\sum_{i\in H}n_i J(v_i),
+\]
+where we extend $J$ by the constant $J(V)$ for $v>V$.
+
+\begin{lemma}\label[lemma]{lem:one}
+For every $\mathfrak p\in\F_2^r$,
+\[
+ \sum_{\substack{y\in\coset\\\operatorname{par}(y)=\mathfrak p}}
+        e^{-\lambda(Q(y)-Q_*)}\le 2^{J_H}.
+\]
+\end{lemma}
+\begin{proof}
+Let $A_\lambda$ be the largest of the sums over $\mathfrak p$.
+We iterate the coset inequality of Aggarwal, Dadush, and Stephens-Davidowitz~\cite[Corollary~3.3]{ADS}, normalized by the minimum $Q_*$.
+For two residuals $y,y'$ of parity $\mathfrak p$, their half-difference
+$w=(y-y')/2$ belongs to $H$. Their midpoint $z=(y+y')/2$ belongs to
+$\coset$ and its parity is fixed by $w$ and $\mathfrak p$.
+Since $Q(y)+Q(y')=2Q(z)+2\|w\|^2$, summing first over $z$ gives
+\[
+          A_\lambda^2\le\Theta_{2\lambda}(H)A_{2\lambda}.
+\]
+We have $1\le A_{2^j\lambda}\le A_\lambda$ since $Q_*$ is the
+minimum on the quotient. Iterating and applying \cref{lem:mass} gives
+\[
+ \log A_\lambda\le\sum_{j\ge1}2^{-j}\log\Theta_{2^j\lambda}(H)
+ \le\sum_{i\in H} n_i\sum_{j\ge1}2^{-j}U(2^j v_i)\le J_H.
+\]
+The last inequality uses monotonicity of $U$ and
+$\sum_{j\ge6}2^{-j}=2^{-5}$.
+\end{proof}
+
+\subsection{Sampling partners to estimate a center}
+
+The Gibbs law in \eqref{eq:partition} assigns probabilities proportional
+to $e^{-E_\lambda(y)/2}$, independently of the unknown $x$.
+We need only $\lceil\sqrt r\rceil$ independent draws. We first generate
+proposals at a wider Gaussian and then select a point from each block
+of proposals by relative weight.
+
+\paragraph{Proposals on a translate.}
+For a lattice $D$ of rank $r$, a shift $a_0$ in its span and width $s$,
+use the extra coordinate of~\cite[Section~5.4]{ADRS} to form
+\[
+        \widehat D=\{(z-ja_0,js):z\in D,\ j\in\Z\}.
+\]
+Centering the vertical fibers of its dual gives
+$\rho_{\sqrt2/s}(\widehat D^*)\le
+ \rho_{\sqrt2/s}(D^*)\rho_{\sqrt2}(\Z)$.
+Choose a prime $p$ at least $32$ times a known upper bound on this dual mass and take a random
+index-$p$ extension $D'$ of $\widehat D$ as in Appendix~\ref{sec:sampling}.
+The expected nonzero dual mass decreases by a factor of at least $p/2$.
+Thus with probability at least $3/4$ the direction is good, meaning
+$\rho_{\sqrt2/s}((D')^*)\le5/4$.
+
+Fix a good direction and use \cref{lem:samplers} to generate a stream of
+independent centered Gaussian draws on $D'$ at width $s$. We analyze the
+ideal stream, charging shortages and sampling errors separately.
+A draw proposes $y$ if it equals $(y,s)\in\widehat D$, and otherwise
+fails. Since $\det D'=s\det D/p$, Poisson summation gives
+\begin{equation}\label{eq:proposal}
+ \Pr[\text{propose }y]=\lambda_0\frac{\det D}{p s^r}\rho_s(y),
+ \qquad
+ \lambda_0=\frac{e^{-\pi}}{\rho_{1/s}((D')^*)}
+ \in[4e^{-\pi}/5,e^{-\pi}]
+ \quad(y\in D-a_0).
+\end{equation}
+
+\paragraph{Selecting a proposal.}
+Apply this construction to the image of $\coset$ under the map with
+squared norm $\sum_i(t_i+1)B_i(y)/2$, taking $s=\sqrt\pi$.
+By \cref{lem:mass}, the dual log mass before augmentation is at most
+$rU(\pi^2/(t_{\max}+1))<.17r$, so a dyadic prime interval starting at $2^{\lceil .17r\rceil+7}$ suffices, since $\rho_{\sqrt2}(\Z)<2$ by summing a geometric upper bound.
+Give a failed proposal weight zero and a successful one weight
+\[
+ W_y=e^{-(R_y-\min_{z\in\coset}R_z)/2},\qquad
+ R_y=\lambda Q(y)-B_0(y)=\sum_i(v_i-1)B_i(y).
+\]
+Multiplying \eqref{eq:proposal} by $W_y$ gives a constant times
+$e^{-E_\lambda(y)/2}$. Only ratios of observed weights are needed.
+In the implementation we subtract the least $R_y$ observed in the
+block.
+
+To bound the expected weight $\bar w$ of a proposal, let $z$ minimize
+$R_z$. All $v_i>1$. Replacing each prefix of $z$ by successive closest
+lifts bounds the prefix sums of
+$(v_i-1)(B_i(z)-An_i)$ by zero. The summation rule of \cref{sec:cut}
+with weights $1/(v_i-1)$ yields $B_0(z)\le Ar$. Consequently
+$\lambda Q(x)-R_z\le 2b_2\delta+Ar$.
+The image lattice has determinant at least $2^{-\xi_0 r}$ by
+\eqref{eq:det} and $(t_i+1)/2\ge1$. Summing the weighted probabilities
+and using \eqref{eq:rounded} gives
+\begin{align*}
+ -\log\bar w
+ &\le r\big(\tfrac12\log\pi+.17+\xi_0-c+A/(2b_2)\big)
+       +T_x+\delta+O(1)\\
+ &\le r\big(\tfrac12\log\pi+.17+\xi_0-c+(t_{\max}+1)A/(2b_2)\big)
+       +2\delta+O(1).
+\end{align*}
+Here \eqref{eq:arby} gives $T_x\le T_0+\delta$ up to rounding.
+The first line is at most $3r+O(1)$ by \eqref{eq:debt}. The second is
+at most $.755r+.764l+O(1)$ by the scalar bounds in \cref{sec:cost}.
+
+In each block of $\lceil2^{.77r+\min(.77l,5r)}\rceil$ independent
+proposals, select one point proportionally to its weight. Abandon the
+attempt if a block has no positive weight. For the total weight $W$
+of a block, the preceding bounds give $\E W\ge2^{\Omega(r)}$ and
+$\Var W\le\E W$, since every weight lies in $[0,1]$. For any event $A'$
+let $W_{A'}$ be the total weight in $A'$. Then
+$\E W_{A'}/\E W$ is its Gibbs probability and
+\[
+ \left|\E\!\left[\ind_{W>0}\frac{W_{A'}}{W}\right]
+             -\frac{\E W_{A'}}{\E W}\right|
+ \le \E\left|1-\frac{W}{\E W}\right|\le(\E W)^{-1/2},
+\]
+where we set the ratio to zero on an empty block.
+This also bounds the probability of an empty block. Thus the selected
+points from disjoint blocks are jointly within $2^{-\Omega(r)}$ of
+independent Gibbs draws, for each fixed good direction.
+
+\subsection{Balancing the components and restricting their labels}\label{sec:bins}
+
+We want $Z_1-\mu/2$ and $Z_2+\mu/2$ to have nearly equal squared norms.
+Their difference in squared norms is $\ip{X}{Y-\mu}$, so it suffices to
+estimate the mean of $Y$ on a set where $\ip{X}{Y}$ varies little.
+
+Take dyadic $\epsilon\in[r^{-1/8},2r^{-1/8}]$ and partition each scalar
+range below into bins of width at most $\epsilon r$, using $O(1/\epsilon)$
+bins per scalar. By \cref{sec:cut} the set $T_y,|D_y|\le20r$ has Gibbs
+probability $1-2^{-\Omega(r)}$. Partition this set according to
+$T_y,D_y,\ip{X}{Y}$. Some part has probability $r^{-O(1)}$.
+This partition is for the proof only.
+
+Let $\mu$ be the average of $Y$ over $\lceil\sqrt r\rceil$ selected
+points. In the ideal Gibbs experiment all points belong to this part
+with probability at least $2^{-O(\sqrt r\log r)}$. Conditional on this
+event, they are independent samples from the part. Write $\mu_*$ for
+its conditional mean. Since $\|Y\|^2\le40b_2r$, we have
+$\E\|\mu-\mu_*\|^2\le40b_2\sqrt r$. Thus with conditional probability
+$1-o(1)$ we have $\|\mu-\mu_*\|\le\epsilon\sqrt r$.
+The total sampling error is exponentially smaller than the probability
+of this favorable event.
+
+Fix such a $\mu$. For every partner in the part,
+$|\ip{X}{Y-\mu}|=O(\epsilon r)$, since $\|X\|=O(\sqrt r)$.
+Put $G(Y)=2\ip{\mu}{Y}-\|\mu\|^2$. For a fresh Gibbs draw conditional
+on the part,
+\[
+ \E G(Y)=\|\mu_*\|^2-\|\mu-\mu_*\|^2\ge-\epsilon^2 r .
+\]
+As $G(Y)\le\|Y\|^2\le40b_2r$, a fraction $\Omega(\epsilon)$ by weight
+has $G(Y)\ge-\epsilon r$. Restrict to these partners and refine by the
+four bins for $\|Z_i\|^2,\ip{\mu}{Z_i}$, $i=1,2$. Some resulting part
+$\mathcal P$ still has Gibbs probability $r^{-O(1)}$.
+
+Let $g_+$ be the maximum of zero and the upper bound on
+$2\ip{\mu}{Z_1-Z_2}-\|\mu\|^2$ from the two inner product bins.
+For $y\in\mathcal P$,
+\begin{equation}\label{eq:equalize}
+ |G(Y)-g_+|=O(\epsilon r),\qquad
+ \|Z_1-\mu/2\|^2-\|Z_2+\mu/2\|^2=\ip{X}{Y-\mu}.
+\end{equation}
+For \emph{any} two components passing their own tests we also have
+$G(Z_1-Z_2)\le g_+$. The algorithm tries the four component bins and
+bins for $T_x,T_y,D_y$. Only the two tests on each component are used
+to filter its list. We may discard $\|\mu\|>6\sqrt r$ and use
+$[-200r,200r]$ for all scalar ranges by the bounds on $T_x,T_y,D_y$.
+
+\paragraph{Restricting the labels.}
+
+Let $m=\lceil\log|\mathcal P|\rceil$ and let $h$ be the ceiling of the
+logarithm of the largest number of partners in $\mathcal P$ with any
+one label. For every $y\in\mathcal P$,
+\begin{equation}\label{eq:mh}
+ \begin{aligned}
+ m&=cr+T_y-T_x+D_y+O(r^{7/8}+\log r),\\
+ h&\le J_H+2(D_y+\delta)+O(r^{7/8}).
+ \end{aligned}
+\end{equation}
+Indeed, the first relation follows by summing the point probabilities
+$2^{T_x-T_y-D_y}/Z_H$ in $\mathcal P$. For the second, each partner
+contributes $2^{-2(D_y+\delta)}$ to the sum in \cref{lem:one}, and for
+fixed $x$ a label determines the parity of $y$. Both estimates hold
+also for representatives of the guessed bins.
+
+There are at most $2^r$ labels, so $0\le m-h\le r$. The algorithm
+tries all integers $0\le h\le m\le50r$ with this property, which
+include the correct guesses by \eqref{eq:mh}. Put
+\[
+     d=r+h-m,\qquad s_0=\min(r,d+\lceil r^{.94}\rceil).
+\]
+Choose a uniform $s_0$-dimensional linear subspace $W\subseteq\F_2^r$
+and an independent uniform offset $\lambda_0'\in\F_2^r$. Both lists
+use the same labels in $W+\lambda_0'$.
+
+With probability $1-o(1)$ the number $N$ of partners in $\mathcal P$
+whose label survives satisfies
+\begin{equation}\label{eq:hits}
+                         N\ge 2^{h-1}.
+\end{equation}
+This is immediate if $s_0=r$. Otherwise $\E N=2^{s_0-r}|\mathcal P|
+\ge 2^{h+\lceil r^{.94}\rceil-1}$. Given inclusion of one label,
+another distinct label is included with probability
+$(2^{s_0}-1)/(2^r-1)\le 2^{s_0-r}$. The nonpositive covariances and
+the bound $2^h$ on each label count imply $\Var N\le2^h\E N$.
+Chebyshev's inequality gives \eqref{eq:hits}.
+
+\section{Generating lists by taking differences}\label{sec:tree}
+
+We need a list on a given lattice translate in which each point of a
+specified shell occurs with a prescribed mean multiplicity. Our search
+will match two such lists. Consequently we also need to bound the
+probability that two matches occur together. The entries of each list
+are dependent, since we use a single entry in many differences.
+
+We combine lists in a binary tree as in Wagner's generalized birthday algorithm~\cite{Wag},
+using coset differences as in Hhan~\cite{Hha}.
+Gao, Han, and Hu~\cite{GHH} analyze repeated differences by tracking the first two counting moments.
+We adapt the Gaussian weights, shell tests and multiplicity estimates of
+Hhan et al.~\cite[Section~4.3, Lemmas~4.4 and~4.6]{HKKL}.
+Our tree has depth four. At each merge we shift both children by the same
+uniform half-period. The shift cancels in the difference. Averaging over
+these finitely many shifts controls both moments for a prescribed translate.
+
+For a rank-$r$ lattice write $\phi_s(z)=s^{-r}\rho_s(z)$. Given a
+width $u$ and a normalized squared length $e_0$, put
+\[
+  \sigma_i=2^{-i/2}u,\qquad e_i=e_{i-1}/2+1/4\quad (1\le i\le4),
+  \qquad \sigma_0=u
+\]
+within this section. At depth $i$ we retain points in
+\[
+  \mathcal S_i=\left\{z:\left|\frac{\pi\|z\|^2}{r\sigma_i^2}-e_i\right|
+                          \le\tau\right\},\qquad
+   r^{-1/10}\le\tau\le 2r^{-1/10}.
+\]
+The recurrence for $e_i$ will follow by splitting a parent point into
+two Gaussian summands. We count each occurrence separately, even if
+several have the same value.
+
+\begin{lemma}\label[lemma]{lem:tree}
+Let $\Gamma_0$ have rank $r$, let $u>0$, and suppose
+\begin{equation}\label{eq:firstmass}
+             \rho_{1/\sigma_1}(\Gamma_0^*)\le 2^{.66r}.
+\end{equation}
+Take $0\le e_0\le .75b_2+o(1)$ and $|\mathfrak b|=O(r)$. Set
+$L_b=\lceil\max(.70r,\mathfrak b)\rceil$.
+The construction below samples a chain
+$\Gamma_0\subset\cdots\subset\Gamma_4$ which is good with probability
+$1-2^{-\Omega(r)}$. Fix any good chain. For every
+$a\in\Span_{\R}\Gamma_0$, the ideal list at a node of depth $i$
+has multiplicities $Z_i(z)$ supported on
+$(\Gamma_i+a)\cap\mathcal S_i$. For all $z,w$ in this set,
+\begin{align}
+   \E Z_i(z)&=(1\pm\varepsilon_r)A_i(z),
+           &A_i(z)&=N_i\det(\Gamma_i)\phi_{\sigma_i}(z),\nonumber\\
+   \E\big[Z_i(z)(Z_i(w)-\ind_{z=w})\big]
+     &\le (1+\varepsilon_r) A_i(z)A_i(w),
+     \label{eq:factorial}
+\end{align}
+where $\varepsilon_r=\exp(-\Omega(r^{4/5}))$,
+$\log N_0=\mathfrak b+O(1)$, and $\log N_i=L_b+O(1)$ for $i>0$.
+The expected number of pairs examined at the root before the shell
+test is at most
+\begin{equation}\label{eq:rootwork}
+     (1+\varepsilon_r)N_0\det(\Gamma_0)u^{-r}\rho_u(\Gamma_0+a).
+\end{equation}
+The work below the root can be limited to
+$2^{L_b+o(r)}\poly(\ell)$ at a loss of probability $o(1)$ on a good
+chain. Here $\ell$ includes the local input. We charge truncation
+and sampling errors separately from the ideal moments.
+\end{lemma}
+
+\begin{proof}
+\textbf{The chain.}\enspace
+Choose primes with
+\[
+   2L_b-\lceil\mathfrak b\rceil\le\log p_1
+                <2L_b-\lceil\mathfrak b\rceil+1,\qquad
+   L_b\le\log p_i<L_b+1\quad (2\le i\le4).
+\]
+Extend $\Gamma_{i-1}$ by index $p_i$ along a fresh uniform nonzero
+direction modulo $p_i$, as in Appendix~\ref{sec:sampling}. Put
+$N_4=2^{L_b+1}$ and $N_{i-1}=N_i^2/p_i$. These choices give the
+stated logarithms. In particular, increasing $p_1$ lets us prescribe
+a small root intensity while keeping the other lists large.
+
+For each fixed choice of primes, an extension of index $p_i$ reduces
+the expected nonzero dual mass at any fixed width by a factor at least
+$p_i/2$. Apply this bound successively at the width of interest, and
+use \eqref{eq:firstmass} and width scaling on $\Gamma_0^*$. We obtain
+\begin{align*}
+ \E[\rho_{1/\sigma_i}(\Gamma_i^*)-1]
+  &\le 2^i 2^{(.66+(i-1)/2-.70i)r} \qquad(1\le i\le4),\\
+ \E[\rho_{\sqrt2/\sigma_4}(\Gamma_4^*)-1]
+  &\le 16\cdot 2^{(.66+2-2.8)r}.
+\end{align*}
+Call a chain good if all five nonzero masses are at most
+$\eta=2^{-.01r}$. Markov's inequality bounds the failure probability
+by $46\cdot2^{-.03r}$. We need no test for this event.
+Fix a good chain for the rest of the proof.
+
+\par\smallskip\noindent\textbf{The lists.}\enspace
+At a leaf draw $N_4$ independent samples from
+$\gauss_{\Gamma_4+a,\sigma_4}$ and apply the shell test. By
+\eqref{eq:poisson} the normalizer is
+$(1\pm\eta)\sigma_4^r/\det\Gamma_4$, uniformly over $a$. The two moments
+in \eqref{eq:factorial} follow by counting individual sample indices
+and ordered pairs of distinct indices, respectively.
+
+At an internal node with requested translate $\Gamma_{i-1}+a$, draw a
+fresh uniform $\gamma\in(\frac12\Gamma_i)/\Gamma_i$ using $r$ bits.
+Given $\gamma$, generate the two child lists independently on
+\[
+              \Gamma_i+\gamma,\qquad \Gamma_i+\gamma-a.
+\]
+Sort their entries $x,y$ by the residues of $x-\gamma$ and
+$y-\gamma+a$ in $\Gamma_i/\Gamma_{i-1}$. For every pair with equal
+residues, form $z=x-y$ and retain it if $z\in\mathcal S_{i-1}$.
+This visits precisely the pairs with $z\in\Gamma_{i-1}+a$.
+
+\par\smallskip\noindent\textbf{Averaging the common shift.}\enspace
+For a fixed parent point $z\in\Gamma_{i-1}+a$, each
+$x\in\Gamma_i+\gamma$ determines the other child $x-z$.
+Completing the square and using
+$\det\Gamma_{i-1}=p_i\det\Gamma_i$ gives
+\begin{equation}\label{eq:split}
+ A_i(x)A_i(x-z)=A_{i-1}(z)\det(\Gamma_i)
+                          \phi_{\sigma_i/\sqrt2}(x-z/2).
+\end{equation}
+Thus, before imposing the two child shells, the sum of the comparison
+weights is $A_{i-1}(z)F_\gamma(z)$, where
+\[
+ F_\gamma(z)=\det(\Gamma_i)\sum_{x\in\Gamma_i+\gamma}
+                         \phi_{\sigma_i/\sqrt2}(x-z/2).
+\]
+Averaging over $\gamma$ replaces $\Gamma_i$ by $\Gamma_i/2$ and
+divides the determinant by $2^r$. Its dual is $2\Gamma_i^*$, so
+\eqref{eq:poisson} gives $\E_\gamma F_\gamma(z)=1\pm\eta$.
+
+For two parent points we have to average the product with the
+\emph{same} $\gamma$. In the product of the two Fourier series only
+frequency pairs with $\nu+\nu'\in 2\Gamma_i^*$ survive. Dropping the
+phases gives
+\begin{equation}\label{eq:halfsecond}
+ \E_\gamma F_\gamma(z)F_\gamma(w)
+ \le \sum_{\substack{\nu,\nu'\in\Gamma_i^*\\
+                       \nu+\nu'\in2\Gamma_i^*}}
+     e^{-\pi \sigma_i^2(\|\nu\|^2+\|\nu'\|^2)/2}
+ =\rho_{1/\sigma_i}(\Gamma_i^*)^2\le(1+\eta)^2 .
+\end{equation}
+Indeed, the half-sum and half-difference range bijectively over
+$(\Gamma_i^*)^2$. This explains the choice of half-periods.
+
+\par\smallskip\noindent\textbf{The first moment.}\enspace
+By conditional independence and the inductive first moment upper
+bounds, summing \eqref{eq:split} gives the desired upper bound even
+before testing the parent shell, for every $z\in\Gamma_{i-1}+a$.
+For the lower bound, suppose $z\in\mathcal S_{i-1}$. Under the
+weights in \eqref{eq:split} after averaging over $\gamma$ and
+normalizing, the two children are $Y\pm z/2$ with
+$Y\sim\gauss_{\Gamma_i/2-z/2,\sigma_i/\sqrt2}$.
+For the radial bound we use the exponential moment argument of~\cite[proof of Lemma~2.13]{DRS} with both signs of $h$. For $|h|\le1$,
+\begin{align*}
+ \E e^{h\pi\|Y\|^2/\sigma_i^2}
+    &\le(1+O(\eta))(1-h/2)^{-r/2},\\
+ \E e^{h\pi\ip{Y}{z}/\sigma_i^2}
+    &\le(1+O(\eta))e^{\pi h^2\|z\|^2/(8\sigma_i^2)}.
+\end{align*}
+For the first estimate the new width is $\sigma_i/\sqrt{2-h}$, so the
+dual mass on $\Gamma_i^*$ is evaluated at
+$\sqrt{2-h}/(2\sigma_i)\le1/\sigma_i$. For the second, complete the square
+and apply \eqref{eq:poisson} at the original width.
+
+Since $\pi\|z\|^2/\sigma_i^2=O(r)$, Chernoff bounds with $h$ of either
+sign and $|h|$ a sufficiently small constant times $\tau$ give
+\[
+ \left|\pi\|Y\|^2/\sigma_i^2-r/4\right|\le r\tau/8,\qquad
+ \left|\pi\ip{Y}{z}/\sigma_i^2\right|\le r\tau/8
+\]
+except with probability $\exp(-\Omega(r\tau^2))$. In the normalized
+squared length of either child the term from $z/2$ is
+$e_{i-1}/2\pm\tau/2$. Adding the two remaining terms places both
+children in $\mathcal S_i$. The inductive lower bound now follows
+from \eqref{eq:split}.
+
+\par\smallskip\noindent\textbf{The second factorial moment.}\enspace
+An occurrence at the parent is an ordered pair of child indices.
+The subtraction in \eqref{eq:factorial} discards exactly the case of
+reusing both indices. If both indices change, apply the two child
+factorial moment bounds conditional on $\gamma$. Summing over the
+splittings of $z,w$ and dropping the child shell conditions gives,
+up to the two inductive error factors,
+$A_{i-1}(z)A_{i-1}(w)\E_\gamma F_\gamma(z)F_\gamma(w)$.
+Apply \eqref{eq:halfsecond}.
+
+Suppose instead the left index is shared, with value $x$. The first
+moment on the left and the factorial moment on the right give the sum
+of $A_i(x)A_i(x-z)A_i(x-w)$ over the allowed $x$, up to the same
+error factors. Here we keep the shell constraint on $x-w$. Since
+$w\in\mathcal S_{i-1}$,
+\[
+ \frac{A_i(x-w)}{A_{i-1}(w)}
+   \le N_i^{-1}2^{r(1/2+(e_{i-1}-e_i+2\tau)/b_2)}
+   \le 2^{-.17r}
+\]
+for large $r$. Indeed, $e_{i-1}\le .75b_2+o(1)$, so the exponent
+per coordinate before dividing by $N_i$ is at most
+$1/2+(.75b_2-.5)/(2b_2)+o(1)<.52$, while $\log N_i\ge .70r$.
+We sum the two remaining factors by \eqref{eq:split} and average over
+$\gamma$. If the right index is shared, with value $y$, apply the same
+estimate to $A_i(y+w)/A_{i-1}(w)$. Both arguments apply also to $z=w$
+with distinct parent occurrences. Since the tree has depth four and
+$r\tau^2\ge r^{4/5}$, all relative errors are
+$\exp(-\Omega(r^{4/5}))$.
+
+\par\smallskip\noindent\textbf{Implementing the leaves.}\enspace
+For the requested translate $\Gamma_4+a$ take the rank-$(r+1)$ lattice
+\[
+     D=\{(z+ja,j\sigma_4/2):z\in\Gamma_4,\ j\in\Z\}.
+\]
+Centering the vertical fibers in $D^*$ gives
+$\rho_{\sqrt2/\sigma_4}(D^*)\le (1+\eta)\rho_{1/\sqrt2}(\Z)<5/4$.
+By \eqref{eq:poisson}, a draw from $\gauss_{D,\sigma_4}$ has $j=1$ with
+probability at least
+\[
+ \frac{(1-\eta)e^{-\pi/4}}{2(1+\eta)\rho_{1/\sqrt2}(\Z)}>.2
+\]
+for large $r$. Its first coordinate conditional on this event has the
+desired law. Supply $16N_4$ proposals by the batches of
+Appendix~\ref{sec:sampling}, and take the first $N_4$ hits. In an unlimited
+ideal stream these hits are independent. The probability of a shortage
+in $16N_4$ proposals is $e^{-\Omega(N_4)}$. The total cost of the
+batches is $2^{L_b+o(r)}\poly(\ell)$ since $L_b\ge .70r$, and the
+sum of their coupling and failure probabilities is $o(1)$.
+
+\par\smallskip\noindent\textbf{Work at the internal nodes.}\enspace
+Summing the first moment upper bound before the parent shell test gives
+\eqref{eq:rootwork} at the root. At depth $i>0$ the analogous sum is
+at most $(1+\varepsilon_r)(1+\eta)N_i$ by \eqref{eq:poisson}.
+Sorting and matching cost only a polynomial per record and per pair
+visited, regardless of the index $p_i$. Discard this guess if a nonroot node
+exceeds $2^{L_b+r^{.97}}$ records or pairs. On a good chain Markov's
+inequality bounds the probability of any such overflow by $o(1)$
+since there are only constantly many nodes. We impose the limits on
+all chains and compare with the ideal process up to the first failure.
+The root is limited separately in \cref{sec:cost}.
+\end{proof}
+
+\section{Recovering the projection from two lists}\label{sec:search}
+
+Fix a rounded crossing, a favorable estimate $\mu$ and the corresponding
+bins from \cref{sec:bins}. Each $y\in\mathcal P$ gives a representation
+of $x$ by $u_1=(x+y)/2$ and $u_2=(x-y)/2$. We need just one such
+representation. By \eqref{eq:hits}, the common affine space retains at
+least $2^{h-1}$ of them with high probability. We choose
+the two lists so that each prescribed component has expected multiplicity
+$2^{-h/2+o(r)}$. The positive term that we include in the exponent will
+make the second moment argument work even for $h=0$.
+We then show how to reach a representation in $2^{cr+o(r)}$ extractions
+even when $x$ is not a shortest residual of the quotient.
+
+\subsection{Choosing the two translates and the list sizes}
+
+Write $M_{xy}$ for the sum of the upper endpoints of the bins for $T_x$
+and $T_y$. We first scale both lists by $\sqrt\chi$, where
+\[
+       \chi=\min(1,.75r/M_{xy})
+\]
+and $\chi=1$ when $M_{xy}=0$. This keeps the root energies within the
+range of \cref{lem:tree}. Since $M_{xy}=O(r)$, we have $\chi=\Omega(1)$.
+
+Let $\Lambda=\sqrt\chi\,SH$ and lift binary labels using the corresponding
+basis of $\Lambda$. Given the subspace $W$ of dimension $s_0$ and offset $\lambda_0'$ from
+\cref{sec:bins}, put
+\[
+     \Gamma_0=\Lambda+\tfrac12\widetilde W,\qquad
+     \det\Gamma_0=2^{-s_0}\det\Lambda,\qquad u^2=\pi/2 .
+\]
+The two trees have root translates
+\begin{equation}\label{eq:translates}
+  \Gamma_0+\tfrac12\widetilde{\lambda_0'}-\sqrt\chi(St_H+\mu/2),
+  \qquad
+  \Gamma_0+\tfrac12\widetilde{\lambda_0'}+\sqrt\chi\,\mu/2 .
+\end{equation}
+Indeed, $2(u_1+t_H)$ and $2u_2$ have the same label modulo $2H$.
+If this label lies in $W+\lambda_0'$, the two translates contain,
+respectively,
+\[
+       z_1=\sqrt\chi(Z_1-\mu/2),\qquad z_2=\sqrt\chi(Z_2+\mu/2),
+       \qquad Z_i=Su_i .
+\]
+For every $W$ we have $\Gamma_0^*\subseteq\Lambda^*$. The normalized
+dual blocks are scaled by $1/\sqrt{\chi t_i}$, so \cref{lem:mass} gives
+\[
+   r^{-1}\log\rho_{\sqrt2/u}(\Gamma_0^*)
+   \le U(\pi^2/(4t_{\max}))<.66 ,
+\]
+as required by \eqref{eq:firstmass}.
+
+The squared lengths of the two components satisfy
+\begin{align}
+ \|z_1\|^2+\|z_2\|^2
+   &=\chi\big(b_2(T_x+T_y)-G(Y)/2\big),\nonumber\\
+ \|z_1\|^2-\|z_2\|^2&=\chi\ip{X}{Y-\mu}.\label{eq:balance}
+\end{align}
+Thus \eqref{eq:equalize} gives
+$2\|z_i\|^2=\chi(b_2 M_{xy}-g_+/2)+O(r^{7/8})$
+for either component of a prescribed pair. The Gaussian factor at the
+root is $e^{-2\|z_i\|^2}$. We retain each occurrence independently with
+probability $e^{-\chi g_+/2}$ to make the product of these two factors
+$2^{-\chi M_{xy}+O(r^{7/8})}$ on each side.
+
+For the normalized quotient $K$ of \eqref{eq:det}, put
+\[
+   \xi=-\log\det K,\qquad
+   G_0(v)=\tfrac12\log(\pi/(2s(v))),\qquad
+   G_{\rm vol}=\sum_i n_i G_0(v_i).
+\]
+In particular,
+$\log(u^r/\det\Gamma_0)=s_0+G_{\rm vol}+\xi-(r/2)\log\chi$.
+To compensate for this volume and the preceding Gaussian and retention
+factors, set
+\begin{equation}\label{eq:chi}
+  C_\chi=s_0+G_{\rm vol}+\xi-\tfrac r2\log\chi+\chi M_{xy}-h/2 .
+\end{equation}
+This uses the computed determinant of $K$. For the cost analysis write
+$C=s_0+G_{\rm vol}+\xi+T_x+T_y-h/2$. Then $C_\chi\le C+O(r^{7/8})$.
+Indeed, when $\chi<1$ the function $b M_{xy}-(r/2)\log b$ is increasing
+on $[\chi,1]$, since $\chi M_{xy}=.75r>r/(2b_2)$.
+
+Generate the two trees independently given the affine space and the
+previous choices. In both trees use
+\begin{equation}\label{eq:intensity}
+   \mathfrak b=C_\chi+r^{.96},\qquad
+   e_0=\max\{0,\chi(b_2M_{xy}-g_+/2)/r\}\le .75b_2 .
+\end{equation}
+These parameters are independent of the offset. The root shell accepts
+each prescribed component since $2\|z_i\|^2/r=e_0+O(r^{-1/8})$ and
+$r^{-1/8}=o(\tau)$. Taking the maximum with zero preserves this estimate
+by nonnegativity. Undo the scaling and centering, test the two bins for
+each $Z_i$ and apply the independent retention coins.
+
+\subsection{A representation survives with high probability}
+
+Fix the affine choice and two good chains. For a root value passing
+the deterministic tests on side $i$, write
+\[
+       a_i(z)=N_0^{(i)}\frac{\det\Gamma_0}{u^r}
+                  e^{-2\|z\|^2}e^{-\chi g_+/2}.
+\]
+Both moment bounds in \eqref{eq:factorial} hold with these weights after
+retention. Each distinct pair of occurrences survives with the square
+of the retention probability, even if their values coincide.
+Since $\log N_0^{(i)}=\mathfrak b+O(1)$, the calculation above gives
+\begin{equation}\label{eq:means}
+          \log a_i(z_i)=-h/2+r^{.96}+O(r^{7/8})
+\end{equation}
+for every prescribed pair whose label is included.
+
+Suppose \eqref{eq:hits} holds. Sum over the corresponding partners $y$,
+writing $a_y,b_y$ for the two weights and $N_y,M_y$ for the two
+multiplicities. Let
+\[
+  Z=\sum_y N_y M_y,\qquad
+  M_0=\sum_y a_y b_y\ge 2^{2r^{.96}-O(r^{7/8})}.
+\]
+By conditional independence, $\E Z=(1+O(\varepsilon_r))M_0$.
+Distinct partners give distinct components on each side. Consequently
+\[
+   \E[N_yN_{y'}]\le (1+\varepsilon_r)
+             \big(a_y a_{y'}+\ind_{y=y'}a_y\big),
+\]
+and the same bound holds for $M_y,M_{y'}$ with weights $b_y,b_{y'}$.
+Multiply these bounds and sum over $y,y'$ to obtain
+\[
+   \E Z^2\le (1+O(\varepsilon_r))M_0^2+
+                    O(1+\max_y a_y+\max_y b_y)M_0 .
+\]
+By \eqref{eq:means} the second term divided by $M_0^2$ is at most
+$2^{-r^{.96}+O(r^{7/8})}$, even for $h=0$. Hence $\Pr[Z=0]=o(1)$
+by the second moment bound. We can now remove duplicates from each
+list without losing any representation.
+
+\subsection{Enumerating the pairs in order}
+
+Match $2(u_1+t_H)$ and $2u_2$ modulo $2H$. Each match gives two
+residuals $x'=u_1+u_2$ and $y'=u_1-u_2$ in $H-t_H$. By the
+parallelogram identity their key is
+\begin{equation}\label{eq:key}
+ E_\lambda(x')+E_\lambda(y')=2E_\lambda(u_1)+2E_\lambda(u_2).
+\end{equation}
+We evaluate this rational form on the original components, before
+centering and scaling. We use the ordered pair-sum enumeration of
+Schroeppel and Shamir~\cite{SS}. Within each label, sort the second list by
+$E_\lambda(u_2)$. Each entry of the first list now defines one sorted
+row. Merge all rows with a min-heap, returning both residuals at each
+extraction.
+
+Call a pair early if its key is at most
+$\max_{y\in\mathcal P}(E_\lambda(x)+E_\lambda(y))$.
+This threshold is for the analysis only. By \eqref{eq:partition} and
+\eqref{eq:mh}, every early pair has relative weight product
+\[
+   \exp\big(E_\lambda(x)-(E_\lambda(x')+E_\lambda(y'))/2\big)
+   \ge 2^{cr-m-O(r^{7/8}+\log r)} .
+\]
+The sum of these products over all ordered residual pairs is
+$Z_H^2=2^{2cr+O(1)}$. Thus at most $2^{cr+m+O(r^{7/8}+\log r)}$
+ordered pairs are early, including all ties.
+
+Each such pair fixes its components and their common label. If the
+components pass their separate bins, then
+\begin{equation}\label{eq:other}
+    T_{x'}+T_{y'}=M_{xy}+O(r^{7/8}),\qquad G(Sy')\le g_+ .
+\end{equation}
+The first assertion follows by adding the two binned values of
+$\|Z_i\|^2$ and using the parallelogram identity. The second follows
+from the bins for $\ip{\mu}{Z_i}$. Substituting in the sum in
+\eqref{eq:balance} gives
+\begin{equation}\label{eq:upperpair}
+      a_1(z_1)a_2(z_2)\le 2^{-h+2r^{.96}+O(r^{7/8})}.
+\end{equation}
+
+For the work bounds let $\mathcal E$ denote the event that both chains
+are good. We average over the full affine choice, without conditioning
+on \eqref{eq:hits}. Given the affine space and good chains, the expected
+number of occurrences of any fixed pair is bounded by
+$(1+\varepsilon_r)^2$ times \eqref{eq:upperpair} if its label is
+included, and is zero otherwise. The bound is uniform in the chains.
+We can therefore drop the indicator of $\mathcal E$ on the upper bound
+and use the unconditional inclusion probability $2^{s_0-r}$.
+If $N_{\rm early}$ counts early extractions, deduplication only decreases the count,
+so
+\begin{equation}\label{eq:heap}
+ \E[\ind_{\mathcal E}N_{\rm early}]
+ \le 2^{cr+m+s_0-r-h+2r^{.96}+O(r^{7/8}+\log r)}
+ \le 2^{cr+2r^{.96}+O(r^{.94})}.
+\end{equation}
+Here $s_0=r+h-m+O(r^{.94})$. Markov's inequality gives
+$\Pr[\mathcal E\text{ and }N_{\rm early}>2^{cr+r^{.98}}]=o(1)$.
+If a representation survives and $N_{\rm early}$ is at most the cap, the search
+returns $x$ among its candidates regardless of the order of ties.
+
+\subsection{Work at the roots}
+
+It remains to count the pairs visited at the two roots before any
+tests or retention. For fixed $W$ the uniform offset selects each coset
+of $\Gamma_0$ in $\tfrac12\Lambda$ with the same probability. Hence
+for either shift $w$ in \eqref{eq:translates} after removing the offset,
+\begin{align}
+ \E_{\lambda_0'}\frac{\det\Gamma_0}{u^r}
+        \rho_u(\Gamma_0+\widetilde{\lambda_0'}/2+w)
+ &=\frac{\det\Lambda}{(2u)^r}\rho_{2u}(\Lambda+2w)\nonumber\\
+ &\le \rho_{1/(2u)}(\Lambda^*)\le 2^{Q_0 r},
+ \qquad Q_0=U(2\pi^2/t_{\max})<.002703 .\label{eq:rootavg}
+\end{align}
+The inequalities follow from \eqref{eq:poisson} and \cref{lem:mass}.
+For either root let $N_{\rm root}$ count all pairs visited. Apply
+\eqref{eq:rootwork} for fixed good chains and use
+$N_0^{(i)}=2^{\mathfrak b+O(1)}$. Dropping the good-chain indicator
+on this upper bound before averaging the offset gives
+$\E[\ind_{\mathcal E}N_{\rm root}]\le 2^{\mathfrak b+Q_0r+O(1)}$.
+We bound this exponent in \cref{sec:cost}.
+
+\section{The cost of recovering one projection}\label{sec:cost}
+
+The heap returns at most $2^{cr+o(r)}$ candidates for each guess.
+We next bound the work needed to produce its two input lists. This
+work is incurred once at the current node of rank $N=r+l$.
+
+\begin{lemma}\label[lemma]{lem:localcharge}
+At a rounded crossing, fix a favorable center and the corresponding
+bins and integers $m,h$. The parameters of \eqref{eq:intensity} satisfy
+\[
+   \mathfrak b+Q_0r
+    \le 0.775851r+0.66l+r^{.96}+O(r^{.94}).
+\]
+With probability $1-o(1)$ over the affine choice and the trees, the
+algorithm recovers $x$ within $2^{cN+o(r)}\poly(\ell)$ time, including
+the cost of the two lists.
+\end{lemma}
+\begin{proof}
+Use $s_0\le r+h-m+O(r^{.94})$ and substitute \eqref{eq:mh} in
+\eqref{eq:chi}. For any $y\in\mathcal P$ we obtain
+\begin{align*}
+ C_\chi
+ &\le r-m+h/2+G_{\rm vol}+\xi_0r+T_x+T_y+O(r^{.94})\\
+ &\le (1-c)r+G_{\rm vol}+\xi_0r+2T_x-D_y+h/2+O(r^{.94})\\
+ &\le (1-c)r+G_{\rm vol}+\xi_0r+2T_x+J_H/2+\delta+O(r^{.94}).
+\end{align*}
+The first substitution eliminates $T_y$. The bound on one parity
+class then cancels $D_y$, including when it is negative. Define
+\begin{equation}\label{eq:price}
+  C_1(v)=1-c+G_0(v)+\xi_0+2X(v)+J(v)/2 .
+\end{equation}
+For the analysis evaluate the functions at the true crossing and
+replace $v_i>V$ by $V$. This preserves $G_0,X,J$ above $V$.
+The rounding of $\lambda$ changes $G_{\rm vol}$ by $O(r/n^2)$.
+The true value of $J_H$ still bounds the rounded parity sum since
+$Q(y)-Q_*\ge0$ and the parameter was rounded upwards.
+By \eqref{eq:debt} and \eqref{eq:profit},
+\begin{equation}\label{eq:costc}
+ C_\chi\le \sum_{i\in H}n_i C_1(v_i)+(1+2\kappa)\delta_D+O(r^{.94}).
+\end{equation}
+On $[\vmin,V]$ the bounds proved below are
+\[
+  C_1(v)+Q_0<0.775851,\qquad D_{\max}(v)<0.358768<0.382 .
+\]
+Since $(1+2\kappa)\cdot0.382<0.66$, this proves the first assertion.
+
+For each root, the expectation of $\ind_{\mathcal E}N_{\rm root}$ in \cref{sec:search}
+is at most $2^{\mathfrak b+Q_0r+O(1)}$. Markov's inequality therefore
+bounds the probability of a good chain pair and more than
+$2^{cN+r^{.98}}$ visits at either root by $o(1)$. Also
+$L_b=\lceil\max(0.70r,\mathfrak b)\rceil$ satisfies
+$L_b+r^{.97}\le cN+r^{.98}$ for large $r$. Use \cref{lem:tree}
+below the roots and \eqref{eq:heap} for the heap. A union bound with
+the probabilities of losing the prescribed labels, a bad chain or a
+missing match proves the claim. The preliminary sampling for the
+center costs at most $2^{.77N+o(r)}\poly(\ell)$.
+\end{proof}
+
+\subsection{Verifying the scalar bounds}
+
+The following interval test is implemented in the accompanying file \texttt{Verify\_CVP\_0776.py}.\footnote{For the Python verification script, updates to this paper, and follow-up papers, see our \href{https://github.com/SDUciphermind/CiphermindCryptanalysis/tree/main/PQC/exact-euclidean-cvp}{GitHub repository}.}
+The functions $U$, $J$ and $\func$ are decreasing by \eqref{eq:U} and
+\eqref{eq:L}. In particular, all the subtracted $U$ terms in
+\eqref{eq:L} increase as the argument of $\func$ increases.
+
+Start with $[1.05,1.91]$ and $[1.91,5.5]$. On a closed interval
+$[u,w]$ form the upper bounds
+\begin{align*}
+  \widehat\alpha&=b_2(c-\func(a(w)))_+/a(u),&
+  \widehat X&=\frac{\kappa w A+(s(w)-\kappa u)_+\widehat\alpha}{2b_2},\\
+  \widehat D&=\frac{wA}{2b_2}-\frac{c-\func(a(u))}{2},&
+  \widehat C&=1-c+G_0(u)+\xi_0+2\widehat X+J(u)/2.
+\end{align*}
+These follow by monotonicity of the factors and $s(v)\ge\kappa v$
+on this range. Bisect unless $\widehat C+Q_0<c-0.00012$ and
+$\widehat D<0.382$. The test stops after at most ten bisections
+along any path, with 91 intervals. \Cref{tab:cert} gives the resulting
+bounds and the constants used in the sampling steps.
+
+\begin{table}[ht]
+\makeatletter
+\long\def\@makecaption#1#2{\par\centering\small\textbf{#1.}\enspace#2\par\smallskip}
+\makeatother
+\centering\small
+\caption{Outward bounds for the choice $c=0.776$.}\label{tab:cert}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Bound \\ \midrule
+Lower bound on $\func(1.05)$ & $0.785800$\\
+Initial dual mass exponent $U(\pi^2/(4t_{\max}))$ & $<0.654422$\\
+Dual mass exponent for the pilot $U(\pi^2/(t_{\max}+1))$ & $<0.166699$\\
+Pilot exponent $\frac12\log\pi+0.17+\xi_0-c+(t_{\max}+1)A/(2b_2)$ & $<0.744560$\\
+Offset contribution $Q_0$ & $<0.002703$\\
+Maximum of $\widehat D$ & $<0.358768$\\
+Maximum of $\widehat C+Q_0$ & $<0.775851$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Round outwards to multiples of $10^{-24}$. Enclose $\pi$ by the
+alternating arctangent series in Machin's formula
+$16\arctan(1/5)-4\arctan(1/239)$ using 26 and 27 terms. To evaluate
+$\ln y$, reduce by powers of two to $1\le y\le2$. With $z=(y-1)/(y+1)$,
+the first 27 terms of $2\operatorname{arctanh}z$ leave an error at most
+$2z^{55}/(55(1-z^2))<10^{-24}$. For $0\le y<60$ enclose $e^{-y/128}$
+by the Taylor polynomials of degrees 24 and 25 and square seven times.
+For $y\ge60$ use $0\le e^{-y}<10^{-24}$. These enclosures apply
+also to intervals straddling a branch of a maximum in \eqref{eq:U}.
+
+\section{The recursive search}\label{sec:algorithm}
+
+The search uses two orders on the same quotient. The crossing parameter
+determines which points the lists produce. The entry parameter determines
+which of these points to lift. We merge the lists over all crossing
+parameters before we decide where to recurse. Thus only the number of
+entry parameters affects the branching factor.
+
+\subsection{Recursing on a prefix}
+
+Compute the flag once. Write $\B R$ for its adapted basis, with $R$
+unimodular. A call fixes some final blocks of coefficients in this basis
+and leaves a prefix of rank $N$. To obtain its target, subtract the fixed
+columns with their coefficients from the perturbed target and project
+onto the prefix span. For a suffix $H$ of this prefix, the projected
+columns in $H$ are independent. Each quotient point therefore specifies
+exactly the next $r=\rk H$ integer coefficients. Once they are fixed,
+the remaining problem has rank $l=N-r$.
+
+Set $s_*=\lceil n^{1/3}\rceil$ using the original rank $n$. We try
+every suffix with $r\ge s_*$. A nonempty shorter suffix is
+\emph{admissible} if there is a group of consecutive blocks $I$
+immediately preceding it such that
+\[
+       \rk I+r\ge s_*, \qquad
+       q_{\rm last}(I)/q_{\rm first}(I)\le V/\vmin .
+\]
+Both tests use only the flag. By \cref{lem:entry}, the first suffix of
+rank below $s_*$ reached by removing a group in \cref{sec:cut} is
+admissible. We stop the analysis at this first short suffix and
+enumerate candidates there directly. The restriction on $I$ will also
+bound the recursion depth on unsuccessful branches.
+
+\paragraph{Enumeration in small rank.}
+For any rational positive definite quadratic form at rank $r$, we can
+find the first $K=2^{O(r)}$ points of a lattice translate in increasing
+order of cost in $2^{O(r^2)}\poly(\ell)$ time. In an LLL-reduced
+basis~\cite{LLL} write $a_i$ for the Gram--Schmidt lengths, so
+$a_{i+1}^2\ge a_i^2/2$. Fix the coefficients above index $j$. Rounding
+in reverse order on the prefix, then adding any of $0,\ldots,K-1$
+copies of the first vector, gives $K$ completions with residual prefix
+norm at most
+\[
+                   \tfrac12\sqrt{\textstyle\sum_{i\le j}a_i^2}+Ka_1.
+\]
+Every point among the first $K$ satisfies this bound for its own
+suffix. Otherwise those $K$ completions would all precede it.
+Backward enumeration can therefore use this radius at step $j$,
+rounded up by at most a factor two using rational squared lengths.
+Its ratio to $a_j$ is $2^{O(r)}$, so at most this many integers need
+be tried at each step. The triangular equations add only polynomially
+many bits to the coefficients. Sort the resulting candidates by exact
+cost and break ties arbitrarily.
+
+\subsection{The two procedures}
+
+Start with the zero vector as the best candidate. Whenever a complete
+coefficient vector $u$ is obtained, check its integrality, recover
+$\z=Ru$, and compare $\B\z$ with the best candidate using the original
+squared distance. Retain the better one.
+
+\paragraph{Preparing the input.}
+Project and perturb the target as in \cref{sec:setup}. At bounded
+original rank use direct enumeration. Otherwise run \cref{lem:flag}
+and check the unimodular basis, the block ranks, the ordered scale
+indices, the block determinant bounds in \eqref{eq:det} and the bit length bounds. If these tests fail return the
+zero candidate. The algorithm does not test the lower bounds on
+$\tau$. Call $\operatorname{Visit}$ with no coefficients fixed and
+return the best pair $(\z,\B\z)$.
+
+\paragraph{Algorithm 1. Recursive search $\operatorname{Visit}$ with a fixed suffix.}
+\begin{enumerate}
+\item If $N<s_*$, complete the prefix optimally for the perturbed
+target by direct enumeration, evaluate this answer and return.
+\item For each suffix $H$ of rank at least $s_*$, call
+$\operatorname{Lists}(H,\lambda)$ for every crossing grid point
+of \cref{sec:cut}. Form a single set of quotient points for $H$,
+removing duplicates by their integer coefficients. If $l=0$,
+evaluate every point in this set as a complete answer.
+\item For each proper suffix $H$ of rank at least $s_*$ or admissible
+smaller rank, try every entry grid point $\lambda_{\rm in}$.
+In order of increasing $E_{\lambda_{\rm in}}$, take up to
+$2^{\lceil cr\rceil+2}$ points from the set in Step~2.
+For $r<s_*$ enumerate this many points directly in the quotient
+under the same order.
+\item For each point selected in Step~3, fix its $r$ coefficients.
+If they pass the height test in \cref{sec:bits}, call
+$\operatorname{Visit}$ on the remaining prefix.
+\end{enumerate}
+
+\newpage\paragraph{Algorithm 2. Quotient candidates $\operatorname{Lists}(H,\lambda)$.}
+Compute the quadratic forms in \eqref{eq:twoenergies}. Perform
+$2^{\lceil r^{.8}\rceil}$ independent attempts as follows and return
+the union of the recorded endpoints.
+\begin{enumerate}
+\item Draw a fresh pilot extension and use $\lceil\sqrt r\rceil$
+blocks of proposals as in \cref{sec:partners}. Compute $\mu$ from
+the selected points. Abandon this attempt if a block has zero weight
+or if $\|\mu\|>6\sqrt r$.
+\item Try all bins in \cref{sec:bins} and all integers
+$0\le h\le m\le50r$ with $m-h\le r$. Compute $s_0,g_+,M_{xy}$ and
+the parameters in \eqref{eq:chi} and \eqref{eq:intensity}. Perform
+the next two steps separately for each guess.
+\item Choose a common random affine space of labels. On the two
+translates in \eqref{eq:translates}, generate the lists of
+\cref{lem:tree} with independent chains and independent randomness.
+Apply the component tests and retention coins of \cref{sec:search}
+and then remove duplicates on each side.
+\item Merge rows within the common labels using the single heap
+with key \eqref{eq:key}. Extract at most $2^{\lceil cr+r^{.98}\rceil}$
+pairs. For each, record the two legal quotient endpoints.
+\end{enumerate}
+
+\subsection{Implementation and stopping rules}\label{sec:bits}
+
+\paragraph{Separate limits for each guess.}
+Reject guesses with $M_{xy}\notin[0,25r]$ or $|\mathfrak b|>100r$.
+Before constructing the trees check that
+\[
+           L_b+ r^{.97}\le cN+r^{.98}.
+\]
+Limit each nonroot list and join to $2^{\lceil L_b+r^{.97}\rceil}$
+records or pairs and each root join, before filtering, to
+$2^{\lceil cN+r^{.98}\rceil}$ pairs. The pilot uses the block sizes
+in \cref{sec:partners}. For integer counts round the exponents up to integers. Fixed rational
+powers can be rounded by integer root extraction. For logarithmic
+parameters round upper approximations, losing at most two bits.
+Each limit is checked before exceeding it. A failed guess is discarded
+without affecting any other guess or erasing previous answers.
+In particular, a shortage or an overflow in either tree only ends the current guess. We continue with the next guess for the same center.
+
+\paragraph{Exact coordinates.}
+Let $H_{\rm in}$ denote the coefficient bound of \cref{sec:setup}.
+Reject any adapted coefficient larger in absolute value than
+$H_{\rm in}\|R^{-1}\|_\infty$, using the maximum absolute row sum.
+This retains the perturbed optimum. Recompute every target from the
+fixed input and the accepted coefficients, so its bit length is bounded
+by one polynomial in $\ell$ throughout the recursion.
+
+All projectors, energies used for sorting, and tests of lattice
+membership and parity use rational arithmetic. To multiply a squared
+norm by $a/b>0$, expand the positive integer $ab$ in binary. Each even
+power of two is a square and each odd power is a sum of two squares.
+Thus $ab=\sum_j c_j^2$ with integers $c_j$, and $a/b=\sum_j(c_j/b)^2$. Use these rational factors on orthogonal
+copies of the vector. This realizes $S$, the subsequent scaling by
+$\sqrt\chi$ and the auxiliary heights in polynomial ambient dimension
+with unchanged intrinsic ranks. The components of a candidate can be
+recovered by rational left inverses. During sampling we keep integer
+coordinates and impose polynomial bit limits. The initial rounding
+errors in Appendix~\ref{sec:sampling} are bounded by polynomially many widths,
+whose logarithms are polynomially bounded. The triangular rounding
+recurrence and the subsequent polynomially many basis changes and
+additions on each record's path therefore require only polynomially
+many bits.
+
+\paragraph{Precision.}
+Use rational bin endpoints and round bounds outward. All geometric
+component tests can be made exact. Approximate $b_2$, $\pi$ and the
+logarithms of rational squared determinants by range reduction and
+power series. Polynomially many bits suffice for absolute error
+$2^{-r^3}$ in the bounded parameters, allowing guard bits for the
+sizes of the inputs. Approximate squared widths to the same relative
+precision, keeping successive ratios in a tree exactly two.
+The centered mass bounds change by a factor $1+O(r2^{-r^3})$ by
+width scaling. All strict inequalities used to choose the widths
+have room for this change. Shell endpoints can be rounded outward
+by $o(\tau)$, since the two child tests in \cref{lem:tree} have
+slack of order $\tau$.
+
+For the pilot discard proposals with
+$\sum_i(t_i+1)B_i(y)/2>100r$. This retains all $T_y\le20r$, and
+the omitted Gibbs probability at the rounded crossing is exponentially
+small by \cref{sec:cut}. Indeed, replacing $W_y$ by $W_y\ind_{y\in R}$ for the retained
+set $R$ multiplies its mean by the Gibbs probability of $R$.
+The same variance estimate therefore applies to the conditional Gibbs
+law on $R$. On retained points the relative change of
+each unnormalized Gaussian weight is $O(r2^{-r^3})$. Subtract the least observed
+$R_y$ exactly before exponentiating. Dropping differences above $40r$
+costs at most $2^{5.77r+O(1)}e^{-20r}$ in relative total weight
+since the largest remaining weight is one. Thus on a nonempty block
+we can sample the weighted choice with exponentially small additional
+error.
+
+Sample a uniform binary subspace by drawing a full row rank matrix.
+The probability of full row rank is at least
+$\prod_{j\ge1}(1-2^{-j})>1/4$, so $O(r^3)$ trials suffice.
+Use capped binary rejection for finite uniform choices and $O(r^4)$
+guard bits for coins on the bounded shells. The bound on
+$|\mathfrak b|$ and the nonroot limits imply that even the Cartesian
+product of the two lists entering a root join has size $2^{O(r)}$,
+regardless of $l$. There are therefore at most $2^{O(r)}$ random draws per guess,
+independently of the bit length of the input. A draw may use
+polynomially many random bits.
+The batch couplings and shortages in Appendix~\ref{sec:sampling} and the
+rounding of the random choices together cost exponentially small
+probability for the required guess on good extensions. The arithmetic
+cost per record is polynomial in $\ell$.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+\paragraph{Following one optimum.}
+Fix a valid flag, and suppose the fixed coefficients agree with the
+unique perturbed optimum. Follow the scan of \cref{sec:cut} until
+the first crossing or the first entry to rank below $s_*$.
+In the latter case the suffix is admissible and the rounded entry
+rank bound retains the projection by direct enumeration.
+
+At a crossing, consider only its rounded grid point. A good pilot
+direction occurs with probability at least $3/4$. Given that direction,
+a favorable mean occurs with probability at least
+$2^{-O(\sqrt r\log r)}$ by \cref{sec:partners}, even after the
+exponentially small pilot error. For each favorable mean, fix one
+corresponding choice of bins and integers $m,h$ in the analysis.
+The program tries this choice. By \cref{lem:localcharge}, it passes
+the deterministic limits for large $r$. Indeed $M_{xy}\le(1.14+20)r+o(r)$
+and \eqref{eq:chi} gives $|\mathfrak b|<100r$ from $h\le50r$,
+$\chi\ge .75/25$ and \eqref{eq:det}. The common affine space
+retains enough partners and the two chains are good with probability
+$1-o(1)$. On these choices the conditional miss probability is $o(1)$.
+To account for overflows, apply \eqref{eq:rootavg} and \eqref{eq:heap} with the
+unrestricted affine choice and charge failures on good chains.
+Together with \cref{lem:tree} and the implementation errors, this
+costs $o(1)$ conditional on the favorable mean. In particular, we
+need no independence between a successful match and a short list.
+
+The repetitions reduce the probability of missing the projected
+optimum to at most $1/(100n)$ for all sufficiently large $n$, since
+$r\ge s_*$. If $l=0$, this point completes the solution.
+Otherwise the rounded entry rank bound counts all quotient points
+up to and including ties with the projection. Additional points
+from other guesses cannot displace it. Thus one child agrees with
+the optimum on all fixed coefficients. Conditional on the history
+up to this child's invocation, its fresh coins give the same success
+guarantee. A union bound on the first failure along this one path of
+at most $n$ calls costs at most $.01$. Including the $.005$ failure
+probability of \cref{lem:flag} leaves success probability above $.9$.
+All thresholds here are absolute, by the polynomial bin counts,
+the fixed margins in \cref{sec:cost} and the tail bounds above.
+Direct enumeration on the finite initial range gives a uniform
+algorithm.
+
+\paragraph{Counting all calls.}
+Strict scale spacing bounds the number of blocks in any admissibility
+witness $I$ by the constant
+\[
+       K_*=1+\left\lceil\frac{\ln(V/\vmin)}{2\ln\sigma}\right\rceil .
+\]
+Consider any $K_*+1$ consecutive edges of a recursion path.
+If the first fixes $r\ge s_*$ coordinates, the segment already
+fixes at least $s_*$. Otherwise the next $K_*$ edges together remove
+the whole group $I$ immediately below that short suffix, since each
+edge takes at least one entire block. Again at least $s_*$ coordinates
+are fixed. Hence the depth is $O(n^{2/3})$ even on incorrect guesses.
+
+Give each rank-$N$ node weight $2^{cN}$. For any fixed proper suffix,
+the $O(n^2)$ entry guesses give at most $O(n^2)2^{cr+O(1)}$ children
+of rank $N-r$. There are at most $n$ suffixes. The total weight thus
+grows by at most a polynomial in $n$ per level, giving total weight
+at most
+\[
+             2^{cn+O(n^{2/3}\log n)} .
+\]
+In particular, the factor $\poly(\ell)$ from the crossing grid occurs
+only in the local work. By the separate limits, the repetitions and
+\cref{lem:localcharge}, this work at a node is at most
+$2^{cN+o(n)}\poly(\ell)$ on every execution. Sorting the combined
+lists incurs only a further polynomial factor. Direct enumeration
+costs $2^{O(s_*^2)}\poly(\ell)=2^{o(n)}\poly(\ell)$ per call or
+entry guess. Multiplying the total weight by the uniform overhead
+and including preprocessing gives $2^{cn+o(n)}\poly(\ell)$ time.
+The same bound holds for bit space, and all addresses fit in
+$O(n+\log(\ell+2))$ bits.\hfill$\square$
+
+\paragraph{AI usage.}
+GPT-6.3 Astra proposed the main ideas behind the initial version of our algorithm.
+The first analysis gave a running time of $2^{cn+o(n)}\poly(\ell)$ for a constant $c<1$, but the gap $1-c$ was extremely small.
+We gave Astra our notes on the change of metric in~\cite{JWWZ} and suggested adapting this technique to CVP.
+In Appendix~\ref{sec:flag}, we use it to construct the flag of sublattices.
+We also asked Astra to explore decompositions of a closest vector into more than two summands and efficient ways to merge the resulting lists.
+With Astra's assistance, we reduced $c$ in stages to $0.776$.
+
+\begin{thebibliography}{HKKL26}
+\raggedright
+\small
+\setlength{\itemsep}{5.4pt}
+\item[]\hspace*{-\leftmargin}\emph{All numbering refers to the linked full versions where available.}
+\bibitem[AK25]{AK}
+A. Abboud and R. Kumar. \href{https://doi.org/10.1137/1.9781611978315.39}{\textit{On beating $2^n$ for the closest vector problem}}.
+SOSA 2025, pp.~517--532. Full version \arxiv{2501.03688v1}.
+
+\bibitem[ABGS21]{ABGS}
+D. Aggarwal, H. Bennett, A. Golovnev, and N. Stephens-Davidowitz. \href{https://doi.org/10.1137/1.9781611976465.109}{\textit{Fine-grained hardness of CVP(P)---everything that we can prove (and nothing else)}}.
+SODA 2021, pp.~1816--1835.
+
+\bibitem[ADRS15]{ADRS}
+D. Aggarwal, D. Dadush, O. Regev, and N. Stephens-Davidowitz. \href{https://doi.org/10.1145/2746539.2746606}{\textit{Solving the shortest vector problem in $2^n$ time via discrete Gaussian sampling}}.
+STOC 2015, pp.~733--742. Full version \arxiv{1412.7994v5}.
+
+\bibitem[ADS15]{ADS}
+D. Aggarwal, D. Dadush, and N. Stephens-Davidowitz. \href{https://doi.org/10.1109/FOCS.2015.41}{\textit{Solving the closest vector problem in $2^n$ time---the discrete Gaussian strikes again!}}
+FOCS 2015, pp.~563--582. Full version \arxiv{1504.01995v2}.
+
+\bibitem[AKS04]{AKS}
+M. Agrawal, N. Kayal, and N. Saxena. \href{https://doi.org/10.4007/annals.2004.160.781}{\textit{PRIMES is in P}}.
+Annals of Mathematics 160(2), 781--793, 2004. \href{https://doi.org/10.4007/annals.2019.189.1.6}{Errata}, 189(1), 317--318, 2019.
+
+\bibitem[Ban93]{Ban}
+W. Banaszczyk. \href{https://doi.org/10.1007/BF01445125}{\textit{New bounds in some transference theorems in the geometry of numbers}}.
+Mathematische Annalen 296, 625--635, 1993.
+
+\bibitem[BGS17]{BGS}
+H. Bennett, A. Golovnev, and N. Stephens-Davidowitz. \href{https://doi.org/10.1109/FOCS.2017.11}{\textit{On the quantitative hardness of CVP}}.
+FOCS 2017, pp.~13--24.
+
+\bibitem[Dad19]{Dad}
+D. Dadush. \href{https://doi.org/10.1145/3313276.3316397}{\textit{On approximating the covering radius and finding dense lattice subspaces}}.
+STOC 2019, pp.~1021--1026. \href{https://homepages.cwi.nl/~dadush/papers/voronoi-slice.pdf}{Full version}.
+
+\bibitem[DRS14]{DRS}
+D. Dadush, O. Regev, and N. Stephens-Davidowitz. \href{https://doi.org/10.1109/CCC.2014.18}{\textit{On the closest vector problem with a distance guarantee}}.
+CCC 2014, pp.~98--109. Full version \arxiv{1409.8063v2}.
+
+\bibitem[EK20]{EK}
+T. Espitau and P. Kirchner. \href{https://doi.org/10.2140/obs.2020.4.251}{\textit{The nearest-colattice algorithm: time-approximation tradeoff for approx-CVP}}.
+ANTS XIV 2020, vol.~4 of The Open Book Series, pp.~251--266. Full version \arxiv{2006.05660v2}.
+
+\bibitem[GHH26]{GHH}
+Y. Gao, X. Han, and H. Hu. \href{https://eprint.iacr.org/2026/2690}{\textit{Gaussian difference dynamics: breaking the $2^{n/2}$ barrier for the shortest vector problem and discrete Gaussian sampling}}.
+Cryptology ePrint Archive, Paper~2026/2690.
+
+\bibitem[GPV08]{GPV}
+C. Gentry, C. Peikert, and V. Vaikuntanathan. \href{https://doi.org/10.1145/1374376.1374407}{\textit{Trapdoors for hard lattices and new cryptographic constructions}}.
+STOC 2008, pp.~197--206. \href{https://www.cs.toronto.edu/~vinodv/GentryPeikertV-STOC2008.pdf}{Full version}.
+
+\bibitem[Gra84]{Gra}
+D. R. Grayson. \href{https://doi.org/10.1007/BF02566369}{\textit{Reduction theory using semistability}}.
+Commentarii Mathematici Helvetici 59, 600--634, 1984.
+
+\bibitem[Hha26]{Hha}
+M. Hhan. \href{https://arxiv.org/abs/2609.02764v1}{\textit{Finding a shortest vector and more in $2^{n/2+o(n)}$ time using $q$-ary coset difference tree}}.
+\arxiv{2609.02764v1}, 2026.
+
+\bibitem[HKKL26]{HKKL}
+M. Hhan, J. Kim, S. Kim, and T. Laarhoven. \href{https://eprint.iacr.org/2026/2761}{\textit{Superlattice methods for the shortest vector problem and discrete Gaussian sampling}}.
+Cryptology ePrint Archive, Paper~2026/2761.
+
+\bibitem[JWWZ26]{JWWZ}
+K. Jiang, A. Wang, X. Wang, and Z. Zhang. \href{https://kaijie-jiang.github.io/Minimum_Normalized_Determinant_Revised.pdf}{\textit{A single-exponential time algorithm for the densest sublattice problem of unrestricted rank}}.
+Manuscript, 16 December 2026.
+
+\bibitem[Kan87]{Kan}
+R. Kannan. \href{https://doi.org/10.1287/moor.12.3.415}{\textit{Minkowski's convex body theorem and integer programming}}.
+Mathematics of Operations Research 12(3), 415--440, 1987.
+
+\bibitem[KB79]{KB}
+R. Kannan and A. Bachem. \href{https://doi.org/10.1137/0208040}{\textit{Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix}}.
+SIAM Journal on Computing 8(4), 499--507, 1979.
+
+\bibitem[Kim26]{Kim}
+J. Kim. \href{https://arxiv.org/abs/2608.03220v1}{\textit{One discrete Gaussian sample in $2^{n/2+o(n)}$ time}}.
+\arxiv{2608.03220v1}, 2026.
+
+\bibitem[Kle00]{Klein}
+P. N. Klein. \href{https://cs.brown.edu/research/pubs/pdfs/2000/Klein-2000-FCL.pdf}{\textit{Finding the closest lattice vector when it's unusually close}}.
+SODA 2000, pp.~937--941.
+
+\bibitem[Laa26]{Laa}
+T. Laarhoven. \href{https://hexagonmath.org/2612.01886v2}{\textit{The Shapira--Weiss conjecture holds for all dimensions $n\le 10^5$}}.
+Hexagon~2612.01886v2, 14 December 2026.
+
+\bibitem[LLL82]{LLL}
+A. K. Lenstra, H. W. Lenstra, Jr., and L. Lov{\'a}sz. \href{https://doi.org/10.1007/BF01457454}{\textit{Factoring polynomials with rational coefficients}}.
+Mathematische Annalen 261(4), 515--534, 1982.
+
+\bibitem[MV13]{MV}
+D. Micciancio and P. Voulgaris. \href{https://doi.org/10.1137/100811970}{\textit{A deterministic single exponential time algorithm for most lattice problems based on Voronoi cell computations}}.
+SIAM Journal on Computing 42(3), 1364--1391, 2013. \href{https://cseweb.ucsd.edu/~pvoulgar/files/voronoi_full.pdf}{Full version}.
+
+\bibitem[RS17]{RS}
+O. Regev and N. Stephens-Davidowitz. \href{https://doi.org/10.1137/15M1052226}{\textit{An inequality for Gaussians on lattices}}.
+SIAM Journal on Discrete Mathematics 31(2), 749--757, 2017. Full version \arxiv{1502.04796v3}.
+
+\bibitem[RSD24]{RSD}
+O. Regev and N. Stephens-Davidowitz. \href{https://doi.org/10.4007/annals.2024.199.1.1}{\textit{A reverse Minkowski theorem}}.
+Annals of Mathematics 199(1), 1--49, 2024. Full version \arxiv{1611.05979v6}.
+
+\bibitem[SS81]{SS}
+R. Schroeppel and A. Shamir. \href{https://doi.org/10.1137/0210033}{\textit{A $T=O(2^{n/2})$, $S=O(2^{n/4})$ algorithm for certain NP-complete problems}}.
+SIAM Journal on Computing 10(3), 456--464, 1981.
+
+\bibitem[SW13]{SW}
+U. Shapira and B. Weiss. \href{https://arxiv.org/abs/1309.4025v1}{\textit{On stable lattices and the diagonal group}}.
+\arxiv{1309.4025v1}, 2013.
+
+\bibitem[Wag02]{Wag}
+D. Wagner. \href{https://doi.org/10.1007/3-540-45708-9_19}{\textit{A generalized birthday problem}}.
+CRYPTO 2002, pp.~288--303.
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+\linespread{0.982}\selectfont
+\setlength{\parskip}{.6pt plus .2pt minus .15pt}
+\section{Generating independent discrete Gaussian samples}\label{sec:sampling}
+
+The search needs many samples on the same lattice, whereas computing the flag requires one sample at a time on a changing lattice. We generate batches using the lattice towers of Aggarwal et al.~\cite[Definition~5.8 and Claim~5.9]{ADRS}. We obtain one sample at arbitrary width by Kim's superlattice method~\cite{Kim}, using the prime indices of Hhan et al.~\cite[Section~3.1]{HKKL}.
+
+\begin{lemma}\label[lemma]{lem:samplers}
+Let $K$ be a rational lattice of rank $m$ and let $s^2>0$ be rational. Write $\ell$ for the input length.
+\begin{enumerate}
+\item In worst-case time $2^{m/2+o(m)}\poly(\ell)$ we can simulate the following experiment up to joint statistical distance $e^{-\Omega(m^3)}$. The experiment returns either an empty list or $2^{\lfloor m/2\rfloor}$ independent samples from $\gauss_{K,s}$. For sufficiently large $m$, if $\rho_{\sqrt2/s}(K^*)\le5/4$, the probability of a nonempty list is at least $3/4$.
+\item For $M\ge2$, one can sample from $\gauss_{K,s}$ to statistical distance at most $1/M$ in worst-case time $2^{m/2+o(m)}\poly(\ell,M)$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Sampling down a tower}
+
+Write $u_0=\lceil\log m\rceil$, $a=\lceil m/2+m/u_0\rceil$ and
+$J_0=\lceil m^{7/10}\rceil u_0^3$. We may assume that $m$ is sufficiently large, returning the empty list at smaller ranks in part~1. Starting at $K_0=K$, we construct superlattices $K_i$ with
+\[
+  2K_{i+1}\subseteq K_i\subseteq K_{i+1},\qquad
+  [K_{i+1}:K_i]=2^a,\qquad K_{i+2}\supseteq\tfrac12 K_i .
+\]
+Choose a uniform $a$-dimensional binary subspace in basis coordinates. After a row permutation its systematic basis has an identity matrix in the first $a$ rows. Lift the other entries to $\{0,1\}$ and append the last $m-a$ coordinate vectors. This gives a unimodular change of basis. Halve the first $a$ basis vectors, then the next $a$, proceeding cyclically for $J_0$ steps. Each direction is halved at least once in every two steps.
+
+The width at level $i$ is $s_i=2^{-i/2}s$. Put $R_i=\rho_{\sqrt2/s_i}(K_i^*)-1$. Since $K_{i+2}^*\subseteq2K_i^*$, we have $R_{i+2}\le R_i$. At the first step each $w\in K^*\setminus 2K^*$ survives with probability at most $2^{-a}$. The weight of $2w$ at the new dual width is the square of the original weight of $w$. Thus by width scaling
+\[
+           \E R_1\le R_0^2+2^{m/2-a}(1+R_0).
+\]
+If $R_0\le 1/4$, Markov's inequality gives $R_i\le 3/4$ simultaneously for all $i$ with probability at least $0.9$ for large $m$. We call such a tower good.
+
+\paragraph{One step.}
+We recall the coset calculation of~\cite[Lemma~5.6 and Proposition~5.7]{ADRS}.
+Suppose that we have independent draws at level $i+1$. Label them by $K_{i+1}/K_i$. We first draw a label with probability proportional to the square of its probability, and take two independent conditional values in this label. Equivalently, these are two independent draws conditioned on agreeing labels. Their sum $y$ lies in $K_i$. For fixed $y$, their difference ranges bijectively over $2K_{i+1}+y$. By the parallelogram identity the probability of $y$ is proportional to
+\[
+                  \rho_{s_i}(y)\rho_{s_i}(2K_{i+1}+y).
+\]
+Within each coset of $2K_{i+1}$ this is already the desired distribution. The coset probabilities, however, are proportional to the \emph{squares} of their desired values. We therefore replace these probabilities by their normalized square roots while retaining the conditional laws.
+
+The two label sets have sizes $2^a$ and $2^{m-a}$. On a good tower the ratios of largest to smallest input probability in the two operations are at most $7$ and $7^2$, respectively. Indeed, for $K_i$ at width $s_{i+1}$ the dual mass off zero is $R_i$, so \eqref{eq:poisson} bounds the ratio by $(1+R_i)/(1-R_i)\le7$. For $2K_{i+1}$ at width $s_i$ the corresponding mass is $R_{i+1}$, since $(2K_{i+1})^*=K_{i+1}^*/2$.
+
+\subsection{Changing the distribution of a label}
+
+We adapt the square and square-root samplers of~\cite[Theorems~3.3 and~5.4]{ADRS} to bounded probability ratios. We give the details to track the joint error of all outputs. Set $\kappa_0=m^3$ and $C_0=64$. Given $T\ge N\kappa_0^{16}$ independent records with $N\le2^m$ possible labels of probabilities $p_j$ and $\log T=O(m)$, we produce
+$\lfloor T/\kappa_0^4\rfloor$ independent outputs or return an empty list. The output label probabilities are proportional to $p_j^2$ or $\sqrt{p_j}$, with two or one independent conditional values, respectively. We prove this for an ideal procedure and bound the joint error of the implementation by $e^{-\Omega(m^3)}$.
+
+\paragraph{Estimating the range.}
+Use half of the records to check that every empirical label frequency lies in $[1/(2C_0N),2C_0/N]$, counting absent labels as zero. Return empty if the check fails. If the true probabilities have ratio at most $C_0$, the rejection probability is at most $N e^{-\Omega(T/N)}$ by Chernoff bounds. If any $p_j$ lies outside $[1/(4C_0N),4C_0/N]$, passing has probability $e^{-\Omega(T/N)}$ and the ideal procedure always returns empty. Otherwise it uses the actual decision. In either case the remaining records are independent of the ideal decision.
+
+\paragraph{Independent trials for each label.}
+Split the remaining stream into $\lfloor T/(8N)\rfloor$ segments of independent Poisson lengths with mean $N/(4C_0)$. The probability of needing more than the remaining records is $e^{-\Omega(T)}$. In an unlimited stream, Poisson splitting gives independent counts across all labels and segments. For label $j$ each count $X$ has mean $\lambda_j=Np_j/(4C_0)\le1$. Produce a bit with probability $\min(1,X/\kappa_0)$ of being one, retaining the first record of this label on a one. The probability differs from
+\[
+    z_j=\lambda_j/\kappa_0\in[1/(16C_0^2\kappa_0),1/\kappa_0]
+\]
+by at most $1/\kappa_0!$, since $\E[X\ind_{X>\kappa_0}]=\lambda_j\Pr[X\ge\kappa_0]$. We may couple to independent bits with the exact probabilities $z_j$. Conditional values are independent of the tests once the labels are fixed.
+
+To square the probabilities, group the segments in pairs and accept a label if both bits are one. For the square root we use the coin procedure of~\cite[Claim~5.2]{ADRS}. Read until the first one and, if it follows $k$ zeros, accept when exactly $k$ of $2k$ fair tosses are heads. The probability of acceptance is
+\[
+    \sum_{k\ge0} z_j(1-z_j)^k\binom{2k}{k}4^{-k}=\sqrt{z_j}.
+\]
+Use groups of $\lceil16C_0^2\kappa_0^2\rceil$ segments for this test. The probability of exhausting a group before a one is at most $e^{-\kappa_0}$.
+
+\paragraph{Combining the labels.}
+Let $g$ be the number of complete groups. Propose $\lfloor Ng/2\rfloor$ independent uniform labels, consuming the next group for the proposed label alone. Other labels can use their own counts from the same segments. With unlimited independent groups the accepted records have the claimed product law. The probability that some label needs more than $g$ groups is at most $N e^{-\Omega(g)}$. The expected numbers of acceptances are $\Omega(T/\kappa_0^2)$ and $\Omega(T/\kappa_0^{5/2})$, respectively. By Chernoff bounds there are enough to take the required number in order except with probability $e^{-\Omega(m^3)}$. No record is used twice. We charge every shortage or overflow to the coupling error, so the ideal output law is never conditioned on sufficient inventory.
+
+The implementation uses $T\poly(m,\ell)$ time. Generate each Poisson length by summing independent Poisson variables with means at most one. There are $O(T)$ such variables. Truncating each at $m^4$ and using $O(m^4)$ bits of precision for its probabilities costs $e^{-\Omega(m^3)}$ in total distance. Use bounded binary rejection for uniform choices. All other errors above have the same total bound since $\log T=O(m)$.
+
+\subsection{Preparing the initial samples}
+
+We sample at the last level by rounding one coefficient at a time. For this we need a basis with Gram--Schmidt lengths at most $s_{J_0}/(m+2)^3$. We first describe a basis reduction that suffices for the chosen $J_0$.
+
+\paragraph{Reduction in blocks.}
+Put $b=\lceil m^{2/5}\rceil$ and $\gamma=(4m)^{\lceil m/b\rceil}$. In $2^{O(m^{4/5})}\poly(\ell)$ time we can find a size-reduced basis in which each Gram--Schmidt length is at most $\gamma$ times the first minimum of the corresponding projected suffix.
+
+Partition the basis into consecutive blocks of size $b$, allowing a shorter last block. For two adjacent blocks project away all preceding blocks. Let $D$ be the first block lattice and $J$ the projection of the second block off $D$. Find shortest nonzero vectors $y\in D^*$ and $x\in J$. If $\|x\|\|y\|\le1/2$, replace $D$ by
+\[
+                 (D\cap y^\perp)+\Z w,
+\]
+where $w$ is a lift of $x$ with $|\ip{w}{y}|\le1/2$. Such a lift exists by primitivity of $y$. The new block is primitive in the two-block lattice. Indeed, if a multiple of a vector lies in the new block, its projection to $J$ shows that we can subtract an integral multiple of $w$ from the vector, by primitivity of $x$. The remainder lies in $D\cap y^\perp$. Complete the basis by integer normal forms~\cite{KB}. Since $\det(D\cap y^\perp)=\|y\|\det D$, the determinant of the prefix ending at this boundary decreases by a factor at most
+\[
+              \sqrt{\|x\|^2\|y\|^2+1/4}\le2^{-1/2}.
+\]
+All other boundary determinants are unchanged. Restart after every replacement. Clearing a common denominator gives integral prefix volumes squared, so polynomially many replacements suffice.
+
+For a rank-$j$ lattice $D$ we use a weaker form of Banaszczyk's transference bound~\cite[Theorem~2.2]{Ban},
+$\lambda_j(D)\le2\mu_{\rm cov}(D)\le 2j/\lambda_1(D^*)$.
+For the first inequality, take a point just beyond the covering radius along a normal to any proper subspace of the span. For the second put $v=\sqrt j/\lambda_1(D^*)$. Packing in successive shells on the dual gives
+\[
+ \rho_{1/v}(D^*)-1\le\sum_{k\ge1}\big((2k+3)e^{-\pi k^2}\big)^j<1/4.
+\]
+Consequently \eqref{eq:poisson} and comparison of summands give
+\[
+ \tfrac35\,2^{-j/2}\le
+ \frac{\rho_v(D-t)}{\rho_{\sqrt2v}(D-t)}
+ \le e^{-\pi\dist(t,D)^2/(2v^2)} ,
+\]
+which proves the second inequality.
+
+At termination $\lambda_j(D)<4j\lambda_1(J)$ for each boundary. Within each block choose shortest vectors in successive projections, completing each primitive vector to a basis and size-reducing. All resulting Gram--Schmidt lengths are at most the last minimum of that block. A competing suffix vector ending in the current block is covered by projected minimality. Otherwise its projection to its last nonzero block has length at least the first minimum there. Chaining the boundary inequalities proves the factor $\gamma$.
+
+For a shortest vector call in rank $h\le b$, apply LLL~\cite{LLL} and enumerate backwards within the first basis length. The successive Gram--Schmidt ratios give $2^{O(h^2)}$ nodes. To bound the bit lengths throughout the replacements, use the fixed input scaled to an integral basis. Each maximal minor of a prefix basis is bounded by its volume. At block boundaries these volumes never increase. Ratios of minors describe the corresponding spans by polynomial-bit equations, from which one can rebuild primitive sections in the fixed input coordinates by integer normal forms. For nested sections, perform the completion inside each consecutive pair of these rebuilt sections and lift the quotient bases. Within a final block, all partial volumes are bounded by the starting prefix volume times the appropriate power of the block's last minimum, itself bounded by the rebuilt basis lengths. Thus intermediate bases can also be rebuilt with polynomially many bits. This prevents successive changes of basis from compounding the height bound.
+
+\paragraph{Rounding on the last lattice.}
+If $R_0\le 1/4$, then $\lambda_1(K^*)\ge\sqrt{2\ln4/\pi}/s$. Each direction has been halved at least $\lfloor J_0a/m\rfloor$ times. Thus the longest Gram--Schmidt vector after reduction on $K_{J_0}$ has length at most
+\[
+ \gamma\lambda_m(K_{J_0})
+    \le \frac{2m\gamma\,2^{-\lfloor J_0a/m\rfloor}}{\lambda_1(K^*)}
+    \le \frac{s_{J_0}}{(m+2)^3},
+\]
+since $J_0(a/m-1/2)=\Omega(m^{7/10}\log^2 m)$ and $\log\gamma=O(m^{3/5}\log m)$. Test the last bound directly on the squared Gram--Schmidt lengths and return empty if it fails.
+
+Draw $2^a\kappa_0^{16+8J_0}$ independent samples at width $s_{J_0}$ by Klein's randomized rounding~\cite{Klein}. We follow the discrete Gaussian analysis of Gentry, Peikert, and Vaikuntanathan~\cite[Theorem~4.1]{GPV} with the precision needed for the full batch. The coefficient widths are at least $(m+2)^3$. By one-dimensional Poisson summation all translated normalizers agree with their continuous values up to relative error $O(e^{-\pi(m+2)^6})$. The Gaussian weights multiply exactly in Gram--Schmidt coordinates, so the joint error is $e^{-\Omega(m^3)}$. Truncate each scalar draw at $m^2$ widths. Its endpoints on the integers are computable from the rational center and squared width. Propose uniformly on this interval and accept with probability equal to the Gaussian weight. The mean acceptance probability is $\Omega(m^{-2})$. A cap of $O(m^6)$ proposals per draw and $O(m^4)$ guard bits give the same joint error. The cost of the interval depends on the bit length of its endpoints.
+
+\paragraph{Batch size and success probability.}
+At each level the two changes of label law consume a factor $\kappa_0^8$. All input counts are at least $2^a\kappa_0^{16}$, and we can truncate the final list to $2^{\lfloor m/2\rfloor}$. The initial count has logarithm
+\[
+ a+(16+8J_0)\log\kappa_0
+   =m/2+O(m/\log m+m^{7/10}\log^4 m).
+\]
+The accumulated statistical error is $e^{-\Omega(m^3)}$. In the ideal experiment only the independent preliminary tests and the choice of tower determine whether we return empty. Every nonempty list has the same product law, including on towers outside the good event. When $R_0\le1/4$ the tower is good with probability at least $0.9$, and on this event all tests pass with probability $1-o(1)$. This proves part~1 of \cref{lem:samplers}.
+
+For a stream of $T=2^{O(m)}$ independent draws with $R_0\le1/4$, try up to $8m^2$ independent towers per batch and take the first nonempty batch. Concatenate and truncate. A shortage in a given ideal batch has probability at most $4^{-8m^2}$. Including the coupling error over the whole stream, the failure probability is $e^{-\Omega(m^2)}$, at cost $(2^{m/2}+T)2^{o(m)}\poly(\ell)$.
+
+\subsection{One sample at arbitrary width}
+
+\paragraph{Extensions of prime index.}
+Given a basis $A$ of $K$ and a uniform nonzero vector $v\in\F_p^m$, let $K'=K+\Z Av/p$ using any integral lift of $v$. For every $w>0$ we have
+\[
+       \E[\rho_w((K')^*)-1]\le \frac2p(\rho_w(K^*)-1).
+\]
+Indeed, each dual vector outside $pK^*$ survives with probability $(p^{m-1}-1)/(p^m-1)<1/p$. On each oriented primitive ray, divide the positive multiples into runs of $p$ ending in a multiple of $p$. The last weight is at most the average, so $pK^*$ contributes at most a $1/p$ fraction of the nonzero mass. This is the argument of~\cite[Lemmas~3.2 and~3.3]{HKKL}. Compute a basis by integer normal forms. To read the residue of a point modulo $K$, multiply its basis coordinates by $p$ and use one nonzero coordinate of $v$ modulo $p$.
+
+We find a prime in $[2^j,2^{j+1})$ by uniform proposals and polynomial-time primality testing~\cite{AKS}. For $j\ge5$ at least a $1/(4(j+1))$ fraction are prime. To see this, let $\vartheta(d)$ denote the sum of natural logarithms of primes through $d$. Bounding the product of primes in $(\lceil d/2\rceil,d]$ by the central binomial coefficient and iterating gives $\vartheta(d)\le (2d+2\lceil\log d\rceil)b_2$. For $x=2^j$, use $\binom{2x}x\ge 4^x/(2x+1)$. Primes through $\sqrt{2x}$ each contribute at most $\ln(2x)$ to its logarithm, larger primes occur at most once, and primes in $(2x/3,x]$ contribute nothing. Thus for $j\ge16$ the contribution above $x$ is at least
+\[
+ (2x/3)b_2-\ln(2x+1)-\sqrt{2x}\ln(2x)-2jb_2>x/4.
+\]
+The last comparison follows at $j=16$ and improves after division by $x$. For $j=5,\ldots,15$ the counts by trial division are $7,13,23,43,75,137,255,464,872,1612,3030$. Hence $4(j+1)m^3$ proposals suffice up to failure probability $e^{-m^3}$.
+
+\paragraph{Restricting a batch.}
+Pad $K$ orthogonally by unit axes to rank
+$m'=\max\{m,m_*,\lceil\log(M+\ell+2)\rceil\}$ for a sufficiently large absolute constant $m_*$. Denote this lattice by $A$ and its basis by $B_A$. For $R=\rho_{\sqrt2/s}(A^*)$ we have
+\[
+          R\le(1+\sqrt2\|B_A\|_F/s)^{m'},
+\]
+by summing over $B_A^T w\in\Z^{m'}$ for $w\in A^*$. Scan dyadic prime intervals from $j=5$ through the first left endpoint exceeding this upper bound times $32$. There are polynomially many intervals. At each interval try $O((m')^3)$ independent random extensions $A'$ and batches, using the padded rank in all caps. Return the first sample lying in $A$ and discard the added coordinates.
+
+One interval has $32R\le p\le128R$. With probability at least $3/4$ the extension satisfies the hypothesis in part~1, by the expectation bound and Markov's inequality. On this event \eqref{eq:poisson} gives
+\[
+ \rho_s(A')\le \frac{5p s^{m'}}{4\det A}
+       =\frac{5p}{4R}2^{m'/2}\rho_{s/\sqrt2}(A)
+       \le160\cdot2^{m'/2}\rho_s(A).
+\]
+A nonempty ideal batch therefore contains a point in $A$ with probability bounded below by an absolute constant. At every interval, for each fixed extension, the first such point conditional on a hit has exactly the law $\gauss_{A,s}$ by the restriction argument of~\cite[Lemmas~4.1 and~4.2]{Kim}. This also covers all possible earlier returns. The probability of no hit plus the total coupling error is at most $\poly(\ell,M)e^{-\Omega((m')^3)}\le 1/M$, and on failure we can return zero. Padding increases the cost by at most a polynomial in $\ell,M$. This proves part~2 of \cref{lem:samplers}.
+
+
+\section{Computing the flag by Gaussian sampling}\label{sec:flag}
+
+To prove \cref{lem:flag} we adapt the integrated second moment and
+the change of metric of Jiang, Wang, Wang, and Zhang~\cite[Sections~3 and~4]{JWWZ}.
+At a scale $s$ we need only one section $D$ nearly minimizing
+$\det D/s^{\rk D}$, with the zero section allowed.
+We first describe the matrix lower bound on this objective.
+We then explain how to choose a metric in which a gap between successive
+minima identifies a suitable section. Estimating the matrix with
+centered Gaussian samples gives the time bound for arbitrary input bases.
+
+\subsection{A simultaneous lower bound for all sections}
+
+We work in orthonormal coordinates on the span of a lattice $\Lambda$.
+The following estimates adapt Lemmas~4--6 of~\cite{JWWZ}.
+For $X\sim\gauss_{\Lambda,e^u}$ set $Z=\sqrt{2\pi}\,e^{-u}X$, $M_\Lambda(u)=\E ZZ^T$, and define
+\[
+ H(\Lambda)=\int_\R(\ind_{u\ge0} I-M_\Lambda(u))\,du .
+\]
+The moment generating function of $Z$ is
+\[
+ \E e^{\ip{w}{Z}}=e^{\|w\|^2/2}\,
+    \frac{\rho_{e^u}(\Lambda-e^u w/\sqrt{2\pi})}{\rho_{e^u}(\Lambda)}
+       =e^{\|w\|^2/2}\E e^{\mathrm i\ip{w}{Z^\vee}},
+\]
+with $Z^\vee$ the normalized dual draw at $-u$. Thus unit marginals are subgaussian, $M+M^\vee=I$ and $0\preceq M\preceq I$. The fourth cumulant $\kappa$ is unchanged by this duality. By the Hessian consequence of \eqref{eq:rs}, the covariance of the shifted law dominates the centered covariance. In log moment generating coordinates the Hessian is minimized at zero. Differentiating the scalar Hessian inequality twice along another direction gives $\kappa(v,v,w,w)\ge0$, and in particular
+\[
+                    \Cov(Z_i^2,Z_j^2)=\kappa_{iijj}+2 M_{ij}^2\ge0.
+\]
+These are also~\cite[Corollary 3.2 and Proposition 3.3]{RS}.
+
+For fixed $h>0$ we have
+\begin{equation}\label{eq:gausstail}
+ \E[\|Z\|^h\ind_{\|X\|\ge Re^u}]
+       \le (4h/e)^{h/2} 2^{n/2}e^{-\pi R^2/4}.
+\end{equation}
+Use one quarter of the Gaussian exponent for the polynomial, one quarter for the tail, and Poisson scaling for the remaining half. Applied on the two sides by duality this gives convergence. Since $\partial_u\ln\rho_{e^u}(\Lambda)=\tr M$, integrating and using Poisson at infinity yields $\tr H=\ln\det\Lambda$. For any lattice subspace with projector $P$, let $D$ be its primitive section. Then
+\begin{equation}\label{eq:slack}
+ \Delta_\Lambda(P)=\ln\det D-\tr(PH)
+      =\int_\R(\tr(PM_\Lambda)-\tr M_D)\,du\ge0 .
+\end{equation}
+Conditioning on the perpendicular projection gives a translated Gaussian on $D$. Its second moment dominates its covariance, which dominates the centered covariance on $D$. Thus the integrand is nonnegative. This bound applies simultaneously to all sections.
+
+\paragraph{A large gap.}
+In the analysis choose successive shortest independent vectors of lengths $\lambda_i$ and orthonormalize them to obtain $v_i$. Write $a_i=\ln\lambda_i$. A vector with nonzero $v_i$ coordinate has length at least $e^{a_i}$. A dual vector contributing in that direction pairs nontrivially with one of the first $i$ primal vectors, so has length at least $e^{-a_i}$. By \eqref{eq:gausstail} and $\|Mv_i\|^2\le v_i^T Mv_i$, compare the $i$th column of $M$ to the step at $a_i$, using the dual above $a_i$. Within $\ln(10n)$ the norm error is at most one. Beyond this distance the integral of the square root of the tail bound on each side is at most one, using $e^{2t}\ge1+2t$. Hence
+\[
+       \|H-\textstyle\sum_i a_i v_iv_i^T\|_{\op}\le 2n(\ln(10n)+1).
+\]
+If $a_{j+1}-a_j\ge100n^2\ln(2n/\eta)$ with $0<\eta<1/2$, the section $D$ spanned by the first $j$ directions satisfies for the increasing eigenvalues $h_i$ of $H$
+\begin{equation}\label{eq:gap}
+            0\le\ln\det D-\sum_{i\le j} h_i\le(n+1)\eta .
+\end{equation}
+Indeed, below the midpoint of the gap, $\tr(PM_\Lambda)-\tr M_D$ and $\|PM_\Lambda(I-P)\|_{\op}$ are bounded by the second moment outside $\Span D$. Here conditioning on membership in the span gives the centered law on $D$. Above the midpoint use $\tr M_{D^*}(-u)$ for the first term and the off-diagonal block of the full dual for the second. The relevant dual length is at least $e^{-a_j}$. Each combined integral is bounded by
+\[
+ 2(8/e)2^{n/2}\int_0^\infty \exp\left(-\tfrac\pi4 e^{a_{j+1}-a_j+2t}\right)\,dt\le\eta .
+\]
+The column bound separates the spectra after deletion of the off-diagonal blocks. Weyl's inequality then costs at most $j\eta$ in the partial trace, and the lower bound follows from \eqref{eq:slack} by the minimum-trace principle. At $j=0,n$ equality holds.
+
+\subsection{Metric iteration}
+We follow the iteration of~\cite[Lemmas~7 and~8]{JWWZ}, retaining the
+dependence on the singular values of the input basis. At a trial scale $s$ set $K=\Latt/s$. For an invertible matrix $g$ write
+\[
+ Y=\tfrac12\ln(gg^T),\qquad F(g)=H(gK)-(1+\eta)Y .
+\]
+Dots denote differentiation along $e^{tB}g$ with $B$ symmetric. In a $Y$ eigenbasis the derivative $\dot Y$ multiplies $B_{ij}$ by $(y_i-y_j)\coth(y_i-y_j)$, using value one at zero. This follows by divided differences of the matrix logarithm. This real multiplier belongs to $[1,1+2\|Y\|_{\op}]$. Differentiating the Gaussian gives
+\begin{align*}
+ \dot H[B]&=\int_\R \big(\Cov(ZZ^T,Z^TBZ)-BM-MB\big)\,du,\\
+ M'_{ii}(u)&=-2M_{ii}+\sum_j\Cov(Z_i^2,Z_j^2).
+\end{align*}
+Primal and dual tails on compact paths justify differentiation. The first operator is self-adjoint. In a $B$ eigenbasis, integrating the second identity from $M(-\infty)=0$ to $M(+\infty)=I$ gives
+\[
+ \ip{B}{(\Id-\dot H)B}_F
+  =\tfrac12\int_\R\sum_{i,j}(b_i-b_j)^2\Cov(Z_i^2,Z_j^2)\,du\ge0.
+\]
+Therefore $\eta\Id\preceq-\dot F\preceq L_*\Id$ on a prescribed log singular value ball, with a polynomial bound $L_*$. Here are explicit choices. Let $P_0\ge1$ bound the absolute log singular values of the initial basis, from its Gram determinant and trace. Take
+\begin{align*}
+ C_0&=10^8,\quad G_*=(C_0 n)^5,\quad \eta=(C_0 n)^{-12},\\
+ R&=100(n+1)^2(P_0+1),\qquad A_*=20(R+1)\eta^{-1}\ln(4R/\eta),\\
+ L_*&=1000(n+1)^2(P_0+2A_*+10n+1).
+\end{align*}
+Then $R\ge1+\|F(I)\|_F$. On $\|Y\|_{\op}\le2A_*$, $\E\|Z\|^4\le16n^2$ by unit subgaussian tails, so the integrand of $\dot H$ on a unit Frobenius direction is bounded by $16n^2+2$. Outside $|u|\le P_0+2A_*+\ln(10n)$ use \eqref{eq:gausstail} for second and fourth moments, switching to the dual at the upper end, to get the stated bound. Enlarge scalar upper bounds by fixed factors when rounding as needed.
+
+Start at $g=I$, take dyadic $h\in[1/(2L_*),1/L_*]$, and iterate $\lceil\ln(4R/\eta)/(h\eta)\rceil$ times. Use $g\gets\exp(h(F(g)+E))g$, with symmetric evaluation error $\|E\|_F\le h\eta^2/8$. Round so the additional residual error is at most $h\eta^2/8$ and the additional log singular value error at most $h$. Along an exponential step the left direction stays constant. Its average negative derivative $D$ has the same two spectral bounds, giving the new residual before rounding as
+\[
+             (\Id-hD)F(g)-hDE .
+\]
+The norm contracts by the factor $1-h\eta$ up to additive $h\eta^2/4$. It stays below $R$ and finishes below $\eta$. The step changes each log singular value by at most $h(R+2)$ including rounding. The total is below $A_*$, proving inductively the assumed region on each path.
+
+\paragraph{Bit implementation.}
+The logarithm of every condition number is polynomial. Work in a real realization from rational $LDL^T$ and approximated square roots. For symmetric matrix functions first use Jacobi rotations reducing a largest off-diagonal entry by at least half. The off-diagonal sum of squares drops by a fraction $\Omega(1/n^2)$, since the unaffected pairs are rotated orthogonally. Until tolerance $\delta$ is attained the chosen magnitude is at least $\delta/n$. Use exactly rational rotations with cosine and sine $(1-t^2,2t)/(1+t^2)$ from a dyadic approximation to a bounded half-angle parameter. Polynomially many rotations suffice, and their denominator bit lengths add. For matrix norm and inverse norm bounded by $e^D$, the divided differences of the logarithm are bounded by $2e^D$ on the slightly enlarged positive interval. The exponential on symmetric matrices of norm $D$ costs a similar precision overhead. Thus polynomially many bits suffice even for exponentially small absolute tolerances.
+
+Round the new matrix to small left relative error. By polar decomposition this perturbation is a rotation close to identity and a symmetric stretch of comparably small log norm. Rotations act by conjugation on $F$ and stretches are controlled by $L_*$. This proves the claimed rounding tolerances. For $H$ truncate in log width by \eqref{eq:gausstail}, split at zero, and use a polynomial-size mesh since derivatives of $M$ are bounded by the fourth moments. At each node approximate the width-one scaled basis with inverse-polynomial relative left error, using the pointwise stretch derivative and orthogonal equivariance. Estimate second moments by independent calls to the unrestricted sampler in \cref{lem:samplers}, truncating normalized norms at a polynomial radius and applying Hoeffding entrywise. For example, for an entry tolerance $\zeta$ and truncation radius $R_1$, choose the tail moment below $\zeta/4$, and $O(R_1^4\zeta^{-2}\ln(2/\epsilon'))$ samples to obtain entry failure below $\epsilon'$. Allocate total failure $.005$ across scales, iterations, mesh points, entries and sampler couplings by a deterministic polynomial bound on their number, conditional on the past. Use inverse-polynomial accuracy on each sampler call with the corresponding union bound. Reject overlong intermediate values. This costs $2^{n/2+o(n)}\poly(\ell)$ in total.
+
+\subsection{Recovering one section per scale}
+Suppose the iteration has achieved $\|F(g)\|_F\le\eta$.
+We use the volume comparison in the proof of Proposition~1 of~\cite{JWWZ}.
+Write $\mu(K)$ for the minimum determinant including the zero section of determinant one. For a section $D$ of $K$ and an orthonormal column matrix $U$ spanning $gD$, the inverse volume multiplier is $\det(U^Te^{-2Y}U)^{1/2}$. Diagonalize the compression and use scalar Jensen on its diagonal. With $y_i$ the increasing eigenvalues of $Y$ this gives
+\[
+ \ln\det D\ge\tr U^T(H(gK)-Y)U
+ \ge \eta\sum_i\min(y_i,0)-\sqrt n\,\eta .
+\]
+Approximate the $y_i$ within one. One of the $n+1$ open intervals $(-(j+1)G_*,-jG_*)$, $0\le j\le n$, contains none of the approximations. Take $h$ to be the number at or below its lower endpoint. At a nontrivial cut, the log successive minimum gap of $gK$ is at least $G_*/2$ by the column bound, Weyl and the residual estimate. Recover its rank-$h$ section by LLL on a dyadic approximation with norm distortion between $.9$ and $1.1$. The first $h$ LLL vectors are at most $2^{(n-1)/2}$ times the rounded $h$th minimum, safely inside the gap, and form a primitive prefix. Pull back by taking the same integer combinations of the original
+basis of $K$. At the two trivial cuts take zero or the full lattice.
+
+By \eqref{eq:gap} the section in $gK$ has log determinant at most the bottom $h$ eigenvalue sum of $H(gK)$ plus $(n+1)\eta$. Pullback increases this by at most $-\sum_{i\le h}y_i$ by the singular value bound. Each omitted negative eigenvalue has magnitude at most $(n+1)G_*+1$. Consequently the recovered section satisfies
+\[
+ \ln\det D-\ln\mu(K)
+ \le [n((n+1)G_*+1)+2n+1+\sqrt n]\,\eta <10^{-9}=:\epsilon_0 .
+\]
+
+\subsection{Why the sections form a flag}
+
+Use every scale $s=\sigma^j$ from below the smallest basis singular value through above the largest, with zero and full witnesses at the two ends. They are optimal there by the singular value bound and duality. The number of indices and the rational bit length are polynomial. Undo rescaling on the witnesses and write $f_s(D)=\det D/s^{\rk D}$. For adjacent witnesses $D,D'$ let $J=D\cap D'$ and $W$ be their saturated sum. Stuhler's determinant inequality~\cite[Lemma~2.4]{RSD} and saturation give
+\[
+      f_s(D) f_{\sigma s}(D')\ge
+      \sigma^{\rk D-\rk J} f_s(J) f_{\sigma s}(W).
+\]
+Since $e^{2\epsilon_0}<\sigma$, the witnesses are nested. Delete repetitions and assign the lower of the two adjacent scales to each jump. Every section of $\Latt/D$ after normalization at $s$ has determinant at least $e^{-\epsilon_0}$ by lifting. The analogous estimate on the dual of $D'$ normalized at $\sigma s$ follows from complementary determinants. The dual of the intervening quotient is a section of that dual. Thus the two determinant roots of the normalized quotient are at least $e^{-\epsilon_0}$ and $e^{-\epsilon_0}/\sigma$, as required. The witnesses are given in the original integer coordinates. To form an adapted basis, compute a basis for each primitive section there by integer normal forms~\cite{KB}. For each consecutive pair separately, complete the given basis of the smaller section inside the larger one. Concatenate the complementary columns. This gives the required basis, since each new set of columns generates its quotient freely. Performing the completions on the original pairs keeps every column of polynomial bit length. This proves \cref{lem:flag}.
+
+\end{document}
