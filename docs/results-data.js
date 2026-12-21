@@ -148,7 +148,7 @@ window.YISHAN_ALGORITHMS = [
     variants: "Ascon-Hash256",
     description: {
       en: "Practical semi-free-start (SFS) collisions on 5- and 6-round Ascon-Hash256.",
-      zh: "5 轮和 6 轮 Ascon-Hash256 实际半自由起始（SFS）碰撞。",
+      zh: "5 轮和 6 轮 Ascon-Hash256 实际半自由起始碰撞。",
     },
   },
   {
@@ -384,7 +384,7 @@ window.YISHAN_RESULTS = [
       en: "SHA-256 · first 40 of 64 rounds · 512-bit message blocks · 256-bit output",
       zh: "SHA-256 · 全部 64 轮中的前 40 轮 · 512 比特消息块 · 256 比特输出",
     },
-    model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始（SFS）碰撞" },
+    model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始碰撞" },
     overview: {
       name: { en: "First practical 40-round SHA-256 SFS collision", zh: "首次 40 轮 SHA-256 实际半自由起始碰撞" },
       sota: { rounds: 39, value: { en: "39 rounds, practical semi-free-start collision", zh: "39 轮实际半自由起始碰撞" }, cite: "LLW24" },
@@ -597,94 +597,6 @@ window.YISHAN_RESULTS = [
     ],
   },
   {
-    id: "romulus-h-practical-collisions",
-    algorithm: "romulus",
-    primitive: "Romulus-H",
-    fullRound: false,
-    witnessCount: 6,
-    title: {
-      en: "Practical Standard and Semi-Free-Start Collisions on Round-Reduced Romulus-H",
-      zh: "缩减轮 Romulus-H 的实际标准碰撞与半自由起始碰撞",
-    },
-    shortTitle: {
-      en: "Romulus-H · 11/12r standard, 13/15/16/17r SFS",
-      zh: "Romulus-H · 11/12 轮标准碰撞，13/15/16/17 轮 SFS",
-    },
-    parameters: {
-      en: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose DBL · 256-bit digest",
-      zh: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose 双块长 · 256 比特摘要",
-    },
-    model: {
-      en: "Fixed-IV collision & Semi-Free-Start (SFS) collision",
-      zh: "固定 IV 碰撞与半自由起始（SFS）碰撞",
-    },
-    overview: {
-      listed: true,
-      name: {
-        en: "First practical 12-round collision and 17-round SFS collision on Romulus-H",
-        zh: "在 Romulus-H 上首次实现 12 轮实际碰撞与 17 轮 SFS 实际碰撞",
-      },
-      sota: {
-        rounds: 12,
-        value: {
-          en: "10 rounds practical collision / 14 rounds practical SFS collision",
-          zh: "10 轮实际碰撞 / 14 轮实际 SFS 碰撞",
-        },
-      },
-      gain: { en: "+2 rounds collision, +3 rounds SFS collision", zh: "碰撞增加 2 轮，SFS 碰撞增加 3 轮" },
-    },
-    summary: {
-      en: "Verified practical collisions on round-reduced Romulus-H v1.3 cover 11 and 12 rounds in the standard fixed-IV model and 13, 15, 16, and 17 rounds in the semi-free-start model. Full 256-bit outputs are matched by complete message pairs; SFS pairs use a freely chosen chaining value with Δh = 0 and are reported separately.",
-      zh: "缩减轮 Romulus-H v1.3 的已验证实际碰撞覆盖固定 IV 标准模型下的 11/12 轮，以及半自由起始模型下的 13/15/16/17 轮。所有结果均匹配完整 256 比特输出；SFS 对使用可自由选取且满足 Δh = 0 的链接值，并与标准碰撞分开报告。",
-    },
-    comparisons: [
-      {
-        caption: {
-          en: "Practical collision results on round-reduced Romulus-H",
-          zh: "缩减轮 Romulus-H 实际碰撞结果",
-        },
-        columns: [
-          { en: "Attack", zh: "攻击" },
-          { en: "Rounds", zh: "轮数", align: "right" },
-          { en: "Model", zh: "模型" },
-          { en: "Analytic work / runtime", zh: "分析工作量 / 实测耗时" },
-          { en: "Complete pairs", zh: "完整碰撞对" },
-        ],
-        rows: [
-          { cells: [{ en: "Nageler et al. [NPE23]", zh: "Nageler 等 [NPE23]" }, "10", { en: "Standard", zh: "标准" }, { en: "Practical", zh: "实际可行" }, { en: "Published", zh: "已发表" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "11", { en: "Standard", zh: "标准" }, "2^{24.1}–2^{26.1}; 0.41–6.77 s", { en: "20 verified", zh: "20 对已验证" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "12", { en: "Standard", zh: "标准" }, "2^{24.45}–2^{27.49}; 34.4 s", { en: "13 verified", zh: "13 对已验证" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "13", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, "2^{32.8}–2^{52.8}; 7.39 s", { en: "15 verified", zh: "15 对已验证" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "15", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 12–43.5 s", zh: "实际 SAT；12–43.5 秒" }, { en: "6 verified", zh: "6 对已验证" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "16", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 82–237 s", zh: "实际 SAT；82–237 秒" }, { en: "2 verified", zh: "2 对已验证" }] },
-          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "17", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 113–300 s", zh: "实际 SAT；113–300 秒" }, { en: "3 verified", zh: "3 对已验证" }] },
-        ],
-      },
-    ],
-    keyFigures: [
-      {
-        label: { en: "Standard collision ceiling", zh: "标准碰撞实际上限" },
-        value: { en: "12 rounds", zh: "12 轮" },
-        note: { en: "13 verified 64-byte pairs", zh: "13 对 64 字节已验证碰撞" },
-      },
-      {
-        label: { en: "SFS collision ceiling", zh: "SFS 碰撞实际上限" },
-        value: { en: "17 rounds", zh: "17 轮" },
-        note: { en: "3 verified pairs, 113.5–300.1 s CPU", zh: "3 对已验证，CPU 113.5–300.1 秒" },
-      },
-      {
-        label: { en: "Fastest 13-round SFS pair", zh: "最快 13 轮 SFS 碰撞对" },
-        value: "7.39 s",
-        note: { en: "single CPU core, asymmetric 10+3 rounds", zh: "单 CPU 核，非对称 10+3 轮" },
-      },
-      {
-        label: { en: "Verification", zh: "验证结果" },
-        value: { en: "3/3 releases PASS", zh: "3/3 发布包 PASS" },
-        note: { en: "standalone verifiers with negative controls", zh: "独立验证器并含负对照" },
-      },
-    ],
-  },
-  {
     id: "ripemd128-64s-std-iv",
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
@@ -853,7 +765,7 @@ window.YISHAN_RESULTS = [
     },
     model: {
       en: "Semi-Free-Start (SFS) Collision",
-      zh: "半自由起始（SFS）碰撞",
+      zh: "半自由起始碰撞",
     },
     shortTitle: {
       en: "6-round Ascon-Hash256 · semi-free-start collision",
@@ -867,7 +779,7 @@ window.YISHAN_RESULTS = [
     },
     summary: {
       en: "First practical semi-free-start (SFS) collisions for 6-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] by 2 rounds, with 6 collision witnesses (5 for the NIST Ascon-p[6] constants and 1 for the first 6 constants of Ascon-p[12]) that merge the full 320-bit state. A bitmask-tree solver reduces the yield-normalized online work from ≈ 2^{45.30} to ≈ 2^{43.15} p[6]-equivalents, and a separate run captured 3 new collisions in 480.49 s on 2 GPUs (mean 2^{43.96} p[6]-equivalents per collision).",
-      zh: "首次给出 6 轮 Ascon-Hash256 的实际半自由起始（SFS）碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际 SFS 碰撞推进 2 轮；6 组碰撞见证（5 组使用 NIST Ascon-p[6] 常数，1 组使用 Ascon-p[12] 前 6 轮常数）均实现 320 比特内部状态完全合并。位掩码树求解器将按产出归一化的在线工作量由约 2^{45.30} 降至约 2^{43.15}（以 p[6] 计算等价为单位），另一次运行在 2 块 GPU 上 480.49 s 内捕获 3 组新碰撞（平均每组 2^{43.96} 次 p[6] 计算等价）。",
+      zh: "首次给出 6 轮 Ascon-Hash256 的实际半自由起始碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际半自由起始碰撞推进 2 轮；6 组碰撞见证（5 组使用 NIST Ascon-p[6] 常数，1 组使用 Ascon-p[12] 前 6 轮常数）均实现 320 比特内部状态完全合并。位掩码树求解器将按产出归一化的在线工作量由约 2^{45.30} 降至约 2^{43.15}（以 p[6] 计算等价为单位），另一次运行在 2 块 GPU 上 480.49 s 内捕获 3 组新碰撞（平均每组 2^{43.96} 次 p[6] 计算等价）。",
     },
     comparisons: [
       {
@@ -941,7 +853,7 @@ window.YISHAN_RESULTS = [
     },
     model: {
       en: "Semi-Free-Start (SFS) Collision",
-      zh: "半自由起始（SFS）碰撞",
+      zh: "半自由起始碰撞",
     },
     shortTitle: {
       en: "5-round Ascon-Hash256 · semi-free-start collision",
@@ -956,7 +868,7 @@ window.YISHAN_RESULTS = [
     },
     summary: {
       en: "First practical semi-free-start (SFS) collisions for 5-round Ascon-Hash256, extending the practical 3- and 4-round SFS collisions of Liu et al. [LLLQS25] to 5 rounds. Three new differential characteristics A, B and C yield seven complete collision pairs with a time complexity of ≈ 2^{37.25} 5-round permutation calls. Static guess-and-determine on Liu et al.'s weight-310 characteristic drops from 2^{85} to 2^{69}.",
-      zh: "首次给出 5 轮 Ascon-Hash256 的实际半自由起始（SFS）碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际 SFS 碰撞推进到 5 轮。三条新差分特征 A、B、C 共给出 7 组完整碰撞对，时间复杂度约为 2^{37.25}（以 5 轮置换计算为单位）。在 Liu 等人重量为 310 的差分特征上，静态猜测-确定的复杂度由 2^{85} 降至 2^{69}。",
+      zh: "首次给出 5 轮 Ascon-Hash256 的实际半自由起始碰撞，将 Liu 等 [LLLQS25] 的 3 轮、4 轮实际半自由起始碰撞推进到 5 轮。三条新差分特征 A、B、C 共给出 7 组完整碰撞对，时间复杂度约为 2^{37.25}（以 5 轮置换计算为单位）。在 Liu 等人重量为 310 的差分特征上，静态猜测-确定的复杂度由 2^{85} 降至 2^{69}。",
     },
     comparisons: [
       {
@@ -1028,6 +940,145 @@ window.YISHAN_RESULTS = [
     ],
   },
   {
+    id: "romulus-h-12r-fixed-iv",
+    previousId: "romulus-h-practical-collisions",
+    algorithm: "romulus",
+    primitive: "Romulus-H",
+    fullRound: false,
+    witnessCount: 13,
+    title: {
+      en: "First Practical Fixed-IV Collision on 12-Round Romulus-H",
+      zh: "首次 12 轮 Romulus-H 实际固定 IV 碰撞",
+    },
+    shortTitle: {
+      en: "Romulus-H · 12-round fixed-IV collision",
+      zh: "Romulus-H · 12 轮实际固定 IV 碰撞",
+    },
+    parameters: {
+      en: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose DBL · 256-bit digest",
+      zh: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose 双块长 · 256 比特摘要",
+    },
+    model: { en: "Standard fixed-IV collision", zh: "固定 IV 碰撞" },
+    overview: {
+      listed: true,
+      name: {
+        en: "First practical 12-round collision on Romulus-H",
+        zh: "首次12轮Romulus-H实际碰撞",
+      },
+      sota: {
+        rounds: 10,
+        value: { en: "10 rounds practical collision", zh: "10 轮实际碰撞" },
+        cite: "NPE23",
+      },
+      gain: { en: "+2 rounds", zh: "增加 2 轮" },
+    },
+    summary: {
+      en: "The first practical standard fixed-IV collision on 12-round Romulus-H v1.3 matches the full 256-bit digest under standard padding and final-block domain separation. The release contains 13 verified 64-byte collision pairs at 12 rounds and 20 verified pairs at 11 rounds.",
+      zh: "首次在标准固定 IV、填充与末块域分离条件下给出 12 轮 Romulus-H v1.3 的完整 256 比特实际碰撞。发布包包含 13 对已验证的 12 轮 64 字节碰撞，以及 20 对已验证的 11 轮碰撞。",
+    },
+    comparisons: [
+      {
+        caption: {
+          en: "Practical fixed-IV collisions on round-reduced Romulus-H",
+          zh: "缩减轮 Romulus-H 实际固定 IV 碰撞结果",
+        },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds", zh: "轮数", align: "right" },
+          { en: "Model", zh: "模型" },
+          { en: "Analytic work / runtime", zh: "分析工作量 / 实测耗时" },
+          { en: "Complete pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { cells: [{ en: "Nageler et al. [NPE23]", zh: "Nageler 等 [NPE23]" }, "10", { en: "Standard", zh: "标准" }, { en: "Practical", zh: "实际可行" }, { en: "Published", zh: "已发表" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "11", { en: "Standard", zh: "标准" }, "2^{24.1}–2^{26.1}; 0.41–6.77 s", { en: "20 verified", zh: "20 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "12", { en: "Standard", zh: "标准" }, "2^{24.45}–2^{27.49}; 34.4 s", { en: "13 verified", zh: "13 对已验证" }] },
+        ],
+      },
+    ],
+    keyFigures: [
+      {
+        label: { en: "Fixed-IV collision ceiling", zh: "固定 IV 碰撞实际上限" },
+        value: { en: "12 rounds", zh: "12 轮" },
+        note: { en: "13 verified 64-byte pairs", zh: "13 对 64 字节已验证碰撞" },
+      },
+      {
+        label: { en: "11-round collision pairs", zh: "11 轮碰撞对" },
+        value: { en: "20 verified", zh: "20 对已验证" },
+        note: { en: "same standard fixed-IV model", zh: "同一标准固定 IV 模型" },
+      },
+    ],
+  },
+  {
+    id: "romulus-h-17r-sfs",
+    algorithm: "romulus",
+    primitive: "Romulus-H",
+    fullRound: false,
+    witnessCount: 3,
+    title: {
+      en: "First Practical Semi-Free-Start Collision on 17-Round Romulus-H",
+      zh: "首次 17 轮 Romulus-H 实际半自由起始碰撞",
+    },
+    shortTitle: {
+      en: "Romulus-H · 17-round semi-free-start collision",
+      zh: "Romulus-H · 17 轮实际半自由起始碰撞",
+    },
+    parameters: {
+      en: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose DBL · 256-bit compression output",
+      zh: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose 双块长 · 256 比特压缩函数输出",
+    },
+    model: { en: "Semi-Free-Start (SFS) collision", zh: "半自由起始碰撞" },
+    overview: {
+      listed: true,
+      name: {
+        en: "First practical 17-round semi-free-start collision on Romulus-H",
+        zh: "首次17轮Romulus-H实际半自由起始碰撞",
+      },
+      sota: {
+        rounds: 14,
+        value: { en: "14 rounds practical semi-free-start collision", zh: "14 轮实际半自由起始碰撞" },
+      },
+      gain: { en: "+3 rounds", zh: "增加 3 轮" },
+    },
+    summary: {
+      en: "Practical semi-free-start collisions on 13, 15, 16, and 17-round Romulus-H v1.3 use a shared freely chosen chaining value with Δh = 0. The 17-round result has three verified pairs matching the full 256-bit compression output, with 15, 6, and 2 verified pairs at 13, 15, and 16 rounds respectively.",
+      zh: "Romulus-H v1.3 的 13、15、16 和 17 轮实际半自由起始碰撞使用双方共享、可自由选取且满足 Δh = 0 的链接值。17 轮结果包含 3 对完整 256 比特压缩函数输出一致的已验证碰撞，13、15 和 16 轮分别有 15、6 和 2 对已验证碰撞。",
+    },
+    comparisons: [
+      {
+        caption: {
+          en: "Practical semi-free-start collisions on round-reduced Romulus-H",
+          zh: "缩减轮 Romulus-H 实际半自由起始碰撞结果",
+        },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds", zh: "轮数", align: "right" },
+          { en: "Model", zh: "模型" },
+          { en: "Analytic work / runtime", zh: "分析工作量 / 实测耗时" },
+          { en: "Complete pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "13", { en: "SFS, Δh = 0", zh: "半自由起始，Δh = 0" }, "2^{32.8}–2^{52.8}; 7.39 s", { en: "15 verified", zh: "15 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "15", { en: "SFS, Δh = 0", zh: "半自由起始，Δh = 0" }, { en: "Practical SAT; 12–43.5 s", zh: "实际 SAT；12–43.5 秒" }, { en: "6 verified", zh: "6 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "16", { en: "SFS, Δh = 0", zh: "半自由起始，Δh = 0" }, { en: "Practical SAT; 82–237 s", zh: "实际 SAT；82–237 秒" }, { en: "2 verified", zh: "2 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "17", { en: "SFS, Δh = 0", zh: "半自由起始，Δh = 0" }, { en: "Practical SAT; 113–300 s", zh: "实际 SAT；113–300 秒" }, { en: "3 verified", zh: "3 对已验证" }] },
+        ],
+      },
+    ],
+    keyFigures: [
+      {
+        label: { en: "Semi-free-start collision ceiling", zh: "半自由起始碰撞实际上限" },
+        value: { en: "17 rounds", zh: "17 轮" },
+        note: { en: "3 verified pairs, 113.5–300.1 s CPU", zh: "3 对已验证，CPU 113.5–300.1 秒" },
+      },
+      {
+        label: { en: "Fastest 13-round pair", zh: "最快 13 轮碰撞对" },
+        value: "7.39 s",
+        note: { en: "single CPU core, asymmetric 10+3 rounds", zh: "单 CPU 核，非对称 10+3 轮" },
+      },
+    ],
+  },
+  {
     id: "monolith64-3r-comp",
     algorithm: "monolith",
     primitive: "Monolith-64",
@@ -1085,7 +1136,7 @@ window.YISHAN_RESULTS = [
       en: "Monolith-64 · 3 of 6 rounds · one block · 256-bit digest",
       zh: "Monolith-64 · 3 轮（全轮 6 轮） · 单块消息 · 256 比特摘要",
     },
-    model: { en: "Semi-free-start collision", zh: "半自由起始（SFS）碰撞" },
+    model: { en: "Semi-free-start collision", zh: "半自由起始碰撞" },
     overview: {
       listed: false,
       name: { en: "First practical 3-round Monolith-64 sponge SFS collision", zh: "首次 3 轮 Monolith-64 海绵模式实际半自由起始碰撞" },
@@ -1136,7 +1187,7 @@ window.YISHAN_RESULTS = [
     },
     model: {
       en: "Semi-Free-Start (SFS) Collision",
-      zh: "半自由起始（SFS）碰撞",
+      zh: "半自由起始碰撞",
     },
     shortTitle: {
       en: "64-step RIPEMD-128 · semi-free-start collision",
@@ -1150,7 +1201,7 @@ window.YISHAN_RESULTS = [
     },
     summary: {
       en: "First practical semi-free-start (SFS) collision on all 64 steps of the RIPEMD-128 compression function. Building on the double-branch framework of [LP13], the expected complexity drops from 2^{61.88} to 2^{49.54} compression equivalents; a complete colliding pair was found in 2.68 hours on an 8-node CPU cluster.",
-      zh: "首次给出覆盖 RIPEMD-128 压缩函数全部 64 步的实际半自由起始（SFS）碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
+      zh: "首次给出覆盖 RIPEMD-128 压缩函数全部 64 步的实际半自由起始碰撞。在 [LP13] 双分支框架的基础上，把期望复杂度由 2^{61.88} 降至 2^{49.54} 次压缩函数计算；在 8 节点 CPU 集群上用 2.68 小时找到一组完整碰撞对。",
     },
     comparisons: [
       {
@@ -1162,10 +1213,10 @@ window.YISHAN_RESULTS = [
           { en: "Practical result", zh: "实际结果" },
         ],
         rows: [
-          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "60", "2^{57.88}", { en: "Theoretical", zh: "理论" }] },
-          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · SFS" }, "64", "2^{61.88}", { en: "Theoretical", zh: "理论" }] },
-          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "60", "2^{45.33}", { en: "1 pair in 43.3 min", zh: "43.3 分钟得到 1 对" }] },
-          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · SFS" }, "64", "2^{49.54}", { en: "1 pair in 2.68 h", zh: "2.68 小时得到 1 对" }] },
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · 半自由起始" }, "60", "2^{57.88}", { en: "Theoretical", zh: "理论" }] },
+          { cells: [{ en: "Landelle–Peyrin [LP13], EUROCRYPT 2013 · SFS", zh: "Landelle–Peyrin [LP13]，EUROCRYPT 2013 · 半自由起始" }, "64", "2^{61.88}", { en: "Theoretical", zh: "理论" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · 半自由起始" }, "60", "2^{45.33}", { en: "1 pair in 43.3 min", zh: "43.3 分钟得到 1 对" }] },
+          { ours: true, cells: [{ en: "Ours · SFS", zh: "我们 · 半自由起始" }, "64", "2^{49.54}", { en: "1 pair in 2.68 h", zh: "2.68 小时得到 1 对" }] },
         ],
       },
     ],
