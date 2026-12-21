@@ -127,6 +127,18 @@ window.YISHAN_ALGORITHMS = [
     },
   },
   {
+    id: "romulus",
+    category: "hash",
+    name: "Romulus-H",
+    shortName: "Romulus-H",
+    tone: "teal",
+    variants: "11r/12r standard; 13r/15r/16r/17r SFS",
+    description: {
+      en: "Practical fixed-IV collisions on 11 and 12 rounds and practical semi-free-start collisions on 13, 15, 16 and 17 rounds of Romulus-H v1.3.",
+      zh: "Romulus-H v1.3 的 11/12 轮实际固定 IV 碰撞，以及 13/15/16/17 轮实际半自由起始碰撞。",
+    },
+  },
+  {
     id: "ascon",
     name: "ASCON",
     shortName: "ASCON",
@@ -224,6 +236,14 @@ window.YISHAN_REFERENCES = {
   CHCW26: {
     url: "https://doi.org/10.1007/978-3-032-22931-1_11",
     title: "Cui et al. Improved Collision Attacks on 4-Round SHA3-384. CT-RSAC 2026",
+  },
+  GIKMP21: {
+    url: "https://csrc.nist.gov/CSRC/media/Projects/lightweight-cryptography/documents/finalist-round/updated-spec-doc/romulus-spec-final.pdf",
+    title: "Guo, Iwata, Khairallah, Minematsu and Peyrin. Romulus v1.3. NIST LWC Finalist Specification, 2021",
+  },
+  NPE23: {
+    url: "https://doi.org/10.46586/tosc.v2023.i1.67-88",
+    title: "Nageler, Pallua and Eichlseder. Finding Collisions for Round-Reduced Romulus-H. FSE 2023; IACR ToSC 2023(1), 67-88",
   },
   GLST22: {
     url: "https://doi.org/10.1007/978-3-031-22969-5_22",
@@ -574,6 +594,94 @@ window.YISHAN_RESULTS = [
       { label: { en: "Figures", zh: "全部图表" }, path: "HashCollision/aes-192-dm/figures", isDir: true },
       { label: { en: "Tables", zh: "对比与复杂度表" }, path: "HashCollision/aes-192-dm/tables", isDir: true },
       { label: { en: "Collision Witnesses & Verifier", zh: "碰撞见证与验证程序" }, path: "HashCollision/aes-192-dm/verification", isDir: true },
+    ],
+  },
+  {
+    id: "romulus-h-practical-collisions",
+    algorithm: "romulus",
+    primitive: "Romulus-H",
+    fullRound: false,
+    witnessCount: 6,
+    title: {
+      en: "Practical Standard and Semi-Free-Start Collisions on Round-Reduced Romulus-H",
+      zh: "缩减轮 Romulus-H 的实际标准碰撞与半自由起始碰撞",
+    },
+    shortTitle: {
+      en: "Romulus-H · 11/12r standard, 13/15/16/17r SFS",
+      zh: "Romulus-H · 11/12 轮标准碰撞，13/15/16/17 轮 SFS",
+    },
+    parameters: {
+      en: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose DBL · 256-bit digest",
+      zh: "Romulus-H v1.3 · SKINNY-128-384+ · Hirose 双块长 · 256 比特摘要",
+    },
+    model: {
+      en: "Fixed-IV collision & Semi-Free-Start (SFS) collision",
+      zh: "固定 IV 碰撞与半自由起始（SFS）碰撞",
+    },
+    overview: {
+      listed: true,
+      name: {
+        en: "First practical 12-round collision and 17-round SFS collision on Romulus-H",
+        zh: "在 Romulus-H 上首次实现 12 轮实际碰撞与 17 轮 SFS 实际碰撞",
+      },
+      sota: {
+        rounds: 12,
+        value: {
+          en: "10 rounds practical collision / 14 rounds practical SFS collision",
+          zh: "10 轮实际碰撞 / 14 轮实际 SFS 碰撞",
+        },
+      },
+      gain: { en: "+2 rounds collision, +3 rounds SFS collision", zh: "碰撞增加 2 轮，SFS 碰撞增加 3 轮" },
+    },
+    summary: {
+      en: "Verified practical collisions on round-reduced Romulus-H v1.3 cover 11 and 12 rounds in the standard fixed-IV model and 13, 15, 16, and 17 rounds in the semi-free-start model. Full 256-bit outputs are matched by complete message pairs; SFS pairs use a freely chosen chaining value with Δh = 0 and are reported separately.",
+      zh: "缩减轮 Romulus-H v1.3 的已验证实际碰撞覆盖固定 IV 标准模型下的 11/12 轮，以及半自由起始模型下的 13/15/16/17 轮。所有结果均匹配完整 256 比特输出；SFS 对使用可自由选取且满足 Δh = 0 的链接值，并与标准碰撞分开报告。",
+    },
+    comparisons: [
+      {
+        caption: {
+          en: "Practical collision results on round-reduced Romulus-H",
+          zh: "缩减轮 Romulus-H 实际碰撞结果",
+        },
+        columns: [
+          { en: "Attack", zh: "攻击" },
+          { en: "Rounds", zh: "轮数", align: "right" },
+          { en: "Model", zh: "模型" },
+          { en: "Analytic work / runtime", zh: "分析工作量 / 实测耗时" },
+          { en: "Complete pairs", zh: "完整碰撞对" },
+        ],
+        rows: [
+          { cells: [{ en: "Nageler et al. [NPE23]", zh: "Nageler 等 [NPE23]" }, "10", { en: "Standard", zh: "标准" }, { en: "Practical", zh: "实际可行" }, { en: "Published", zh: "已发表" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "11", { en: "Standard", zh: "标准" }, "2^{24.1}–2^{26.1}; 0.41–6.77 s", { en: "20 verified", zh: "20 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "12", { en: "Standard", zh: "标准" }, "2^{24.45}–2^{27.49}; 34.4 s", { en: "13 verified", zh: "13 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "13", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, "2^{32.8}–2^{52.8}; 7.39 s", { en: "15 verified", zh: "15 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "15", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 12–43.5 s", zh: "实际 SAT；12–43.5 秒" }, { en: "6 verified", zh: "6 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "16", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 82–237 s", zh: "实际 SAT；82–237 秒" }, { en: "2 verified", zh: "2 对已验证" }] },
+          { ours: true, cells: [{ en: "This work", zh: "本成果" }, "17", { en: "SFS, Δh = 0", zh: "SFS，Δh = 0" }, { en: "Practical SAT; 113–300 s", zh: "实际 SAT；113–300 秒" }, { en: "3 verified", zh: "3 对已验证" }] },
+        ],
+      },
+    ],
+    keyFigures: [
+      {
+        label: { en: "Standard collision ceiling", zh: "标准碰撞实际上限" },
+        value: { en: "12 rounds", zh: "12 轮" },
+        note: { en: "13 verified 64-byte pairs", zh: "13 对 64 字节已验证碰撞" },
+      },
+      {
+        label: { en: "SFS collision ceiling", zh: "SFS 碰撞实际上限" },
+        value: { en: "17 rounds", zh: "17 轮" },
+        note: { en: "3 verified pairs, 113.5–300.1 s CPU", zh: "3 对已验证，CPU 113.5–300.1 秒" },
+      },
+      {
+        label: { en: "Fastest 13-round SFS pair", zh: "最快 13 轮 SFS 碰撞对" },
+        value: "7.39 s",
+        note: { en: "single CPU core, asymmetric 10+3 rounds", zh: "单 CPU 核，非对称 10+3 轮" },
+      },
+      {
+        label: { en: "Verification", zh: "验证结果" },
+        value: { en: "3/3 releases PASS", zh: "3/3 发布包 PASS" },
+        note: { en: "standalone verifiers with negative controls", zh: "独立验证器并含负对照" },
+      },
     ],
   },
   {
