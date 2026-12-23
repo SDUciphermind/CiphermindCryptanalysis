@@ -11,7 +11,7 @@
 | [HashCollision](HashCollision/) · 哈希函数 | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [AES-192-DM](HashCollision/aes-192-dm/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
 | [BlockCipher](BlockCipher/) · 分组密码 | [全轮 PRESENT-128 和 PRESENT-80 密钥恢复](BlockCipher/2026-3128.pdf) |
 | [PQC](PQC/) · 后量子密码 | [精确欧氏 CVP](PQC/exact-euclidean-cvp/) · [UOV](PQC/uov-ip-f4/) |
-| [MathTheory](MathTheory/) · 数学理论 | [倾斜映射下的同维代数逼近问题](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 工程](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [MathTheory](MathTheory/) · 数学理论 | [倾斜映射下的同维代数逼近问题](MathTheory/Hexagon-Tilting-Chi-Zhang.pdf) · [三维卡拉比-丘簇的权重单值猜想](MathTheory/CY3-Weight-Monodromy.pdf) · [Lean 4 材料](MathTheory/) |
 
 [网站源码](docs/) · [验证结果](#验证结果)
 
@@ -78,9 +78,10 @@ CVP 的两项时间上界均省略输入比特长度的多项式因子，n 表�
 
 | 研究问题 | 已有结果 | 本项进展 |
 | :--- | :--- | :--- |
-| [倾斜映射下的同维代数逼近问题](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [局部逼近成立](https://arxiv.org/pdf/1303.5948#page=9) | [提出全局情形的候选反例（Lean 4 证明代码）](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [倾斜映射下的同维代数逼近问题](MathTheory/Hexagon-Tilting-Chi-Zhang.pdf) | [局部逼近成立](https://arxiv.org/pdf/1303.5948#page=9) | [提出全局情形的候选反例（Lean 4 证明代码）](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [三维卡拉比-丘代数簇的权重单值猜想的证明](MathTheory/CY3-Weight-Monodromy.pdf) | [特定严格半稳定三维簇情形成立](https://doi.org/10.1155/S1073792804130250) | [提出 p>5 情形的证明（Lean 4 形式化材料）](MathTheory/CY3-Weight-Monodromy-Lean-Materials.zip) |
 
-这份草稿讨论 Scholze 综述中的猜想 2.15，尚未经同行评审。Lean 4 证明依赖若干几何假设，仍需验证所提出的例子能同时满足这些假设。
+倾斜映射草稿讨论 Scholze 综述中的猜想 2.15，尚未经同行评审。Lean 4 压缩包已加入所提供的 `paths-delta.txt`，原有形式化结果仍带有前提。CY3 草稿也尚未经同行评审，其一般性结论引用外部结果 [SR26] 和 [OAI26]。所提供的 ZIP 包含 Lean 声明清单，并非可独立编译的完整工程；详见 [MathTheory](MathTheory/)。
 
 ---
 

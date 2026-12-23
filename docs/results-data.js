@@ -1302,7 +1302,7 @@ window.YISHAN_MATH_RESULTS = [
     question: {
       title: { en: "Same-dimensional algebraic approximation under tilting", zh: "倾斜映射下的同维代数逼近问题" },
       hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
-      href: "mathematics/Tilting-Obstruction-v2-Chi-Zhang.pdf",
+      href: "mathematics/Hexagon-Tilting-Chi-Zhang.pdf",
     },
     known: {
       title: { en: "Local approximation holds", zh: "局部逼近成立" },
@@ -1313,6 +1313,24 @@ window.YISHAN_MATH_RESULTS = [
       title: { en: "Candidate counterexample to global approximation (Lean 4 proof code)", zh: "提出全局情形的候选反例（Lean 4 证明代码）" },
       hint: { en: "Download the conditional Lean 4 proof (ZIP)", zh: "下载 Lean 4 条件性证明（ZIP）" },
       href: "mathematics/Tilting-Obstruction-Lean.zip",
+      download: true,
+    },
+  },
+  {
+    question: {
+      title: { en: "Proof of the weight-monodromy conjecture for Calabi–Yau threefolds", zh: "三维卡拉比-丘代数簇的权重单值猜想的证明" },
+      hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
+      href: "mathematics/CY3-Weight-Monodromy.pdf",
+    },
+    known: {
+      title: { en: "Known for certain strictly semistable threefolds", zh: "特定严格半稳定三维簇情形成立" },
+      hint: { en: "Ito, IMRN 2004 · Picard number equals the second Betti number on each component", zh: "Ito，IMRN 2004 · 各分量的 Picard 数等于第二 Betti 数" },
+      href: "https://doi.org/10.1155/S1073792804130250",
+    },
+    contribution: {
+      title: { en: "Proposed proof for p > 5 (Lean 4 formalization material)", zh: "提出 p>5 情形的证明（Lean 4 形式化材料）" },
+      hint: { en: "Download theorem declarations and assumptions (ZIP); not a standalone Lean project", zh: "下载 Lean 4 定理声明与前提（ZIP）；并非可独立编译的工程" },
+      href: "mathematics/CY3-Weight-Monodromy-Lean-Materials.zip",
       download: true,
     },
   },

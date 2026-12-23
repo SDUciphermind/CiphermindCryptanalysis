@@ -11,7 +11,7 @@
 | [HashCollision](HashCollision/) | [RIPEMD](HashCollision/ripemd/) · [SHA-2](HashCollision/sha2/) · [SHA-3](HashCollision/sha3/) · [AES-192-DM](HashCollision/aes-192-dm/) · [Ascon](HashCollision/ascon/) · [Monolith-64](HashCollision/monolith/) · [Tip4](HashCollision/tip4/) |
 | [BlockCipher](BlockCipher/) | [Full-round PRESENT-128 and PRESENT-80](BlockCipher/2026-3128.pdf) |
 | [PQC](PQC/) | [Exact Euclidean CVP](PQC/exact-euclidean-cvp/) · [UOV](PQC/uov-ip-f4/) |
-| [MathTheory](MathTheory/) | [Algebraic approximation under tilting](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) · [Lean 4 project](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [MathTheory](MathTheory/) | [Algebraic approximation under tilting](MathTheory/Hexagon-Tilting-Chi-Zhang.pdf) · [CY3 weight-monodromy](MathTheory/CY3-Weight-Monodromy.pdf) · [Lean materials](MathTheory/) |
 
 [Website source](docs/) · [Verify the results](#verify-the-results)
 
@@ -78,9 +78,10 @@ Under the paper's structural assumptions, the estimated F4 matrix cost is 2<sup>
 
 | Research question | Known results | This work |
 | :--- | :--- | :--- |
-| [Same-dimensional algebraic approximation under tilting](MathTheory/Tilting-Obstruction-v2-Chi-Zhang.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [Same-dimensional algebraic approximation under tilting](MathTheory/Hexagon-Tilting-Chi-Zhang.pdf) | [Local approximation holds](https://arxiv.org/pdf/1303.5948#page=9) | [Candidate counterexample to global approximation (Lean 4 proof code)](MathTheory/Tilting-Obstruction-Lean.zip) |
+| [Proof of the weight-monodromy conjecture for Calabi–Yau threefolds](MathTheory/CY3-Weight-Monodromy.pdf) | [Known for certain strictly semistable threefolds](https://doi.org/10.1155/S1073792804130250) | [Proposed proof for p > 5 (Lean 4 formalization material)](MathTheory/CY3-Weight-Monodromy-Lean-Materials.zip) |
 
-The draft addresses Conjecture 2.15 in Scholze’s survey and has not been peer-reviewed. The Lean 4 proof depends on geometric hypotheses that remain to be verified together for the proposed example.
+The tilting draft addresses Conjecture 2.15 in Scholze’s survey and has not been peer-reviewed. Its Lean 4 archive includes the supplied proof-path change record; the existing formal result is conditional. The CY3 draft has not been peer-reviewed and cites external results [SR26] and [OAI26] for its general conclusion. Its ZIP contains theorem declarations, not a standalone Lean project. See [MathTheory](MathTheory/) for details.
 
 ---
 
