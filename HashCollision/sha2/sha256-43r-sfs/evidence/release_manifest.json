@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "attempt": 1,
+  "bytes": 583229,
+  "createdAt": "2026-12-23T13:12:17.141146+00:00",
+  "fileCount": 9,
+  "filename": "aimind_43r_sha256_sfs_evidence.zip",
+  "revision": 1,
+  "runId": "sha256_sfs_42r_p4_k31_leaf96",
+  "sha256": "fe9647d259bdc2572b421011991d91f0b896fe13bbc0f121906a68f39825cc81",
+  "sha256ManifestCount": 8,
+  "status": "accepted",
+  "verified": true
+}

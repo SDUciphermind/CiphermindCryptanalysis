@@ -1,0 +1,69 @@
+% Two computations on a single shared, chosen chaining value (43-round SHA-256 SFS).
+% S_i is the working state before round i. Horizontal distances are schematic.
+% Compile with pdflatex technical_route.tex (standalone, tikz, lmodern).
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{join}{RGB}{157,206,128}
+\definecolor{trail}{RGB}{239,233,144}
+\definecolor{shared}{RGB}{237,241,241}
+\definecolor{ink}{RGB}{20,30,31}
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\large, text=ink, draw=ink,
+  line join=round, line cap=round,
+  frame/.style={line width=.75pt,draw=ink},
+  edge/.style={line width=.6pt,draw=ink},
+  endarrow/.style={-{Latex[length=2.1mm,width=1.55mm]},line width=.78pt},
+  both/.style={{Latex[length=1.8mm,width=1.25mm]}-{Latex[length=1.8mm,width=1.25mm]},line width=.52pt},
+  guide/.style={densely dashed,line width=.5pt,draw=ink!65},
+  top/.style={font=\large\sffamily},
+  state/.style={anchor=south,inner sep=2pt},
+  span/.style={font=\large,anchor=north,inner sep=2pt}
+]
+% Use separate lanes only while the two working states differ.
+\fill[shared] (0,0) rectangle (2.45,3.05);
+\fill[shared] (12.50,0) rectangle (16.65,3.05);
+\fill[join!27] (10.65,0) rectangle (12.50,3.05);
+\draw[guide] (7.05,0)--(7.05,3.05);
+\path[frame,fill=trail] (2.45,1.525) -- (3.55,2.62)--(7.05,2.62)
+  -- (8.12,2.40) -- (10.65,2.40) -- (10.65,2.04)
+  -- (8.12,2.04) -- (7.05,1.99) -- (3.78,1.99) -- cycle;
+\path[frame,fill=trail] (2.45,1.525) -- (3.55,.43)--(7.05,.43)
+  -- (8.12,.65) -- (10.65,.65) -- (10.65,1.01)
+  -- (8.12,1.01) -- (7.05,1.06) -- (3.78,1.06) -- cycle;
+\path[frame,fill=join] (10.65,2.40) -- (12.50,1.525) -- (10.65,.65)
+  -- (10.65,1.01) -- (11.73,1.525) -- (10.65,2.04) -- cycle;
+\draw[frame] (0,0) rectangle (16.65,3.05);
+\foreach \x in {2.45,10.65,12.50} \draw[edge] (\x,0) --(\x,3.05);
+\draw[endarrow] (.14,1.525)--(2.37,1.525);
+\draw[endarrow] (12.50,1.525)--(16.53,1.525);
+\foreach \x in {2.45,12.50}\fill[ink] (\x,1.525) circle[radius=1.35pt];
+\node at (1.22,2.03) {Same CV};
+\node at (1.22,1.00) {$\Delta W=0$};
+\node at (5.31,2.31) {$M_1$};
+\node at (5.31,.745) {$M_2$};
+\node at (5.31,1.525) {$\Delta W\ne 0$};
+\node at (8.88,1.525) {$\Delta W=0$};
+\node at (11.575,2.68) {$\Delta W_{28}$};
+\draw[endarrow] (11.575,2.43) -- (11.575,2.02);
+\node at (14.57,2.07) {$\Delta S=0$};
+\node at (14.57,.98) {$\Delta W=0$};
+\foreach \x/\s in {0/0,2.45/4,7.05/20,10.65/28,12.50/29,16.65/43}
+  {\node[state] at (\x,3.09) {$S_{\s}$};
+   \draw[guide] (\x,0)--(\x,-.80);}
+\foreach \x/\y/\title/\cap in {
+    0/2.45/Prefix/{0\text{--}3},
+    2.45/7.05/Distinct words/{4\text{--}19},
+    7.05/10.65/Equal words/{20\text{--}27},
+    10.65/12.50/Cancel/28,
+    12.50/16.65/Equal states/{29\text{--}42}} {
+  \draw[both] (\x+.045,-.25)--(\y-.045,-.25);
+  \node[span] at ({(\x+\y)/2},-.39) {$\cap$};
+  \node[top] at ({(\x+\y)/2},4.20) {\title};
+  \draw[endarrow] (\x+.22,3.70) to[bend left=12] (\y-.22,3.70);
+}
+\node[anchor=east,font=\normalsize\sffamily] at (-.12,-.62) {Round};
+\end{tikzpicture}
+\end{document}
