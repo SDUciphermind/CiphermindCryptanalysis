@@ -1,0 +1,34 @@
+% One column per round (0 to 39). W is the input word; a..h are post-round registers.
+% Source data: tables/trail_comparison.md, from the 40-round SHA-512 SFS witness.
+% Compile with pdflatex trail_matrix.tex (standalone, tikz, lmodern).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{RGB}{27,49,55}
+\definecolor{off}{RGB}{234,239,240}
+\definecolor{reg}{RGB}{19,115,108}
+\definecolor{word}{RGB}{218,147,43}
+\begin{document}
+\begin{tikzpicture}[x=.456cm,y=.38cm,text=ink,font=\normalsize]
+\def\paintrow#1#2#3{\foreach \i in {#3}
+  {\fill[#2] (\i+.05,#1+.05) rectangle (\i+.95,#1+.95);}}
+\foreach \y/\name in {8.50/W,7/a,6/b,5/c,4/d,3/e,2/f,1/g,0/h}{
+  \node[anchor=east] at (-.15,\y+.50) {$\name$};
+  \paintrow{\y}{off}{0,...,39}
+}
+\paintrow{8.50}{word}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,25}
+\paintrow{7}{reg}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,17}
+\paintrow{6}{reg}{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18}
+\paintrow{5}{reg}{2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19}
+\paintrow{4}{reg}{3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,20}
+\paintrow{3}{reg}{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,21}
+\paintrow{2}{reg}{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,19,22}
+\paintrow{1}{reg}{2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,20,23}
+\paintrow{0}{reg}{3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,21,24}
+\foreach \i in {0,...,39}{
+  \node[font=\small\sffamily] at (\i+.5,10.22) {\i};}
+\foreach \i in {16,17,25,26}
+  \draw[ink!78,line width=.5pt] (\i,-.10)--(\i,9.60);
+\draw[ink, line width=.80pt] (25,-.06) rectangle (26,9.56);
+\end{tikzpicture}
+\end{document}

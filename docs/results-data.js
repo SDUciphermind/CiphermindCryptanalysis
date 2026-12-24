@@ -92,11 +92,11 @@ window.YISHAN_ALGORITHMS = [
     shortName: "SHA-2",
     tone: "cyan",
     dir: "HashCollision/sha2",
-    verifyPath: "HashCollision/sha2/sha256-43r-sfs/verification/verify_collisions.py",
-    variants: "SHA-256",
+    verifyPath: "HashCollision/sha2/verify_results.py",
+    variants: "SHA-256, SHA-512",
     description: {
-      en: "Practical semi-free-start collision on the first 43 rounds of the SHA-256 compression function.",
-      zh: "SHA-256 压缩函数前 43 轮的实际半自由起始碰撞。",
+      en: "Practical semi-free-start collisions on 43-round SHA-256 and 40-round full 512-bit SHA-512 (plus a companion 40-round strict 512-bit SHA-512 free-start collision).",
+      zh: "43 轮 SHA-256 与 40 轮完整 512 比特 SHA-512 的实际半自由起始碰撞（附 40 轮完整 512 比特 SHA-512 自由起始碰撞）。",
     },
   },
   {
@@ -216,6 +216,14 @@ window.YISHAN_REFERENCES = {
   LLW24: {
     url: "https://doi.org/10.1007/978-3-031-58716-0_6",
     title: "Li, Liu and Wang. New Records in Collision Attacks on SHA-2. EUROCRYPT 2024",
+  },
+  DEM15: {
+    url: "https://doi.org/10.1007/978-3-662-48800-3_25",
+    title: "Dobraunig, Eichlseder and Mendel. Analysis of SHA-512/224 and SHA-512/256 (including 39-round full SHA-512 SFS collision). ASIACRYPT 2015",
+  },
+  EMS14: {
+    url: "https://doi.org/10.1007/978-3-662-46706-0_24",
+    title: "Eichlseder, Mendel and Schläffer. Branching Heuristics in Differential Collision Search with Applications to SHA-512. FSE 2014",
   },
   HWL26: {
     url: "https://doi.org/10.46586/tosc.v2026.i1.318-344",
@@ -394,6 +402,32 @@ window.YISHAN_RESULTS = [
     reportPath: "HashCollision/sha2/sha256-43r-sfs/abstract_43r_sha256_sfs_practical_collision.md",
     pdfPath: "reports/sha256-43r-sfs/aimind_43r_sha256_sfs.pdf",
     downloadPath: "reports/sha256-43r-sfs/aimind_43r_sha256_sfs.zip",
+  },
+  {
+    id: "sha512-40r-sfs",
+    algorithm: "sha2",
+    primitive: "SHA-512",
+    witnessCount: 2,
+    title: {
+      en: "First Practical Semi-Free-Start Collision on 40-Round SHA-512",
+      zh: "40 轮 SHA-512 首次实际半自由起始碰撞",
+    },
+    shortTitle: { en: "40-round SHA-512 · semi-free-start collision", zh: "40 轮 SHA-512 · 半自由起始碰撞" },
+    parameters: {
+      en: "SHA-512 · first 40 of 80 rounds · 1,024-bit message blocks · full 512-bit output",
+      zh: "SHA-512 · 全部 80 轮中的前 40 轮 · 1024 比特消息块 · 完整 512 比特输出",
+    },
+    model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始碰撞" },
+    overview: {
+      name: { en: "First practical 40-round SHA-512 SFS collision", zh: "首次 40 轮 SHA-512 实际半自由起始碰撞" },
+      time: "2^{41.10}",
+      sota: { rounds: 39, value: { en: "39 rounds, practical semi-free-start collision", zh: "39 轮实际半自由起始碰撞" }, cite: "DEM15" },
+      gain: { en: "+1 round", zh: "增加 1 轮" },
+    },
+    reportPath: "HashCollision/sha2/sha512-40r-sfs/abstract_40r_sha512_sfs_practical_collision.md",
+    routePath: "HashCollision/sha2/sha512-40r-sfs/figures/technical_route.png",
+    verifyPath: "HashCollision/sha2/sha512-40r-sfs/verification/verify_collisions.py",
+    downloadPath: "reports/sha512-40r-sfs/aimind_40r_sha512_sfs.zip",
   },
   {
     id: "sha3-384-4r",
