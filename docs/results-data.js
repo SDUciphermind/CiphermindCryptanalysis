@@ -95,8 +95,8 @@ window.YISHAN_ALGORITHMS = [
     verifyPath: "HashCollision/sha2/verify_results.py",
     variants: "SHA-256, SHA-512",
     description: {
-      en: "Practical semi-free-start collisions on 43-round SHA-256 and 40-round full 512-bit SHA-512 (plus a companion 40-round strict 512-bit SHA-512 free-start collision).",
-      zh: "43 轮 SHA-256 与 40 轮完整 512 比特 SHA-512 的实际半自由起始碰撞（附 40 轮完整 512 比特 SHA-512 自由起始碰撞）。",
+      en: "Practical semi-free-start collisions on 43- and 44-round SHA-256 and 40-round full 512-bit SHA-512 (plus a companion 40-round strict 512-bit SHA-512 free-start collision).",
+      zh: "43 轮与 44 轮 SHA-256、以及 40 轮完整 512 比特 SHA-512 的实际半自由起始碰撞（附 40 轮完整 512 比特 SHA-512 自由起始碰撞）。",
     },
   },
   {
@@ -321,6 +321,10 @@ window.YISHAN_REFERENCES = {
     url: "https://eprint.iacr.org/2025/1531",
     title: "Zhang et al. Improved Semi-Free-Start Collision Attacks on RIPEMD-160. ASIACRYPT 2025",
   },
+  WC26: {
+    url: "https://github.com/DayanCryptoLab/WishfulCryptanalysis",
+    title: "Hongbo Yu et al. (Wishful Cryptanalysis Team, Tsinghua University). Practical Semi-Free-Start Collisions on 44- and 45-Round SHA-256 (concurrent work), Dec 2026",
+  },
 };
 
 /**
@@ -377,6 +381,30 @@ window.YISHAN_RESULTS = [
     reportPath: "PQC/uov-ip-f4/abstract_uov_ip_f4_matrix_complexity.md",
     pdfPath: "reports/uov-ip-f4/uov-Ip_f4mq.pdf",
     downloadPath: "reports/uov-ip-f4/uov-Ip_f4mq_release.zip",
+  },
+  {
+    id: "sha256-44r-sfs",
+    algorithm: "sha2",
+    primitive: "SHA-256",
+    witnessCount: 1,
+    title: {
+      en: "Practical Semi-Free-Start Collision on 44-Round SHA-256",
+      zh: "44轮SHA-256实际半自由起始碰撞",
+    },
+    shortTitle: { en: "44-round SHA-256 · semi-free-start collision", zh: "44 轮 SHA-256 · 半自由起始碰撞" },
+    parameters: {
+      en: "SHA-256 · first 44 of 64 rounds · 512-bit message blocks · 256-bit output",
+      zh: "SHA-256 · 全部 64 轮中的前 44 轮 · 512 比特消息块 · 256 比特输出",
+    },
+    model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始碰撞" },
+    overview: {
+      name: { en: "Practical 44-round SHA-256 SFS collision", zh: "44轮SHA-256实际半自由起始碰撞" },
+      sota: { rounds: 44, value: { en: "Concurrent 44/45-round SFS collision (Prof. Hongbo Yu et al., Tsinghua / Wishful Cryptanalysis)", zh: "同期 44/45 轮实际半自由起始碰撞（清华大学于红波老师团队 / Wishful Cryptanalysis）" }, cite: "WC26" },
+      gain: { en: "Independent QUAD-106 route (+1r over our 43r)", zh: "独立 QUAD-106 路线（较本团队 43 轮增加 1 轮）" },
+    },
+    reportPath: "HashCollision/sha2/sha256-44r-sfs/abstract_44r_sha256_sfs_practical_collision.md",
+    pdfPath: "reports/sha256-44r-sfs/aimind_44r_sha256_sfs.pdf",
+    downloadPath: "reports/sha256-44r-sfs/aimind_44r_sha256_sfs.zip",
   },
   {
     id: "sha256-43r-sfs",
