@@ -31,6 +31,7 @@ def run_package(subdir: str, abstract_name: str) -> bool:
 
 def main() -> int:
     checks = [
+        run_package("sha256-44r-sfs", "abstract_44r_sha256_sfs_practical_collision.md"),
         run_package("sha256-43r-sfs", "abstract_43r_sha256_sfs_practical_collision.md"),
         run_package("sha512-40r-sfs", "abstract_40r_sha512_sfs_practical_collision.md"),
     ]

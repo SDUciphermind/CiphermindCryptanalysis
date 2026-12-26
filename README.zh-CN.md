@@ -45,6 +45,7 @@ CVP 的两项时间上界均省略输入比特长度的多项式因子，n 表�
 | 目标 | 此前最优（SOTA） | 改进内容 |
 | :--- | :--- | :--- |
 | [首次 58 步 RIPEMD-160 实际自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs&lang=zh) | [42 步实际半自由起始碰撞](https://eprint.iacr.org/2025/1531) | 增加 16 步 |
+| [44轮SHA-256实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-44r-sfs&lang=zh) | [同期 44/45 轮实际半自由起始碰撞（清华大学于红波老师团队 / Wishful Cryptanalysis）](https://github.com/DayanCryptoLab/WishfulCryptanalysis) | 独立 QUAD-106 路线（较本团队 43 轮增加 1 轮） |
 | [首次 43 轮 SHA-256 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-43r-sfs&lang=zh) | [39 轮实际半自由起始碰撞](https://doi.org/10.1007/978-3-031-58716-0_6) | 增加 4 轮 |
 | [首次 40 轮 SHA-512 实际半自由起始碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha512-40r-sfs&lang=zh) | [39 轮实际半自由起始碰撞](https://doi.org/10.1007/978-3-662-48800-3_25) | 增加 1 轮 |
 | [首次 4 轮 SHA3-384 实际碰撞](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r&lang=zh) | [3 轮实际碰撞](https://doi.org/10.1007/978-3-662-43933-3_12) | 增加 1 轮 |
@@ -92,6 +93,7 @@ UOV 结果包有单独的校验程序。使用 Python 3.10 或更高版本运行
 
 - [全 64 步 RIPEMD-128 标准初始值理论碰撞攻击（ZIP）](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · 脚本核对参考实现，并将 6 个复杂度估计值与生日界比较。包内未提供标准初始值下的实际碰撞对。
 - [下载 58 步 RIPEMD-160 结果包（ZIP）](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
+- [44 轮 SHA-256 报告（PDF）](docs/reports/sha256-44r-sfs/aimind_44r_sha256_sfs.pdf) · [结果包（ZIP）](docs/reports/sha256-44r-sfs/aimind_44r_sha256_sfs.zip)
 - [43 轮 SHA-256 报告（PDF）](docs/reports/sha256-43r-sfs/aimind_43r_sha256_sfs.pdf) · [结果包（ZIP）](docs/reports/sha256-43r-sfs/aimind_43r_sha256_sfs.zip)
 - [40 轮 SHA-512 半自由起始与严格 512 比特自由起始碰撞结果包（ZIP）](docs/reports/sha512-40r-sfs/aimind_40r_sha512_sfs.zip)
 - [8 轮 AES-192-DM 固定 IV 碰撞结果包（ZIP）](docs/reports/aes-192-dm-8r-fixed-iv/aes_192_dm_practical_collision.zip)
@@ -108,7 +110,7 @@ python3 -B verify_all.py
 也可按算法分别验证。详见[英文验证说明](README.md#verify-the-results)。
 
 ```bash
-# SHA-2（43 轮 SHA-256 半自由起始碰撞；40 轮 SHA-512 半自由起始与严格 512 比特自由起始碰撞）
+# SHA-2（43 轮与 44 轮 SHA-256 半自由起始碰撞；40 轮 SHA-512 半自由起始与严格 512 比特自由起始碰撞）
 python3 -B HashCollision/sha2/verify_results.py
 
 # AES-192-DM（7 组 7 轮和 8 轮实际固定 IV 碰撞）
