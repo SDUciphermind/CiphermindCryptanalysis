@@ -965,7 +965,7 @@ window.YISHAN_RESULTS = [
       listed: true,
       name: {
         en: "First practical 12-round collision on Romulus-H",
-        zh: "首次12轮Romulus-H实际碰撞",
+        zh: "首次 12 轮 Romulus-H 实际碰撞",
       },
       sota: {
         rounds: 10,
@@ -1034,7 +1034,7 @@ window.YISHAN_RESULTS = [
       listed: true,
       name: {
         en: "First practical 17-round semi-free-start collision on Romulus-H",
-        zh: "首次17轮Romulus-H实际半自由起始碰撞",
+        zh: "首次 17 轮 Romulus-H 实际半自由起始碰撞",
       },
       sota: {
         rounds: 14,
