@@ -29,10 +29,20 @@ def run_package(subdir: str, abstract_name: str) -> bool:
     return proc.returncode == 0
 
 
+def run_standalone(subdir: str) -> bool:
+    print(f"--- {subdir} ---", flush=True)
+    proc = subprocess.run(
+        [sys.executable, "-B", "verification/verify_collisions.py"],
+        cwd=HERE / subdir,
+    )
+    return proc.returncode == 0
+
+
 def main() -> int:
     checks = [
         run_package("sha256-43r-sfs", "abstract_43r_sha256_sfs_practical_collision.md"),
         run_package("sha512-40r-sfs", "abstract_40r_sha512_sfs_practical_collision.md"),
+        run_standalone("sha512-44r-sfs"),
     ]
     return 0 if all(checks) else 1
 
