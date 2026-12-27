@@ -11,6 +11,7 @@
     en: {
       pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "Skip to main content",
+      heroTagline: "A Platform for Sharing AI‑Assisted Research Results",
       navResults: "Results",
       navLabHome: "Lab Home",
       repoBtn: "GitHub Repo",
@@ -38,6 +39,8 @@
       openPaperHint: "Open the paper on IACR ePrint",
       filterAll: "All",
       colTarget: "Target",
+      colUploadTime: "Upload Time (UTC)",
+      uploadSourceHint: "View the original upload record on GitHub",
       colSota: "Previous best (SOTA)",
       roundCount: (n) => n === 1 ? "1 round" : `${n} rounds`,
       stepCount: (n) => n === 1 ? "1 step" : `${n} steps`,
@@ -71,6 +74,7 @@
     zh: {
       pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "跳到正文",
+      heroTagline: "AI辅助成果发布平台",
       navResults: "分析结果",
       navLabHome: "实验室主页",
       repoBtn: "GitHub 仓库",
@@ -98,6 +102,8 @@
       openPaperHint: "在 IACR ePrint 打开论文",
       filterAll: "全部",
       colTarget: "目标",
+      colUploadTime: "更新时间（UTC）",
+      uploadSourceHint: "在 GitHub 查看原始提交记录",
       colSota: "此前最优（SOTA）",
       roundCount: (n) => `${n} 轮`,
       stepCount: (n) => `${n} 步`,

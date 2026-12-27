@@ -211,6 +211,29 @@ sub {
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
 }
 
+/* The home page masthead shares the dark edge of the pixel grid. */
+.page-home .container {
+  width: min(75rem, 100% - clamp(2rem, 8vw, 7rem));
+}
+.page-home .topbar {
+  background: rgba(6, 13, 30, 0.97);
+  border-bottom-color: rgba(171, 197, 245, 0.14);
+  box-shadow: none;
+}
+.page-home .topnav a.is-active {
+  color: #93caff;
+  background: transparent;
+  box-shadow: none;
+}
+.page-home .btn-github:not(:hover) {
+  background: transparent;
+  border-color: transparent;
+}
+.page-home .lang-toggle a[aria-current="true"] {
+  background: #304363;
+  box-shadow: none;
+}
+
 .topbar-inner {
   display: flex;
   align-items: center;
@@ -435,25 +458,66 @@ sub {
   color: var(--hero-ink);
   text-align: center;
   background:
-    radial-gradient(56rem 26rem at 50% -12%, rgba(56, 189, 248, 0.16), transparent 62%),
-    radial-gradient(46rem 30rem at -6% 108%, rgba(79, 70, 229, 0.22), transparent 62%),
-    radial-gradient(40rem 26rem at 106% 100%, rgba(14, 165, 233, 0.12), transparent 62%),
-    linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
-  padding-block: clamp(4.75rem, 9.25vw, 7.5rem);
+    radial-gradient(ellipse 39% 105% at 6% 55%, #023695 0%, transparent 87%),
+    radial-gradient(ellipse 39% 110% at 96% 74%, #361399 0%, transparent 88%),
+    radial-gradient(ellipse 56% 92% at 50% 112%, #0c2262 0%, transparent 82%),
+    linear-gradient(180deg, #020617, #071334 55%, #030820);
+  display: grid;
+  align-content: center;
+  min-height: clamp(17.5rem, 21vw, 20rem);
+  padding-block: 2.125rem;
 }
 
-/* State-array backdrop with differential trails (generated SVG in index.html) */
+/* The soft light fills the flanks. Only the highlights in the grid move. */
 .hero-backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 95% at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 55%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 95% at 50% 45%, rgba(0, 0, 0, 0.35) 0%, #000 55%, rgba(0, 0, 0, 0.55) 85%, transparent 100%);
+  --falloff: linear-gradient(90deg, #fff 14%, #ffffff12 43%, #ffffff12 57%, #fff 86%);
+  -webkit-mask-image: var(--falloff);
+  mask-image: var(--falloff);
 }
-.hero-grid-art {
-  width: 100%;
-  height: 100%;
+.hero-pulse {
+  stroke-dasharray: 27 38 4 27 9 255;
+  stroke-dashoffset: -66;
+}
+.hero-pulse-echo {
+  stroke-dasharray: 5 31 16 308;
+  stroke-dashoffset: -203;
+  opacity: 0.8;
+}
+@keyframes pixel-flow {
+  to { stroke-dashoffset: -426; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pulse {
+    animation: pixel-flow 9s linear infinite;
+  }
+  .hero-pulse-echo {
+    stroke-dashoffset: -66;
+    animation-duration: 13s;
+    animation-delay: -5s;
+  }
+}
+@media (max-width: 900px) {
+  .hero-cells {
+    fill: url(#cm-state-small);
+  }
+  .hero-backdrop {
+    --falloff: linear-gradient(90deg, #fff 7%, #ffffff10 36%, #ffffff10 64%, #fff 93%);
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    padding-block-start: 3.5rem;
+  }
+  .hero-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 56%, rgba(2, 6, 23, 0.76) 75%, transparent 100%);
+  }
 }
 
 .hero-copy {
@@ -464,48 +528,88 @@ sub {
 
 /* Affiliation logo in the hero's top-right corner, aligned with the content edge */
 .hero-affil {
+  --logo-width: clamp(11rem, 21vw, 16.5rem);
   position: absolute;
-  top: clamp(1rem, 2.2vw, 1.6rem);
+  top: 1.25rem;
   left: 0;
   right: 0;
   display: flex;
   justify-content: flex-end;
   pointer-events: none;
 }
+.hero-affil::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -3rem -2rem auto;
+  width: calc(var(--logo-width) + 6rem);
+  background: radial-gradient(ellipse, rgba(7, 15, 34, 0.9) 30%, transparent 72%);
+  z-index: -1;
+}
 .affil-logo {
-  width: clamp(11rem, 26vw, 21rem);
+  width: var(--logo-width);
   height: auto;
+  filter: drop-shadow(0 1px 4px #061126);
 }
 
 .hero h1 {
-  font-size: clamp(2.65rem, 8vw, 5.4rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  background: linear-gradient(180deg, #ffffff 30%, #a9b8d6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  font-size: clamp(3.25rem, 5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+  font-weight: 700;
+  color: #fff;
+}
+#site-title {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  color: #b4d8ff;
+}
+#site-title::before,
+#site-title::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: #6184b3;
 }
 
-.hero-subtitle {
-  margin-top: 1.1rem;
-  max-width: 40rem;
-  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.45;
-  background: linear-gradient(90deg, #7dd3fc 0%, #a5b4fc 70%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.hero-tagline {
+  margin-top: 0.65rem;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.4;
+  color: #dceaff;
+  text-wrap: balance;
+  text-shadow: 0 1px 5px #071334;
 }
-
+.hero-tagline:lang(zh) {
+  letter-spacing: 0.1em;
+}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.8rem;
-  margin-top: 2.25rem;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+.hero-actions .btn {
+  min-height: 2.625rem;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+.hero-actions .btn-primary {
+  background: #2864de;
+  box-shadow: none;
+}
+.hero-actions .btn-primary:hover {
+  background: #2055c5;
 }
 
 @keyframes rise {
@@ -527,36 +631,20 @@ sub {
 .hero-copy > :nth-child(3) {
   animation-delay: 0.14s;
 }
-.hero-copy > :nth-child(4) {
-  animation-delay: 0.21s;
-}
 
 /* ---------- Sections ---------- */
 .section {
-  padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
+  padding-block: clamp(1.75rem, 3vw, 2.625rem) clamp(3rem, 6vw, 5rem);
 }
 .section-header {
-  max-width: 68ch;
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
 }
 
 .section-header h2 {
-  position: relative;
-  padding-left: 1rem;
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-.section-header h2::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.14em;
-  bottom: 0.14em;
-  width: 4px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--sky), var(--accent));
+  font-size: clamp(1.65rem, 2.5vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 /* CJK: no negative tracking, gentler letter-spacing */
@@ -621,14 +709,16 @@ sub {
 
 /* ---------- Results ---------- */
 .result-group-title {
-  margin: 0 0 1.1rem;
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
-  font-weight: 700;
+  margin: 0 0 0.875rem;
+  color: #122645;
+  font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .results-band {
   background: var(--surface);
-  border-block: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 /* Citations such as [CHCW26] are blue and link to the paper */
@@ -1318,8 +1408,30 @@ sub {
 }
 
 @media (max-width: 600px) {
+  .page-home {
+    --topbar-h: 3.5rem;
+  }
+  .page-home .brand {
+    gap: 0.4rem;
+  }
+  .page-home .brand-mark {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+  .page-home .brand-title {
+    font-size: 0.94rem;
+  }
   .btn-github .btn-label {
     display: none;
+  }
+  .page-home .btn-github .btn-label {
+    /* Keep the translated name available to screen readers in icon-only mode. */
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .btn-github {
     width: 2.35rem;
@@ -1332,17 +1444,87 @@ sub {
   .topbar-actions {
     gap: 0.45rem;
   }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 15rem;
+    padding-block: 1.125rem;
+    row-gap: 0.875rem;
+  }
+  .hero-affil {
+    position: static;
+    justify-content: center;
+  }
+  .hero-affil::before {
+    content: none;
+  }
+  .hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3rem);
+    gap: 0.4rem;
+  }
+  #site-title {
+    font-size: 0.875rem;
+    gap: 0.75rem;
+  }
+  #site-title::before,
+  #site-title::after {
+    width: 1.5rem;
+  }
+  .hero-tagline {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .hero-actions {
+    margin-top: 1rem;
+    gap: 0.45rem;
+  }
   .hero-actions .btn {
-    flex: 1 1 auto;
+    font-size: clamp(0.8125rem, 3.4vw, 0.9rem);
+    padding-inline: clamp(0.25rem, 10vw - 1.9rem, 0.85rem);
+    gap: 0.35rem;
   }
   .doc-actions .btn {
     flex: 1 1 auto;
   }
 }
 
+@media (max-width: 519px) {
+  .hero-tagline:lang(en) {
+    max-width: 28ch;
+  }
+  .hero-actions .icon {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
   .lang-toggle a {
     padding-inline: 0.42rem;
+  }
+  .page-home .topbar-actions,
+  .page-home .topbar-inner {
+    gap: 0.25rem;
+  }
+  .page-home .brand-title {
+    font-size: 0.85rem;
+  }
+  .page-home .btn-github {
+    width: 1.8rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .page-home .topbar-inner,
+  .page-home .hero-copy {
+    width: calc(100% - 1.25rem);
+  }
+  .page-home .lang-toggle a {
+    padding-inline: 0.3rem;
+  }
+  .hero-actions {
+    gap: 0.25rem;
+  }
+  .hero-actions .btn {
+    padding-inline: 0.2rem;
   }
 }
 
@@ -1379,9 +1561,11 @@ sub {
     padding-block: 1rem;
   }
   .hero h1,
-  .hero-subtitle {
+  .hero-tagline,
+  #site-title {
     color: #000;
     background: none;
+    text-shadow: none;
   }
   .doc-layout {
     grid-template-columns: minmax(0, 1fr);

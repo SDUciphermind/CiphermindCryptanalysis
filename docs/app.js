@@ -93,7 +93,7 @@
   }
 
   // ---------- 3. Results grouped by collision type ----------
-  function appendTable(section, columns = ["colTarget", "colSota", "colGain"]) {
+  function appendTable(section, columns = ["colTarget", "colSota", "colGain", "colUploadTime"]) {
     const table = el("table", "analysis-table");
     table.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
     const header = table.createTHead().insertRow();
@@ -121,6 +121,31 @@
   function dataCell(cls, labelKey) {
     const td = el("td", cls);
     td.dataset.label = t(labelKey); // column label for the stacked phone layout
+    return td;
+  }
+
+  function uploadCell(item) {
+    const td = dataCell("analysis-upload", "colUploadTime");
+    const stamp = item.uploadTimeUtc;
+    if (!stamp) {
+      td.append("—");
+      return td;
+    }
+    const time = el("time", "analysis-upload-value");
+    time.dateTime = stamp;
+    time.append(el("span", "analysis-upload-date", stamp.slice(0, 10)));
+    time.append(el("span", "analysis-upload-clock", stamp.slice(11, 19)));
+    if (item.uploadRef) {
+      const link = el("a", "analysis-upload-link");
+      link.href = `${cfg.repoUrl}/${item.uploadRef}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = t("uploadSourceHint");
+      link.append(time);
+      td.append(link);
+    } else {
+      td.append(time);
+    }
     return td;
   }
 
@@ -167,7 +192,7 @@
     const improvement = pick(ov.gain);
     gain.append(improvement ? setFormattedText(el("span", "analysis-gain-value"), improvement) : "—");
 
-    tr.append(name, sota, gain);
+    tr.append(name, sota, gain, uploadCell(item));
     if (!href) return tr;
     // A click anywhere on the row opens the report (citation links keep their own target;
     // selecting text does not navigate).
@@ -203,8 +228,9 @@
 
   // Each math column links to a different document, independently of the hash filters.
   const mathSection = document.querySelector('[data-result-group="math"]');
-  const mathBody = appendTable(mathSection, ["colQuestion", "colKnown", "colContribution"]);
-  for (const { question, known, contribution } of window.YISHAN_MATH_RESULTS) {
+  const mathBody = appendTable(mathSection, ["colQuestion", "colKnown", "colContribution", "colUploadTime"]);
+  for (const item of window.YISHAN_MATH_RESULTS) {
+    const { question, known, contribution } = item;
     const row = mathBody.insertRow();
     row.className = "math-row";
     const name = el("th", "analysis-name");
@@ -216,7 +242,7 @@
     prior.append(mathLink(known));
     const progress = dataCell(null, "colContribution");
     progress.append(mathLink(contribution));
-    row.append(name, prior, progress);
+    row.append(name, prior, progress, uploadCell(item));
   }
 
   function mathLink(resource, isQuestion = false) {
@@ -232,6 +258,22 @@
     link.append(el("span", null, pick(resource.title)));
     if (isQuestion) link.append(svgFromMarkup(ICONS.arrow));
     return link;
+  }
+
+  // Count the complete tables once, before applying any filters.
+  const areaCounts = new Map();
+  let total = 0;
+  for (const section of categories) {
+    const count = section.querySelectorAll("tbody tr").length;
+    areaCounts.set(section.dataset.category, count);
+    total += count;
+  }
+  areaCounts.set("all", total);
+  for (const button of categoryButtons) {
+    const count = areaCounts.get(button.dataset.filterCategory) ?? 0;
+    button.append(el("span", "area-count", String(count)));
+    button.style.setProperty("--area-count", count);
+    button.style.setProperty("--area-total", Math.max(1, total));
   }
 
   showCategory(new URLSearchParams(location.search).get("category"));
