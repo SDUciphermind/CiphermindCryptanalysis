@@ -43,6 +43,7 @@ def main() -> int:
         run_package("sha256-43r-sfs", "abstract_43r_sha256_sfs_practical_collision.md"),
         run_package("sha512-40r-sfs", "abstract_40r_sha512_sfs_practical_collision.md"),
         run_standalone("sha512-44r-sfs"),
+        run_standalone("sha512-45r-sfs"),
     ]
     return 0 if all(checks) else 1
 
