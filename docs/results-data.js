@@ -10,6 +10,9 @@
  * Optional per-result display fields:
  *   overview     home-page row with its prior round/step record, citation and improvement.
  *                Set overview.listed to false to keep a report available only in the report collection.
+ *   uploadTimeUtc  UTC timestamp for this result version's first submission.
+ *                  Use PR created_at for PR contributions, or the publishing commit time otherwise.
+ *   uploadRef    GitHub pull/<number> or commit/<sha> documenting that timestamp.
  *   shortTitle   compact label used in the report breadcrumb
  *
  * Kept as data, not displayed at present (the full comparison lives in each report page):
@@ -331,6 +334,8 @@ window.YISHAN_REFERENCES = {
 window.YISHAN_RESULTS = [
   {
     id: "exact-euclidean-cvp",
+    uploadTimeUtc: "2026-12-20T13:06:29Z",
+    uploadRef: "pull/4",
     algorithm: "cvp",
     primitive: "Exact Euclidean CVP",
     theoretical: true,
@@ -355,6 +360,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "uov-ip-f4",
+    uploadTimeUtc: "2026-12-16T20:29:04Z",
+    uploadRef: "commit/4471b8744068e4c251f0b2c63ed34dc4fd8b4ff5",
     algorithm: "uov",
     primitive: "uov-Ip",
     theoretical: true,
@@ -380,6 +387,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha256-43r-sfs",
+    uploadTimeUtc: "2026-12-24T02:40:17Z",
+    uploadRef: "commit/7be66225c8b38e34c4cce75b43e35aa6b5c96ed5",
     previousId: "sha256-40r-sfs",
     algorithm: "sha2",
     primitive: "SHA-256",
@@ -405,6 +414,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha512-45r-sfs",
+    uploadTimeUtc: "2026-12-27T11:09:28Z",
+    uploadRef: "pull/11",
     algorithm: "sha2",
     primitive: "SHA-512",
     witnessCount: 1,
@@ -432,6 +443,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha512-44r-sfs",
+    uploadTimeUtc: "2026-12-26T12:33:03Z",
+    uploadRef: "pull/9",
     previousId: "sha512-40r-sfs",
     algorithm: "sha2",
     primitive: "SHA-512",
@@ -470,6 +483,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha3-384-4r",
+    uploadTimeUtc: "2026-11-29T17:59:48Z",
+    uploadRef: "commit/288777b4c6e0a19f4aa99a3a82071eb7df13f81a",
     algorithm: "sha3",
     primitive: "SHA3-384",
     witnessCount: 1,
@@ -564,6 +579,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "aes-192-dm-8r-fixed-iv",
+    uploadTimeUtc: "2026-12-19T08:26:28Z",
+    uploadRef: "pull/3",
     algorithm: "aes192dm",
     primitive: "AES-192-DM",
     witnessCount: 4,
@@ -673,6 +690,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "ripemd128-64s-std-iv",
+    uploadTimeUtc: "2026-12-16T06:55:41Z",
+    uploadRef: "commit/0b69a9c471480201b0741cfb38a7911a31c23570",
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
     fullRound: true,
@@ -698,6 +717,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "shake128-6r",
+    uploadTimeUtc: "2026-11-30T02:34:10Z",
+    uploadRef: "commit/cf9c4e79c978646689e16e8e8337ec9aa83f4c10",
     algorithm: "sha3",
     primitive: "SHAKE128",
     witnessCount: 0,
@@ -786,6 +807,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha3-224-6r",
+    uploadTimeUtc: "2026-12-05T17:12:57Z",
+    uploadRef: "commit/de89e260c48af177d0cd7cc9f406e69484988e88",
     algorithm: "sha3",
     primitive: "SHA3-224",
     witnessCount: 0,
@@ -806,6 +829,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "sha3-256-6r",
+    uploadTimeUtc: "2026-12-08T16:39:53Z",
+    uploadRef: "commit/bcdc097eaa24d25f98eec140cb2d6d3885fc6863",
     algorithm: "sha3",
     primitive: "SHA3-256",
     witnessCount: 0,
@@ -826,6 +851,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "ascon-hash256-6r-sfs",
+    uploadTimeUtc: "2026-11-29T17:59:48Z",
+    uploadRef: "commit/288777b4c6e0a19f4aa99a3a82071eb7df13f81a",
     algorithm: "ascon",
     primitive: "Ascon-Hash256",
     witnessCount: 6,
@@ -1016,6 +1043,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "romulus-h-12r-fixed-iv",
+    uploadTimeUtc: "2026-12-21T06:35:42Z",
+    uploadRef: "pull/5",
     previousId: "romulus-h-practical-collisions",
     algorithm: "romulus",
     primitive: "Romulus-H",
@@ -1086,6 +1115,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "romulus-h-17r-sfs",
+    uploadTimeUtc: "2026-12-21T06:35:42Z",
+    uploadRef: "pull/5",
     algorithm: "romulus",
     primitive: "Romulus-H",
     fullRound: false,
@@ -1155,6 +1186,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "monolith64-3r-comp",
+    uploadTimeUtc: "2026-12-13T08:34:34Z",
+    uploadRef: "commit/1ae138f3d5801754dc452ca497d70763c84d925c",
     algorithm: "monolith",
     primitive: "Monolith-64",
     witnessCount: 10,
@@ -1177,6 +1210,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "tip4-3r-official-modes",
+    uploadTimeUtc: "2026-12-13T08:34:34Z",
+    uploadRef: "commit/1ae138f3d5801754dc452ca497d70763c84d925c",
     algorithm: "tip4",
     primitive: "Tip4",
     witnessCount: 2,
@@ -1222,6 +1257,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "ripemd160-58s-fs",
+    uploadTimeUtc: "2026-12-12T17:22:00Z",
+    uploadRef: "commit/464f19dc14d6bfe45b5a39b76702ff654df6c6a7",
     previousId: "ripemd160-56s-fs",
     algorithm: "ripemd",
     primitive: "RIPEMD-160",
@@ -1247,6 +1284,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "ripemd128-64s-sfs",
+    uploadTimeUtc: "2026-12-05T17:12:57Z",
+    uploadRef: "commit/de89e260c48af177d0cd7cc9f406e69484988e88",
     algorithm: "ripemd",
     primitive: "RIPEMD-128",
     fullRound: true,
@@ -1342,6 +1381,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "present-128-31r",
+    uploadTimeUtc: "2026-12-09T08:06:31Z",
+    uploadRef: "commit/e960319a7e618c875471f24918f369c37527e3e3",
     algorithm: "present",
     primitive: "PRESENT-128",
     noReport: true,
@@ -1356,6 +1397,8 @@ window.YISHAN_RESULTS = [
   },
   {
     id: "present-80-31r",
+    uploadTimeUtc: "2026-12-09T08:06:31Z",
+    uploadRef: "commit/e960319a7e618c875471f24918f369c37527e3e3",
     algorithm: "present",
     primitive: "PRESENT-80",
     noReport: true,
@@ -1374,6 +1417,8 @@ window.YISHAN_RESULTS = [
 // Local links here are relative to the Pages root (docs/).
 window.YISHAN_MATH_RESULTS = [
   {
+    uploadTimeUtc: "2026-12-23T01:40:46Z",
+    uploadRef: "commit/cb16b33560d0a7738e4ba5dda9619ae3dab18593",
     question: {
       title: { en: "Same-dimensional algebraic approximation under tilting", zh: "倾斜映射下的同维代数逼近问题" },
       hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
@@ -1392,6 +1437,8 @@ window.YISHAN_MATH_RESULTS = [
     },
   },
   {
+    uploadTimeUtc: "2026-12-23T01:40:46Z",
+    uploadRef: "commit/cb16b33560d0a7738e4ba5dda9619ae3dab18593",
     question: {
       title: { en: "Proof of the weight-monodromy conjecture for Calabi–Yau threefolds", zh: "三维卡拉比-丘代数簇的权重单值猜想的证明" },
       hint: { en: "Draft (PDF) · Not peer-reviewed", zh: "论文草稿（PDF）· 未经同行评审" },
