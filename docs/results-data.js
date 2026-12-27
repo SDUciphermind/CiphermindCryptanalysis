@@ -408,24 +408,24 @@ window.YISHAN_RESULTS = [
     previousId: "sha512-40r-sfs",
     algorithm: "sha2",
     primitive: "SHA-512",
-    witnessCount: 2,
+    witnessCount: 3,
     title: {
-      en: "First Practical Semi-Free-Start Collision on 44-Round SHA-512",
-      zh: "首次 44 轮 SHA-512 实际半自由起始碰撞",
+      en: "Practical Semi-Free-Start Collisions on 44- and 45-Round SHA-512",
+      zh: "44 轮与 45 轮 SHA-512 实际半自由起始碰撞",
     },
     shortTitle: {
-      en: "44-round SHA-512 · semi-free-start collision",
-      zh: "44 轮 SHA-512 · 半自由起始碰撞",
+      en: "44/45-round SHA-512 · semi-free-start collision",
+      zh: "44/45 轮 SHA-512 · 半自由起始碰撞",
     },
     parameters: {
-      en: "SHA-512 · first 44 of 80 rounds · 1,024-bit message blocks · full 512-bit output",
-      zh: "SHA-512 · 全部 80 轮中的前 44 轮 · 1024 比特消息块 · 完整 512 比特输出",
+      en: "SHA-512 · first 44 and 45 of 80 rounds · 1,024-bit message blocks · full 512-bit output",
+      zh: "SHA-512 · 全部 80 轮中的前 44 轮与前 45 轮 · 1024 比特消息块 · 完整 512 比特输出",
     },
     model: { en: "Semi-Free-Start (SFS) Collision", zh: "半自由起始碰撞" },
     overview: {
       name: {
-        en: "First practical 44-round SHA-512 SFS collision",
-        zh: "首次 44 轮 SHA-512 实际半自由起始碰撞",
+        en: "Practical 44- and 45-round SHA-512 SFS collisions",
+        zh: "44 轮与 45 轮 SHA-512 实际半自由起始碰撞",
       },
       sota: {
         rounds: 39,
@@ -435,7 +435,7 @@ window.YISHAN_RESULTS = [
         },
         cite: "DEM15",
       },
-      gain: { en: "+5 rounds", zh: "增加 5 轮" },
+      gain: { en: "+6 rounds", zh: "增加 6 轮" },
     },
     reportPath: "HashCollision/sha2/sha512-44r-sfs/README.md",
     verifyPath: "HashCollision/sha2/sha512-44r-sfs/verification/verify_collisions.py",
