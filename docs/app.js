@@ -234,6 +234,22 @@
     return link;
   }
 
+  // Count the complete tables once, before applying any filters.
+  const areaCounts = new Map();
+  let total = 0;
+  for (const section of categories) {
+    const count = section.querySelectorAll("tbody tr").length;
+    areaCounts.set(section.dataset.category, count);
+    total += count;
+  }
+  areaCounts.set("all", total);
+  for (const button of categoryButtons) {
+    const count = areaCounts.get(button.dataset.filterCategory) ?? 0;
+    button.append(el("span", "area-count", String(count)));
+    button.style.setProperty("--area-count", count);
+    button.style.setProperty("--area-total", Math.max(1, total));
+  }
+
   showCategory(new URLSearchParams(location.search).get("category"));
   S.setupReveal([".section-header", ".analysis-toolbar", ".analysis-group"]);
 

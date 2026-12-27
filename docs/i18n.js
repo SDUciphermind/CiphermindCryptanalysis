@@ -11,6 +11,7 @@
     en: {
       pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "Skip to main content",
+      heroTagline: "A Platform for Sharing AI‑Assisted Research Results",
       navResults: "Results",
       navLabHome: "Lab Home",
       repoBtn: "GitHub Repo",
@@ -71,6 +72,7 @@
     zh: {
       pageTitle: "CipherMind Lab · AI for Crypto",
       skip: "跳到正文",
+      heroTagline: "AI辅助成果发布平台",
       navResults: "分析结果",
       navLabHome: "实验室主页",
       repoBtn: "GitHub 仓库",
