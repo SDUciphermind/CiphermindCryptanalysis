@@ -46,6 +46,7 @@ Under the paper's structural assumptions, the estimated F4 matrix cost is 2<sup>
 | :--- | :--- | :--- |
 | [First practical 58-step RIPEMD-160 FS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=ripemd160-58s-fs) | [42 steps, practical semi-free-start collision](https://eprint.iacr.org/2025/1531) | +16 steps |
 | [First practical 43-round SHA-256 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha256-43r-sfs) | [39 rounds, practical semi-free-start collision](https://doi.org/10.1007/978-3-031-58716-0_6) | +4 rounds |
+| [First practical 45-round SHA-512 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha512-45r-sfs) | [39 rounds, practical semi-free-start collision](https://doi.org/10.1007/978-3-662-48800-3_25) | +6 rounds |
 | [First practical 44-round SHA-512 SFS collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha512-44r-sfs) | [39 rounds, practical semi-free-start collision](https://doi.org/10.1007/978-3-662-48800-3_25) | +5 rounds |
 | [First practical 4-round SHA3-384 collision](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=sha3-384-4r) | [3 rounds, practical collision](https://doi.org/10.1007/978-3-662-43933-3_12) | +1 round |
 | [First practical fixed-IV collision on 8-round AES-192-DM](https://sduciphermind.github.io/CiphermindCryptanalysis/report.html?id=aes-192-dm-8r-fixed-iv) | [7-round practical fixed-IV collision](https://eprint.iacr.org/2026/1050) | +1 round |
@@ -93,6 +94,7 @@ The UOV package has a separate verifier. Run `python3 -X utf8 -B PQC/uov-ip-f4/v
 - [Full 64-step RIPEMD-128 with the standard IV (ZIP)](docs/reports/ripemd128-64s-std-iv/RIPEMD128_Full64_StdIV_PublicClaim_20261216.zip) · The package checks the reference implementation and compares six reported estimates with the birthday bound. It contains no standard-IV collision pair.
 - [Download the 58-step RIPEMD-160 result package (ZIP)](docs/reports/ripemd160-58s-fs/ripemd160_58step_fs_only_website_package.zip)
 - [43-round SHA-256 report (PDF)](docs/reports/sha256-43r-sfs/aimind_43r_sha256_sfs.pdf) · [Result package (ZIP)](docs/reports/sha256-43r-sfs/aimind_43r_sha256_sfs.zip)
+- [45-round SHA-512 SFS collision result package (ZIP)](docs/reports/sha512-45r-sfs/sha512-45r-sfs.zip)
 - [44-round SHA-512 SFS collision result package (ZIP)](docs/reports/sha512-44r-sfs/sha512-44r-sfs.zip) · [Archived 40-round SFS & strict 512-bit FS package](docs/reports/sha512-40r-sfs/aimind_40r_sha512_sfs.zip)
 - [8-round AES-192-DM fixed-IV collision result package (ZIP)](docs/reports/aes-192-dm-8r-fixed-iv/aes_192_dm_practical_collision.zip)
 - [First practical 3-round Monolith-64 compression function collision (ZIP)](docs/reports/monolith64-3r-comp/monolith64-3r-comp.zip)
@@ -108,7 +110,7 @@ python3 -B verify_all.py
 To check a single family or result, use the matching command below.
 
 ```bash
-# SHA-2 (43-round SHA-256 SFS; 44-round SHA-512 SFS; archived 40-round SHA-512 SFS and strict FS)
+# SHA-2 (43-round SHA-256 SFS; 45- and 44-round SHA-512 SFS; archived 40-round SHA-512 SFS and strict FS)
 python3 -B HashCollision/sha2/verify_results.py
 
 # AES-192-DM (seven 7-round and 8-round practical fixed-IV collisions)
