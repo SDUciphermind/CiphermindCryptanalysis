@@ -93,7 +93,7 @@
   }
 
   // ---------- 3. Results grouped by collision type ----------
-  function appendTable(section, columns = ["colTarget", "colUploadTime", "colSota", "colGain"]) {
+  function appendTable(section, columns = ["colTarget", "colSota", "colGain", "colUploadTime"]) {
     const table = el("table", "analysis-table");
     table.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
     const header = table.createTHead().insertRow();
@@ -192,7 +192,7 @@
     const improvement = pick(ov.gain);
     gain.append(improvement ? setFormattedText(el("span", "analysis-gain-value"), improvement) : "—");
 
-    tr.append(name, uploadCell(item), sota, gain);
+    tr.append(name, sota, gain, uploadCell(item));
     if (!href) return tr;
     // A click anywhere on the row opens the report (citation links keep their own target;
     // selecting text does not navigate).
@@ -228,7 +228,7 @@
 
   // Each math column links to a different document, independently of the hash filters.
   const mathSection = document.querySelector('[data-result-group="math"]');
-  const mathBody = appendTable(mathSection, ["colQuestion", "colUploadTime", "colKnown", "colContribution"]);
+  const mathBody = appendTable(mathSection, ["colQuestion", "colKnown", "colContribution", "colUploadTime"]);
   for (const item of window.YISHAN_MATH_RESULTS) {
     const { question, known, contribution } = item;
     const row = mathBody.insertRow();
@@ -242,7 +242,7 @@
     prior.append(mathLink(known));
     const progress = dataCell(null, "colContribution");
     progress.append(mathLink(contribution));
-    row.append(name, uploadCell(item), prior, progress);
+    row.append(name, prior, progress, uploadCell(item));
   }
 
   function mathLink(resource, isQuestion = false) {
